@@ -10,6 +10,7 @@ import { AlertModalProvider } from "@/app/context/alertModal/AlertModalProvider"
 import { ErrorBoundary } from "@/app/context/error/ErrorBoundary";
 import { BootProvider } from "@/app/context/loading/BootProvider";
 import { LoadingModalProvider } from "@/app/context/loading/LoadingModalProvider";
+import { NetworkProvider } from "@/app/context/network/NetworkProvider";
 import { PaymentProvider } from "@/app/context/payment/PaymentProvider";
 import { PhotoBoothUploadProvider } from "@/app/context/photoBoothUpload/PhotoBoothUploadProvider";
 import { ToastProvider } from "@/app/context/toast/ToastProvider";
@@ -20,23 +21,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     <ErrorBoundary>
       <SafeAreaProvider>
         <Provider store={userStore}>
-          <ToastProvider>
-            <AlertModalProvider>
-              <LoadingModalProvider>
-                <PaymentProvider>
-                  <PhotoBoothUploadProvider>
-                    <BootProvider>
-                      <GestureHandlerRootView
-                        style={styles.gestureHandlerRootView}
-                      >
-                        {children}
-                      </GestureHandlerRootView>
-                    </BootProvider>
-                  </PhotoBoothUploadProvider>
-                </PaymentProvider>
-              </LoadingModalProvider>
-            </AlertModalProvider>
-          </ToastProvider>
+          <NetworkProvider>
+            <ToastProvider>
+              <AlertModalProvider>
+                <LoadingModalProvider>
+                  <PaymentProvider>
+                    <PhotoBoothUploadProvider>
+                      <BootProvider>
+                        <GestureHandlerRootView
+                          style={styles.gestureHandlerRootView}
+                        >
+                          {children}
+                        </GestureHandlerRootView>
+                      </BootProvider>
+                    </PhotoBoothUploadProvider>
+                  </PaymentProvider>
+                </LoadingModalProvider>
+              </AlertModalProvider>
+            </ToastProvider>
+          </NetworkProvider>
         </Provider>
       </SafeAreaProvider>
     </ErrorBoundary>

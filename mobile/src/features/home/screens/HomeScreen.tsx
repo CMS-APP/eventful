@@ -11,6 +11,7 @@ import {
 
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { useNetwork } from "@/app/context/network/NetworkContext";
 import { AllStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
 import { colors } from "@/design-system/tokens/colors";
@@ -32,6 +33,7 @@ export function HomeScreen(_: HomeScreenProps) {
   const [scrollY, setScrollY] = useState(0);
   const uid = useSelector((state: UserState) => state.uid);
   const [isAdmin, setIsAdmin] = useState(false);
+  const { isOnline } = useNetwork();
 
   const checkIsAdmin = useCallback(async () => {
     try {
@@ -44,12 +46,12 @@ export function HomeScreen(_: HomeScreenProps) {
   }, [uid]);
 
   useEffect(() => {
-    if (uid) {
+    if (uid && isOnline) {
       (async () => {
         await checkIsAdmin();
       })();
     }
-  }, [checkIsAdmin, uid]);
+  }, [checkIsAdmin, uid, isOnline]);
 
   function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
     const yOffset = event.nativeEvent.contentOffset.y;

@@ -11,6 +11,7 @@ import {
 import { ErrorFallback } from "@/app/context/error/ErrorFallback";
 import { useBackButtonHandler } from "@/app/hooks/useBackButtonHandler";
 import { useDevBackendCheck } from "@/app/hooks/useDevBackendCheck";
+import { useReturnToMainWhenOffline } from "@/app/hooks/useReturnToMainWhenOffline";
 import { useSyncEventWidget } from "@/app/hooks/useSyncEventWidget";
 import { useDataInit } from "@/app/init/data";
 import { AppStackParamList, navigationRef } from "@/app/navigation";
@@ -25,6 +26,7 @@ import { PaywallScreen } from "../features/paywall/PaywallScreen";
 import { FeedbackScreen } from "../features/settings/screens/FeedbackScreen";
 import { CelebrationScreen } from "./screens/CelebrationScreen";
 import { LoadingScreen } from "./screens/LoadingScreen";
+import { OfflineScreen } from "./screens/OfflineScreen";
 import { UpdateScreen } from "./screens/UpdateScreen";
 import { WebScreen } from "./screens/WebScreen";
 
@@ -47,6 +49,7 @@ export function AppNavigator() {
 
   useBackButtonHandler();
   useDevBackendCheck();
+  useReturnToMainWhenOffline();
   useSyncEventWidget(userId);
 
   if (bootError) {
@@ -96,6 +99,9 @@ export function AppNavigator() {
           options={modalOptions}
         />
         <Stack.Screen name="Update" component={UpdateScreen} />
+        <Stack.Screen name="Offline">
+          {() => <OfflineScreen onRetry={initialize} />}
+        </Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
   );
