@@ -4,8 +4,7 @@ import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { useFocusEffect } from "@react-navigation/native";
-
+import { useFocusRefresh } from "@/app/hooks/useFocusRefresh";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { getEvents } from "@/services/photo-booth/events";
 import { UserState } from "@/store/UserSlice";
@@ -30,11 +29,7 @@ export function GalleryEventList() {
     }
   }, [userId]);
 
-  useFocusEffect(
-    useCallback(() => {
-      getAllEvents();
-    }, [getAllEvents])
-  );
+  useFocusRefresh(getAllEvents);
 
   return (
     <View style={styles.container}>

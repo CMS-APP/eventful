@@ -7,6 +7,7 @@ import { Alert, StyleSheet, View } from "react-native";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
+import { useNetwork } from "@/app/context/network/NetworkContext";
 import { usePhotoBoothUpload } from "@/app/context/photoBoothUpload/PhotoBoothUploadContext";
 import {
   AppStackParamList,
@@ -41,6 +42,7 @@ export function PhotoBoothPhoto() {
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const userId = useSelector((state: UserState) => state.uid);
   const premium = useSelector((state: UserState) => state.premium);
+  const { isOnline } = useNetwork();
 
   const [photo, setPhoto] = useState(initialPhoto);
   const [uploading, setUploading] = useState(false);
@@ -70,6 +72,11 @@ export function PhotoBoothPhoto() {
   }, [photo]);
 
   const handleDelete = useCallback(async () => {
+    if (!isOnline && photo.type !== "local") {
+      showWarningToast("Connect to the internet to delete uploaded photos");
+      return;
+    }
+
     try {
       if (photo.type === "local" || photo.type === "both") {
         await deletePhotoLocally(photo);
@@ -86,7 +93,7 @@ export function PhotoBoothPhoto() {
       log(`Error deleting photo: ${error} ${JSON.stringify(photo)}`, "error");
       showErrorToast("Error Deleting Photo");
     }
-  }, [navigation, userId, photo]);
+  }, [navigation, userId, photo, isOnline]);
 
   const deletePhotoAlert = useCallback(() => {
     showOptionsAlert(
@@ -115,6 +122,8 @@ export function PhotoBoothPhoto() {
   }, [handleShare, deletePhotoAlert]);
 
   const handleUpload = useCallback(async () => {
+    if (!isOnline) return;
+
     if (!premium) {
       appNavigation.navigate("Paywall", { type: "Premium" });
       return;
@@ -133,9 +142,19 @@ export function PhotoBoothPhoto() {
     } finally {
       setUploading(false);
     }
-  }, [photo, userId, premium, appNavigation, queueUpload, isUploadingGlobal]);
+  }, [
+    photo,
+    userId,
+    premium,
+    appNavigation,
+    queueUpload,
+    isUploadingGlobal,
+    isOnline
+  ]);
 
   const handleDownload = useCallback(async () => {
+    if (!isOnline) return;
+
     try {
       setDownloading(true);
       await downloadCloudPhoto(photo, userId);
@@ -146,7 +165,7 @@ export function PhotoBoothPhoto() {
     } finally {
       setDownloading(false);
     }
-  }, [photo, userId]);
+  }, [photo, userId, isOnline]);
 
   return (
     <Screen
@@ -170,29 +189,32 @@ export function PhotoBoothPhoto() {
         {photo.type === "local" && (
           <Button
             text={
-              premium
-                ? isUploadingGlobal && !uploading
-                  ? "Waiting for other upload..."
-                  : "Upload"
-                : "Upgrade to upload"
+              !isOnline
+                ? "Connect to upload"
+                : premium
+                  ? isUploadingGlobal && !uploading
+                    ? "Waiting for other upload..."
+                    : "Upload"
+                  : "Upgrade to upload"
             }
             leadingIcon="upload"
             onPress={handleUpload}
             color={colors.primary}
             textColor={colors.white}
             loading={uploading}
-            disabled={premium && isUploadingGlobal}
+            disabled={!isOnline || (premium && isUploadingGlobal)}
           />
         )}
 
         {photo.type === "cloud" && (
           <Button
-            text="Download"
+            text={isOnline ? "Download" : "Connect to download"}
             leadingIcon="download"
             onPress={handleDownload}
             color={colors.primary}
             textColor={colors.white}
             loading={downloading}
+            disabled={!isOnline}
           />
         )}
       </View>

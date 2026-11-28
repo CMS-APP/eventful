@@ -7,6 +7,7 @@ import { Clipboard, StyleSheet, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { useNetwork } from "@/app/context/network/NetworkContext";
 import { usePhotoBoothUpload } from "@/app/context/photoBoothUpload/PhotoBoothUploadContext";
 import { AppStackParamList } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
@@ -38,6 +39,7 @@ export function UploadProgress({
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
   const premium = useSelector((state: UserState) => state.premium);
   const userId = useSelector((state: UserState) => state.uid);
+  const { isOnline } = useNetwork();
 
   const photoState = useMemo<PhotoState>(() => {
     const next: PhotoState = { local: [], cloud: [], both: [] };
@@ -70,7 +72,7 @@ export function UploadProgress({
   }, [navigation]);
 
   const downloadPhotos = useCallback(async () => {
-    if (isSyncing || photoState.cloud.length === 0) return;
+    if (!isOnline || isSyncing || photoState.cloud.length === 0) return;
     try {
       setDownloading(true);
       await downloadCloudPhotos(event, photoState.cloud);
@@ -81,10 +83,16 @@ export function UploadProgress({
     } finally {
       setDownloading(false);
     }
-  }, [event, isSyncing, photoState.cloud, refreshEvent]);
+  }, [event, isOnline, isSyncing, photoState.cloud, refreshEvent]);
 
   const uploadPhotos = useCallback(async () => {
-    if (isSyncing || isUploadingGlobal || photoState.local.length === 0) return;
+    if (
+      !isOnline ||
+      isSyncing ||
+      isUploadingGlobal ||
+      photoState.local.length === 0
+    )
+      return;
     try {
       setUploading(true);
       await queueUpload(userId, event.eventTitle, photoState.local);
@@ -94,6 +102,7 @@ export function UploadProgress({
     }
   }, [
     event,
+    isOnline,
     isSyncing,
     isUploadingGlobal,
     photoState.local,
@@ -147,16 +156,18 @@ export function UploadProgress({
           subtitle={
             uploading
               ? "Uploading..."
-              : isUploadingGlobal
-                ? "Waiting for other upload to finish..."
-                : "Tap to sync"
+              : !isOnline
+                ? "Connect to the internet to sync"
+                : isUploadingGlobal
+                  ? "Waiting for other upload to finish..."
+                  : "Tap to sync"
           }
           actionLabel={`Sync ${photoState.local.length} photo${photoState.local.length === 1 ? "" : "s"}`}
           actionIcon="cloud-upload-alt"
           caption="Keeps your photos backed up in the cloud"
           onPress={uploadPhotos}
           loading={uploading}
-          disabled={downloading || isUploadingGlobal}
+          disabled={!isOnline || downloading || isUploadingGlobal}
           premium={premium}
           onPaywallPress={handlePaywallPress}
           secondaryIcon={attachLinkToSync ? "link" : undefined}
@@ -173,13 +184,19 @@ export function UploadProgress({
               : 0
           }
           title={`Download ${photoState.cloud.length} of ${totalPhotos}`}
-          subtitle={downloading ? "Downloading..." : "Tap to download"}
+          subtitle={
+            downloading
+              ? "Downloading..."
+              : !isOnline
+                ? "Connect to the internet to download"
+                : "Tap to download"
+          }
           actionLabel={`Download ${photoState.cloud.length} photo${photoState.cloud.length === 1 ? "" : "s"}`}
           actionIcon="download"
           caption="Saves the cloud photos to this device"
           onPress={downloadPhotos}
           loading={downloading}
-          disabled={uploading}
+          disabled={!isOnline || uploading}
           premium={premium}
           onPaywallPress={handlePaywallPress}
           secondaryIcon={attachLinkToDownload ? "link" : undefined}

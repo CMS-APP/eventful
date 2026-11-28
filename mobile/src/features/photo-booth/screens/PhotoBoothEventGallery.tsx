@@ -4,13 +4,9 @@ import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import {
-  RouteProp,
-  useFocusEffect,
-  useNavigation,
-  useRoute
-} from "@react-navigation/native";
+import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 
+import { useFocusRefresh } from "@/app/hooks/useFocusRefresh";
 import {
   PhotoBoothStackNavigation,
   PhotoBoothStackParamList
@@ -54,12 +50,11 @@ export function PhotoBoothEventGallery() {
     [navigation]
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      void refreshEvent(event);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [refreshEvent])
-  );
+  const refreshCurrentEvent = useCallback(() => {
+    void refreshEvent(initialEvent);
+  }, [refreshEvent, initialEvent]);
+
+  useFocusRefresh(refreshCurrentEvent);
 
   return (
     <Screen

@@ -9,6 +9,7 @@ import { getEventResponses } from "@/services/firebase/invite";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { UserInvite } from "@/types/UserInvite";
+import { log } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 export function useNextEvent(event: Event | null) {
@@ -36,17 +37,22 @@ export function useNextEvent(event: Event | null) {
       return;
     }
     if (!hasLoadedOnce.current) setLoading(true);
-    let nextEvent = event;
-    if (!nextEvent) {
-      const { upcomingEvents } = await getAllEvents(userId);
-      nextEvent = upcomingEvents[0] || null;
+    try {
+      let nextEvent = event;
+      if (!nextEvent) {
+        const { upcomingEvents } = await getAllEvents(userId);
+        nextEvent = upcomingEvents[0] || null;
+      }
+      setNextEvent(nextEvent);
+      setPercentageComplete(calculatePercentageComplete(nextEvent));
+      const responses = await getEventResponses(nextEvent, userId);
+      setAccepted(responses);
+      hasLoadedOnce.current = true;
+    } catch (error) {
+      log(`Error loading next event: ${error}`, "error");
+    } finally {
+      setLoading(false);
     }
-    setNextEvent(nextEvent);
-    setPercentageComplete(calculatePercentageComplete(nextEvent));
-    const responses = await getEventResponses(nextEvent, userId);
-    setAccepted(responses);
-    setLoading(false);
-    hasLoadedOnce.current = true;
   }, [userId, event, calculatePercentageComplete]);
 
   useFocusEffect(

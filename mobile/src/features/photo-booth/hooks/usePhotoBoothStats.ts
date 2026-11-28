@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { useFocusEffect } from "@react-navigation/native";
-
+import { useFocusRefresh } from "@/app/hooks/useFocusRefresh";
 import { getEvents } from "@/services/photo-booth/events";
 import { calculateTimeAgo, parseDatabaseDate } from "@/utils/date";
 
@@ -55,11 +54,7 @@ export function usePhotoBoothStats(userId: string) {
     }
   }, [userId]);
 
-  useFocusEffect(
-    useCallback(() => {
-      loadStats();
-    }, [loadStats])
-  );
+  useFocusRefresh(loadStats);
 
   return stats;
 }

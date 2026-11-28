@@ -43,6 +43,7 @@ export type AppStackParamList = {
       }
     | undefined;
   Onboarding: undefined;
+  Offline: undefined;
   Paywall: {
     type?: string;
   };

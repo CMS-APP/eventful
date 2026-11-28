@@ -13,7 +13,7 @@ import { getDeviceInfo } from "@/app/init/device";
 import { FIREBASE_AUTH } from "@/app/init/firebase";
 import { appDatabaseUpdate } from "@/app/init/migration";
 import { resolveBootDeepLink } from "@/app/init/pendingDeepLink";
-import { storeInit } from "@/app/init/store";
+import { hasPhotoBoothAccess, storeInit } from "@/app/init/store";
 import { navigationRef } from "@/app/navigation";
 import {
   initAnalytics,
@@ -24,6 +24,7 @@ import {
   getUserInfo,
   updateUserInfo
 } from "@/services/firebase/user";
+import { checkIsOnline } from "@/services/network";
 import { setUserData, setUserInSentry } from "@/store/UserSlice";
 import { User } from "@/types/User";
 import { log } from "@/utils/logging";
@@ -32,10 +33,25 @@ import { notificationsInit } from "./notifications";
 import { checkIfUpdateRequired } from "./version";
 
 export async function dataInit(dispatch: Dispatch, nextStep?: () => void) {
+  if (await checkIsOnline()) {
+    return runDataInit(dispatch, true, nextStep);
+  }
+
+  const result = await runDataInit(dispatch, false, nextStep).catch((error) =>
+    log(`Offline boot failed: ${error}`, "warn")
+  );
+  return result === "Main" ? result : "Offline";
+}
+
+async function runDataInit(
+  dispatch: Dispatch,
+  online: boolean,
+  nextStep?: () => void
+) {
   await initAnalytics();
 
   nextStep?.();
-  const needsUpdate = await checkIfUpdateRequired();
+  const needsUpdate = online && (await checkIfUpdateRequired());
   if (needsUpdate) {
     return "Update";
   }
@@ -64,7 +80,10 @@ export async function dataInit(dispatch: Dispatch, nextStep?: () => void) {
       }
       return "Auth";
     }
-    throw error;
+    if (code !== "auth/network-request-failed") {
+      throw error;
+    }
+    log("Skipping auth reload: network unavailable", "warn");
   }
 
   const hasFederatedProvider = user.providerData.some(
@@ -76,7 +95,10 @@ export async function dataInit(dispatch: Dispatch, nextStep?: () => void) {
     return "Auth";
   }
 
-  await storeInit(user.uid);
+  await storeInit(user.uid, online);
+  if (!online && !(await hasPhotoBoothAccess())) {
+    return "Offline";
+  }
   nextStep?.();
 
   const userDetails = await getUserInfo(user.uid);
@@ -92,24 +114,28 @@ export async function dataInit(dispatch: Dispatch, nextStep?: () => void) {
 
   nextStep?.();
 
-  cleanupOrphanedData(user.uid);
+  if (online) {
+    cleanupOrphanedData(user.uid);
+  }
 
   nextStep?.();
-  const finalData = await appDatabaseUpdate(userDetails);
+  const finalData = online ? await appDatabaseUpdate(userDetails) : userDetails;
 
   nextStep?.();
   const deviceInfo = getDeviceInfo();
-  await updateUserInfo(user.uid, {
+  updateUserInfo(user.uid, {
     ...deviceInfo,
     lastLaunchedAt: serverTimestamp()
-  });
+  }).catch((error) => log(`Error saving device info: ${error}`, "error"));
   const finalDataWithDeviceInfo: User = {
     ...finalData,
     ...(deviceInfo as Partial<User>)
   };
 
   nextStep?.();
-  await notificationsInit(user.uid);
+  if (online) {
+    await notificationsInit(user.uid);
+  }
 
   delete (finalDataWithDeviceInfo as unknown as Record<string, unknown>)
     .lastLaunchedAt;
