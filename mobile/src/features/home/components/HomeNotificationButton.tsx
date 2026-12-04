@@ -48,7 +48,14 @@ export function HomeNotificationButton({
         <FontAwesome5 name={icon} size={20} color={textColor} />
         <Badge count={unreadNotifications} style={styles.badgeOffset} />
       </View>
-      <Text type="body" color={colors.black}>
+      <Text
+        type="body"
+        color={colors.black}
+        center
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+      >
         {text}
       </Text>
     </TouchableOpacity>

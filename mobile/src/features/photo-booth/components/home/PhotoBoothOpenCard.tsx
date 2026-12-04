@@ -47,11 +47,23 @@ export function PhotoBoothOpenCard({
         </View>
 
         <View style={styles.textContainer}>
-          <Text type="subHeader" color={textColor} numberOfLines={1}>
+          <Text
+            type="subHeader"
+            color={textColor}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
             {title}
           </Text>
           {subtitle && (
-            <Text type="caption" color={textColor} numberOfLines={1}>
+            <Text
+              type="caption"
+              color={textColor}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
               {subtitle}
             </Text>
           )}

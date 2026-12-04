@@ -48,7 +48,14 @@ export function HomePageButton({
     >
       <View style={[styles.container, { backgroundColor: color }, style]}>
         <FontAwesome5 name={icon} size={48} color={textColor} />
-        <Text type="body" color={textColor}>
+        <Text
+          type="body"
+          color={textColor}
+          center
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
+        >
           {text}
         </Text>
       </View>
