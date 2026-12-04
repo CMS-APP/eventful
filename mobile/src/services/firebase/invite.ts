@@ -247,10 +247,10 @@ export async function generateEventLink(event: Event, hostName: string) {
         event.multiDate && event.endDate
           ? Timestamp.fromDate(parseDatabaseDate(event.endDate))
           : null,
-      address: formatEventAddressDisplay(event.address) || "No address",
-      directions: event.directions ?? "No directions",
-      eventName: event.name.trim() || "Event",
-      theme: event.theme ?? "No theme",
+      address: formatEventAddressDisplay(event.address) || "",
+      directions: event.directions ?? "",
+      eventName: event.name.trim(),
+      theme: event.theme ?? "",
       enabled: true
     };
 
@@ -277,10 +277,10 @@ export async function updateEventLinkInDatabase(event: Event) {
         event.multiDate && event.endDate
           ? Timestamp.fromDate(parseDatabaseDate(event.endDate))
           : null,
-      address: formatEventAddressDisplay(event.address) || "No address",
-      directions: event.directions ?? "No directions",
-      eventName: event.name.trim() || "Event",
-      theme: event.theme ?? "No theme"
+      address: formatEventAddressDisplay(event.address) || "",
+      directions: event.directions ?? "",
+      eventName: event.name.trim(),
+      theme: event.theme ?? ""
     };
 
     await updateDocument(eventLinkData, API_COLLECTIONS.EVENT_LINKS, event.id);

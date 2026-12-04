@@ -4,6 +4,8 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 
+import { getRequestLanguage } from "@/lib/i18n/server";
+
 import "./design-system.css";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -54,17 +56,19 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const language = await getRequestLanguage();
+
   return (
-    <html lang="en">
+    <html lang={language}>
       <body
         className={`${poppinsBold.variable} ${poppinsMedium.variable} ${poppinsRegular.variable} ${playfairDisplay.variable} antialiased`}
       >
-        <Providers>{children}</Providers>
+        <Providers language={language}>{children}</Providers>
         <SpeedInsights />
         <Analytics />
       </body>

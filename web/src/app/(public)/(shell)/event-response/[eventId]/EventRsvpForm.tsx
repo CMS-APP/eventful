@@ -15,13 +15,31 @@ import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
 import { BACKEND_URL } from "@/lib/backendUrl";
 import { getOrCreateDeviceId } from "@/lib/deviceId";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 
 const RESPONSES = [
-  { key: "Accept", label: "Accept", icon: faCheck, modifier: "accept" },
-  { key: "Maybe", label: "Maybe", icon: faClock, modifier: "maybe" },
-  { key: "Decline", label: "Decline", icon: faXmark, modifier: "decline" }
+  {
+    key: "Accept",
+    labelKey: "rsvp.form.accept",
+    icon: faCheck,
+    modifier: "accept"
+  },
+  {
+    key: "Maybe",
+    labelKey: "rsvp.form.maybe",
+    icon: faClock,
+    modifier: "maybe"
+  },
+  {
+    key: "Decline",
+    labelKey: "rsvp.form.decline",
+    icon: faXmark,
+    modifier: "decline"
+  }
 ] as const;
+
+const COOLDOWN_SECONDS_PATTERN = /(\d+)\s*seconds?/i;
 
 interface EventRsvpFormProps {
   eventId: string;
@@ -38,6 +56,7 @@ export function EventRsvpForm({
   hostFirstName,
   onResponded
 }: EventRsvpFormProps) {
+  const { t } = useT();
   const [response, setResponse] = useState<null | string>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -57,17 +76,17 @@ export function EventRsvpForm({
     setFormMessage(null);
 
     if (!name) {
-      setFormMessage({ type: "error", text: "Please enter your name." });
+      setFormMessage({ type: "error", text: t("rsvp.form.nameRequired") });
       return;
     }
 
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFormMessage({ type: "error", text: "Please enter a valid email." });
+      setFormMessage({ type: "error", text: t("rsvp.form.emailInvalid") });
       return;
     }
 
     if (!response) {
-      setFormMessage({ type: "error", text: "Please select a response." });
+      setFormMessage({ type: "error", text: t("rsvp.form.responseRequired") });
       return;
     }
 
@@ -78,7 +97,7 @@ export function EventRsvpForm({
     const recaptchaToken = await recaptchaRef.current.executeAsync();
     recaptchaRef.current.reset();
     if (!recaptchaToken) {
-      setFormMessage({ type: "error", text: "reCAPTCHA failed." });
+      setFormMessage({ type: "error", text: t("rsvp.form.recaptchaFailed") });
       setIsLoading(false);
       return;
     }
@@ -103,16 +122,26 @@ export function EventRsvpForm({
 
       const data = await res.text();
       if (!res.ok) {
+        const seconds = Number(data.match(COOLDOWN_SECONDS_PATTERN)?.[1]);
         const text =
           res.status === 429
-            ? data
-            : "Something went wrong sending your reply. Please try again.";
+            ? t("rsvp.form.cooldown", {
+                minutes: Math.max(1, Math.ceil((seconds || 60) / 60))
+              })
+            : t("rsvp.form.genericError");
         setFormMessage({ type: "error", text });
         setIsLoading(false);
         return;
       }
 
-      setFormMessage({ type: "success", text: data });
+      setFormMessage({
+        type: "success",
+        text: t(
+          data.trim() === "Response updated"
+            ? "rsvp.form.updated"
+            : "rsvp.form.recorded"
+        )
+      });
       setName("");
       setEmail("");
       setResponse(null);
@@ -122,7 +151,7 @@ export function EventRsvpForm({
       if (recaptchaRef.current) recaptchaRef.current.reset();
       setFormMessage({
         type: "error",
-        text: "Something went wrong sending your reply. Please try again."
+        text: t("rsvp.form.genericError")
       });
     }
 
@@ -133,13 +162,13 @@ export function EventRsvpForm({
 
   return (
     <div className="event-response-panel event-response-panel--rsvp">
-      <h2 className="event-response-question">Will you be there?</h2>
+      <h2 className="event-response-question">{t("rsvp.form.question")}</h2>
       <p className="event-response-subtitle">
-        {hostFirstName} can see your reply straight away
+        {t("rsvp.form.subtitle", { hostName: hostFirstName })}
       </p>
 
       <div className="event-response-choices">
-        {RESPONSES.map(({ key, label, icon, modifier }) => (
+        {RESPONSES.map(({ key, labelKey, icon, modifier }) => (
           <button
             key={key}
             type="button"
@@ -149,7 +178,7 @@ export function EventRsvpForm({
             onClick={() => handleResponse(key)}
           >
             <FontAwesomeIcon icon={icon} />
-            <span>{label}</span>
+            <span>{t(labelKey)}</span>
           </button>
         ))}
       </div>
@@ -157,8 +186,8 @@ export function EventRsvpForm({
       <div className="event-response-fields">
         <TextInput
           id="rsvp-name"
-          label="Name"
-          placeholder="Name"
+          label={t("rsvp.form.nameLabel")}
+          placeholder={t("rsvp.form.namePlaceholder")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -168,12 +197,14 @@ export function EventRsvpForm({
           id="rsvp-email"
           label={
             <>
-              Email{" "}
-              <span className="event-response-optional">optional</span>
+              {t("rsvp.form.emailLabel")}{" "}
+              <span className="event-response-optional">
+                {t("rsvp.form.optional")}
+              </span>
             </>
           }
           type="email"
-          placeholder="Email"
+          placeholder={t("rsvp.form.emailPlaceholder")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -195,13 +226,15 @@ export function EventRsvpForm({
         icon={faPaperPlane}
         onClick={sendResponse}
       >
-        {isLoading ? "Sending" : "Reply"}
+        {isLoading ? t("rsvp.form.sending") : t("rsvp.form.reply")}
       </Button>
-      <p className="event-response-footnote">
-        You can change your reply until the event starts
-      </p>
+      <p className="event-response-footnote">{t("rsvp.form.footnote")}</p>
 
-      <ReCAPTCHA ref={recaptchaRef} sitekey={RECAPTCHA_SITE_KEY} size="invisible" />
+      <ReCAPTCHA
+        ref={recaptchaRef}
+        sitekey={RECAPTCHA_SITE_KEY}
+        size="invisible"
+      />
     </div>
   );
 }

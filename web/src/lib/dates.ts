@@ -30,16 +30,31 @@ export function formatDateTime(iso: string): string {
   }
 }
 
-export function formatEventDateTime(dateTime: { seconds: number }) {
+const EVENT_DATE_LOCALES: Record<string, string> = {
+  en: "en-GB",
+  fr: "fr-FR",
+  de: "de-DE"
+};
+
+export function formatEventDateTime(
+  dateTime: { seconds: number },
+  language = "en"
+) {
   const date = new Date(dateTime.seconds * 1000);
-  const weekday = date.toLocaleDateString("en-GB", { weekday: "long" });
-  const month = date.toLocaleDateString("en-GB", { month: "long" });
-  const dateLabel = `${weekday} ${date.getDate()} ${month} ${date.getFullYear()}`;
-  const timeLabel = date.toLocaleTimeString("en-GB", {
+  const locale = EVENT_DATE_LOCALES[language] ?? language;
+  const formattedDate = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(date);
+  const dateLabel =
+    language === "en" ? formattedDate.replace(/,/g, "") : formattedDate;
+  const timeLabel = new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false
-  });
+    hourCycle: "h23"
+  }).format(date);
   return { dateLabel, timeLabel };
 }
 

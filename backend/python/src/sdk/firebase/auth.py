@@ -42,8 +42,8 @@ def send_email_verification(mj_api_key, mj_secret, email: str, language: str | N
     except auth.TooManyAttemptsTryLaterError as exc:
         raise TooManyAttempts from exc
 
-    link = build_auth_action_link(VERIFY_EMAIL_URL, "verifyEmail", admin_link)
     email_language = resolve_language(language, get_user_info(user.uid))
+    link = build_auth_action_link(VERIFY_EMAIL_URL, "verifyEmail", admin_link, email_language)
     send_verification_email(mj_api_key, mj_secret, email, link, email_language)
 
 
@@ -55,6 +55,6 @@ def request_password_reset(mj_api_key, mj_secret, email: str, language: str | No
 
     settings = auth.ActionCodeSettings(url=RESET_PASSWORD_URL)
     admin_link = auth.generate_password_reset_link(email, action_code_settings=settings)
-    link = build_auth_action_link(RESET_PASSWORD_URL, "resetPassword", admin_link)
     email_language = resolve_language(language, get_user_info(user.uid))
+    link = build_auth_action_link(RESET_PASSWORD_URL, "resetPassword", admin_link, email_language)
     send_forgot_password_email(mj_api_key, mj_secret, email, link, email_language)

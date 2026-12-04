@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
+import { getServerT } from "@/lib/i18n/server";
 import { checkEventLink } from "@/services/firebase/firebaseFunctions";
 
 import { EventResponseClient } from "./EventResponseClient";
+import { LEGACY_EVENT_NAME, cleanLinkText } from "./linkText";
 
 export async function generateMetadata({
   params
@@ -10,15 +12,17 @@ export async function generateMetadata({
   params: Promise<{ eventId: string }>;
 }): Promise<Metadata> {
   const { eventId } = await params;
-  const data = await checkEventLink(eventId);
+  const [data, t] = await Promise.all([checkEventLink(eventId), getServerT()]);
 
-  const eventName = (data?.eventName as string | undefined) || "an event";
+  const eventName =
+    cleanLinkText(data?.eventName, LEGACY_EVENT_NAME) ||
+    t("rsvp.meta.eventFallback");
   const hostName = data?.hostName as string | undefined;
 
-  const title = `You're invited to ${eventName}`;
+  const title = t("rsvp.meta.title", { eventName });
   const description = hostName
-    ? `${hostName} invited you to an event on Eventful. Tap to RSVP.`
-    : "You've been invited to an event on Eventful. Tap to RSVP.";
+    ? t("rsvp.meta.descriptionWithHost", { hostName })
+    : t("rsvp.meta.description");
 
   const images = [{ url: "/og-image.png", width: 1200, height: 630 }];
 

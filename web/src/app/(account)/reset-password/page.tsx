@@ -15,7 +15,8 @@ import { AuthShell } from "@/components/AuthShell";
 import { Button } from "@/components/Button";
 import { Loading } from "@/components/Loading";
 import { TextInput } from "@/components/TextInput";
-import { PASSWORD_RULES_MESSAGE, passwordValid } from "@/lib/validation";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { passwordValid } from "@/lib/validation";
 import { FIREBASE_AUTH } from "@/services/firebase/firebase";
 
 type CodeStatus = "checking" | "valid" | "invalid";
@@ -23,6 +24,7 @@ type CodeStatus = "checking" | "valid" | "invalid";
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
   const oobCode = searchParams.get("oobCode");
+  const { t } = useT();
 
   const [codeStatus, setCodeStatus] = useState<CodeStatus>("checking");
   const [codeError, setCodeError] = useState("");
@@ -38,21 +40,17 @@ function ResetPasswordContent() {
   useEffect(() => {
     if (!oobCode) {
       setCodeStatus("invalid");
-      setCodeError("This password reset link is invalid.");
+      setCodeError(t("resetPassword.invalidLink"));
       return;
     }
 
     verifyPasswordResetCode(FIREBASE_AUTH, oobCode)
       .then(() => setCodeStatus("valid"))
-      .catch((error: unknown) => {
+      .catch(() => {
         setCodeStatus("invalid");
-        setCodeError(
-          error instanceof Error
-            ? error.message
-            : "This password reset link has expired or was already used."
-        );
+        setCodeError(t("resetPassword.expiredLink"));
       });
-  }, [oobCode]);
+  }, [oobCode, t]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,14 +59,14 @@ function ResetPasswordContent() {
 
     if (!passwordValid(password)) {
       setMessage({
-        text: PASSWORD_RULES_MESSAGE,
+        text: t("validation.passwordRules"),
         type: "error"
       });
       return;
     }
 
     if (password !== confirmPassword) {
-      setMessage({ text: "Passwords do not match.", type: "error" });
+      setMessage({ text: t("resetPassword.mismatch"), type: "error" });
       return;
     }
 
@@ -79,11 +77,12 @@ function ResetPasswordContent() {
       await confirmPasswordReset(FIREBASE_AUTH, oobCode, password);
       setResetComplete(true);
     } catch (error: unknown) {
+      const code = (error as { code?: string })?.code;
       setMessage({
         text:
-          error instanceof Error
-            ? error.message
-            : "Could not reset your password. Please request a new link.",
+          code === "auth/weak-password"
+            ? t("validation.passwordRules")
+            : t("resetPassword.genericError"),
         type: "error"
       });
     } finally {
@@ -92,28 +91,28 @@ function ResetPasswordContent() {
   };
 
   if (codeStatus === "checking") {
-    return <Loading message="Checking your reset link..." />;
+    return <Loading message={t("resetPassword.checking")} />;
   }
 
   if (codeStatus === "invalid") {
     return (
       <AuthShell
-        eyebrow="Account Security"
+        eyebrow={t("resetPassword.eyebrow")}
         title={
           <>
-            Link Expired,
+            {t("resetPassword.expiredTitleLine1")}
             <br />
-            Let&apos;s Try Again.
+            {t("resetPassword.expiredTitleLine2")}
           </>
         }
-        description="Password reset links only work once and expire after a while, for your security."
+        description={t("resetPassword.expiredDescription")}
       >
-        <h2 className="auth-form-title">Link expired</h2>
+        <h2 className="auth-form-title">{t("resetPassword.expiredHeading")}</h2>
         <p className="auth-form-subtitle">{codeError}</p>
 
         <p className="auth-form-footer">
           <Link href="/forgot-password" className="auth-form-footer-link">
-            Request a new link
+            {t("resetPassword.requestNewLink")}
           </Link>
         </p>
       </AuthShell>
@@ -122,41 +121,41 @@ function ResetPasswordContent() {
 
   return (
     <AuthShell
-      eyebrow="Account Security"
+      eyebrow={t("resetPassword.eyebrow")}
       title={
         <>
-          Fresh Start,
+          {t("resetPassword.titleLine1")}
           <br />
-          Same Great Party.
+          {t("resetPassword.titleLine2")}
         </>
       }
-      description="Choose a new password to get back into your account on all your devices."
+      description={t("resetPassword.description")}
     >
       {resetComplete ? (
         <>
-          <h2 className="auth-form-title">Password updated</h2>
+          <h2 className="auth-form-title">{t("resetPassword.updatedTitle")}</h2>
           <p className="auth-form-subtitle">
-            You can now sign in with your new password.
+            {t("resetPassword.updatedMessage")}
           </p>
 
           <p className="auth-form-footer">
             <Link href="/" className="auth-form-footer-link">
-              Back To Login
+              {t("common.backToLogin")}
             </Link>
           </p>
         </>
       ) : (
         <>
-          <h2 className="auth-form-title">Reset password</h2>
+          <h2 className="auth-form-title">{t("resetPassword.formTitle")}</h2>
           <p className="auth-form-subtitle">
-            Choose a new password for your account
+            {t("resetPassword.formSubtitle")}
           </p>
 
           <form onSubmit={handleSubmit} className="auth-form-fields">
             <TextInput
               id="password"
-              label="New Password"
-              placeholder="New password"
+              label={t("resetPassword.newPasswordLabel")}
+              placeholder={t("resetPassword.newPasswordPlaceholder")}
               password
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -164,8 +163,8 @@ function ResetPasswordContent() {
             />
             <TextInput
               id="confirmPassword"
-              label="Confirm Password"
-              placeholder="Confirm new password"
+              label={t("resetPassword.confirmLabel")}
+              placeholder={t("resetPassword.confirmPlaceholder")}
               password
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -179,7 +178,7 @@ function ResetPasswordContent() {
               variant="primary"
               icon={faLock}
             >
-              Set New Password
+              {t("resetPassword.submit")}
             </Button>
           </form>
         </>
