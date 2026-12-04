@@ -1,47 +1,43 @@
-def _get_first_name(name: str | None, username: str | None) -> str:
+from src.templates.email_copy import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
+
+
+def _get_first_name(name: str | None, username: str | None) -> str | None:
     if name and name.strip():
         return name.strip().split()[0]
     if username and username.strip():
         return username.strip()
-    return "there"
+    return None
+
+
+def _greeting(first_name: str | None, language: str) -> str:
+    common = COMMON_COPY[language]
+    if name := first_name or common["fallback_name"]:
+        return common["hi"].format(name=name)
+    return common["hi"].replace(" {name}", "")
 
 
 def _is_bug_report(type_: str | None) -> bool:
     return "bug" in (type_ or "").lower()
 
 
-_BUG_COPY = {
-    "heading": "Bug report received",
-    "subject": "Eventful: We received your bug report",
-    "body_paragraphs": [
-        "Thanks for reporting this issue. We've received your bug report and added it to our backlog for review.",
-        "We'll investigate and reach out if we need any additional information.",
-        "Thanks for helping improve the app.",
-    ],
-}
-
-_FEATURE_COPY = {
-    "heading": "Feature request received",
-    "subject": "Eventful: We received your feature request",
-    "body_paragraphs": [
-        "Thanks for the suggestion. We've received your feature request and added it to our list for consideration.",
-        "We review all requests regularly and prioritise them based on user demand and impact.",
-        "Thanks for helping shape the future of the app.",
-    ],
-}
+def _copy_for(type_: str | None, language: str) -> dict:
+    copies = FEEDBACK_CONFIRMATION_COPY[language]
+    return copies["bug"] if _is_bug_report(type_) else copies["feature"]
 
 
-def feedback_confirmation_email_template(feedback_data: dict) -> str:
+def feedback_confirmation_email_template(feedback_data: dict, language: str = "en") -> str:
     type_ = feedback_data.get("type")
     name = feedback_data.get("name")
     username = feedback_data.get("username")
     first_name = _get_first_name(name, username)
-    copy = _BUG_COPY if _is_bug_report(type_) else _FEATURE_COPY
+    copy = _copy_for(type_, language)
+    common = COMMON_COPY[language]
+    greeting = _greeting(first_name, language)
     body_html = "\n".join(f"<p>{paragraph}</p>" for paragraph in copy["body_paragraphs"])
 
     return f"""
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{language}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -102,9 +98,9 @@ def feedback_confirmation_email_template(feedback_data: dict) -> str:
             <tr>
               <td style="text-align: left">
                 <h2 style="color: #0a3b2e; font-weight: 600">{copy["heading"]}</h2>
-                <p>Hi {first_name},</p>
+                <p>{greeting}</p>
                 {body_html}
-                <p>The Eventful Team</p>
+                <p>{common["sign_off"]}</p>
               </td>
             </tr>
           </table>
@@ -113,12 +109,12 @@ def feedback_confirmation_email_template(feedback_data: dict) -> str:
     </table>
 
     <div class="footer">
-      &copy; 2025 Eventful. All vibes reserved.<br />
+      {common["copyright"]}<br />
       <a
         href="https://www.eventfulapp.com"
         style="color: #ffffff; text-decoration: none; font-weight: 600"
       >
-        Need help? Hit us up anytime!
+        {common["help"]}
       </a>
     </div>
   </body>
@@ -126,5 +122,5 @@ def feedback_confirmation_email_template(feedback_data: dict) -> str:
 """
 
 
-def feedback_confirmation_email_subject(type_: str | None) -> str:
-    return _BUG_COPY["subject"] if _is_bug_report(type_) else _FEATURE_COPY["subject"]
+def feedback_confirmation_email_subject(type_: str | None, language: str = "en") -> str:
+    return _copy_for(type_, language)["subject"]

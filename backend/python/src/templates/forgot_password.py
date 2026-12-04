@@ -1,11 +1,16 @@
-def forgot_password_template(forgot_password_link: str) -> str:
+from src.templates.email_copy import COMMON_COPY, FORGOT_PASSWORD_COPY
+
+
+def forgot_password_template(forgot_password_link: str, language: str = "en") -> str:
+    copy = FORGOT_PASSWORD_COPY[language]
+    common = COMMON_COPY[language]
     return f"""
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{language}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Forgot Password - Eventful</title>
+    <title>{copy["title"]}</title>
     <style>
     body, html {{
         font-family: "Poppins", sans-serif;
@@ -76,29 +81,25 @@ def forgot_password_template(forgot_password_link: str) -> str:
             <tr>
               <td style="text-align: left">
                 <h2 style="color: #0a3b2e; font-weight: 600">
-                  Forgot Your Password?
+                  {copy["heading"]}
                 </h2>
-                <p>Hey there 👋</p>
+                <p>{common["greeting"]}</p>
                 <p>
-                  We noticed you requested a password reset for your Eventful
-                  account.
+                  {copy["intro"]}
                 </p>
 
                 <p style="color: #333333; line-height: 1.6">
-                  No worries, it happens to the best of us! Just click the
-                  button below to reset your password and get back to creating
-                  events.
+                  {copy["body"]}
                 </p>
 
                 <p style="text-align: center; margin: 30px 0">
                   <a href="{forgot_password_link}" class="button">
-                    Reset Password
+                    {copy["button"]}
                   </a>
                 </p>
 
                 <p style="color: #999999; font-size: 12px; line-height: 1.5">
-                  If you didn't request this, just ignore this email and we'll
-                  leave you alone (promise).
+                  {common["ignore"]}
                 </p>
               </td>
             </tr>
@@ -108,13 +109,13 @@ def forgot_password_template(forgot_password_link: str) -> str:
     </table>
 
     <div class="footer">
-      &copy; 2025 Eventful. All vibes reserved.<br />
+      {common["copyright"]}<br />
       <a
         href="https://www.eventfulapp.com"
         class="footer-link"
         style="color: #ffffff; text-decoration: none; font-weight: 600"
       >
-        Need help? Hit us up anytime!
+        {common["help"]}
       </a>
     </div>
   </body>
