@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -14,6 +16,7 @@ const fontStyles = Object.fromEntries(
 );
 
 export function CustomiseText() {
+  const { t } = useTranslation();
   const {
     title,
     setTitle,
@@ -62,7 +65,7 @@ export function CustomiseText() {
       <CustomiseTextRow
         title={title}
         setTitle={setTitle}
-        placeholder="Title"
+        placeholder={t("photoBooth.customiseText.titlePlaceholder")}
         handleTitleFontPress={handleTitleFontPress}
         onFontSizeChange={setCustomTitleFontSize}
         fontStyles={fontStyles}
@@ -73,7 +76,7 @@ export function CustomiseText() {
       <CustomiseTextRow
         title={subTitle}
         setTitle={setSubTitle}
-        placeholder="Subtitle"
+        placeholder={t("photoBooth.customiseText.subtitlePlaceholder")}
         handleTitleFontPress={handleSubTitleFontPress}
         onFontSizeChange={setCustomSubTitleFontSize}
         fontStyles={fontStyles}
@@ -86,7 +89,7 @@ export function CustomiseText() {
         textStyles={Object.values(fontStyles)}
         isVisible={isFontPickerVisible}
         setIsVisible={setIsFontPickerVisible}
-        placeholder="Select Font"
+        placeholder={t("photoBooth.customiseText.selectFont")}
         selectedItem={selectedFont as string}
         onSelect={handleFontSelect}
       />

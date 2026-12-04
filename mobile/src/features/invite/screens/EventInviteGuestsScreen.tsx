@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -16,6 +18,7 @@ type Props = NativeStackScreenProps<
 >;
 
 export function EventInviteGuestsScreen({ route }: Props) {
+  const { t } = useTranslation();
   const { event, host } = route.params;
 
   return (
@@ -24,7 +27,7 @@ export function EventInviteGuestsScreen({ route }: Props) {
         type: "flat",
         backgroundColor: colors.white,
         flatHeaderProps: {
-          title: "Attendees",
+          title: t("invite.guests.title"),
           backgroundColor: colors.white,
           backAction: true,
           icon: "users"
@@ -37,7 +40,7 @@ export function EventInviteGuestsScreen({ route }: Props) {
     >
       <View style={styles.container}>
         <Text type="subHeader" color={colors.black}>
-          Host:
+          {t("invite.guests.host")}
         </Text>
 
         <EventGuestListInvitedItem

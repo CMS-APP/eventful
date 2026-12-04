@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/design-system/components/buttons/Button";
@@ -21,6 +23,7 @@ export function SettingsPasswordModal({
   setInputText,
   submitFunction
 }: SettingsPasswordModalProps) {
+  const { t } = useTranslation();
   return (
     <ModalView
       show={presentPasswordModal}
@@ -29,12 +32,12 @@ export function SettingsPasswordModal({
       borderColor={colors.lightGray + "40"}
     >
       <Text type="header" color={colors.black}>
-        Delete Account
+        {t("settings.dataSettings.deleteAccount")}
       </Text>
 
       <View style={styles.container}>
         <Input
-          placeholder="Password"
+          placeholder={t("settings.settingsPasswordModal.passwordPlaceholder")}
           value={inputText}
           onChangeText={setInputText}
           backgroundColor={colors.white}
@@ -43,7 +46,7 @@ export function SettingsPasswordModal({
         />
 
         <Button
-          text="Delete"
+          text={t("common.delete")}
           color={colors.primary}
           textColor={colors.white}
           onPress={() => {
@@ -54,7 +57,7 @@ export function SettingsPasswordModal({
         />
 
         <Button
-          text="Cancel"
+          text={t("common.cancel")}
           color={colors.lightGray}
           textColor={colors.black}
           onPress={() => setPresentPasswordModal(false)}

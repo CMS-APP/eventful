@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -7,29 +9,30 @@ import { colors } from "@/design-system/tokens/colors";
 
 interface PhotoBoothPaywallFeature {
   icon: keyof typeof FontAwesome5.glyphMap;
-  label: string;
+  labelKey: string;
 }
 
 const FEATURES: PhotoBoothPaywallFeature[] = [
-  { icon: "camera", label: "Unlimited Photos" },
-  { icon: "cloud", label: "Shared Photo Gallery" },
-  { icon: "images", label: "Layouts & Filters" },
-  { icon: "lock", label: "Locking Mode" }
+  { icon: "camera", labelKey: "photoBooth.paywallFeatures.unlimitedPhotos" },
+  { icon: "cloud", labelKey: "photoBooth.paywallFeatures.sharedPhotoGallery" },
+  { icon: "images", labelKey: "photoBooth.paywallFeatures.layoutsAndFilters" },
+  { icon: "lock", labelKey: "photoBooth.paywallFeatures.lockingMode" }
 ];
 
 export function PhotoBoothPaywallFeatures() {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
       {FEATURES.map((feature, index) => (
         <View
-          key={feature.label}
+          key={feature.labelKey}
           style={[styles.row, index > 0 && styles.rowDivider]}
         >
           <View style={styles.iconContainer}>
             <FontAwesome5 name={feature.icon} size={18} color={colors.white} />
           </View>
           <Text type="subHeader" color={colors.black}>
-            {feature.label}
+            {t(feature.labelKey)}
           </Text>
         </View>
       ))}

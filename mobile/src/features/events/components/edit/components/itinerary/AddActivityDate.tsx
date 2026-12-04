@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useMemo, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -30,6 +32,7 @@ export function AddActivityDate({
   durationMinutesText,
   setDurationMinutesText
 }: AddActivityDateProps) {
+  const { t } = useTranslation();
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
 
@@ -63,25 +66,27 @@ export function AddActivityDate({
       computedEndTime
     );
     const parts: string[] = [];
-    if (days) parts.push(`${days}d`);
-    if (hours) parts.push(`${hours}h`);
-    if (minutes) parts.push(`${minutes}m`);
-    return parts.length ? parts.join(" ") : "0m";
-  }, [activityStartTime, computedEndTime]);
+    if (days) parts.push(t("events.itinerary.durationDays", { days }));
+    if (hours) parts.push(t("events.itinerary.durationHours", { hours }));
+    if (minutes) parts.push(t("events.itinerary.durationMinutes", { minutes }));
+    return parts.length
+      ? parts.join(" ")
+      : t("events.itinerary.durationMinutes", { minutes: 0 });
+  }, [activityStartTime, computedEndTime, t]);
 
   return (
     <View style={styles.container}>
       <View style={styles.row}>
         <DateTimeButton
           date={activityStartTime}
-          title={"Start Date"}
+          title={t("events.itinerary.startDate")}
           type={"Date"}
           onPress={handleDatePress}
         />
 
         <DateTimeButton
           date={activityStartTime}
-          title={"Start Time"}
+          title={t("events.itinerary.startTime")}
           type={"Time"}
           onPress={handleTimePress}
         />
@@ -89,12 +94,12 @@ export function AddActivityDate({
 
       {beforeEventStart && (
         <Text type="footnote" style={styles.errorText}>
-          Warning: Activity start time is before event start
+          {t("events.itinerary.startBeforeEventWarning")}
         </Text>
       )}
 
       <Input
-        placeholder="Duration (minutes)"
+        placeholder={t("events.itinerary.durationPlaceholder")}
         value={durationMinutesText}
         onChangeText={setDurationMinutesText}
         keyboardType="number-pad"
@@ -103,7 +108,10 @@ export function AddActivityDate({
       />
 
       <Text type="footnote" style={styles.endTimeText}>
-        Ends at {formatTime(computedEndTime)} • {durationLabel}
+        {t("events.itinerary.endsAt", {
+          time: formatTime(computedEndTime),
+          duration: durationLabel
+        })}
       </Text>
 
       {showDatePicker && (

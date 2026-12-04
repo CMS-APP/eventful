@@ -1,0 +1,1533 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "ok": "OK",
+    "done": "Fertig",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "next": "Weiter",
+    "close": "Schließen",
+    "confirm": "Bestätigen",
+    "tryAgain": "Erneut versuchen",
+    "yes": "Ja",
+    "no": "Nein",
+    "loading": "Wird geladen…",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "share": "Teilen",
+    "skip": "Überspringen",
+    "search": "Suchen",
+    "add": "Hinzufügen",
+    "remove": "Entfernen",
+    "upgrade": "Upgrade",
+    "notNow": "Nicht jetzt",
+    "settings": "Einstellungen",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "pleaseTryAgain": "Bitte versuche es erneut.",
+    "noInternet": "Keine Internetverbindung",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "yesterday": "Gestern",
+    "seeAll": "Alle anzeigen",
+    "send": "Senden",
+    "submit": "Absenden",
+    "create": "Erstellen",
+    "update": "Aktualisieren",
+    "select": "Auswählen",
+    "optional": "Optional"
+  },
+  "app": {
+    "celebrationScreen": {
+      "thankYouForSubscribingTo": "Danke für dein Abo bei",
+      "welcomePhotoBooth": "Willkommen beim Fotobox-Erlebnis",
+      "welcomePremium": "Willkommen beim Premium-Erlebnis",
+      "getStarted": "Los geht’s!",
+      "leaveReview": "Bewertung abgeben"
+    },
+    "offlineScreen": {
+      "title": "Du bist offline",
+      "message": "Eventful braucht gerade eine Internetverbindung. Sobald du wieder online bist, geht es automatisch weiter – oder tippe unten, um es erneut zu versuchen."
+    },
+    "updateScreen": {
+      "title": "Update erforderlich",
+      "message": "Bitte aktualisiere auf die neueste Version, um weiterhin alle Funktionen zu nutzen",
+      "updateNow": "Jetzt aktualisieren",
+      "errorOpeningAppStore": "App Store konnte nicht geöffnet werden"
+    },
+    "errorFallback": {
+      "message": "Sorry, da ist etwas Unerwartetes passiert. Bitte starte die App neu.",
+      "restartApp": "App neu starten"
+    },
+    "loadingProgress": {
+      "stepOfTotal": "Schritt {{current}} von {{total}}"
+    },
+    "boot": {
+      "initialising": "App wird gestartet...",
+      "checkingAuthentication": "Anmeldung wird geprüft...",
+      "checkingUpdates": "Erforderliche Updates werden geprüft...",
+      "checkingOnboarding": "Einrichtungsstatus wird geprüft...",
+      "checkingPaywall": "Abostatus wird geprüft...",
+      "updatingInformation": "Deine Daten werden aktualisiert...",
+      "checkingNotifications": "Benachrichtigungen werden geprüft...",
+      "finishingUp": "Gleich fertig..."
+    },
+    "panSnapScrollHint": {
+      "swipeForFilters": "Wischen für Filter"
+    },
+    "payments": {
+      "monthlyTitle": "1 Monat",
+      "yearlyTitle": "1 Jahr",
+      "pricePerMonth": "{{price}} / Monat",
+      "pricePerYear": "{{price}} / Jahr",
+      "yearlyDiscount": "{{percent}} % Rabatt"
+    },
+    "paymentProvider": {
+      "subscriptionRestoredTitle": "Abo wiederhergestellt",
+      "subscriptionRestoredMessage": "Dein Abo wurde wiederhergestellt",
+      "noActiveSubscriptionsTitle": "Keine aktiven Abos",
+      "noActiveSubscriptionsMessage": "Du hast keine aktiven Abos"
+    },
+    "photoBoothUploadBar": {
+      "uploading_one": "{{settled}} von {{count}} Foto wird hochgeladen",
+      "uploading_other": "{{settled}} von {{count}} Fotos werden hochgeladen",
+      "failed_one": "{{errorCount}} von {{count}} Foto konnte nicht hochgeladen werden",
+      "failed_other": "{{errorCount}} von {{count}} Fotos konnten nicht hochgeladen werden",
+      "uploaded_one": "{{count}} Foto hochgeladen",
+      "uploaded_other": "{{count}} Fotos hochgeladen"
+    },
+    "pushNotificationsToggle": {
+      "errorUpdatingNotifications": "Benachrichtigungen konnten nicht aktualisiert werden"
+    }
+  },
+  "components": {
+    "offlineOverlay": {
+      "title": "Du bist offline",
+      "messagePhotoBooth": "Die Fotobox funktioniert weiterhin. Alles andere ist wieder da, sobald du verbunden bist.",
+      "message": "Prüfe deine Verbindung. Alles ist wieder da, sobald du verbunden bist.",
+      "openPhotoBooth": "Fotobox öffnen"
+    },
+    "followButton": {
+      "follow": "Folgen",
+      "followBack": "Zurückfolgen",
+      "following": "Folge ich",
+      "failedToUnfollow": "Entfolgen fehlgeschlagen",
+      "unfollowTitle": "Nicht mehr folgen",
+      "unfollowMessage": "Willst du dieser Person wirklich nicht mehr folgen?",
+      "unfollow": "Entfolgen"
+    },
+    "dateTimeSelector": {
+      "datePickerTitle": "Datum wählen",
+      "timePickerTitle": "Uhrzeit wählen"
+    },
+    "dropdown": {
+      "placeholder": "Option wählen"
+    }
+  },
+  "auth": {
+    "shared": {
+      "tagline": "Plane ganz einfach, feiere voller Freude",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "du@beispiel.de",
+      "passwordLabel": "Passwort",
+      "enterValidEmail": "Gib eine gültige E-Mail-Adresse ein",
+      "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuch es noch einmal."
+    },
+    "legal": {
+      "termsOfService": "Nutzungsbedingungen",
+      "privacyPolicy": "Datenschutzerklärung"
+    },
+    "socialLogins": {
+      "agreeToTerms": "Indem du fortfährst, stimmst du den <termsLink>Bedingungen</termsLink> und der <privacyLink>Datenschutzerklärung</privacyLink> zu.",
+      "orWithEmail": "Oder mit E-Mail"
+    },
+    "appleLogin": {
+      "continueWithApple": "Weiter mit Apple",
+      "errorSigningIn": "Fehler bei der Anmeldung mit Apple"
+    },
+    "googleLogin": {
+      "continueWithGoogle": "Weiter mit Google",
+      "errorSigningIn": "Fehler bei der Anmeldung"
+    },
+    "authInput": {
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
+    },
+    "resetLinkSent": {
+      "title": "Schau in dein Postfach",
+      "message": "Falls ein Konto für <email>{{email}}</email> existiert, haben wir dir einen Link zum Zurücksetzen deines Passworts geschickt.",
+      "sending": "Wird gesendet...",
+      "sentAgain": "Erneut gesendet",
+      "resendLink": "Link erneut senden"
+    },
+    "forgotPassword": {
+      "title": "Passwort zurücksetzen",
+      "instructions": "Gib deine E-Mail-Adresse ein und wir schicken dir einen Link zum Zurücksetzen deines Passworts.",
+      "sendResetLink": "Link senden",
+      "backToSignIn": "Zurück zur Anmeldung",
+      "errorSendingResetLink": "Fehler beim Senden des Links"
+    },
+    "signIn": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich an, um auf dein Konto zuzugreifen",
+      "newToEventful": "Neu bei Eventful?",
+      "signUp": "Registrieren",
+      "passwordPlaceholder": "Dein Passwort",
+      "forgotPassword": "Passwort vergessen?",
+      "signInButton": "Anmelden",
+      "enterEmail": "Bitte gib eine E-Mail-Adresse ein.",
+      "enterValidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "enterPassword": "Bitte gib ein Passwort ein.",
+      "verificationLinkSentTitle": "Bestätigungslink gesendet",
+      "verificationLinkSentMessage": "Eine neue Bestätigungs-E-Mail wurde gesendet. Bitte schau in dein Postfach.",
+      "tooManyRequestsTitle": "Zu viele Anfragen",
+      "tooManyRequestsMessage": "Du hast zu viele Bestätigungs-E-Mails angefordert. Bitte versuch es später noch einmal.",
+      "verificationEmailError": "Beim Senden der Bestätigungs-E-Mail ist ein Problem aufgetreten. Bitte versuch es später noch einmal.",
+      "errorSendingEmail": "Fehler beim Senden der E-Mail",
+      "emailNotVerifiedTitle": "E-Mail nicht bestätigt",
+      "emailNotVerifiedMessage": "Deine E-Mail-Adresse wurde noch nicht bestätigt. Sollen wir dir eine Bestätigungs-E-Mail schicken?",
+      "sendLink": "Link senden",
+      "errorLoggingIn": "Fehler bei der Anmeldung"
+    },
+    "signInErrors": {
+      "userNotFound": "Kein Konto mit dieser E-Mail-Adresse gefunden",
+      "wrongPassword": "Falsches Passwort",
+      "tooManyRequests": "Zu viele Versuche",
+      "invalidEmail": "Ungültige E-Mail-Adresse",
+      "userDisabled": "Konto deaktiviert",
+      "networkRequestFailed": "Netzwerkanfrage fehlgeschlagen",
+      "invalidCredential": "Ungültige Anmeldedaten"
+    },
+    "signUp": {
+      "title": "Konto erstellen",
+      "alreadyHaveAccount": "Du hast schon ein Konto?",
+      "signIn": "Anmelden",
+      "passwordPlaceholder": "Mindestens 8 Zeichen",
+      "agreeToTerms": "Ich stimme den <termsLink>Bedingungen</termsLink> und der <privacyLink>Datenschutzerklärung</privacyLink> zu",
+      "createAccountButton": "Konto erstellen",
+      "accountCreatedTitle": "Konto erstellt",
+      "accountCreatedCheckEmail": "Schau in deine E-Mails – dort findest du einen Bestätigungslink, um dein Konto zu aktivieren.",
+      "accountCreatedEmailFailed": "Wir konnten deine Bestätigungs-E-Mail nicht senden. Melde dich an, um sie erneut zu senden.",
+      "errorSigningUp": "Fehler bei der Registrierung"
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Du bist dabei!",
+      "subtitle": "Nur noch ein paar kurze Schritte, dann kannst du dein erstes Event planen",
+      "letsGo": "Los geht's",
+      "errorSigningOut": "Fehler beim Abmelden"
+    },
+    "nameInput": {
+      "title": "Mach es zu deinem",
+      "subtitle": "So finden dich deine Freunde",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "usernameLabel": "Benutzername",
+      "usernamePlaceholder": "benutzername",
+      "usernameHint": "Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche",
+      "usernameExists": "Dieser Benutzername ist bereits vergeben.",
+      "usernameAvailable": "Benutzername verfügbar",
+      "usernameValidationFailed": "Der Benutzername kann gerade nicht geprüft werden. Bitte versuch es noch einmal.",
+      "errorCreatingAccount": "Fehler beim Erstellen des Kontos"
+    },
+    "notifications": {
+      "title": "Bleib auf dem Laufenden",
+      "subtitle": "Wähle, wie wir dich benachrichtigen",
+      "finish": "Fertig",
+      "pushTitle": "Push-Benachrichtigungen",
+      "pushSubtitle": "To-do-Erinnerungen und Zu- und Absagen",
+      "emailTitle": "E-Mail",
+      "emailSubtitle": "Event-Zusammenfassungen und Party-Ideen",
+      "changeAnyTime": "Du kannst das jederzeit in den Einstellungen ändern"
+    }
+  },
+  "paywall": {
+    "paywallScreen": {
+      "title": "Abos",
+      "manageSubscription": "Abo verwalten",
+      "purchasesNotAllowed": "Käufe sind auf diesem Gerät oder Konto nicht erlaubt",
+      "errorSubscribing": "Fehler beim Abschließen des Abos"
+    },
+    "plans": {
+      "photoBooth": "Photo Booth",
+      "premium": "Premium",
+      "free": "Kostenlos",
+      "boothBadge": "Booth"
+    },
+    "paywallButtons": {
+      "subscribe": "Jetzt abonnieren",
+      "openingStore": "Store wird geöffnet...",
+      "privacyPolicy": "Daten-\nschutz",
+      "termsOfService": "AGB"
+    },
+    "paywallFeatures": {
+      "title": "Funktionen",
+      "photoBoothCreateMemories": "Halte mit unserer Fotobox unvergessliche Momente mit deinen Gästen fest",
+      "photoBoothSaveShare": "Speichere deine Fotos und teile sie mit Freunden und Familie",
+      "premiumAllPhotoBooth": "Alle Funktionen des Photo Booth-Abos",
+      "premiumFoodDrinkLists": "Erstelle individuelle Essens- und Getränkelisten für deine Events",
+      "premiumRemoveWatermark": "Entferne das Eventful-Wasserzeichen von deinen Fotos",
+      "premiumBudget": "Behalte das Budget deines Events mit unseren Finanztools im Griff"
+    }
+  },
+  "account": {
+    "accountScreen": {
+      "title": "Konto",
+      "accountLabel": "Konto:",
+      "username": "Benutzername: {{username}}",
+      "email": "E-Mail: {{email}}"
+    },
+    "accountButtons": {
+      "subscriptions": "Abos",
+      "signOut": "Abmelden",
+      "signOutConfirm": "Möchtest du dich wirklich abmelden?",
+      "errorSigningOut": "Fehler beim Abmelden"
+    },
+    "accountPicture": {
+      "profilePicture": "Profilbild",
+      "cameraOrLibrary": "Möchtest du die Kamera oder deine Fotomediathek verwenden?",
+      "camera": "Kamera",
+      "photoLibrary": "Fotomediathek",
+      "editOrRemove": "Möchtest du dein Bild bearbeiten oder entfernen?",
+      "permissionDenied": "Zugriff verweigert",
+      "photosPermissionMessage": "Du musst den Zugriff auf deine Fotos erlauben.",
+      "cameraPermissionMessage": "Du musst den Zugriff auf deine Kamera erlauben.",
+      "errorOpeningPhotos": "Fehler beim Öffnen der Fotos",
+      "errorDeletingPhoto": "Fehler beim Löschen des Fotos",
+      "errorLoadingPhoto": "Fehler beim Laden des Fotos"
+    },
+    "accountPictureCamera": {
+      "takeAPhoto": "Mach ein Foto",
+      "takePhoto": "Foto aufnehmen"
+    },
+    "accountPictureCameraModal": {
+      "title": "Neues Profilbild",
+      "savingPhoto": "Foto wird gespeichert...",
+      "errorSavingPhoto": "Fehler beim Speichern des Fotos"
+    }
+  },
+  "profile": {
+    "shared": {
+      "followers": "Follower",
+      "following": "Folge ich"
+    },
+    "profileScreen": {
+      "title": "Profil"
+    },
+    "profileTop": {
+      "username": "Benutzername: {{username}}",
+      "inviteToEvent": "Zum Event einladen"
+    },
+    "profileInvites": {
+      "title": "Einladungen",
+      "emptyTitle": "Keine Einladungen gefunden",
+      "emptyDescription": "Bitte deine Freunde, dich einzuladen!"
+    },
+    "profileInvite": {
+      "emptyTitle": "Keine Events gefunden",
+      "emptyDescription": "Erstelle ein neues Event, um Leute einzuladen"
+    },
+    "profileFollowers": {
+      "emptyTitle": "Keine Nutzer gefunden",
+      "emptyDescription": "Keine Nutzer gefunden",
+      "errorGettingUsers": "Fehler beim Laden der Nutzer"
+    }
+  },
+  "settings": {
+    "accountSettings": {
+      "accountSection": "Konto",
+      "name": "Name",
+      "username": "Benutzername",
+      "notificationsSection": "Benachrichtigungen",
+      "pushNotifications": "Push-Benachrichtigungen",
+      "emailNotifications": "E-Mail-Benachrichtigungen",
+      "subscriptionSection": "Abo",
+      "manageSubscription": "Abo verwalten",
+      "restorePurchases": "Käufe wiederherstellen",
+      "errorUpdatingEmailNotifications": "Fehler beim Aktualisieren der E-Mail-Benachrichtigungen",
+      "errorRestoringPurchases": "Fehler beim Wiederherstellen der Käufe",
+      "errorOpeningSettings": "Fehler beim Öffnen der Einstellungen"
+    },
+    "changeNameModal": {
+      "changeNameTitle": "Namen ändern",
+      "changeUsernameTitle": "Benutzernamen ändern",
+      "changeNameButton": "Namen ändern",
+      "changeUsernameButton": "Benutzernamen ändern",
+      "firstNamePlaceholder": "Vorname",
+      "lastNamePlaceholder": "Nachname",
+      "usernamePlaceholder": "Benutzername",
+      "usernameRequired": "Benutzername ist erforderlich",
+      "usernameExists": "Dieser Benutzername ist bereits vergeben",
+      "usernameAvailable": "Benutzername verfügbar",
+      "usernameValidationFailed": "Der Benutzername kann gerade nicht geprüft werden. Bitte versuch es noch einmal.",
+      "invalidNameTitle": "Ungültiger Name",
+      "sameNameTitle": "Gleicher Name wie vorher",
+      "enterDifferentName": "Bitte gib einen anderen Namen ein.",
+      "invalidUsernameTitle": "Ungültiger Benutzername",
+      "usernameTakenTitle": "Benutzername vergeben",
+      "enterDifferentUsername": "Bitte gib einen anderen Benutzernamen ein.",
+      "sameUsernameTitle": "Gleicher Benutzername wie vorher",
+      "usernameLimitTitle": "Änderungslimit erreicht",
+      "usernameLimitMessage_one": "Du kannst deinen Benutzernamen nur einmal am Tag ändern",
+      "usernameLimitMessage_other": "Du kannst deinen Benutzernamen nur alle {{count}} Tage ändern",
+      "nameUpdated": "Dein Name wurde aktualisiert.",
+      "usernameUpdated": "Dein Benutzername wurde aktualisiert.",
+      "errorChangingName": "Fehler beim Ändern des Namens"
+    },
+    "dataSettings": {
+      "dataSection": "Daten",
+      "resetSpotifyData": "Spotify-Daten zurücksetzen",
+      "clearCache": "Cache leeren",
+      "cacheSizeUnderOneMb": "< 1 MB",
+      "cacheSizeMb": "{{size}} MB",
+      "supportSection": "Support",
+      "appFeedback": "App-Feedback",
+      "accountActionsSection": "Kontoaktionen",
+      "deleteAccount": "Konto löschen",
+      "deleteAccountDisclaimer": "Dadurch werden alle deine Daten dauerhaft gelöscht",
+      "appVersion": "Eventful {{version}} ({{build}})"
+    },
+    "settingsPasswordModal": {
+      "passwordPlaceholder": "Passwort"
+    },
+    "dataActions": {
+      "cacheCleared": "Der Cache wurde geleert.",
+      "errorClearingCache": "Fehler beim Leeren des Caches",
+      "clearCacheConfirm": "Bist du sicher? Dadurch werden alle zwischengespeicherten Bilder und Daten entfernt.",
+      "spotifyDataReset": "Deine Spotify-Daten wurden zurückgesetzt.",
+      "errorResettingSpotify": "Fehler beim Zurücksetzen der Spotify-Daten",
+      "resetSpotifyConfirm": "Dadurch werden alle deine Spotify-Anmeldedaten aus der App entfernt. Bist du sicher?"
+    },
+    "deleteAccount": {
+      "goodbyeTitle": "Schade, dass du gehst",
+      "goodbyeMessage": "Dein Konto und deine Daten wurden gelöscht – wir hoffen, dich bald wiederzusehen.",
+      "errorDeletingAccount": "Fehler beim Löschen des Kontos",
+      "unableToDeleteTitle": "Konto kann nicht gelöscht werden",
+      "unableToDeleteMessage": "Wir konnten nicht feststellen, wie du dich angemeldet hast. Bitte wende dich an den Support.",
+      "reauthMessage": "Du musst dich erneut mit {{provider}} anmelden, um das Löschen zu bestätigen.",
+      "incorrectPassword": "Falsches Passwort, bitte versuch es noch einmal."
+    },
+    "feedback": {
+      "title": "Feedback",
+      "typeNewFeature": "Neue Funktion",
+      "typeBugReport": "Fehler melden",
+      "bugPlaceholder": "Was ist schiefgelaufen?",
+      "featurePlaceholder": "Was würdest du dir wünschen?",
+      "sendFeedback": "Feedback senden",
+      "noInputTitle": "Kein Text eingegeben",
+      "noInputMessage": "Bitte gib dein Feedback ein",
+      "sentTitle": "Feedback gesendet",
+      "sentMessage": "Danke für dein Feedback!"
+    }
+  },
+  "events": {
+    "eventsScreen": {
+      "title": "Events",
+      "upcomingTab": "Anstehend",
+      "pastTab": "Vergangen",
+      "declinedTab": "Abgelehnt"
+    },
+    "eventsList": {
+      "emptyTitle": "Keine Events gefunden",
+      "emptyDescription": "Erstelle ein neues Event mit dem Button unten",
+      "newEvent": "Neues Event"
+    },
+    "invitesView": {
+      "emptyTitle": "Keine Einladungen",
+      "emptyDescription": "Bitte deine Freunde, dich einzuladen!"
+    },
+    "createEvent": {
+      "title": "Neues Event erstellen",
+      "namePlaceholder": "Eventname",
+      "createButton": "Event erstellen",
+      "errorCreating": "Fehler beim Erstellen des Events"
+    },
+    "eventEdit": {
+      "headerFallbackTitle": "Event",
+      "notFound": "Event nicht gefunden",
+      "deleteTitle": "Event löschen",
+      "deleteMessage": "Möchtest du dieses Event wirklich löschen?",
+      "errorDeleting": "Fehler beim Löschen des Events"
+    },
+    "eventEditor": {
+      "errorLoading": "Fehler beim Laden des Events"
+    },
+    "sections": {
+      "details": "Details",
+      "location": "Ort",
+      "essentials": "Basics",
+      "toDo": "To-dos",
+      "music": "Musik",
+      "timeline": "Zeitplan",
+      "invites": "Einladungen",
+      "itinerary": "Ablauf"
+    },
+    "eventDetails": {
+      "namePlaceholder": "Eventname",
+      "themePlaceholder": "Motto"
+    },
+    "dateTimeEditor": {
+      "dateLabel": "Datum",
+      "multiDayTitle": "Mehrtägiges Event?",
+      "multiDaySubtitle": "Füge ein Enddatum und eine Endzeit hinzu",
+      "saveChanges": "Änderungen speichern"
+    },
+    "musicEdit": {
+      "placeholder": "Musik"
+    },
+    "notesScreen": {
+      "title": "Notizen"
+    },
+    "budgetNotesRow": {
+      "label": "Notizen"
+    },
+    "budgetCategories": {
+      "food": "Essen",
+      "drink": "Getränke",
+      "decor": "Deko",
+      "outfit": "Outfit"
+    },
+    "categoryNotes": {
+      "foodPlaceholder": "Notizen zum Essen",
+      "drinkPlaceholder": "Notizen zu Getränken",
+      "decorPlaceholder": "Notizen zur Deko",
+      "outfitPlaceholder": "Notizen zum Outfit"
+    },
+    "amazonButton": {
+      "shopFood": "Essen kaufen",
+      "shopDrink": "Getränke kaufen",
+      "shopDecor": "Deko kaufen",
+      "searchFood": "Party-Essen auf Amazon suchen",
+      "searchDrink": "Party-Getränke auf Amazon suchen",
+      "searchDecor": "Party-Deko auf Amazon suchen",
+      "commissionTooltip": "Wir erhalten von Amazon eine kleine Provision für jeden Kauf über diesen Link."
+    },
+    "budgetOverview": {
+      "totalSpent": "GESAMT AUSGEGEBEN",
+      "overAmount": "{{amount}} DRÜBER",
+      "itemCount_one": "{{count}} ARTIKEL",
+      "itemCount_other": "{{count}} ARTIKEL",
+      "ofBudget": "VON {{amount}}",
+      "budgetLabel": "BUDGET",
+      "leftLabel": "ÜBRIG"
+    },
+    "budgetMaxEdit": {
+      "title": "Budget bearbeiten",
+      "amountPlaceholder": "Budget ({{currency}})"
+    },
+    "budgetCategoryGrid": {
+      "itemCount_one": "{{count}} ARTIKEL",
+      "itemCount_other": "{{count}} ARTIKEL"
+    },
+    "budgetSpend": {
+      "categorySpend": "AUSGABEN {{category}}",
+      "percentOfEvent": "{{percent}} % DES EVENTS",
+      "leftOverall": "{{amount}} INSGESAMT ÜBRIG",
+      "otherEssentials": "ANDERE BASICS",
+      "unspent": "NICHT AUSGEGEBEN"
+    },
+    "budgetCategoryEdit": {
+      "paidHeader": "BEZAHLT",
+      "listHeader": "LISTE {{category}}",
+      "costHeader": "KOSTEN",
+      "total": "GESAMT",
+      "addItem": "Artikel hinzufügen"
+    },
+    "budgetItemRow": {
+      "itemWithQuantity": "{{item}} x{{quantity}}",
+      "pricePerItem": "{{amount}} PRO STÜCK",
+      "costTbc": "OFFEN"
+    },
+    "budgetItemModal": {
+      "editTitle": "{{category}}-Artikel bearbeiten",
+      "addTitle": "{{category}}-Artikel hinzufügen",
+      "namePlaceholder": "{{category}}-Artikel",
+      "costPlaceholder": "Kosten ({{currency}})",
+      "quantityPlaceholder": "Menge",
+      "perItemBreakdown": "{{total}} / {{quantity}} = {{each}} pro Stück",
+      "saveChanges": "Änderungen speichern"
+    },
+    "spotify": {
+      "signIn": "Mit Spotify verbinden",
+      "signOutOfSpotify": "Von Spotify abmelden",
+      "signOut": "Abmelden",
+      "signOutMessage": "Möchtest du dich wirklich von Spotify abmelden?",
+      "playlistAlertTitle": "Spotify-Playlist",
+      "removeOrViewPrompt": "Möchtest du die Playlist „{{name}}“ entfernen oder ansehen?",
+      "addOrViewPrompt": "Möchtest du die Playlist „{{name}}“ hinzufügen oder ansehen?",
+      "view": "Ansehen",
+      "addedPlaylistsHeader": "Hinzugefügte Spotify-Playlists",
+      "noPlaylistAdded": "Noch keine Playlist hinzugefügt",
+      "yourPlaylistsHeader": "Deine Spotify-Playlists",
+      "trackCount_one": "{{count}} Titel",
+      "trackCount_other": "{{count}} Titel",
+      "errorOpeningPlaylist": "Fehler beim Öffnen der Playlist",
+      "errorLoadingPlaylists": "Fehler beim Laden der Playlists",
+      "premiumRequired": "Für diese Funktion ist ein Spotify-Premium-Konto erforderlich",
+      "errorConnecting": "Fehler beim Verbinden mit Spotify"
+    },
+    "inviteGuests": {
+      "title": "Gäste einladen",
+      "noUsersFound": "Keine Nutzer gefunden",
+      "emptyTitle": "Keine Gäste gefunden",
+      "emptyDescription": "Folge ein paar Leuten, damit du sie zu deinen Events einladen kannst ...",
+      "invite": "Einladen"
+    },
+    "removeUser": {
+      "title": "Nutzer entfernen",
+      "message": "Möchtest du diesen Nutzer wirklich vom Event entfernen?",
+      "error": "Fehler beim Entfernen des Nutzers"
+    },
+    "inviteUserItem": {
+      "inviteTypeApp": "Freund in der App",
+      "inviteTypeLink": "Per Link",
+      "inviteTypeManual": "Manuell hinzugefügt",
+      "moveToAccept": "Zu „Zugesagt“ verschieben",
+      "moveToMaybe": "Zu „Vielleicht“ verschieben",
+      "moveToDecline": "Zu „Abgesagt“ verschieben",
+      "userOptionsTitle": "Nutzeroptionen",
+      "selectOption": "Wähle eine Option"
+    },
+    "invitesRsvp": {
+      "unableToInviteTitle": "Gäste können nicht eingeladen werden",
+      "pastEventMessage": "Du kannst keine Gäste zu einem vergangenen Event einladen",
+      "inviteMoreLabel": "Mehr einladen",
+      "inAppFriends": "Freunde in der App",
+      "inviteViaLink": "Per Link einladen",
+      "manualGuests": "Manuelle Gäste",
+      "acceptTab": "Zugesagt",
+      "maybeTab": "Vielleicht",
+      "declineTab": "Abgesagt"
+    },
+    "invitesStats": {
+      "accepted": "Zugesagt",
+      "maybe": "Vielleicht",
+      "declined": "Abgesagt",
+      "guestsInvited": "Eingeladene Gäste"
+    },
+    "location": {
+      "searchLabel": "Ortssuche",
+      "searchPlaceholder": "Nach Adresse oder Location suchen ...",
+      "addressPlaceholder": "Adresse",
+      "directionsPlaceholder": "Wegbeschreibung / Weitere Infos",
+      "errorLoadingLocations": "Fehler beim Laden der Orte",
+      "errorLoadingLocationDetails": "Fehler beim Laden der Ortsdetails",
+      "countryPlaceholder": "Land",
+      "clearAddress": "Adresse löschen",
+      "noResultsTitle": "Keine Ergebnisse gefunden",
+      "noResultsDescription": "Versuch es mit einer anderen Suche noch einmal.",
+      "closeResults": "Ergebnisse schließen"
+    },
+    "addressFieldLabels": {
+      "area": "Gebiet",
+      "city": "Stadt",
+      "county": "Landkreis",
+      "department": "Departement",
+      "district": "Bezirk",
+      "province": "Provinz",
+      "eircode": "Eircode",
+      "emirate": "Emirat",
+      "island": "Insel",
+      "neighborhood": "Stadtteil",
+      "oblast": "Oblast",
+      "parish": "Gemeinde",
+      "pinCode": "PIN-Code",
+      "postTown": "Ort/Stadt",
+      "postcode": "Postleitzahl",
+      "prefecture": "Präfektur",
+      "state": "Bundesstaat",
+      "suburb": "Vorort",
+      "townland": "Townland",
+      "villageTownship": "Dorf/Gemeinde",
+      "zipCode": "ZIP-Code"
+    },
+    "itinerary": {
+      "startDate": "Startdatum",
+      "endDate": "Enddatum",
+      "startTime": "Startzeit",
+      "quickAddTitle": "Schnell zum Ablauf hinzufügen",
+      "addActivity": "Aktivität hinzufügen",
+      "editActivity": "Aktivität bearbeiten",
+      "activityNamePlaceholder": "Name der Aktivität",
+      "locationPlaceholder": "Ort",
+      "notesPlaceholder": "Notizen",
+      "saveChanges": "Änderungen speichern",
+      "startBeforeEventWarning": "Achtung: Die Aktivität beginnt vor dem Event",
+      "durationPlaceholder": "Dauer (Minuten)",
+      "endsAt": "Endet um {{time}} • {{duration}}",
+      "durationDays": "{{days}} T",
+      "durationHours": "{{hours}} Std.",
+      "durationMinutes": "{{minutes}} Min.",
+      "untitled": "Ohne Titel",
+      "overlaps": "Überschneidung",
+      "emptyTitle": "Noch keine Aktivitäten",
+      "emptyDescription": "Der Gastgeber hat zu diesem Event noch keine Aktivitäten hinzugefügt.",
+      "freeTime": "Freie Zeit ({{duration}})",
+      "freeTimeHint": "Tippe auf „Aktivität hinzufügen“, um diese Lücke zu füllen.",
+      "emptyEventHint": "Dein Event ist noch leer – tippe, um deinen ersten Moment hinzuzufügen."
+    },
+    "itineraryQuickAdd": {
+      "arrivals": "Ankunft",
+      "setup": "Aufbau",
+      "food": "Essen",
+      "drinks": "Getränke",
+      "photos": "Fotos",
+      "speeches": "Reden",
+      "games": "Spiele",
+      "cleanUp": "Aufräumen",
+      "taxiTravel": "Taxi / Anreise"
+    },
+    "toDoShopping": {
+      "toDoListTab": "To-do-Liste",
+      "shoppingListTab": "Einkaufsliste",
+      "newToDoPlaceholder": "Neue Aufgabe",
+      "newShoppingPlaceholder": "Neuer Einkaufsartikel",
+      "progress": "{{done}} von {{total}} erledigt"
+    },
+    "timeline": {
+      "planEvent": "Event planen",
+      "confirmVenue": "Location bestätigen",
+      "invite": "Einladen",
+      "planEntertainment": "Unterhaltung planen",
+      "sortFoodDrinks": "Essen, Getränke & Snacks organisieren",
+      "makePlaylist": "Playlist erstellen",
+      "decor": "Deko",
+      "shoppingList": "Einkaufsliste",
+      "buySupplies": "Besorgungen machen",
+      "prep": "Vorbereitung",
+      "party": "Party"
+    },
+    "eventsListItem": {
+      "pastEventTitle": "Vergangenes Event",
+      "pastEventMessage": "Dieses Event ist bereits vorbei",
+      "you": "Du",
+      "daysDuration_one": "{{count}} TAG",
+      "daysDuration_other": "{{count}} TAGE"
+    }
+  },
+  "photoBooth": {
+    "shared": {
+      "photoBooth": "Fotobox",
+      "enterFourDigitPin": "Bitte gib eine 4-stellige PIN ein."
+    },
+    "home": {
+      "subtitle": "Start",
+      "subscriptionRequired": "Die Fotobox erfordert ein Abo",
+      "subscribe": "Abonnieren",
+      "openPhotoBooth": "Fotobox öffnen",
+      "lastSession": "Letzte Session {{timeAgo}}",
+      "noSessionsYet": "Noch keine Sessions",
+      "overview": "Übersicht",
+      "manage": "Verwalten",
+      "customise": "Anpassen",
+      "gallery": "Galerie",
+      "lock": "Sperren",
+      "unlock": "Entsperren",
+      "access": "Zugriff"
+    },
+    "statsRow": {
+      "photosTaken": "Fotos gemacht",
+      "uploaded": "Hochgeladen",
+      "events_one": "Event",
+      "events_other": "Events"
+    },
+    "paywallFeatures": {
+      "unlimitedPhotos": "Unbegrenzte Fotos",
+      "sharedPhotoGallery": "Geteilte Fotogalerie",
+      "layoutsAndFilters": "Layouts & Filter",
+      "lockingMode": "Sperrmodus"
+    },
+    "permissions": {
+      "title": "Fotobox-Berechtigungen",
+      "message": "Wir brauchen deine Erlaubnis, um deine Kamera und Fotomediathek zu nutzen",
+      "goToSettings": "Zu den Einstellungen"
+    },
+    "settingsProvider": {
+      "errorLoadingSettings": "Fehler beim Laden der Einstellungen"
+    },
+    "lockModal": {
+      "title": "Fotobox sperren",
+      "pinPlaceholder": "PIN",
+      "lock": "Sperren"
+    },
+    "unlockModal": {
+      "unlock": "Entsperren",
+      "enterPinPlaceholder": "PIN eingeben",
+      "incorrectPin": "Falsche PIN."
+    },
+    "guidedAccessInfo": {
+      "subtitle": "Infos zum geführten Zugriff",
+      "previous": "Zurück"
+    },
+    "result": {
+      "subtitle": "Ergebnis",
+      "redoPhotoTitle": "Foto wiederholen",
+      "redoPhotoMessage": "Möchtest du Foto {{number}} wiederholen?",
+      "tapToRedo": "Tippe auf ein Foto, um es zu wiederholen"
+    },
+    "redoPhoto": {
+      "subtitle": "Foto {{number}} wiederholen"
+    },
+    "colorPicker": {
+      "subtitleFrame": "Farbauswahl - Rahmen",
+      "subtitleText": "Farbauswahl - Text",
+      "selectedColor": "Ausgewählte Farbe",
+      "saveColor": "Farbe speichern"
+    },
+    "customise": {
+      "title": "Anpassen"
+    },
+    "gallery": {
+      "subtitle": "Galerie"
+    },
+    "inspiration": {
+      "title": "Inspiration"
+    },
+    "photo": {
+      "title": "Fotobox-Foto",
+      "statusUploaded": "Hochgeladen",
+      "statusOnDevice": "Auf dem Gerät",
+      "statusSynced": "Synchronisiert",
+      "noImageToShare": "Kein Bild zum Teilen verfügbar.",
+      "connectToDeleteUploaded": "Verbinde dich mit dem Internet, um hochgeladene Fotos zu löschen",
+      "deletionCancelled": "Löschen des Fotos abgebrochen",
+      "errorDeletingPhoto": "Fehler beim Löschen des Fotos",
+      "deletePhotoTitle": "Foto löschen",
+      "deletePhotoMessage": "Möchtest du dieses Foto wirklich löschen?",
+      "chooseAction": "Wähle eine Aktion",
+      "errorDownloadingPhoto": "Fehler beim Herunterladen des Fotos",
+      "connectToUpload": "Zum Hochladen verbinden",
+      "waitingForOtherUpload": "Warte auf anderen Upload...",
+      "upload": "Hochladen",
+      "upgradeToUpload": "Upgrade zum Hochladen",
+      "download": "Herunterladen",
+      "connectToDownload": "Zum Herunterladen verbinden"
+    },
+    "resultsButtons": {
+      "nothingToSave": "Nichts zu speichern",
+      "photoSavedTitle": "Foto gespeichert",
+      "photoSavedMessage": "Dein Foto wurde in deiner Galerie gespeichert",
+      "outOfStorage": "Dein Gerät hat keinen Speicherplatz mehr. Gib etwas Speicher frei und versuche es erneut.",
+      "failedToSavePhoto": "Foto konnte nicht gespeichert werden",
+      "nothingToShare": "Nichts zu teilen",
+      "failedToSharePhoto": "Foto konnte nicht geteilt werden",
+      "retake": "Nochmal",
+      "flip": "Spiegeln"
+    },
+    "cameraHeader": {
+      "subtitle": "Halte diesen Moment fest"
+    },
+    "captureButton": {
+      "stop": "Stopp",
+      "capture": "Aufnehmen"
+    },
+    "customiseCollageModal": {
+      "title": "Collage anpassen"
+    },
+    "selectedCollage": {
+      "singleStyle": "Einzel-Stil",
+      "columnStyle": "Spalten-Stil",
+      "rowStyle": "Reihen-Stil",
+      "squareStyle": "Quadrat-Stil",
+      "photosTotal_one": "{{count}} Foto insgesamt",
+      "photosTotal_other": "{{count}} Fotos insgesamt"
+    },
+    "galleryEventList": {
+      "noPastEvents": "Keine vergangenen Events",
+      "noPastEventsDescription": "Mach ein paar Fotos, um sie in der Cloud zu speichern"
+    },
+    "galleryEventListItem": {
+      "photoCount_one": "{{count}} Foto",
+      "photoCount_other": "{{count}} Fotos",
+      "eventDate": "Event {{date}}",
+      "cloudCount": "{{number}} Cloud",
+      "phoneCount": "{{number}} Handy"
+    },
+    "uploadProgress": {
+      "errorDownloadingPhotos": "Fehler beim Herunterladen der Fotos",
+      "linkCopied": "Galerie-Link in die Zwischenablage kopiert",
+      "errorCopyingLink": "Fehler beim Kopieren des Links",
+      "noPhotosYet": "Noch keine Fotos für dieses Event.",
+      "allSynced": "Alle Fotos sind zwischen deinem Gerät und der Cloud synchronisiert.",
+      "syncProgress": "{{pending}} von {{total}} synchronisieren",
+      "uploading": "Wird hochgeladen...",
+      "connectToSync": "Verbinde dich mit dem Internet, um zu synchronisieren",
+      "waitingForOtherUpload": "Warte, bis ein anderer Upload fertig ist...",
+      "tapToSync": "Tippen zum Synchronisieren",
+      "syncPhotos_one": "{{count}} Foto synchronisieren",
+      "syncPhotos_other": "{{count}} Fotos synchronisieren",
+      "syncCaption": "Sichert deine Fotos in der Cloud",
+      "downloadProgress": "{{pending}} von {{total}} herunterladen",
+      "downloading": "Wird heruntergeladen...",
+      "connectToDownload": "Verbinde dich mit dem Internet, um herunterzuladen",
+      "tapToDownload": "Tippen zum Herunterladen",
+      "downloadPhotos_one": "{{count}} Foto herunterladen",
+      "downloadPhotos_other": "{{count}} Fotos herunterladen",
+      "downloadCaption": "Speichert die Cloud-Fotos auf diesem Gerät",
+      "copyGalleryLink": "Galerie-Link kopieren"
+    },
+    "customiseCollage": {
+      "single": "Einzeln",
+      "stripOfThree": "Streifen (3)",
+      "rowOfThree": "Reihe (3)",
+      "grid": "Raster"
+    },
+    "colorButton": {
+      "textColor": "Textfarbe",
+      "frameColor": "Rahmenfarbe"
+    },
+    "customiseText": {
+      "titlePlaceholder": "Titel",
+      "subtitlePlaceholder": "Untertitel",
+      "selectFont": "Schriftart wählen"
+    },
+    "customiseTextRow": {
+      "font": "Schrift",
+      "size": "Größe"
+    },
+    "layoutTab": {
+      "layout": "Layout",
+      "filters": "Filter",
+      "colors": "Farben"
+    },
+    "textColorsTab": {
+      "text": "Text",
+      "removeWatermark": "Wasserzeichen entfernen",
+      "premium": "Premium"
+    },
+    "settingsTab": {
+      "timerDurationPlaceholder": "Foto-Timer-Dauer (Sekunden)",
+      "autoSave": "Automatisch speichern",
+      "autoSaveSubtitle": "Speichert jede Collage in deiner Galerie",
+      "saveIndividualPhotos": "Einzelfotos speichern",
+      "saveIndividualPhotosSubtitle": "Speichert auch jedes Foto einzeln",
+      "flipPhotos": "Fotos horizontal spiegeln",
+      "flipPhotosSubtitle": "Spiegelt Fotos wie ein Selfie",
+      "flash": "Blitz",
+      "flashSubtitle": "Nutzt den Kamerablitz für jedes Foto",
+      "photoPrompts": "Pose-Ideen",
+      "photoPromptsSubtitle": "Zeigt Ideen wie „Zeig deine beste Pose!“",
+      "layoutChange": "Layout-Wechsel",
+      "layoutChangeSubtitle": "Gäste können ein anderes Layout für ihre Collage wählen",
+      "retakePhotos": "Fotos wiederholen",
+      "retakePhotosSubtitle": "Gäste können auf ein Foto im Ergebnis tippen, um es neu aufzunehmen"
+    },
+    "filters": {
+      "normal": "Normal",
+      "blackAndWhite": "Schwarzweiß",
+      "sepia": "Sepia",
+      "vintage": "Vintage",
+      "warm": "Warm",
+      "cool": "Kühl",
+      "kodachrome": "Kodachrome",
+      "polaroid": "Polaroid"
+    },
+    "photoPrompts": [
+      "Zeigt eure beste Pose!",
+      "Zeigt uns euer breitestes Lächeln!",
+      "Macht etwas Albernes!",
+      "Werft euch in eine Superhelden-Pose!",
+      "Zeigt euer bestes Duckface!",
+      "Zeigt uns einen Tanzmove!",
+      "Schneidet die lustigste Grimasse!",
+      "Werft der Kamera einen Kuss zu!",
+      "Daumen hoch!",
+      "Springt vor Freude!",
+      "Posiert wie ein Model!",
+      "Winkt in die Kamera!",
+      "Formt ein Herz mit euren Händen!",
+      "Zwinkert in die Kamera!",
+      "Zeigt eure Siegerpose!",
+      "Macht das Peace-Zeichen!",
+      "Tut so, als wärt ihr überrascht!",
+      "Lasst die Muskeln spielen!",
+      "Freeze! Bleibt wie eingefroren!",
+      "Jubelt, als hättet ihr gewonnen!"
+    ]
+  },
+  "home": {
+    "home": {
+      "title": "Start",
+      "adminCheckError": "Fehler beim Prüfen des Admin-Status"
+    },
+    "shared": {
+      "updates": "Updates",
+      "follows": "Follower"
+    },
+    "updates": {
+      "emptyTitle": "Keine neuen Updates",
+      "emptyDescription": "Schau später wieder vorbei."
+    },
+    "follows": {
+      "emptyTitle": "Keine neuen Follower",
+      "emptyDescription": "Schau später wieder vorbei, um neue Follower zu sehen."
+    },
+    "notificationButtons": {
+      "feedback": "Feedback"
+    },
+    "buttons": {
+      "newEvent": "Neues Event",
+      "contacts": "Kontakte",
+      "photoBooth": "Fotobox",
+      "calendar": "Kalender"
+    },
+    "nextEvent": {
+      "eventFallback": "Event",
+      "invites": "Einladungen",
+      "addGuests": "Gäste hinzufügen…",
+      "progress": "Fortschritt"
+    },
+    "countdown": {
+      "title": "Countdown",
+      "dayUnit_one": "Tag",
+      "dayUnit_other": "Tage",
+      "hourUnit_one": "Std.",
+      "hourUnit_other": "Std.",
+      "minuteUnit_one": "Min.",
+      "minuteUnit_other": "Min.",
+      "eventHappened": "Das Event hat stattgefunden!"
+    }
+  },
+  "inspiration": {
+    "posts": {
+      "title": "Beiträge",
+      "empty": "Keine Beiträge gefunden",
+      "loadImageError": "Fehler beim Laden des Bildes",
+      "likeError": "Fehler beim Liken des Beitrags"
+    },
+    "createPost": {
+      "confirmTitle": "Bist du sicher?",
+      "confirmMessage": "Das ist für alle Nutzer sichtbar",
+      "title": "Beitrag erstellen",
+      "titlePlaceholder": "Titel des Beitrags",
+      "descriptionPlaceholder": "Beschreibung des Beitrags",
+      "submitButton": "Neuen Beitrag erstellen",
+      "error": "Fehler beim Erstellen des Beitrags"
+    },
+    "createPoll": {
+      "confirmTitle": "Bist du sicher?",
+      "confirmMessage": "Damit wird deine aktuelle Umfrage ersetzt",
+      "title": "Umfrage erstellen",
+      "titlePlaceholder": "Titel der Umfrage",
+      "subtitlePlaceholder": "Untertitel der Umfrage",
+      "optionsHeader": "Antwortoptionen",
+      "optionLabel": "Option {{number}}",
+      "newOptionPlaceholder": "Neue Option",
+      "addOption": "Option hinzufügen",
+      "submitButton": "Neue Umfrage erstellen"
+    },
+    "poll": {
+      "title": "Umfrage",
+      "totalVotes": "Stimmen gesamt: {{count}}"
+    },
+    "pollOption": {
+      "votes": "Stimmen: {{count}}",
+      "vote": "Abstimmen",
+      "voteError": "Fehler beim Abstimmen"
+    },
+    "uploadPhoto": {
+      "permissionTitle": "Berechtigung erforderlich",
+      "permissionMessage": "Bitte erlaube den Zugriff auf deine Fotomediathek.",
+      "maxReachedTitle": "Maximale Fotoanzahl erreicht",
+      "maxReachedMessage_one": "Du kannst höchstens {{count}} Foto hochladen.",
+      "maxReachedMessage_other": "Du kannst höchstens {{count}} Fotos hochladen.",
+      "photoTitle": "Foto {{number}}",
+      "limitedTitle": "Fotos begrenzt",
+      "limitedMessage_one": "Nur {{count}} Foto wurde hinzugefügt, um das Limit einzuhalten.",
+      "limitedMessage_other": "Nur {{count}} Fotos wurden hinzugefügt, um das Limit einzuhalten.",
+      "pickError": "Bilder konnten nicht ausgewählt werden. Bitte versuche es erneut.",
+      "addPhoto": "Foto hinzufügen",
+      "header": "Fotos",
+      "counter_one": "{{current}}/{{count}} Foto",
+      "counter_other": "{{current}}/{{count}} Fotos"
+    }
+  },
+  "invite": {
+    "shared": {
+      "eventFallback": "Event",
+      "foodAndDrink": "Essen & Trinken",
+      "enableLinkInvite": "Link-Einladung aktivieren",
+      "going": "Dabei",
+      "alreadyInvited": "Bereits eingeladen"
+    },
+    "responseStatus": {
+      "accept": "zugesagt",
+      "maybe": "vielleicht",
+      "decline": "abgesagt"
+    },
+    "home": {
+      "youAreInvitedTo": "Einladung von",
+      "hostPossessive": "{{name}}",
+      "durationDays_one": "{{count}} Tag",
+      "durationDays_other": "{{count}} Tage",
+      "durationNights_one": "{{count}} Nacht",
+      "durationNights_other": "{{count}} Nächte",
+      "durationSummary": "{{days}} · {{nights}} · {{year}}",
+      "theme": "Motto: {{theme}}",
+      "rsvp": "Zusage",
+      "accept": "Zusagen",
+      "maybe": "Vielleicht",
+      "decline": "Absagen",
+      "updateResponseError": "Fehler beim Aktualisieren der Antwort"
+    },
+    "dateMulti": {
+      "from": "Von",
+      "to": "Bis"
+    },
+    "buttons": {
+      "attendees": "Gäste: {{count}}",
+      "activities": "Aktivitäten: {{count}}",
+      "music": "Musik: {{count}}"
+    },
+    "guests": {
+      "title": "Gäste",
+      "host": "Gastgeber:"
+    },
+    "guestList": {
+      "invitedGuests": "Eingeladene Gäste:",
+      "emptyTitle": "Keine weiteren Gäste",
+      "emptyDescription": "Zu diesem Event wurden keine weiteren Gäste eingeladen"
+    },
+    "guestItem": {
+      "food": "Essen: {{dietary}}"
+    },
+    "itinerary": {
+      "title": "Ablauf"
+    },
+    "music": {
+      "title": "Musik",
+      "playlists": "Playlists",
+      "empty": "Keine Playlists gefunden"
+    },
+    "foodDrink": {
+      "dietaryPlaceholder": "Ernährungswünsche",
+      "updateError": "Fehler beim Aktualisieren der Wünsche"
+    },
+    "guestLink": {
+      "title": "Per Link einladen",
+      "subtitle": "Jeder mit dem Link kann zu- oder absagen",
+      "copyLink": "Link kopieren",
+      "copiedTitle": "Link kopiert",
+      "copiedMessage": "Der Event-Link wurde in deine Zwischenablage kopiert."
+    },
+    "linkDisclaimer": {
+      "message": "Mit diesem Link kann jeder zu deinem Event zu- oder absagen. Jeder mit dem Link kann Details wie Ort, Uhrzeit und Datum sehen.",
+      "enable": "Aktivieren"
+    },
+    "guestManual": {
+      "title": "Manuelle Gäste",
+      "namePlaceholder": "Name des neuen Gasts",
+      "caption": "Manuelle Gäste erhalten keine Benachrichtigung. Du legst ihre Antwort fest."
+    },
+    "eventCard": {
+      "inviteTitle": "Zum Event einladen",
+      "inviteMessage": "Möchtest du {{name}} wirklich zu diesem Event einladen?",
+      "inviteButton": "Einladen",
+      "alreadyInvitedMessage": "{{name}} ist bereits zu diesem Event eingeladen.",
+      "inviteError": "Fehler beim Einladen"
+    }
+  },
+  "calendar": {
+    "calendar": {
+      "title": "Kalender"
+    },
+    "eventsView": {
+      "header": "Events",
+      "emptyTitle": "Keine Events gefunden",
+      "emptyDescription": "Erstelle ein neues Event im Bereich Events"
+    },
+    "shared": {
+      "eventFallback": "Event",
+      "inviteNotFoundTitle": "Einladung nicht gefunden",
+      "inviteNotFoundMessage": "Diese Einladung wurde nicht gefunden",
+      "pastEventTitle": "Vergangenes Event",
+      "pastEventMessage": "Dieses Event ist bereits vorbei"
+    },
+    "calendarView": {
+      "multipleEventsTitle": "Mehrere Events",
+      "multipleEventsMessage": "An diesem Datum gibt es mehrere Events. Bitte wähle unten ein Event aus."
+    }
+  },
+  "contacts": {
+    "shared": {
+      "title": "Kontakte",
+      "eventFallback": "Event",
+      "invites": "Einladungen"
+    },
+    "invitations": {
+      "upcoming": "Anstehend",
+      "past": "Vergangen"
+    },
+    "search": {
+      "searching": "Suche läuft",
+      "noResultsTitle": "Keine Nutzer gefunden",
+      "noResultsDescription": "Versuch es mit einem anderen Namen",
+      "emptyTitle": "Keine Nutzer gefunden",
+      "emptyDescription": "Bitte gib einen Suchbegriff ein",
+      "loadUsersError": "Fehler beim Laden der Nutzer",
+      "placeholder": "Nutzer suchen…"
+    },
+    "inviteItem": {
+      "hostNotFound": "Gastgeber nicht gefunden",
+      "going": "Dabei"
+    },
+    "inviteInfo": {
+      "emptyTitle": "Keine Einladungen",
+      "emptyDescription": "Keine Einladungen gefunden",
+      "viewAll": "Alle Einladungen ansehen"
+    },
+    "suggestedFollows": {
+      "title": "Vorgeschlagene Nutzer"
+    }
+  },
+  "services": {
+    "pushNotifications": {
+      "androidChannelName": "Benachrichtigungen",
+      "permissionDeniedTitle": "Anfrage fehlgeschlagen",
+      "permissionDeniedMessage": "Bitte aktiviere Push-Benachrichtigungen in deinen Einstellungen.",
+      "followTitle": "{{name}} ({{username}}) folgt dir jetzt!",
+      "followBody": "Öffne die App, um zurückzufolgen",
+      "responseAccepted": "{{name}} ({{username}}) hat deine Einladung angenommen",
+      "responseDeclined": "{{name}} ({{username}}) hat deine Einladung abgelehnt",
+      "responseMaybe": "{{name}} ({{username}}) hat bei deiner Einladung „vielleicht“ gewählt",
+      "responseChanged": "{{name}} ({{username}}) hat die Antwort auf deine Einladung geändert",
+      "oneWeekTitle": "{{eventName}} in einer Woche",
+      "toDoRemaining": "Offene To-dos: {{count}}",
+      "shoppingRemaining": "Offene Einkaufslisten-Einträge: {{count}}",
+      "reminderTitle": "Event-Erinnerung",
+      "reminderOneHour": "{{eventName}} beginnt in einer Stunde!",
+      "reminderTomorrow": "{{eventName}} ist morgen!",
+      "reminderOneWeek": "{{eventName}} ist in einer Woche!",
+      "reminderEventFallback": "Ein Event"
+    },
+    "notifications": {
+      "eventInviteTitle": "Event-Einladung",
+      "invitedYouBody": "{{name}} ({{username}}) hat dich zu einem neuen Event eingeladen",
+      "eventFallback": "Event",
+      "startedFollowingBody": "({{username}}) folgt dir jetzt."
+    },
+    "invite": {
+      "alreadyExistsTitle": "Einladung existiert bereits",
+      "alreadyExistsMessage": "Diese Person ist bereits zum Event eingeladen",
+      "responseTitle": "Antwort auf Event",
+      "responseAccepted": "{{name}} ({{username}}) hat deine Einladung zu {{eventName}} angenommen",
+      "responseDeclined": "{{name}} ({{username}}) hat deine Einladung zu {{eventName}} abgelehnt",
+      "responseMaybe": "{{name}} ({{username}}) hat bei deiner Einladung zu {{eventName}} „vielleicht“ gewählt",
+      "responseChanged": "{{name}} ({{username}}) hat die Antwort auf deine Einladung zu {{eventName}} geändert",
+      "yourEventFallback": "deinem Event"
+    },
+    "maps": {
+      "openError": "Karten-App konnte nicht geöffnet werden",
+      "chooserTitle": "Route öffnen",
+      "chooserMessage": "Wähle eine App",
+      "appleMaps": "Apple Karten",
+      "googleMaps": "Google Maps"
+    },
+    "sharePhoto": {
+      "title": "Foto teilen",
+      "message": "Schau dir dieses Foto aus der Eventful-Fotobox an!",
+      "filename": "Fotobox-Foto",
+      "error": "Fehler beim Teilen des Fotos"
+    },
+    "auth": {
+      "emailInUse": "Diese E-Mail-Adresse wird bereits verwendet."
+    },
+    "addressFormat": {
+      "address": "Adresse",
+      "addressLine2": "Adresszusatz",
+      "city": "Stadt",
+      "postalCode": "Postleitzahl",
+      "state": "Bundesland"
+    },
+    "validation": {
+      "fieldFirstName": "Vorname",
+      "fieldLastName": "Nachname",
+      "fieldUsername": "Benutzername",
+      "required": "{{field}} ist erforderlich.",
+      "minLength_one": "{{field}} muss mindestens {{count}} Zeichen lang sein.",
+      "minLength_other": "{{field}} muss mindestens {{count}} Zeichen lang sein.",
+      "maxLength_one": "{{field}} darf höchstens {{count}} Zeichen lang sein.",
+      "maxLength_other": "{{field}} darf höchstens {{count}} Zeichen lang sein.",
+      "blockedWord": "{{field}} enthält ein gesperrtes Wort. Versuch etwas anderes.",
+      "usernameChars": "{{field}} darf nur Buchstaben, Zahlen, Unterstriche, Bindestriche und Punkte enthalten und muss mindestens 1 Buchstaben haben.",
+      "nameChars": "{{field}} darf nur Buchstaben, Apostrophe und Bindestriche enthalten.",
+      "missingDetailsTitle": "Angaben fehlen",
+      "missingDetailsMessage": "Gib deinen Vor- und Nachnamen sowie deinen Benutzernamen ein, um fortzufahren.",
+      "checkFirstNameTitle": "Prüfe deinen Vornamen",
+      "checkLastNameTitle": "Prüfe deinen Nachnamen",
+      "checkUsernameTitle": "Prüfe deinen Benutzernamen",
+      "invalidNamesFallback": "Bitte gib einen gültigen Vornamen, Nachnamen und Benutzernamen ein.",
+      "usernameRequired": "Benutzername ist erforderlich",
+      "passwordAdd": "Füge {{requirements}} hinzu",
+      "passwordReqLength": "mind. 8 Zeichen",
+      "passwordReqLowercase": "einen Kleinbuchstaben",
+      "passwordReqUppercase": "einen Großbuchstaben",
+      "passwordReqNumber": "eine Zahl",
+      "passwordReqSymbol": "ein Sonderzeichen"
+    },
+    "date": {
+      "justNow": "gerade eben",
+      "minutesAgo_one": "vor {{count}} Minute",
+      "minutesAgo_other": "vor {{count}} Minuten",
+      "hoursAgo_one": "vor {{count}} Stunde",
+      "hoursAgo_other": "vor {{count}} Stunden",
+      "durationDays": "{{value}} T",
+      "durationHours": "{{value}} Std.",
+      "durationMinutes": "{{value}} Min."
+    }
+  },
+  "countries": {
+    "AF": "Afghanistan",
+    "AX": "Ålandinseln",
+    "AL": "Albanien",
+    "DZ": "Algerien",
+    "AS": "Amerikanisch-Samoa",
+    "AD": "Andorra",
+    "AO": "Angola",
+    "AI": "Anguilla",
+    "AQ": "Antarktis",
+    "AG": "Antigua und Barbuda",
+    "AR": "Argentinien",
+    "AM": "Armenien",
+    "AW": "Aruba",
+    "AU": "Australien",
+    "AT": "Österreich",
+    "AZ": "Aserbaidschan",
+    "BS": "Bahamas",
+    "BH": "Bahrain",
+    "BD": "Bangladesch",
+    "BB": "Barbados",
+    "BY": "Belarus",
+    "BE": "Belgien",
+    "BZ": "Belize",
+    "BJ": "Benin",
+    "BM": "Bermuda",
+    "BT": "Bhutan",
+    "BO": "Bolivien",
+    "BA": "Bosnien und Herzegowina",
+    "BW": "Botsuana",
+    "BV": "Bouvetinsel",
+    "BR": "Brasilien",
+    "IO": "Britisches Territorium im Indischen Ozean",
+    "VG": "Britische Jungferninseln",
+    "BN": "Brunei Darussalam",
+    "BG": "Bulgarien",
+    "BF": "Burkina Faso",
+    "BI": "Burundi",
+    "KH": "Kambodscha",
+    "CM": "Kamerun",
+    "CA": "Kanada",
+    "CV": "Cabo Verde",
+    "BQ": "Karibische Niederlande",
+    "KY": "Kaimaninseln",
+    "CF": "Zentralafrikanische Republik",
+    "TD": "Tschad",
+    "CL": "Chile",
+    "CN": "China",
+    "CX": "Weihnachtsinsel",
+    "CC": "Kokosinseln",
+    "CO": "Kolumbien",
+    "KM": "Komoren",
+    "CG": "Kongo-Brazzaville",
+    "CD": "Kongo-Kinshasa",
+    "CK": "Cookinseln",
+    "CR": "Costa Rica",
+    "CI": "Côte d’Ivoire",
+    "HR": "Kroatien",
+    "CU": "Kuba",
+    "CW": "Curaçao",
+    "CY": "Zypern",
+    "CZ": "Tschechien",
+    "DK": "Dänemark",
+    "DJ": "Dschibuti",
+    "DM": "Dominica",
+    "DO": "Dominikanische Republik",
+    "EC": "Ecuador",
+    "EG": "Ägypten",
+    "SV": "El Salvador",
+    "GQ": "Äquatorialguinea",
+    "ER": "Eritrea",
+    "EE": "Estland",
+    "SZ": "Eswatini",
+    "ET": "Äthiopien",
+    "FK": "Falklandinseln",
+    "FO": "Färöer",
+    "FJ": "Fidschi",
+    "FI": "Finnland",
+    "FR": "Frankreich",
+    "GF": "Französisch-Guayana",
+    "PF": "Französisch-Polynesien",
+    "TF": "Französische Süd- und Antarktisgebiete",
+    "GA": "Gabun",
+    "GM": "Gambia",
+    "GE": "Georgien",
+    "DE": "Deutschland",
+    "GH": "Ghana",
+    "GI": "Gibraltar",
+    "GR": "Griechenland",
+    "GL": "Grönland",
+    "GD": "Grenada",
+    "GP": "Guadeloupe",
+    "GU": "Guam",
+    "GT": "Guatemala",
+    "GG": "Guernsey",
+    "GN": "Guinea",
+    "GW": "Guinea-Bissau",
+    "GY": "Guyana",
+    "HT": "Haiti",
+    "HM": "Heard und McDonaldinseln",
+    "HN": "Honduras",
+    "HK": "Sonderverwaltungsregion Hongkong",
+    "HU": "Ungarn",
+    "IS": "Island",
+    "IN": "Indien",
+    "ID": "Indonesien",
+    "IR": "Iran",
+    "IQ": "Irak",
+    "IE": "Irland",
+    "IM": "Isle of Man",
+    "IL": "Israel",
+    "IT": "Italien",
+    "JM": "Jamaika",
+    "JP": "Japan",
+    "JE": "Jersey",
+    "JO": "Jordanien",
+    "KZ": "Kasachstan",
+    "KE": "Kenia",
+    "KI": "Kiribati",
+    "KW": "Kuwait",
+    "KG": "Kirgisistan",
+    "LA": "Laos",
+    "LV": "Lettland",
+    "LB": "Libanon",
+    "LS": "Lesotho",
+    "LR": "Liberia",
+    "LY": "Libyen",
+    "LI": "Liechtenstein",
+    "LT": "Litauen",
+    "LU": "Luxemburg",
+    "MO": "Sonderverwaltungsregion Macau",
+    "MG": "Madagaskar",
+    "MW": "Malawi",
+    "MY": "Malaysia",
+    "MV": "Malediven",
+    "ML": "Mali",
+    "MT": "Malta",
+    "MH": "Marshallinseln",
+    "MQ": "Martinique",
+    "MR": "Mauretanien",
+    "MU": "Mauritius",
+    "YT": "Mayotte",
+    "MX": "Mexiko",
+    "FM": "Mikronesien",
+    "MD": "Republik Moldau",
+    "MC": "Monaco",
+    "MN": "Mongolei",
+    "ME": "Montenegro",
+    "MS": "Montserrat",
+    "MA": "Marokko",
+    "MZ": "Mosambik",
+    "MM": "Myanmar",
+    "NA": "Namibia",
+    "NR": "Nauru",
+    "NP": "Nepal",
+    "NL": "Niederlande",
+    "NC": "Neukaledonien",
+    "NZ": "Neuseeland",
+    "NI": "Nicaragua",
+    "NE": "Niger",
+    "NG": "Nigeria",
+    "NU": "Niue",
+    "NF": "Norfolkinsel",
+    "KP": "Nordkorea",
+    "MK": "Nordmazedonien",
+    "MP": "Nördliche Marianen",
+    "NO": "Norwegen",
+    "OM": "Oman",
+    "PK": "Pakistan",
+    "PW": "Palau",
+    "PS": "Palästinensische Autonomiegebiete",
+    "PA": "Panama",
+    "PG": "Papua-Neuguinea",
+    "PY": "Paraguay",
+    "PE": "Peru",
+    "PH": "Philippinen",
+    "PN": "Pitcairninseln",
+    "PL": "Polen",
+    "PT": "Portugal",
+    "PR": "Puerto Rico",
+    "QA": "Katar",
+    "RE": "Réunion",
+    "RO": "Rumänien",
+    "RU": "Russland",
+    "RW": "Ruanda",
+    "WS": "Samoa",
+    "SM": "San Marino",
+    "ST": "São Tomé und Príncipe",
+    "SA": "Saudi-Arabien",
+    "SN": "Senegal",
+    "RS": "Serbien",
+    "SC": "Seychellen",
+    "SL": "Sierra Leone",
+    "SG": "Singapur",
+    "SX": "Sint Maarten",
+    "SK": "Slowakei",
+    "SI": "Slowenien",
+    "SB": "Salomonen",
+    "SO": "Somalia",
+    "ZA": "Südafrika",
+    "GS": "Südgeorgien und die Südlichen Sandwichinseln",
+    "KR": "Südkorea",
+    "SS": "Südsudan",
+    "ES": "Spanien",
+    "LK": "Sri Lanka",
+    "BL": "St. Barthélemy",
+    "SH": "St. Helena",
+    "KN": "St. Kitts und Nevis",
+    "LC": "St. Lucia",
+    "MF": "St. Martin",
+    "PM": "St. Pierre und Miquelon",
+    "VC": "St. Vincent und die Grenadinen",
+    "SD": "Sudan",
+    "SR": "Suriname",
+    "SJ": "Spitzbergen und Jan Mayen",
+    "SE": "Schweden",
+    "CH": "Schweiz",
+    "SY": "Syrien",
+    "TW": "Taiwan",
+    "TJ": "Tadschikistan",
+    "TZ": "Tansania",
+    "TH": "Thailand",
+    "TL": "Timor-Leste",
+    "TG": "Togo",
+    "TK": "Tokelau",
+    "TO": "Tonga",
+    "TT": "Trinidad und Tobago",
+    "TN": "Tunesien",
+    "TR": "Türkei",
+    "TM": "Turkmenistan",
+    "TC": "Turks- und Caicosinseln",
+    "TV": "Tuvalu",
+    "UM": "Amerikanische Überseeinseln",
+    "VI": "Amerikanische Jungferninseln",
+    "UG": "Uganda",
+    "UA": "Ukraine",
+    "AE": "Vereinigte Arabische Emirate",
+    "GB": "Vereinigtes Königreich",
+    "US": "Vereinigte Staaten",
+    "UY": "Uruguay",
+    "UZ": "Usbekistan",
+    "VU": "Vanuatu",
+    "VA": "Vatikanstadt",
+    "VE": "Venezuela",
+    "VN": "Vietnam",
+    "WF": "Wallis und Futuna",
+    "EH": "Westsahara",
+    "YE": "Jemen",
+    "ZM": "Sambia",
+    "ZW": "Simbabwe"
+  }
+}

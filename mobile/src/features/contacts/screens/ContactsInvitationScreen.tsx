@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -16,9 +18,17 @@ interface ContactsInvitationScreenProps {
   navigation: StackNavigationProp<AllStackParamList>;
 }
 
+const INVITATION_TAB_LABEL_KEYS: Record<string, string> = {
+  Upcoming: "contacts.invitations.upcoming",
+  Past: "contacts.invitations.past"
+};
+
+const INVITATION_TABS = Object.keys(INVITATION_TAB_LABEL_KEYS);
+
 export function ContactsInvitationScreen({
   navigation
 }: ContactsInvitationScreenProps) {
+  const { t } = useTranslation();
   const [selectedButton, setSelectedButton] = useState("Upcoming");
   const { upcomingEvents, pastEvents } = useEventInvites(navigation);
 
@@ -27,8 +37,8 @@ export function ContactsInvitationScreen({
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Contacts",
-          subTitle: "Invites",
+          title: t("contacts.shared.title"),
+          subTitle: t("contacts.shared.invites"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "inbox",
@@ -41,7 +51,10 @@ export function ContactsInvitationScreen({
       nonScrollChildren={
         <View style={styles.segmentedControlContainer}>
           <SegmentedControl
-            selections={["Upcoming", "Past"]}
+            selections={INVITATION_TABS}
+            labels={INVITATION_TABS.map((tab) =>
+              t(INVITATION_TAB_LABEL_KEYS[tab])
+            )}
             selectedButton={selectedButton}
             setSelectedButton={setSelectedButton}
             nonPressColor={colors.gray}

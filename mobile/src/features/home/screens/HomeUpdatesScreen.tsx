@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -23,6 +25,7 @@ export function HomeUpdatesScreen({
   navigation,
   route
 }: HomeUpdatesScreenProps) {
+  const { t } = useTranslation();
   const { updates } = route.params || [];
 
   const markUpdatesAsRead = useCallback(async () => {
@@ -43,7 +46,7 @@ export function HomeUpdatesScreen({
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Updates",
+          title: t("home.shared.updates"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "bell",
@@ -61,8 +64,8 @@ export function HomeUpdatesScreen({
           ))
         ) : (
           <EmptyStateContainer
-            title="No New Updates"
-            description="Come back later to check for updates."
+            title={t("home.updates.emptyTitle")}
+            description={t("home.updates.emptyDescription")}
             icon="bell"
           />
         )}

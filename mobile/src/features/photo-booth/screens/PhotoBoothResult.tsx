@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { type RefObject, useMemo, useRef, useState } from "react";
@@ -24,9 +25,10 @@ import { PhotoBoothCollage } from "../components/result/PhotoBoothCollage";
 import { PhotoBoothResultsButtons } from "../components/result/PhotoBoothResultsButtons";
 import { ScaledCollage } from "../components/result/ScaledCollage";
 import type { CollageSize } from "../components/result/collageScale";
-import { filters } from "../filters";
+import { FILTER_LABEL_KEYS, filters } from "../filters";
 
 export function PhotoBoothResult() {
+  const { t } = useTranslation();
   const { setPhotos } = usePhotoBoothCamera();
   const { filter: savedFilter, canRetakePhoto } = usePhotoBoothSettings();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
@@ -55,14 +57,14 @@ export function PhotoBoothResult() {
 
   function handlePhotoPress(index: number) {
     showOptionsAlert(
-      "Redo Photo",
-      `Would you like to redo photo ${index + 1}?`,
+      t("photoBooth.result.redoPhotoTitle"),
+      t("photoBooth.result.redoPhotoMessage", { number: index + 1 }),
       [
         {
-          text: "Yes",
+          text: t("common.yes"),
           onPress: () => navigation.navigate("PhotoBoothRedoPhoto", { index })
         },
-        { text: "No", style: "cancel" }
+        { text: t("common.no"), style: "cancel" }
       ]
     );
   }
@@ -78,8 +80,8 @@ export function PhotoBoothResult() {
           headerConfig={{
             type: "curvy",
             curvyHeaderProps: {
-              title: "Photo Booth",
-              subTitle: "Result",
+              title: t("photoBooth.shared.photoBooth"),
+              subTitle: t("photoBooth.result.subtitle"),
               icon: "camera",
               color: colors.white,
               accountButton: false,
@@ -106,7 +108,7 @@ export function PhotoBoothResult() {
             <View style={styles.redoContainer}>
               <FontAwesome5 name="redo" size={20} color={colors.black} />
               <Text type="body" center>
-                Tap on a photo to redo
+                {t("photoBooth.result.tapToRedo")}
               </Text>
             </View>
           )}
@@ -118,7 +120,9 @@ export function PhotoBoothResult() {
             { paddingBottom: insets.bottom + 12 }
           ]}
         >
-          <PanSnapScrollHint labels={filters} />
+          <PanSnapScrollHint
+            labels={filters.map((name) => t(FILTER_LABEL_KEYS[name] ?? name))}
+          />
           <PhotoBoothResultsButtons
             viewRef={viewRef as RefObject<View | null>}
             captureSize={captureSize}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
+import i18n from "@/locale/i18n";
 import { syncPostImage } from "@/services/local/cache";
 import { Photo } from "@/types/Photo";
 import { log } from "@/utils/logging";
@@ -34,7 +35,7 @@ export function PostImageCarousel({ photos, postId }: PostImageCarouselProps) {
       setCurrentImageUri(cachedImageUri);
     } catch (error) {
       log(`Error Loading Image: ${error}`, "error");
-      showErrorToast("Error Loading Image");
+      showErrorToast(i18n.t("inspiration.posts.loadImageError"));
       setCurrentImageUri(currentPhoto.uri);
     } finally {
       setLoading(false);

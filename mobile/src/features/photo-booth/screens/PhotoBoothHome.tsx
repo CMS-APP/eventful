@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -26,6 +27,7 @@ import { PhotoBoothUnlockModal } from "@/features/photo-booth/modals/PhotoBoothU
 import { UserState } from "@/store/UserSlice";
 
 export function PhotoBoothHome() {
+  const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
   const paywallNavigation =
     useNavigation<StackNavigationProp<AppStackParamList>>();
@@ -71,8 +73,8 @@ export function PhotoBoothHome() {
         headerConfig={{
           type: "curvy",
           curvyHeaderProps: {
-            title: "Photo Booth",
-            subTitle: "Home",
+            title: t("photoBooth.shared.photoBooth"),
+            subTitle: t("photoBooth.home.subtitle"),
             icon: "camera",
             color: colors.white,
             accountButton: false,
@@ -99,14 +101,14 @@ export function PhotoBoothHome() {
               </View>
 
               <Text type="subHeader" color={colors.black} center>
-                The Photo Booth requires a subscription
+                {t("photoBooth.home.subscriptionRequired")}
               </Text>
 
               <PhotoBoothPaywallFeatures />
 
               <Button
                 fullWidth
-                text="Subscribe"
+                text={t("photoBooth.home.subscribe")}
                 leadingIcon="credit-card"
                 onPress={() => {
                   paywallNavigation.navigate("Paywall", {
@@ -126,11 +128,13 @@ export function PhotoBoothHome() {
             pointerEvents={hasAccess ? "auto" : "none"}
           >
             <PhotoBoothOpenCard
-              title="Open Photo Booth"
+              title={t("photoBooth.home.openPhotoBooth")}
               subtitle={
                 stats.lastSessionLabel
-                  ? `Last session ${stats.lastSessionLabel}`
-                  : "No sessions yet"
+                  ? t("photoBooth.home.lastSession", {
+                      timeAgo: stats.lastSessionLabel
+                    })
+                  : t("photoBooth.home.noSessionsYet")
               }
               icon="camera"
               onPress={async () => {
@@ -147,7 +151,7 @@ export function PhotoBoothHome() {
 
             <View style={styles.section}>
               <Text type="body" color={colors.gray}>
-                Overview
+                {t("photoBooth.home.overview")}
               </Text>
               <PhotoBoothStatsRow
                 photosTaken={stats.photosTaken}
@@ -158,14 +162,14 @@ export function PhotoBoothHome() {
 
             <View style={styles.section}>
               <Text type="body" color={colors.gray}>
-                Manage
+                {t("photoBooth.home.manage")}
               </Text>
 
               <View style={styles.grid}>
                 <View style={styles.gridRow}>
                   <Button
                     leadingIcon="cog"
-                    text="Customise"
+                    text={t("photoBooth.home.customise")}
                     color={colors.white}
                     textColor={colors.primary}
                     onPress={() => {
@@ -178,7 +182,7 @@ export function PhotoBoothHome() {
 
                   <Button
                     leadingIcon="cloud"
-                    text="Gallery"
+                    text={t("photoBooth.home.gallery")}
                     color={colors.white}
                     textColor={colors.primary}
                     onPress={async () => {
@@ -197,7 +201,9 @@ export function PhotoBoothHome() {
                 <View style={styles.gridRow}>
                   <Button
                     leadingIcon={locked ? "lock" : "unlock"}
-                    text={`${locked ? "Un" : ""}Lock`}
+                    text={t(
+                      locked ? "photoBooth.home.unlock" : "photoBooth.home.lock"
+                    )}
                     color={colors.white}
                     textColor={colors.primary}
                     disabled={!hasAccess}
@@ -215,7 +221,7 @@ export function PhotoBoothHome() {
                   {Platform.OS === "ios" && (
                     <Button
                       leadingIcon="apple"
-                      text="Access"
+                      text={t("photoBooth.home.access")}
                       color={colors.white}
                       textColor={colors.primary}
                       onPress={() => {

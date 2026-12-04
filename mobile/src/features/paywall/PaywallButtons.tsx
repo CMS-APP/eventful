@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
@@ -18,6 +20,7 @@ export function PaywallButtons({
   subscribeToProduct,
   isSubscribing = false
 }: PaywallButtonsProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AllStackParamList>>();
   const navigateToWebView = (title: string, uri: string) => {
     (navigation as StackNavigationProp<AppStackParamList>).navigate("WebView", {
@@ -29,7 +32,11 @@ export function PaywallButtons({
   return (
     <View style={styles.container}>
       <Button
-        text={isSubscribing ? "Opening store..." : "Subscribe"}
+        text={t(
+          isSubscribing
+            ? "paywall.paywallButtons.openingStore"
+            : "paywall.paywallButtons.subscribe"
+        )}
         onPress={subscribeToProduct}
         color={colors.secondary}
         textColor={colors.white}
@@ -40,10 +47,10 @@ export function PaywallButtons({
 
       <View style={styles.buttonContainer}>
         <Button
-          text={`Privacy\nPolicy`}
+          text={t("paywall.paywallButtons.privacyPolicy")}
           onPress={() =>
             navigateToWebView(
-              "Privacy Policy",
+              t("auth.legal.privacyPolicy"),
               "https://app.eventfulapp.com/about/privacy-headerless"
             )
           }
@@ -53,10 +60,10 @@ export function PaywallButtons({
         />
 
         <Button
-          text={`TOS`}
+          text={t("paywall.paywallButtons.termsOfService")}
           onPress={() =>
             navigateToWebView(
-              "Terms of Service",
+              t("auth.legal.termsOfService"),
               "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
             )
           }

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -8,6 +10,7 @@ import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
+import i18n from "@/locale/i18n";
 import { updateResponseInDatabase } from "@/services/firebase/invite";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -18,6 +21,7 @@ type Props = NativeStackScreenProps<
 >;
 
 export function EventInviteFoodDrinkScreen({ route }: Props) {
+  const { t } = useTranslation();
   const { event, invite } = route.params;
   const [dietary, setDietary] = useState(invite.dietary ?? "");
 
@@ -30,7 +34,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
         });
       } catch (error) {
         log(`Error Updating Requirements: ${error}`, "error");
-        showErrorToast("Error Updating Requirements");
+        showErrorToast(i18n.t("invite.foodDrink.updateError"));
       }
     }
   }, [dietary, invite]);
@@ -45,7 +49,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
         type: "flat",
         backgroundColor: colors.white,
         flatHeaderProps: {
-          title: "Food & Drink",
+          title: t("invite.shared.foodAndDrink"),
           backgroundColor: colors.white,
           backAction: true,
           icon: "utensils"
@@ -58,7 +62,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
     >
       <View style={styles.container}>
         <Input
-          placeholder="Dietary Preferences"
+          placeholder={t("invite.foodDrink.dietaryPlaceholder")}
           onChangeText={setDietary}
           value={dietary}
           backgroundColor={colors.white}

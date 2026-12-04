@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import { Alert, Image, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -25,25 +27,26 @@ export function UploadPhoto({
   setPhotos,
   maxPhotos = 10
 }: UploadPhotoProps) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
   const requestPermissions = useCallback(async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
       Alert.alert(
-        "Permission Required",
-        "Please grant permission to access your photo library."
+        t("inspiration.uploadPhoto.permissionTitle"),
+        t("inspiration.uploadPhoto.permissionMessage")
       );
       return false;
     }
     return true;
-  }, []);
+  }, [t]);
 
   const pickImage = useCallback(async () => {
     if (photos.length >= maxPhotos) {
       Alert.alert(
-        "Maximum Photos Reached",
-        `You can only upload up to ${maxPhotos} photos.`
+        t("inspiration.uploadPhoto.maxReachedTitle"),
+        t("inspiration.uploadPhoto.maxReachedMessage", { count: maxPhotos })
       );
       return;
     }
@@ -75,19 +78,21 @@ export function UploadPhoto({
           const allowedPhotos = newPhotos.slice(0, maxPhotos - photos.length);
           setPhotos([...photos, ...allowedPhotos]);
           Alert.alert(
-            "Photos Limited",
-            `Only ${allowedPhotos.length} photos were added to stay within the limit.`
+            t("inspiration.uploadPhoto.limitedTitle"),
+            t("inspiration.uploadPhoto.limitedMessage", {
+              count: allowedPhotos.length
+            })
           );
         } else {
           setPhotos([...photos, ...newPhotos]);
         }
       }
     } catch {
-      Alert.alert("Error", "Failed to pick images. Please try again.");
+      Alert.alert(t("common.error"), t("inspiration.uploadPhoto.pickError"));
     } finally {
       setLoading(false);
     }
-  }, [photos, maxPhotos, requestPermissions, setPhotos]);
+  }, [photos, maxPhotos, requestPermissions, setPhotos, t]);
 
   const removePhoto = useCallback(
     (photoId: string) => {
@@ -124,10 +129,12 @@ export function UploadPhoto({
         hitSlop={getHitSlop("medium")}
       >
         <FontAwesome5 name="plus" size={30} color={colors.primary} />
-        <Text style={styles.addButtonText}>Add Photo</Text>
+        <Text style={styles.addButtonText}>
+          {t("inspiration.uploadPhoto.addPhoto")}
+        </Text>
       </TouchableOpacity>
     ),
-    [pickImage, loading]
+    [pickImage, loading, t]
   );
 
   const renderGrid = () => {
@@ -169,9 +176,12 @@ export function UploadPhoto({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text type="subHeader">Photos</Text>
+        <Text type="subHeader">{t("inspiration.uploadPhoto.header")}</Text>
         <Text type="body">
-          {photos.length}/{maxPhotos} photos
+          {t("inspiration.uploadPhoto.counter", {
+            current: photos.length,
+            count: maxPhotos
+          })}
         </Text>
       </View>
 

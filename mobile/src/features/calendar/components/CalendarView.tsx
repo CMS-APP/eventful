@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useMemo } from "react";
@@ -41,6 +42,7 @@ export function CalendarView({
   allEvents,
   allInvitedEvents
 }: CalendarViewProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
 
   const calendarWeeks = useMemo(
@@ -79,9 +81,9 @@ export function CalendarView({
 
     if (selectedEvents.length + selectedInvites.length > 1) {
       Alert.alert(
-        "Multiple Events",
-        "There are multiple events on this date. Please select a specific event below.",
-        [{ text: "OK" }]
+        t("calendar.calendarView.multipleEventsTitle"),
+        t("calendar.calendarView.multipleEventsMessage"),
+        [{ text: t("common.ok") }]
       );
       return;
     }
@@ -135,19 +137,28 @@ export function CalendarView({
       if (invite && userDetails) {
         navigationRef.reset(
           buildNestedResetState(
-            [{ name: "EventInvite", params: { invite, event, host: userDetails } }],
+            [
+              {
+                name: "EventInvite",
+                params: { invite, event, host: userDetails }
+              }
+            ],
             { background: "Main" }
           )
         );
       } else {
-        Alert.alert("Invite Not Found", "This invite was not found", [
-          { text: "OK" }
-        ]);
+        Alert.alert(
+          t("calendar.shared.inviteNotFoundTitle"),
+          t("calendar.shared.inviteNotFoundMessage"),
+          [{ text: t("common.ok") }]
+        );
       }
     } else if (userDetails) {
-      Alert.alert("Past Event", "This event has already passed", [
-        { text: "OK" }
-      ]);
+      Alert.alert(
+        t("calendar.shared.pastEventTitle"),
+        t("calendar.shared.pastEventMessage"),
+        [{ text: t("common.ok") }]
+      );
     }
   }
 

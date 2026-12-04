@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/design-system/components/buttons/Button";
@@ -14,6 +16,7 @@ export function CustomiseCollageModal({
   show: boolean;
   setShow: (show: boolean) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <ModalView
       show={show}
@@ -23,14 +26,14 @@ export function CustomiseCollageModal({
     >
       <View style={styles.container}>
         <Text type="header" color={colors.black}>
-          Customise Collage
+          {t("photoBooth.customiseCollageModal.title")}
         </Text>
 
         <CustomiseCollage />
 
         <View style={styles.buttonContainer}>
           <Button
-            text="Save"
+            text={t("common.save")}
             onPress={() => {
               setShow(false);
             }}

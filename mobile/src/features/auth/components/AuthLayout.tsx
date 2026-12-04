@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { type ReactNode, useEffect, useState } from "react";
 
 import {
@@ -38,6 +40,7 @@ export function AuthLayout({
   children,
   footer
 }: AuthLayoutProps) {
+  const { t } = useTranslation();
   const { safeArea } = useSafeAreaStyles();
   const [footerHeight, setFooterHeight] = useState(0);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
@@ -81,7 +84,7 @@ export function AuthLayout({
             hitSlop={getHitSlop("medium")}
             style={[styles.backButton, { top: safeArea.paddingTop + 6 }]}
             accessibilityRole="button"
-            accessibilityLabel="Back"
+            accessibilityLabel={t("common.back")}
           >
             <FontAwesome5 name="arrow-left" size={22} color={colors.white} />
           </TouchableOpacity>
@@ -92,7 +95,14 @@ export function AuthLayout({
             source={require("@/assets/logos/eventful-logo.png")}
             style={styles.logo}
           />
-          <Text type="title" color={colors.white} center>
+          <Text
+            type="title"
+            color={colors.white}
+            center
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
             {title}
           </Text>
           <Text type="body" color={colors.white} center>

@@ -40,7 +40,7 @@ export function SemiCircleProgressBar({
         <View style={styles.titleContainer}>
           <FontAwesome5 name="clock" size={14} color={colors.black} />
           <Text type="body" color={colors.black}>
-            Progress
+            {title}
           </Text>
         </View>
       )}

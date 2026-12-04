@@ -5,6 +5,7 @@ import { File, Paths } from "expo-file-system";
 import * as LegacyFileSystem from "expo-file-system/legacy";
 import * as MediaLibrary from "expo-media-library/legacy";
 
+import i18n from "@/locale/i18n";
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
 import { formatDate, parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
@@ -244,17 +245,17 @@ export async function sharePhoto(uri: string): Promise<void> {
   try {
     const shareUrl = await resolveUriForShare(uri);
     await Share.open({
-      title: "Share Photo",
+      title: i18n.t("services.sharePhoto.title"),
       url: shareUrl,
       type: "image/png",
-      message: "Check out this photo from Eventful's photo booth!",
-      filename: "Photo Booth Photo"
+      message: i18n.t("services.sharePhoto.message"),
+      filename: i18n.t("services.sharePhoto.filename")
     });
   } catch (error) {
     const message = (error as Error)?.message ?? "";
     if (message !== "User did not share") {
       log(`Error sharing photo: ${error}`, "error");
-      showErrorToast("Error Sharing Photo");
+      showErrorToast(i18n.t("services.sharePhoto.error"));
     }
   }
 }

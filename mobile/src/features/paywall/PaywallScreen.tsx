@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { PURCHASES_ERROR_CODE } from "react-native-purchases";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -9,6 +10,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { usePaymentProvider } from "@/app/context/payment/PaymentContext";
 import {
+  PlanType,
   getPhotoBoothProducts,
   getPremiumProducts,
   subscribeToProduct
@@ -32,13 +34,22 @@ import { PaywallButtons } from "./PaywallButtons";
 import { PaywallFeatures } from "./PaywallFeatures";
 import { SubscriptionButton } from "./SubscriptionButton";
 
+const PLANS: PlanType[] = ["photoBooth", "premium"];
+
+const PLAN_ANALYTICS_NAMES: Record<PlanType, string> = {
+  photoBooth: "Photo Booth",
+  premium: "Premium"
+};
+
 interface PaywallScreenProps {
   navigation: StackNavigationProp<AllStackParamList>;
   route: RouteProp<AppStackParamList, "Paywall">;
 }
 
 export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
+  const { t } = useTranslation();
   const type = route.params?.type || "Photo Booth";
+  const requestedPlan: PlanType = type === "Premium" ? "premium" : "photoBooth";
   const [loading, setLoading] = useState(false);
   const { products, purchasePackage, user } = usePaymentProvider();
 
@@ -48,8 +59,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
     trackPaywallViewed(type);
   }, [type]);
 
-  const [selectedSubscriptionType, setSelectedSubscriptionType] =
-    useState("Photo Booth");
+  const [selectedPlan, setSelectedPlan] = useState<PlanType>("photoBooth");
 
   const photo_booth_subscriptions = useMemo(
     () => getPhotoBoothProducts(products),
@@ -67,27 +77,27 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
   );
 
   const [prevSelectionDeps, setPrevSelectionDeps] = useState({
-    type,
+    requestedPlan,
     premium_subscriptions,
     photo_booth_subscriptions
   });
   if (
-    type !== prevSelectionDeps.type ||
+    requestedPlan !== prevSelectionDeps.requestedPlan ||
     premium_subscriptions !== prevSelectionDeps.premium_subscriptions ||
     photo_booth_subscriptions !== prevSelectionDeps.photo_booth_subscriptions
   ) {
     setPrevSelectionDeps({
-      type,
+      requestedPlan,
       premium_subscriptions,
       photo_booth_subscriptions
     });
-    if (type === "Premium") {
-      setSelectedSubscriptionType("Premium");
+    if (requestedPlan === "premium") {
+      setSelectedPlan("premium");
       if (premium_subscriptions && premium_subscriptions.length > 0) {
         setSelectedSubscription(premium_subscriptions[0]);
       }
     } else {
-      setSelectedSubscriptionType("Photo Booth");
+      setSelectedPlan("photoBooth");
       if (photo_booth_subscriptions && photo_booth_subscriptions.length > 0) {
         setSelectedSubscription(photo_booth_subscriptions[0]);
       }
@@ -98,13 +108,13 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
     if (!selectedSubscription?.id || products.length === 0 || loading) {
       return;
     }
-    trackSubscribeButtonClicked(selectedSubscriptionType);
+    trackSubscribeButtonClicked(PLAN_ANALYTICS_NAMES[selectedPlan]);
     setLoading(true);
     try {
       await subscribeToProduct(
         products,
         selectedSubscription,
-        selectedSubscriptionType,
+        selectedPlan,
         purchasePackage,
         navigation as StackNavigationProp<AppStackParamList>
       );
@@ -112,9 +122,9 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
       log(`Error Subscribing: ${error}`, "error");
       const errorCode = (error as { code?: string })?.code;
       if (errorCode === PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR) {
-        showErrorToast("Purchases aren't allowed on this device or account");
+        showErrorToast(t("paywall.paywallScreen.purchasesNotAllowed"));
       } else {
-        showErrorToast("Error Subscribing");
+        showErrorToast(t("paywall.paywallScreen.errorSubscribing"));
       }
     } finally {
       setLoading(false);
@@ -122,10 +132,11 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
   }, [
     products,
     selectedSubscription,
-    selectedSubscriptionType,
+    selectedPlan,
     purchasePackage,
     navigation,
-    loading
+    loading,
+    t
   ]);
 
   return (
@@ -134,7 +145,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
         type: "flat",
         modal: true,
         flatHeaderProps: {
-          title: "Subscriptions",
+          title: t("paywall.paywallScreen.title"),
           dark: true,
           backAction: true,
           backgroundColor: colors.primary
@@ -148,13 +159,14 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
       <View style={styles.container}>
         <View style={styles.headerBackground}>
           <SegmentedControl
-            selections={["Photo Booth", "Premium"]}
-            selectedButton={selectedSubscriptionType}
-            setSelectedButton={setSelectedSubscriptionType}
-            onChange={(selectedButton: string) => {
-              if (selectedButton === "Photo Booth") {
+            selections={PLANS}
+            labels={PLANS.map((plan) => t(`paywall.plans.${plan}`))}
+            selectedButton={selectedPlan}
+            setSelectedButton={(plan) => setSelectedPlan(plan as PlanType)}
+            onChange={(plan: string) => {
+              if (plan === "photoBooth") {
                 setSelectedSubscription(photo_booth_subscriptions[0]);
-              } else if (selectedButton === "Premium") {
+              } else if (plan === "premium") {
                 setSelectedSubscription(premium_subscriptions[0]);
               }
             }}
@@ -162,7 +174,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
 
           <View style={styles.subscriptionContainer}>
             <View style={styles.subscriptionButtons}>
-              {selectedSubscriptionType === "Photo Booth" &&
+              {selectedPlan === "photoBooth" &&
                 photo_booth_subscriptions.map((subscription) => {
                   return (
                     <SubscriptionButton
@@ -174,7 +186,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
                   );
                 })}
 
-              {selectedSubscriptionType === "Premium" &&
+              {selectedPlan === "premium" &&
                 premium_subscriptions.map((subscription) => {
                   return (
                     <SubscriptionButton
@@ -194,11 +206,11 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
           </View>
         </View>
 
-        <PaywallFeatures selectedSubscriptionType={selectedSubscriptionType} />
+        <PaywallFeatures plan={selectedPlan} />
 
         {hasActiveSubscription && (
           <TextButton
-            text="Manage subscription"
+            text={t("paywall.paywallScreen.manageSubscription")}
             textColor={colors.primaryTint}
             textAlign="center"
             type="subHeader"

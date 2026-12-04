@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useState } from "react";
@@ -40,6 +41,7 @@ interface EventEditScreenProps {
 }
 
 export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
+  const { t } = useTranslation();
   const originalEvent = route.params.event;
   const { event } = useEventEditor(originalEvent);
 
@@ -68,21 +70,21 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
       await createNotificationsForEvents(upcomingEvents);
     } catch (error) {
       log(`Error Deleting Event: ${error}`, "error");
-      showErrorToast("Error Deleting Event");
+      showErrorToast(t("events.eventEdit.errorDeleting"));
     }
   }
 
   function deleteEventAlert() {
     showOptionsAlert(
-      "Delete Event",
-      "Are you sure you want to delete this event?",
+      t("events.eventEdit.deleteTitle"),
+      t("events.eventEdit.deleteMessage"),
       [
         {
-          text: "Cancel",
+          text: t("common.cancel"),
           style: "cancel"
         },
         {
-          text: "Delete",
+          text: t("common.delete"),
           style: "destructive",
           onPress: async () => {
             await deleteEvent();
@@ -97,7 +99,7 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
   if (!event) {
     return (
       <View style={styles.notFoundContainer}>
-        <Text>Event not found</Text>
+        <Text>{t("events.eventEdit.notFound")}</Text>
       </View>
     );
   }
@@ -107,7 +109,7 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: event.name.trim() || "Event",
+          title: event.name.trim() || t("events.eventEdit.headerFallbackTitle"),
           subTitle: formatDate(event.date),
           color: colors.white,
           backgroundColor: colors.primary,
@@ -149,22 +151,22 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
           <SectionButton
             color={colors.primary}
             icon="edit"
-            title="Details"
-            onPress={goToSection}
+            title={t("events.sections.details")}
+            onPress={() => goToSection("Details")}
           />
 
           <SectionButton
             color={colors.primary}
             icon="map-marker-alt"
-            title="Location"
-            onPress={goToSection}
+            title={t("events.sections.location")}
+            onPress={() => goToSection("Location")}
           />
 
           <SectionButton
             color={colors.primaryTint}
             icon="file"
-            title="Essentials"
-            onPress={goToSection}
+            title={t("events.sections.essentials")}
+            onPress={() => goToSection("Essentials")}
           />
         </View>
 
@@ -172,22 +174,22 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
           <SectionButton
             color={colors.gray}
             icon="bars"
-            title="To Do"
-            onPress={goToSection}
+            title={t("events.sections.toDo")}
+            onPress={() => goToSection("To Do")}
           />
 
           <SectionButton
             color={colors.secondary}
             icon="play-circle"
-            title="Music"
-            onPress={goToSection}
+            title={t("events.sections.music")}
+            onPress={() => goToSection("Music")}
           />
 
           <SectionButton
             color={colors.primaryTint2}
             icon="clock"
-            title="Timeline"
-            onPress={goToSection}
+            title={t("events.sections.timeline")}
+            onPress={() => goToSection("Timeline")}
           />
         </View>
 
@@ -195,15 +197,15 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
           <SectionButton
             color={colors.darkGray}
             icon="envelope"
-            title="Invites"
-            onPress={goToSection}
+            title={t("events.sections.invites")}
+            onPress={() => goToSection("Invites")}
           />
 
           <SectionButton
             color={colors.primary}
             icon="calendar"
-            title="Itinerary"
-            onPress={goToSection}
+            title={t("events.sections.itinerary")}
+            onPress={() => goToSection("Itinerary")}
           />
           <View style={styles.flex1} />
         </View>

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { Image, StyleSheet, View } from "react-native";
 
 import { Button } from "@/design-system/components/buttons/Button";
@@ -10,13 +12,14 @@ import { showErrorToast } from "@/utils/toast";
 import { openAppStore } from "../update";
 
 export function UpdateScreen() {
+  const { t } = useTranslation();
   const handleUpdateNow = async () => {
     haptics.soft();
     try {
       await openAppStore();
     } catch (error) {
       log(`Error Opening App Store: ${error}`, "error");
-      showErrorToast("Error Opening App Store");
+      showErrorToast(t("app.updateScreen.errorOpeningAppStore"));
     }
   };
 
@@ -29,15 +32,15 @@ export function UpdateScreen() {
       />
 
       <Text type="header" color={colors.white}>
-        Update Required
+        {t("app.updateScreen.title")}
       </Text>
 
       <Text type="body" color={colors.white} center>
-        Please update to the latest version to continue using all features
+        {t("app.updateScreen.message")}
       </Text>
 
       <Button
-        text="Update Now"
+        text={t("app.updateScreen.updateNow")}
         onPress={handleUpdateNow}
         color={colors.primaryTint}
         textColor={colors.white}

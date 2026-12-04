@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -16,6 +18,7 @@ interface ContactsScreenProps {
 }
 
 export function ContactsScreen({ navigation }: ContactsScreenProps) {
+  const { t } = useTranslation();
   function openSearch() {
     haptics.soft();
     (navigation as StackNavigationProp<ContactsStackParamList>).navigate(
@@ -31,7 +34,7 @@ export function ContactsScreen({ navigation }: ContactsScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Contacts",
+          title: t("contacts.shared.title"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "users"

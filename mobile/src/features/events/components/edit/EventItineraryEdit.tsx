@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import React, { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -22,6 +24,7 @@ export function EventItineraryEdit({
   event,
   setEvent
 }: EventItineraryEditProps) {
+  const { t } = useTranslation();
   const [itinerary, setItinerary] = useState<Itinerary[]>(
     event.itinerary || []
   );
@@ -121,7 +124,7 @@ export function EventItineraryEdit({
           <View style={styles.buttonContainer}>
             <Button
               fullWidth
-              text="Add Activity"
+              text={t("events.itinerary.addActivity")}
               onPress={handleAddActivity}
               color={colors.primaryTint}
               textColor={colors.white}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -38,6 +39,7 @@ export function EventInviteGuestItem({
   event,
   refreshInvites
 }: EventInviteGuestItemProps) {
+  const { t } = useTranslation();
   const { user } = guest;
   const guestId = user.uid;
   const userId = useSelector((state: UserState) => state.uid);
@@ -54,9 +56,7 @@ export function EventInviteGuestItem({
     try {
       const updatedEvent: Event = {
         ...event,
-        invited: event.invited.filter(
-          (invited: string) => invited !== guestId
-        )
+        invited: event.invited.filter((invited: string) => invited !== guestId)
       };
       await updateEventInDatabase(updatedEvent);
       setInvited(false);
@@ -65,29 +65,29 @@ export function EventInviteGuestItem({
       refreshInvites();
     } catch (error) {
       log(`Error Removing User: ${error}`, "error");
-      showErrorToast("Error Removing User");
+      showErrorToast(t("events.removeUser.error"));
     } finally {
       setProcessing(false);
     }
-  }, [event, guestId, inviteId, userId, refreshInvites]);
+  }, [event, guestId, inviteId, userId, refreshInvites, t]);
 
   const removeUserAlert = useCallback(() => {
     showOptionsAlert(
-      "Remove User",
-      "Are you sure you want to remove this user from the event?",
+      t("events.removeUser.title"),
+      t("events.removeUser.message"),
       [
         {
-          text: "Cancel",
+          text: t("common.cancel"),
           style: "cancel"
         },
         {
-          text: "Remove",
+          text: t("common.remove"),
           style: "destructive",
           onPress: removeUserFromEvent
         }
       ]
     );
-  }, [removeUserFromEvent]);
+  }, [removeUserFromEvent, t]);
 
   const inviteUser = useCallback(async () => {
     if (invited) {
@@ -147,7 +147,7 @@ export function EventInviteGuestItem({
           </View>
 
           <Button
-            text={invited ? "Remove" : "Invite"}
+            text={t(invited ? "common.remove" : "events.inviteGuests.invite")}
             leadingIcon={invited ? "user-times" : "user-plus"}
             onPress={inviteUser}
             color={invited ? colors.primaryTint : colors.secondary}

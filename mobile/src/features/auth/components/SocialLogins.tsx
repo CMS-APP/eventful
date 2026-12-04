@@ -1,3 +1,5 @@
+import { Trans, useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
@@ -13,6 +15,7 @@ import { AuthDivider } from "./AuthDivider";
 import { GoogleLogin } from "./GoogleLogin";
 
 export function SocialLogins() {
+  const { t } = useTranslation();
   const navigation =
     useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
 
@@ -26,28 +29,38 @@ export function SocialLogins() {
         <AppleLogin />
         <GoogleLogin />
         <Text type="caption" color={colors.darkGray} center>
-          By continuing you agree to the{" "}
-          <Text
-            type="caption"
-            color={colors.primary}
-            style={styles.link}
-            onPress={() => openWebView("Terms of Service", TERMS_URL)}
-          >
-            Terms
-          </Text>{" "}
-          and{" "}
-          <Text
-            type="caption"
-            color={colors.primary}
-            style={styles.link}
-            onPress={() => openWebView("Privacy Policy", PRIVACY_URL)}
-          >
-            Privacy Policy
-          </Text>
-          .
+          <Trans
+            i18nKey="auth.socialLogins.agreeToTerms"
+            components={{
+              termsLink: (
+                <Text
+                  type="caption"
+                  color={colors.primary}
+                  style={styles.link}
+                  onPress={() =>
+                    openWebView(t("auth.legal.termsOfService"), TERMS_URL)
+                  }
+                >
+                  {null}
+                </Text>
+              ),
+              privacyLink: (
+                <Text
+                  type="caption"
+                  color={colors.primary}
+                  style={styles.link}
+                  onPress={() =>
+                    openWebView(t("auth.legal.privacyPolicy"), PRIVACY_URL)
+                  }
+                >
+                  {null}
+                </Text>
+              )
+            }}
+          />
         </Text>
       </View>
-      <AuthDivider label="Or with email" />
+      <AuthDivider label={t("auth.socialLogins.orWithEmail")} />
     </>
   );
 }

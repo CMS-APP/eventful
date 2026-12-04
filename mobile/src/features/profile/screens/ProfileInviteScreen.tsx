@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -26,6 +27,7 @@ export function ProfileInviteScreen({
   navigation,
   route
 }: ProfileInviteScreenProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [events, setEvents] = useState<Event[]>([]);
   const { user } = route.params;
@@ -48,7 +50,7 @@ export function ProfileInviteScreen({
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Invite To Event",
+          title: t("profile.profileTop.inviteToEvent"),
           subTitle: user.name,
           color: colors.white,
           backgroundColor: colors.primary,
@@ -64,8 +66,8 @@ export function ProfileInviteScreen({
       <View style={styles.container}>
         {events.length === 0 && (
           <EmptyStateContainer
-            title="No Events Found"
-            description="Create a new event to invite people to"
+            title={t("profile.profileInvite.emptyTitle")}
+            description={t("profile.profileInvite.emptyDescription")}
             icon="calendar"
           />
         )}

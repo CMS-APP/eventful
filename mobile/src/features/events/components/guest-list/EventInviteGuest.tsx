@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
 import { useCallback } from "react";
@@ -30,6 +31,7 @@ interface EventInviteGuestProps {
 }
 
 export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
+  const { t } = useTranslation();
   const event = route.params.event;
 
   const { guests, loading, search, setSearch, refreshInvites } =
@@ -50,7 +52,7 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Invite Guests",
+          title: t("events.inviteGuests.title"),
           backgroundColor: colors.darkGray,
           dark: true,
           backAction: true,
@@ -89,15 +91,15 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
                 color={colors.white}
                 style={styles.noResultsText}
               >
-                No users found
+                {t("events.inviteGuests.noUsersFound")}
               </Text>
             </View>
           )}
 
           {!loading && guests.length === 0 && search.trim() === "" && (
             <EmptyStateContainer
-              title="No Guests Found"
-              description="Follow some people so you can invite them to your events..."
+              title={t("events.inviteGuests.emptyTitle")}
+              description={t("events.inviteGuests.emptyDescription")}
               icon="user-plus"
             />
           )}

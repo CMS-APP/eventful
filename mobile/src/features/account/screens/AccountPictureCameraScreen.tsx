@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useRef, useState } from "react";
 
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -29,6 +31,7 @@ interface AccountPictureCameraScreenProps {
 export function AccountPictureCameraScreen({
   navigation
 }: AccountPictureCameraScreenProps) {
+  const { t } = useTranslation();
   const cameraRef = useRef<CameraView>(null);
   const [facing, setFacing] = useState<CameraFacing>("front");
   const [photo, setPhoto] = useState<PhotoResult | null>(null);
@@ -78,7 +81,10 @@ export function AccountPictureCameraScreen({
           />
         }
       >
-        <CameraOverlayHeader title="Profile Picture" subtitle="Take a Photo" />
+        <CameraOverlayHeader
+          title={t("account.accountPicture.profilePicture")}
+          subtitle={t("account.accountPictureCamera.takeAPhoto")}
+        />
 
         <CameraControlsBar
           left={
@@ -89,7 +95,7 @@ export function AccountPictureCameraScreen({
           }
           center={
             <CameraActionButton
-              label="Take Photo"
+              label={t("account.accountPictureCamera.takePhoto")}
               onPress={takePhoto}
               disabled={!isCameraReady}
             />

@@ -12,6 +12,10 @@ import { createDocument } from "@/services/api/create";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocumentsByQuery } from "@/services/api/get";
 import { updateDocument } from "@/services/api/update";
+import {
+  NotificationParams,
+  buildUpdateMessage
+} from "@/services/notificationMessages";
 import { InAppNotification } from "@/types/InAppNotification";
 
 export function listenToFollowNotifications(
@@ -100,16 +104,17 @@ export async function createUpdateNotification(
   senderId: string,
   userId: string,
   eventId: string,
-  title: string,
-  subTitle: string,
-  subType: string
+  subType: "invite" | "response",
+  params: NotificationParams
 ): Promise<void> {
+  const englishMessage = buildUpdateMessage(subType, params, "en");
   const data = {
     senderId: senderId,
     eventId: eventId,
     userId: userId,
-    title: title,
-    body: subTitle,
+    title: englishMessage.title,
+    body: englishMessage.body,
+    params,
     type: "update",
     subType: subType,
     timestamp: new Date(),

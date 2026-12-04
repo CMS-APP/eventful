@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useMemo, useState } from "react";
@@ -15,6 +16,10 @@ import { SwitchButtonGroup } from "@/design-system/components/buttons/SwitchButt
 import { colors } from "@/design-system/tokens/colors";
 import { EventInviteUserItem } from "@/features/events/components/guest-list/EventInviteUserItem";
 import { LinkInviteDisclaimerModal } from "@/features/invite/components/LinkInviteDisclaimerModal";
+import {
+  RSVP_RESPONSES,
+  getResponseLabelKey
+} from "@/features/invite/responseLabels";
 import {
   trackInviteLinkCopied,
   trackInviteSent
@@ -35,6 +40,7 @@ interface EventInviteGuestLinkScreenProps {
 export function EventInviteGuestLinkScreen({
   route
 }: EventInviteGuestLinkScreenProps) {
+  const { t } = useTranslation();
   const event = route.params?.event;
   const url = event
     ? "https://app.eventfulapp.com/event-response/" + event.id
@@ -79,8 +85,8 @@ export function EventInviteGuestLinkScreen({
     trackInviteLinkCopied();
 
     Alert.alert(
-      "Link Copied",
-      "The event link has been copied to your clipboard."
+      t("invite.guestLink.copiedTitle"),
+      t("invite.guestLink.copiedMessage")
     );
   }
 
@@ -159,7 +165,7 @@ export function EventInviteGuestLinkScreen({
         headerConfig={{
           type: "flat",
           flatHeaderProps: {
-            title: "Invite Via Link",
+            title: t("invite.guestLink.title"),
             backgroundColor: colors.darkGray,
             dark: true,
             backAction: true,
@@ -176,8 +182,8 @@ export function EventInviteGuestLinkScreen({
             <SwitchButtonGroup>
               <SwitchButton
                 icon="link"
-                title="Enable Link Invite"
-                subtitle="Anyone with the link can RSVP"
+                title={t("invite.shared.enableLinkInvite")}
+                subtitle={t("invite.guestLink.subtitle")}
                 value={enableLinkInvite ?? false}
                 onChange={handleSwitchChange}
               />
@@ -193,7 +199,7 @@ export function EventInviteGuestLinkScreen({
               <Button
                 size="small"
                 color={colors.secondary}
-                text={"Copy Invite Link"}
+                text={t("invite.guestLink.copyLink")}
                 onPress={copyUrlToClipboard}
                 textColor={colors.white}
                 disabled={!enableLinkInvite}
@@ -203,7 +209,10 @@ export function EventInviteGuestLinkScreen({
           </View>
 
           <SegmentedControl
-            selections={["accept", "maybe", "decline"]}
+            selections={RSVP_RESPONSES}
+            labels={RSVP_RESPONSES.map((value) =>
+              t(getResponseLabelKey(value)!)
+            )}
             selectionValues={[
               acceptNum.toString(),
               maybeNum.toString(),

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { Button } from "@/design-system/components/buttons/Button";
 import { ModalView } from "@/design-system/components/overlays/ModalView";
 import { Text } from "@/design-system/components/text/Text";
@@ -14,6 +16,7 @@ export function LinkInviteDisclaimerModal({
   setPresentModal,
   onAccept
 }: LinkInviteDisclaimerModalProps) {
+  const { t } = useTranslation();
   return (
     <ModalView
       show={presentModal}
@@ -21,16 +24,15 @@ export function LinkInviteDisclaimerModal({
       backgroundColor={colors.white}
     >
       <Text type="header" color={colors.black}>
-        Enable Link Invite
+        {t("invite.shared.enableLinkInvite")}
       </Text>
 
       <Text type="body" color={colors.black}>
-        This link will allow anyone to RSVP to your event. Anyone with the link
-        will be able to see details such as the location, time and date.
+        {t("invite.linkDisclaimer.message")}
       </Text>
 
       <Button
-        text="Enable"
+        text={t("invite.linkDisclaimer.enable")}
         onPress={onAccept}
         color={colors.primary}
         textColor={colors.white}
@@ -38,7 +40,7 @@ export function LinkInviteDisclaimerModal({
       />
 
       <Button
-        text="Cancel"
+        text={t("common.cancel")}
         onPress={() => setPresentModal(false)}
         color={colors.white}
         textColor={colors.black}

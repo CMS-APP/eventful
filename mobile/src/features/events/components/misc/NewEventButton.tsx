@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -15,6 +17,7 @@ interface NewEventButtonProps {
 }
 
 export function NewEventButton({ buttonAction }: NewEventButtonProps) {
+  const { t } = useTranslation();
   const handlePress = useCallback(() => {
     buttonAction();
     haptics.soft();
@@ -29,7 +32,7 @@ export function NewEventButton({ buttonAction }: NewEventButtonProps) {
       <View style={styles.container}>
         <FontAwesome5 name="calendar-plus" size={50} color={colors.white} />
         <Text type="subHeader" color={colors.white}>
-          New Event
+          {t("events.eventsList.newEvent")}
         </Text>
       </View>
     </TouchableOpacity>

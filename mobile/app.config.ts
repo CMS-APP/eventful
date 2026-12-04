@@ -20,6 +20,10 @@ export default ({ config }: ConfigContext) => {
     orientation: "portrait",
     icon: "./src/assets/logos/eventful-logo.png",
     userInterfaceStyle: "light",
+    locales: {
+      fr: "./src/locale/ios/fr.json",
+      de: "./src/locale/ios/de.json"
+    },
     splash: {
       image: "./src/assets/logos/eventful-background.png",
       resizeMode: "contain",
@@ -106,7 +110,7 @@ export default ({ config }: ConfigContext) => {
         "expo-media-library",
         {
           photosPermission:
-            "Eventful uses your camera to let you take photos for your event pages or user profile.",
+            "This app needs access to your photo library to upload photos to your account and events.",
           savePhotosPermission:
             "Eventful needs access to your photo library to save photos from your events.",
           isAccessMediaLocationEnabled: true
@@ -128,6 +132,12 @@ export default ({ config }: ConfigContext) => {
         }
       ],
       "expo-asset",
+      [
+        "expo-localization",
+        {
+          supportedLocales: ["en", "fr", "de"]
+        }
+      ],
       [
         "expo-build-properties",
         {

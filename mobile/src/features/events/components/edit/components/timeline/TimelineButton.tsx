@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useRef } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -13,6 +15,7 @@ import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
+import { TIMELINE_LABEL_KEYS } from "@/features/events/constants";
 import { haptics } from "@/utils/haptics";
 
 interface TimelineButtonProps {
@@ -30,6 +33,7 @@ export function TimelineButton({
   timelineList,
   onNavigate
 }: TimelineButtonProps) {
+  const { t } = useTranslation();
   const isCompleted = timelineList[index];
   const isParty = textList[index] === "Party";
   const confettiRef = useRef<ConfettiHandle>(null);
@@ -58,7 +62,9 @@ export function TimelineButton({
         >
           <View style={styles.card}>
             <Text type="subHeader" color={colors.black} center>
-              {textList[index]}
+              {TIMELINE_LABEL_KEYS[textList[index]]
+                ? t(TIMELINE_LABEL_KEYS[textList[index]])
+                : textList[index]}
             </Text>
             <View style={styles.checkContainer}>
               <FontAwesome5

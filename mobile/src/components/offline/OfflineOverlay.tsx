@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
 
@@ -23,6 +24,7 @@ import { log } from "@/utils/logging";
 import { OfflineGlow } from "./OfflineGlow";
 
 export function OfflineOverlay() {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const hasPhotoBoothAccess = useSelector(
     (state: UserState) => state.premium || state.photoBooth
@@ -57,27 +59,27 @@ export function OfflineOverlay() {
         </View>
 
         <Text type="title" color={colors.primary} style={styles.title}>
-          You’re offline
+          {t("components.offlineOverlay.title")}
         </Text>
 
         <Text type="body" color={colors.darkGray} center style={styles.message}>
           {hasPhotoBoothAccess
-            ? "The photo booth still works. Everything else is back when you reconnect."
-            : "Check your connection. Everything is back as soon as you reconnect."}
+            ? t("components.offlineOverlay.messagePhotoBooth")
+            : t("components.offlineOverlay.message")}
         </Text>
 
         <View style={styles.actions}>
           {hasPhotoBoothAccess ? (
             <>
               <Button
-                text="Open photo booth"
+                text={t("components.offlineOverlay.openPhotoBooth")}
                 onPress={openPhotoBooth}
                 color={colors.primary}
                 textColor={colors.white}
                 leadingIcon="camera"
               />
               <TextButton
-                text="Try again"
+                text={t("common.tryAgain")}
                 onPress={tryAgain}
                 textColor={colors.primary}
                 textAlign="center"
@@ -86,7 +88,7 @@ export function OfflineOverlay() {
             </>
           ) : (
             <Button
-              text="Try again"
+              text={t("common.tryAgain")}
               onPress={tryAgain}
               color={colors.primary}
               textColor={colors.white}

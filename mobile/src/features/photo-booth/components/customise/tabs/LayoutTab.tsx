@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -11,6 +13,7 @@ import { FilterButton } from "../FilterButton";
 import { LivePreview } from "../LivePreview";
 
 export function LayoutTab() {
+  const { t } = useTranslation();
   const { filter, setFilter, frameColor, textColor } = usePhotoBoothSettings();
 
   function handleFilterChange(nextFilter: string) {
@@ -22,10 +25,10 @@ export function LayoutTab() {
     <View style={styles.container}>
       <LivePreview />
 
-      <Text type="subHeader">Layout</Text>
+      <Text type="subHeader">{t("photoBooth.layoutTab.layout")}</Text>
       <CustomiseCollage />
 
-      <Text type="subHeader">Filters</Text>
+      <Text type="subHeader">{t("photoBooth.layoutTab.filters")}</Text>
 
       <ScrollView
         horizontal
@@ -43,7 +46,7 @@ export function LayoutTab() {
         ))}
       </ScrollView>
 
-      <Text type="subHeader">Colors</Text>
+      <Text type="subHeader">{t("photoBooth.layoutTab.colors")}</Text>
       <View style={styles.colorsRow}>
         <ColorButton color={frameColor} type="frame" />
         <ColorButton color={textColor} type="text" />

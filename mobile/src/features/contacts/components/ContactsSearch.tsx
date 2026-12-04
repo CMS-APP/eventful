@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import React, { useCallback } from "react";
 
 import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
@@ -29,7 +31,7 @@ export function ContactsSearch({
   setSearch = () => {},
   buttonAction = undefined,
   textInputRef = undefined,
-  placeholder = "Search For Users...",
+  placeholder: placeholderProp,
   accessoryId = "contactSearchInput",
   showSeparator = true,
   inset = true,
@@ -37,6 +39,8 @@ export function ContactsSearch({
   onBlur,
   dark = false
 }: ContactsSearchProps) {
+  const { t } = useTranslation();
+  const placeholder = placeholderProp ?? t("contacts.search.placeholder");
   const iconColor = dark ? colors.white : colors.black;
   const textColor = dark ? colors.white : colors.black;
 

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/design-system/components/buttons/Button";
@@ -24,6 +26,7 @@ export function ItineraryDateTime({
   handleEditDateTime,
   handleSaveChanges
 }: ItineraryDateTimeProps) {
+  const { t } = useTranslation();
   const eventDate = parseDatabaseDate(event.date);
   const eventEndDate = event.endDate ? parseDatabaseDate(event.endDate) : null;
 
@@ -43,7 +46,7 @@ export function ItineraryDateTime({
       <View style={styles.row}>
         <View style={styles.column}>
           <Text type="body" color="white">
-            Start Date
+            {t("events.itinerary.startDate")}
           </Text>
 
           <Button
@@ -58,7 +61,7 @@ export function ItineraryDateTime({
         {event.multiDate && eventEndDate && (
           <View style={styles.column}>
             <Text type="body" color="white">
-              End Date
+              {t("events.itinerary.endDate")}
             </Text>
 
             <Button

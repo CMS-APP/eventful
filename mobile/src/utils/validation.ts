@@ -1,5 +1,7 @@
 import { Alert } from "react-native";
 
+import i18n from "@/locale/i18n";
+
 import { containsProfanity } from "./profanity";
 
 export function emailValid(email: string) {
@@ -9,7 +11,7 @@ export function emailValid(email: string) {
 }
 
 function nameValid(value: string) {
-  return /^[A-Za-z][A-Za-z'-]*$/.test(value);
+  return /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’-]*$/.test(value);
 }
 
 function usernameValid(value: string) {
@@ -17,9 +19,10 @@ function usernameValid(value: string) {
 }
 
 function fieldLabel(type: string) {
-  if (type === "first name") return "First name";
-  if (type === "last name") return "Last name";
-  return "Username";
+  if (type === "first name")
+    return i18n.t("services.validation.fieldFirstName");
+  if (type === "last name") return i18n.t("services.validation.fieldLastName");
+  return i18n.t("services.validation.fieldUsername");
 }
 
 export function passwordValid(password: string) {
@@ -44,11 +47,16 @@ export function getPasswordStrength(password: string): PasswordStrength {
   }
 
   const missing: string[] = [];
-  if (password.length < 8) missing.push("8+ characters");
-  if (!/[a-z]/.test(password)) missing.push("a lowercase letter");
-  if (!/[A-Z]/.test(password)) missing.push("an uppercase letter");
-  if (!/\d/.test(password)) missing.push("a number");
-  if (!/[!@#$%^&*(),.?":{}|<>_-]/.test(password)) missing.push("a symbol");
+  if (password.length < 8)
+    missing.push(i18n.t("services.validation.passwordReqLength"));
+  if (!/[a-z]/.test(password))
+    missing.push(i18n.t("services.validation.passwordReqLowercase"));
+  if (!/[A-Z]/.test(password))
+    missing.push(i18n.t("services.validation.passwordReqUppercase"));
+  if (!/\d/.test(password))
+    missing.push(i18n.t("services.validation.passwordReqNumber"));
+  if (!/[!@#$%^&*(),.?":{}|<>_-]/.test(password))
+    missing.push(i18n.t("services.validation.passwordReqSymbol"));
 
   const criteriaMet = 5 - missing.length;
 
@@ -56,7 +64,9 @@ export function getPasswordStrength(password: string): PasswordStrength {
     return { score: 4, message: "" };
   }
 
-  const message = `Add ${joinWithAmpersand(missing)}`;
+  const message = i18n.t("services.validation.passwordAdd", {
+    requirements: joinWithAmpersand(missing)
+  });
 
   if (criteriaMet <= 2) {
     return { score: 1, message };
@@ -80,37 +90,43 @@ export function checkValue(value: string, type: string): NameFieldCheckResult {
   if (trimmed === "") {
     return {
       valid: null,
-      message: `${label} is required.`
+      message: i18n.t("services.validation.required", { field: label })
     };
   }
   if (trimmed.length < minLength) {
     return {
       valid: false,
-      message: `${label} must be at least ${minLength} characters long.`
+      message: i18n.t("services.validation.minLength", {
+        field: label,
+        count: minLength
+      })
     };
   }
   if (trimmed.length > 20) {
     return {
       valid: false,
-      message: `${label} must be 20 characters or fewer.`
+      message: i18n.t("services.validation.maxLength", {
+        field: label,
+        count: 20
+      })
     };
   }
   if (containsProfanity(trimmed)) {
     return {
       valid: false,
-      message: `${label} contains a blocked word. Try something else.`
+      message: i18n.t("services.validation.blockedWord", { field: label })
     };
   }
   if (type === "username" && !usernameValid(trimmed)) {
     return {
       valid: false,
-      message: `${label} can only use letters, numbers, and underscores, hyphens, and periods. It requires at least 1 letter.`
+      message: i18n.t("services.validation.usernameChars", { field: label })
     };
   }
   if ((type === "first name" || type === "last name") && !nameValid(trimmed)) {
     return {
       valid: false,
-      message: `${label} can only use letters, apostrophes, and hyphens.`
+      message: i18n.t("services.validation.nameChars", { field: label })
     };
   }
   return { valid: true, message: null };
@@ -136,33 +152,33 @@ export function checkNames(
     usernameCheck?.valid === null
   ) {
     Alert.alert(
-      "Missing details",
-      "Enter your first name, last name, and username to continue."
+      i18n.t("services.validation.missingDetailsTitle"),
+      i18n.t("services.validation.missingDetailsMessage")
     );
     return false;
   }
 
   if (firstNameCheck?.valid !== true) {
     Alert.alert(
-      "Check your first name",
+      i18n.t("services.validation.checkFirstNameTitle"),
       firstNameCheck?.message ??
-        "Please enter a valid first name, last name, and username."
+        i18n.t("services.validation.invalidNamesFallback")
     );
     return false;
   }
   if (lastNameCheck?.valid !== true) {
     Alert.alert(
-      "Check your last name",
+      i18n.t("services.validation.checkLastNameTitle"),
       lastNameCheck?.message ??
-        "Please enter a valid first name, last name, and username."
+        i18n.t("services.validation.invalidNamesFallback")
     );
     return false;
   }
   if (usernameCheck?.valid !== true) {
     Alert.alert(
-      "Check your username",
+      i18n.t("services.validation.checkUsernameTitle"),
       usernameCheck?.message ??
-        "Please enter a valid first name, last name, and username."
+        i18n.t("services.validation.invalidNamesFallback")
     );
     return false;
   }
@@ -171,7 +187,10 @@ export function checkNames(
 
 export function checkUsernameValid(username: string) {
   if (username.length === 0) {
-    return { valid: false, helperText: "Username is required" };
+    return {
+      valid: false,
+      helperText: i18n.t("services.validation.usernameRequired")
+    };
   }
 
   const result = checkValue(username, "username");

@@ -5,10 +5,13 @@ import { Platform } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AppStackParamList } from "@/app/navigation";
+import i18n from "@/locale/i18n";
 import { Subscription } from "@/types/Subscription";
 import { log } from "@/utils/logging";
 
 import { SubscriptionTypes } from "./const";
+
+export type PlanType = "photoBooth" | "premium";
 
 function getSubscriptionProduct(
   products: PurchasesStoreProduct[],
@@ -27,12 +30,20 @@ function getSubscriptionProduct(
 
   return {
     id: product.identifier,
-    title: period === "monthly" ? "1 Month" : "1 Year",
+    title: i18n.t(
+      period === "monthly"
+        ? "app.payments.monthlyTitle"
+        : "app.payments.yearlyTitle"
+    ),
     description: "",
     priceString:
       period === "monthly"
-        ? `${product.pricePerMonthString} / month`
-        : `${product.pricePerYearString} / year`,
+        ? i18n.t("app.payments.pricePerMonth", {
+            price: product.pricePerMonthString
+          })
+        : i18n.t("app.payments.pricePerYear", {
+            price: product.pricePerYearString
+          }),
     packageType: "subscription"
   };
 }
@@ -65,7 +76,9 @@ function getYearlyDiscountDescription(
   const discountPercent = Math.floor(
     (1 - yearlyProduct.pricePerYear / monthlyProduct.pricePerYear) * 100
   );
-  return discountPercent > 0 ? `${discountPercent}% off` : "";
+  return discountPercent > 0
+    ? i18n.t("app.payments.yearlyDiscount", { percent: discountPercent })
+    : "";
 }
 
 export function getPhotoBoothProducts(
@@ -123,7 +136,7 @@ export function getPremiumProducts(
 export async function subscribeToProduct(
   products: PurchasesStoreProduct[],
   selectedSubscription: Subscription,
-  selectedSubscriptionType: string,
+  plan: PlanType,
   purchasePackage: (
     product: PurchasesStoreProduct,
     type: string
@@ -134,17 +147,11 @@ export async function subscribeToProduct(
     (product) => product.identifier === selectedSubscription.id
   );
 
-  const subscriptionTypeMap: Record<string, string> = {
-    "Photo Booth": "photoBooth",
-    Premium: "premium"
-  };
-  const type = subscriptionTypeMap[selectedSubscriptionType] || "";
-
   if (!selectedProduct) {
     throw new Error("Selected product not found");
   }
 
-  const result = await purchasePackage(selectedProduct, type);
+  const result = await purchasePackage(selectedProduct, plan);
   if (result !== "success") {
     if (result !== "cancelled") {
       throw new Error("Purchase error");
@@ -153,6 +160,6 @@ export async function subscribeToProduct(
   }
 
   navigation.navigate("Celebration", {
-    type: type
+    type: plan
   });
 }

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -29,7 +31,10 @@ function calculateRemainingTime(event: Event) {
 }
 
 export function NextEventCountdown({ event }: NextEventCountdownProps) {
-  const [remaining, setRemaining] = useState(() => calculateRemainingTime(event));
+  const { t } = useTranslation();
+  const [remaining, setRemaining] = useState(() =>
+    calculateRemainingTime(event)
+  );
 
   const [prevEvent, setPrevEvent] = useState(event);
   if (event !== prevEvent) {
@@ -56,7 +61,7 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
     <View style={styles.countdownContainer}>
       <View style={styles.countdownInnerContainer}>
         <Text type="subHeader" color={colors.black}>
-          Countdown
+          {t("home.countdown.title")}
         </Text>
 
         <View style={styles.countdownRow}>
@@ -66,7 +71,7 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
                 {remainingDays}
               </Text>
               <Text type="body" color={colors.black}>
-                {remainingDays === 1 ? "day" : "days"}
+                {t("home.countdown.dayUnit", { count: remainingDays })}
               </Text>
             </View>
           )}
@@ -77,7 +82,7 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
                 {remainingHours}
               </Text>
               <Text type="body" color={colors.black}>
-                {remainingHours === 1 ? "hr" : "hrs"}
+                {t("home.countdown.hourUnit", { count: remainingHours })}
               </Text>
             </View>
           )}
@@ -88,7 +93,7 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
                 {remainingMinutes}
               </Text>
               <Text type="body" color={colors.black}>
-                {remainingMinutes === 1 ? "min" : "mins"}
+                {t("home.countdown.minuteUnit", { count: remainingMinutes })}
               </Text>
             </View>
           )}
@@ -97,7 +102,7 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
             remainingHours === 0 &&
             remainingMinutes === 0 && (
               <Text type="body" color={colors.secondary} center>
-                Event has happened!
+                {t("home.countdown.eventHappened")}
               </Text>
             )}
         </View>

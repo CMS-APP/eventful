@@ -10,6 +10,7 @@ import { haptics } from "@/utils/haptics";
 
 interface SegmentedControlProps {
   selections: string[];
+  labels?: string[];
   selectionValues?: string[] | null;
   selectedButton: string;
   setSelectedButton: (selectedButton: string) => void;
@@ -21,6 +22,7 @@ interface SegmentedControlProps {
 
 export const SegmentedControl = memo(function SegmentedControl({
   selections,
+  labels,
   selectionValues = null,
   selectedButton,
   setSelectedButton,
@@ -76,7 +78,7 @@ export const SegmentedControl = memo(function SegmentedControl({
               color={index === selectedButtonIndex ? pressColor : nonPressColor}
               style={styles.buttonText}
             >
-              {title}
+              {labels?.[index] ?? title}
             </Text>
             {selectionValues && (
               <Text

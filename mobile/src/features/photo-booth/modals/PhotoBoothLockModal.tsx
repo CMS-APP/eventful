@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { Keyboard } from "react-native";
@@ -22,6 +24,7 @@ export function PhotoBoothLockModal({
   setPresentModal,
   setLockPin
 }: PhotoBoothLockModalProps) {
+  const { t } = useTranslation();
   const [input, setInput] = useState("");
   const [prevPresentModal, setPrevPresentModal] = useState(presentModal);
 
@@ -40,7 +43,7 @@ export function PhotoBoothLockModal({
 
   function lockButtonAction() {
     if (input.length !== 4) {
-      alert("Please enter a 4 digit pin.");
+      alert(t("photoBooth.shared.enterFourDigitPin"));
       return;
     }
 
@@ -59,11 +62,11 @@ export function PhotoBoothLockModal({
       borderColor={colors.lightGray + "40"}
     >
       <Text type="header" color={colors.black}>
-        Lock Photo Booth
+        {t("photoBooth.lockModal.title")}
       </Text>
 
       <Input
-        placeholder="Pin"
+        placeholder={t("photoBooth.lockModal.pinPlaceholder")}
         value={input}
         onChangeText={setInput}
         keyboardType="number-pad"
@@ -73,7 +76,7 @@ export function PhotoBoothLockModal({
       />
 
       <Button
-        text="Lock"
+        text={t("photoBooth.lockModal.lock")}
         onPress={lockButtonAction}
         color={colors.primary}
         leadingIcon="lock"
@@ -81,7 +84,7 @@ export function PhotoBoothLockModal({
       />
 
       <Button
-        text="Cancel"
+        text={t("common.cancel")}
         onPress={() => setPresentModal(false)}
         color={colors.white}
         textColor={colors.black}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useSelector } from "react-redux";
 
@@ -29,6 +30,7 @@ interface PollViewProps {
 }
 
 export function PollView({ isAdmin }: PollViewProps) {
+  const { t } = useTranslation();
   const [poll, setPoll] = useState<Poll | null>(null);
   const [votes, setVotes] = useState<PollVote[]>([]);
   const [userVote, setUserVote] = useState<PollVote | null>(null);
@@ -68,7 +70,7 @@ export function PollView({ isAdmin }: PollViewProps) {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text type="header" color={colors.black}>
-          Poll
+          {t("inspiration.poll.title")}
         </Text>
         {isAdmin && (
           <IconButton
@@ -111,7 +113,7 @@ export function PollView({ isAdmin }: PollViewProps) {
             ))}
 
             <Text type="body" italic color={colors.gray}>
-              Total Votes: {votes.length}
+              {t("inspiration.poll.totalVotes", { count: votes.length })}
             </Text>
           </View>
         </View>

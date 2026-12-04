@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import {
   Modal,
   ScrollView,
@@ -30,10 +32,11 @@ export function Dropdown({
   textStyles = [],
   isVisible,
   setIsVisible,
-  placeholder = "Select option",
+  placeholder,
   selectedItem,
   onSelect
 }: DropdownProps) {
+  const { t } = useTranslation();
   const width = useAppDimensions().screenWidth;
   const height = useAppDimensions().screenHeight;
 
@@ -65,7 +68,9 @@ export function Dropdown({
           hitSlop={getHitSlop("medium")}
         >
           <View style={styles.modalHeader}>
-            <Text type="subHeader">{placeholder}</Text>
+            <Text type="subHeader">
+              {placeholder || t("components.dropdown.placeholder")}
+            </Text>
             <TouchableOpacity
               onPress={() => setIsVisible(false)}
               style={styles.closeButton}

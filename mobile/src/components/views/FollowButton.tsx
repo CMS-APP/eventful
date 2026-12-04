@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -22,6 +23,8 @@ import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { isValidUserId } from "@/utils/userId";
 
+type FollowStatus = "follow" | "followBack" | "following";
+
 interface FollowButtonProps {
   user: User;
   flex?: number | undefined;
@@ -33,7 +36,8 @@ export function FollowButton({
   flex = undefined,
   onFollowingChange
 }: FollowButtonProps) {
-  const [contactText, setContactText] = useState("Follow");
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<FollowStatus>("follow");
   const [isFollowingMe, setIsFollowingMe] = useState(false);
   const userId = useSelector((state: UserState) => state.uid);
 
@@ -41,28 +45,28 @@ export function FollowButton({
     try {
       await unFollowUser(userId, user.uid);
       haptics.error();
-      setContactText(isFollowingMe ? "Follow Back" : "Follow");
+      setStatus(isFollowingMe ? "followBack" : "follow");
       onFollowingChange?.(false);
     } catch {
       log("Failed to unfollow user", "error");
-      showErrorToast("Failed to unfollow user");
+      showErrorToast(t("components.followButton.failedToUnfollow"));
     }
-  }, [userId, user.uid, isFollowingMe, onFollowingChange]);
+  }, [userId, user.uid, isFollowingMe, onFollowingChange, t]);
 
   const unFollowUserAlert = useCallback(async () => {
     showOptionsAlert(
-      "Unfollow User",
-      "Are you sure you want to unfollow this user?",
+      t("components.followButton.unfollowTitle"),
+      t("components.followButton.unfollowMessage"),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: "Unfollow",
+          text: t("components.followButton.unfollow"),
           style: "destructive",
           onPress: handleUnfollow
         }
       ]
     );
-  }, [handleUnfollow]);
+  }, [handleUnfollow, t]);
 
   const fetchData = useCallback(async () => {
     if (!isValidUserId(userId)) return;
@@ -73,8 +77,8 @@ export function FollowButton({
     ]);
 
     setIsFollowingMe(followingMe);
-    setContactText(
-      isFollowing ? "Following" : followingMe ? "Follow Back" : "Follow"
+    setStatus(
+      isFollowing ? "following" : followingMe ? "followBack" : "follow"
     );
     onFollowingChange?.(isFollowing);
   }, [userId, user.uid, onFollowingChange]);
@@ -86,16 +90,16 @@ export function FollowButton({
   );
 
   const handlePress = useCallback(async () => {
-    if (contactText === "Follow" || contactText === "Follow Back") {
+    if (status !== "following") {
       haptics.success();
-      setContactText("Following");
+      setStatus("following");
       onFollowingChange?.(true);
       await followUser(userId, user.uid);
       trackUserFollowed();
     } else {
       await unFollowUserAlert();
     }
-  }, [contactText, userId, user.uid, unFollowUserAlert, onFollowingChange]);
+  }, [status, userId, user.uid, unFollowUserAlert, onFollowingChange]);
 
   if (user.uid === userId) {
     return null;
@@ -105,14 +109,12 @@ export function FollowButton({
     <View style={flex ? { flex: flex } : undefined}>
       <Button
         size="small"
-        text={contactText}
+        text={t(`components.followButton.${status}`)}
         onPress={handlePress}
-        color={
-          contactText === "Following" ? colors.primaryTint : colors.secondary
-        }
+        color={status === "following" ? colors.primaryTint : colors.secondary}
         textColor={colors.white}
         flex={flex}
-        leadingIcon={contactText === "Following" ? "check" : "user-plus"}
+        leadingIcon={status === "following" ? "check" : "user-plus"}
       />
     </View>
   );

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import { Screen } from "@/components/screen/Screen";
@@ -10,6 +12,7 @@ import { SettingsTab } from "../components/customise/tabs/SettingsTab";
 import { TextColorsTab } from "../components/customise/tabs/TextColorsTab";
 
 export function PhotoBoothCustomise() {
+  const { t } = useTranslation();
   const [selectedIcon, setSelectedIcon] = useState("images");
 
   return (
@@ -18,8 +21,8 @@ export function PhotoBoothCustomise() {
       headerConfig={{
         type: "curvy-v2",
         curvyHeaderProps: {
-          title: "Customise",
-          subTitle: "Customise",
+          title: t("photoBooth.customise.title"),
+          subTitle: t("photoBooth.customise.title"),
           icon: "cog",
           color: colors.white,
           accountButton: false,

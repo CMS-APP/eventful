@@ -4,7 +4,12 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { parseDatabaseDate } from "@/utils/date";
+import {
+  formatMonth,
+  formatTime,
+  formatWeekday,
+  parseDatabaseDate
+} from "@/utils/date";
 
 interface InviteDateViewProps {
   date: Timestamp;
@@ -13,12 +18,9 @@ interface InviteDateViewProps {
 export function InviteDateView({ date }: InviteDateViewProps) {
   const eventDate = parseDatabaseDate(date);
   const day = eventDate.getDate();
-  const dayName = eventDate.toLocaleString("default", { weekday: "long" });
-  const month = eventDate.toLocaleString("default", { month: "long" });
-  const time = eventDate.toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "numeric"
-  });
+  const dayName = formatWeekday(eventDate, "long");
+  const month = formatMonth(eventDate, "long");
+  const time = formatTime(eventDate);
   const year = eventDate.getFullYear();
 
   return (

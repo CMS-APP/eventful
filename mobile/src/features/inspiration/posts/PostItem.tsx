@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useEffect, useRef, useState } from "react";
@@ -38,6 +39,7 @@ import { showErrorToast } from "@/utils/toast";
 import { PostImageCarousel } from "./PostImageCarousel";
 
 export function PostItem({ post }: { post: Post }) {
+  const { t } = useTranslation();
   const [author, setAuthor] = useState<User | null>(null);
   const [likesCount, setLikesCount] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
@@ -104,7 +106,7 @@ export function PostItem({ post }: { post: Post }) {
         setLikesCount((prev) => prev + 1);
       } catch (error) {
         log(`Error Liking Post: ${error}`, "error");
-        showErrorToast("Error Liking Post");
+        showErrorToast(t("inspiration.posts.likeError"));
       }
     } else {
       tapTimeoutRef.current = setTimeout(() => {

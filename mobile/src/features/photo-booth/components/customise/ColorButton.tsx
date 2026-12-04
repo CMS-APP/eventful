@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -16,6 +18,7 @@ interface ColorButtonProps {
 }
 
 export function ColorButton({ color, type }: ColorButtonProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
   const handlePress = useCallback(() => {
     navigation.navigate("PhotoBoothColorPicker", {
@@ -32,7 +35,11 @@ export function ColorButton({ color, type }: ColorButtonProps) {
     >
       <View style={styles.container}>
         <Text type="body" style={styles.text}>
-          {type === "text" ? "Text Color" : "Frame Color"}
+          {t(
+            type === "text"
+              ? "photoBooth.colorButton.textColor"
+              : "photoBooth.colorButton.frameColor"
+          )}
         </Text>
         <View style={[styles.colorBox, { backgroundColor: color }]} />
       </View>

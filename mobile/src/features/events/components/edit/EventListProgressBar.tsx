@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { Animated, StyleSheet, View } from "react-native";
@@ -14,6 +16,7 @@ export function EventListProgressBar({
   doneCount,
   total
 }: EventListProgressBarProps) {
+  const { t, i18n } = useTranslation();
   const percentage = total > 0 ? Math.round((doneCount / total) * 100) : 0;
   const [animatedWidth] = useState(() => new Animated.Value(percentage));
 
@@ -29,10 +32,13 @@ export function EventListProgressBar({
     <View style={styles.container}>
       <View style={styles.labelRow}>
         <Text type="caption" color={colors.white}>
-          {`${doneCount} of ${total} done`}
+          {t("events.toDoShopping.progress", { done: doneCount, total })}
         </Text>
         <Text type="caption" color={colors.white}>
-          {`${percentage}%`}
+          {new Intl.NumberFormat(i18n.language, {
+            style: "percent",
+            maximumFractionDigits: 0
+          }).format(percentage / 100)}
         </Text>
       </View>
 

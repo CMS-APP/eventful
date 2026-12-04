@@ -3,14 +3,12 @@ import { BudgetItem } from "@/types/BudgetItem";
 import { Event } from "@/types/Event";
 
 export type BudgetCategoryField =
-  | "foodItems"
-  | "drinkItems"
-  | "decorItems"
-  | "outfitItems";
+  "foodItems" | "drinkItems" | "decorItems" | "outfitItems";
 
 interface CategoryConfig {
   field: BudgetCategoryField;
   title: string;
+  titleKey: string;
   screen: string;
   image: number;
   color: string;
@@ -20,6 +18,7 @@ export const CATEGORY_CONFIG: CategoryConfig[] = [
   {
     field: "foodItems",
     title: "Food",
+    titleKey: "events.budgetCategories.food",
     screen: "EventEditFood",
     image: require("@/assets/icons/food.png"),
     color: colors.primary
@@ -27,6 +26,7 @@ export const CATEGORY_CONFIG: CategoryConfig[] = [
   {
     field: "drinkItems",
     title: "Drink",
+    titleKey: "events.budgetCategories.drink",
     screen: "EventEditDrink",
     image: require("@/assets/icons/drink.png"),
     color: colors.primaryTint
@@ -34,6 +34,7 @@ export const CATEGORY_CONFIG: CategoryConfig[] = [
   {
     field: "decorItems",
     title: "Decor",
+    titleKey: "events.budgetCategories.decor",
     screen: "EventEditDecor",
     image: require("@/assets/icons/decor.png"),
     color: colors.primaryTint3
@@ -41,6 +42,7 @@ export const CATEGORY_CONFIG: CategoryConfig[] = [
   {
     field: "outfitItems",
     title: "Outfit",
+    titleKey: "events.budgetCategories.outfit",
     screen: "EventEditOutfit",
     image: require("@/assets/icons/outfit.png"),
     color: colors.secondary
@@ -52,9 +54,7 @@ function round2(value: number): number {
 }
 
 export function getCategorySpend(items: BudgetItem[] | undefined): number {
-  return round2(
-    (items || []).reduce((sum, item) => sum + (item.cost || 0), 0)
-  );
+  return round2((items || []).reduce((sum, item) => sum + (item.cost || 0), 0));
 }
 
 export function getCategoryItemCount(items: BudgetItem[] | undefined): number {

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -16,8 +17,13 @@ import { UserState } from "@/store/UserSlice";
 import { User } from "@/types/User";
 
 const FEEDBACK_TYPES = ["New Feature", "Bug Report"];
+const FEEDBACK_TYPE_LABEL_KEYS = [
+  "settings.feedback.typeNewFeature",
+  "settings.feedback.typeBugReport"
+];
 
 export function FeedbackScreen() {
+  const { t } = useTranslation();
   const navigation = useNavigation();
 
   const email = useSelector((state: UserState) => state.email);
@@ -30,7 +36,10 @@ export function FeedbackScreen() {
 
   const handleSubmit = useCallback(() => {
     if (description.trim() === "") {
-      Alert.alert("No Input Text", "Please enter some feedback");
+      Alert.alert(
+        t("settings.feedback.noInputTitle"),
+        t("settings.feedback.noInputMessage")
+      );
       return;
     }
 
@@ -39,17 +48,21 @@ export function FeedbackScreen() {
       type,
       description
     );
-    Alert.alert("Feedback Sent", "Thank you for your feedback!");
+    Alert.alert(
+      t("settings.feedback.sentTitle"),
+      t("settings.feedback.sentMessage")
+    );
     navigation.goBack();
-  }, [description, userId, email, name, username, type, navigation]);
+  }, [description, userId, email, name, username, type, navigation, t]);
 
   return (
     <View style={styles.container}>
-      <FlatHeader title="Feedback" backAction={true} />
+      <FlatHeader title={t("settings.feedback.title")} backAction={true} />
 
       <View style={styles.content}>
         <SegmentedControl
           selections={FEEDBACK_TYPES}
+          labels={FEEDBACK_TYPE_LABEL_KEYS.map((key) => t(key))}
           selectedButton={type}
           setSelectedButton={setType}
           pressColor={colors.primary}
@@ -60,8 +73,8 @@ export function FeedbackScreen() {
           <Input
             placeholder={
               type === "Bug Report"
-                ? "What went wrong?"
-                : "What would you like to see?"
+                ? t("settings.feedback.bugPlaceholder")
+                : t("settings.feedback.featurePlaceholder")
             }
             value={description}
             onChangeText={setDescription}
@@ -71,7 +84,7 @@ export function FeedbackScreen() {
           />
 
           <Button
-            text="Send Feedback"
+            text={t("settings.feedback.sendFeedback")}
             color={colors.primary}
             textColor={colors.white}
             onPress={handleSubmit}

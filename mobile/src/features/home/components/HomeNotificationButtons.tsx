@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -19,6 +20,7 @@ import { InAppNotification } from "@/types/InAppNotification";
 import { HomeNotificationButton } from "./HomeNotificationButton";
 
 export function HomeNotificationButtons() {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [updates, setUpdates] = useState<InAppNotification[]>([]);
   const [follows, setFollows] = useState<InAppNotification[]>([]);
@@ -77,7 +79,7 @@ export function HomeNotificationButtons() {
         onPress={handleUpdatePress}
         notifications={updates}
         icon="bell"
-        text="Updates"
+        text={t("home.shared.updates")}
         unreadNotifications={unreadUpdates}
       />
 
@@ -85,7 +87,7 @@ export function HomeNotificationButtons() {
         onPress={handleFollowPress}
         notifications={follows}
         icon="user-plus"
-        text="Follows"
+        text={t("home.shared.follows")}
         unreadNotifications={unreadFollows}
       />
 
@@ -93,7 +95,7 @@ export function HomeNotificationButtons() {
         onPress={handleFeedbackPress}
         notifications={[]}
         icon="comment"
-        text="Feedback"
+        text={t("home.notificationButtons.feedback")}
         unreadNotifications={0}
         dark
       />

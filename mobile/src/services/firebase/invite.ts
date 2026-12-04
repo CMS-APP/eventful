@@ -2,6 +2,7 @@ import { Timestamp, where } from "@react-native-firebase/firestore";
 
 import { Alert } from "react-native";
 
+import i18n from "@/locale/i18n";
 import { formatEventAddressDisplay } from "@/services/address/eventAddress";
 import { trackInviteSent } from "@/services/analytics/events";
 import { API_COLLECTIONS } from "@/services/api/constants";
@@ -55,8 +56,8 @@ export async function sendInvite(
   const existingInvite = await getInviteFromDatabase(event, recipient.uid);
   if (existingInvite) {
     Alert.alert(
-      "Invite already exists",
-      "The user is already invited to the event"
+      i18n.t("services.invite.alreadyExistsTitle"),
+      i18n.t("services.invite.alreadyExistsMessage")
     );
     return { inviteId: existingInvite.id, refresh: false };
   }
@@ -66,14 +67,11 @@ export async function sendInvite(
   invite.id = inviteId;
   trackInviteSent("app");
 
-  await createUpdateNotification(
-    userId,
-    recipient.uid,
-    event.id,
-    "Event Invite",
-    `${name} (${username}) invited you to a new event`,
-    "invite"
-  );
+  await createUpdateNotification(userId, recipient.uid, event.id, "invite", {
+    name,
+    username,
+    eventName: event.name
+  });
 
   await sendInviteNotification(
     recipient,
@@ -164,23 +162,6 @@ export async function updateResponseInDatabase(
   invite: Invite,
   data: { response: string; dietary?: string }
 ) {
-  function getResponseMessage(
-    response: string,
-    name: string,
-    username: string,
-    eventName: string
-  ) {
-    if (response === "accept") {
-      return `${name} (${username}) accepted your invite to ${eventName}`;
-    } else if (response === "decline") {
-      return `${name} (${username}) declined your invite to ${eventName}`;
-    } else if (response === "maybe") {
-      return `${name} (${username}) has marked your invite to ${eventName} as maybe`;
-    } else {
-      return `${name} (${username}) changed their response to your invite to ${eventName}`;
-    }
-  }
-
   try {
     await updateDocument(data, API_COLLECTIONS.INVITE, invite.id);
 
@@ -197,21 +178,17 @@ export async function updateResponseInDatabase(
         return;
       }
 
-      const title = "Event Response";
-      const subTitle = getResponseMessage(
-        data.response,
-        userDetails.name,
-        userDetails.username,
-        eventDetails.name !== "" ? eventDetails.name : "your event"
-      );
-
       await createUpdateNotification(
         invite.recipient,
         invite.sender,
         invite.eventId,
-        title,
-        subTitle,
-        "response"
+        "response",
+        {
+          name: userDetails.name,
+          username: userDetails.username,
+          eventName: eventDetails.name,
+          response: data.response
+        }
       );
     }
   } catch (error) {

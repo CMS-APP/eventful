@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -6,6 +8,7 @@ import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
+import { TO_DO_TAB_LABEL_KEYS } from "@/features/events/constants";
 import { trackEventListItemAdded } from "@/services/analytics/events";
 import { Event } from "@/types/Event";
 import { haptics } from "@/utils/haptics";
@@ -14,6 +17,8 @@ import { EventListEdit } from "./EventListEdit";
 import { EventListProgressBar } from "./EventListProgressBar";
 
 type ListType = "toDoList" | "shoppingList";
+
+const TO_DO_TABS = Object.keys(TO_DO_TAB_LABEL_KEYS);
 
 interface EventToDoShoppingEditProps {
   event: Event;
@@ -26,13 +31,17 @@ export function EventToDoShoppingEdit({
   setEvent,
   initialTab
 }: EventToDoShoppingEditProps) {
+  const { t } = useTranslation();
   const [selectedButton, setSelectedButton] = useState(
     initialTab ?? "To Do List"
   );
   const listType: ListType =
     selectedButton === "To Do List" ? "toDoList" : "shoppingList";
-  const placeholder =
-    listType === "toDoList" ? "New To Do Item" : "New Shopping Item";
+  const placeholder = t(
+    listType === "toDoList"
+      ? "events.toDoShopping.newToDoPlaceholder"
+      : "events.toDoShopping.newShoppingPlaceholder"
+  );
 
   const [itemList, setItemList] = useState<string[]>([]);
   const [completeList, setCompleteList] = useState<boolean[]>([]);
@@ -148,7 +157,8 @@ export function EventToDoShoppingEdit({
       </View>
 
       <SegmentedControl
-        selections={["To Do List", "Shopping List"]}
+        selections={TO_DO_TABS}
+        labels={TO_DO_TABS.map((tab) => t(TO_DO_TAB_LABEL_KEYS[tab]))}
         selectedButton={selectedButton}
         setSelectedButton={setSelectedButton}
         pressColor={colors.primary}

@@ -1,5 +1,6 @@
 import { Timestamp } from "@react-native-firebase/firestore";
 import * as Sentry from "@sentry/react-native";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -58,6 +59,7 @@ export function ChangeNameModal({
     (state: UserState) => state.usernameUpdateDate
   );
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const [prevPresentModal, setPrevPresentModal] = useState(presentModal);
   if (presentModal !== prevPresentModal) {
@@ -103,7 +105,7 @@ export function ChangeNameModal({
       const usernameCheck = checkValueUtil(newName, "username");
       if (usernameCheck?.valid === null) {
         setUsernameExists(true);
-        setHelperText("Username is required");
+        setHelperText(t("settings.changeNameModal.usernameRequired"));
       } else if (!usernameCheck?.valid) {
         setUsernameExists(true);
         setHelperText(usernameCheck?.message || "");
@@ -111,21 +113,19 @@ export function ChangeNameModal({
         try {
           if (await usernameExistsFunc(newName)) {
             setUsernameExists(true);
-            setHelperText("Username already exists");
+            setHelperText(t("settings.changeNameModal.usernameExists"));
           } else {
             setUsernameExists(false);
-            setHelperText("Username Available");
+            setHelperText(t("settings.changeNameModal.usernameAvailable"));
           }
         } catch {
           Sentry.captureMessage("Username validation failed", "error");
           setUsernameExists(true);
-          setHelperText(
-            "Couldn't validate username right now. Please try again."
-          );
+          setHelperText(t("settings.changeNameModal.usernameValidationFailed"));
         }
       }
     }
-  }, [newName, newSecondName, type, username, usernameExistsFunc]);
+  }, [newName, newSecondName, type, username, usernameExistsFunc, t]);
 
   useEffect(() => {
     (async () => {
@@ -149,7 +149,7 @@ export function ChangeNameModal({
 
         if (!firstName?.valid || !lastName?.valid) {
           Alert.alert(
-            "Invalid Name",
+            t("settings.changeNameModal.invalidNameTitle"),
             firstName?.message || lastName?.message || ""
           );
           return;
@@ -163,7 +163,10 @@ export function ChangeNameModal({
         };
 
         if (name === data.name) {
-          Alert.alert("Same Name As Before", "Please enter a different name.");
+          Alert.alert(
+            t("settings.changeNameModal.sameNameTitle"),
+            t("settings.changeNameModal.enterDifferentName")
+          );
           return;
         }
 
@@ -175,7 +178,10 @@ export function ChangeNameModal({
         const result = checkValueUtil(newName, "username");
 
         if (!result?.valid) {
-          Alert.alert("Invalid Username", (result?.message as string) || "");
+          Alert.alert(
+            t("settings.changeNameModal.invalidUsernameTitle"),
+            (result?.message as string) || ""
+          );
           return;
         }
 
@@ -183,14 +189,17 @@ export function ChangeNameModal({
         const usernameExists = await checkUsernameExists(normalizedUsername);
 
         if (usernameExists === true) {
-          Alert.alert("Username Taken", "Please enter a different username.");
+          Alert.alert(
+            t("settings.changeNameModal.usernameTakenTitle"),
+            t("settings.changeNameModal.enterDifferentUsername")
+          );
           return;
         }
 
         if (username.toLowerCase() === normalizedUsername) {
           Alert.alert(
-            "Same Username As Before",
-            "Please enter a different username."
+            t("settings.changeNameModal.sameUsernameTitle"),
+            t("settings.changeNameModal.enterDifferentUsername")
           );
           return;
         }
@@ -202,8 +211,8 @@ export function ChangeNameModal({
             30 * 24 * 60 * 60 * 1000
         ) {
           Alert.alert(
-            "Username Update Limit",
-            "You can only change your username once every 30 days"
+            t("settings.changeNameModal.usernameLimitTitle"),
+            t("settings.changeNameModal.usernameLimitMessage", { count: 30 })
           );
           return;
         }
@@ -225,10 +234,17 @@ export function ChangeNameModal({
       setNewName("");
       setNewSecondName("");
       setUsernameExists(null);
-      Alert.alert("Success", `Your ${type} has been updated.`);
+      Alert.alert(
+        t("common.success"),
+        t(
+          type === "name"
+            ? "settings.changeNameModal.nameUpdated"
+            : "settings.changeNameModal.usernameUpdated"
+        )
+      );
     } catch (error) {
       log(`Error Changing Name: ${error}`, "error");
-      showErrorToast("Error Changing Name");
+      showErrorToast(t("settings.changeNameModal.errorChangingName"));
     }
   }, [
     type,
@@ -239,7 +255,8 @@ export function ChangeNameModal({
     userId,
     dispatch,
     setPresentModal,
-    usernameUpdateDate
+    usernameUpdateDate,
+    t
   ]);
 
   return (
@@ -250,11 +267,19 @@ export function ChangeNameModal({
       borderColor={colors.lightGray + "40"}
     >
       <Text type="header" color={colors.black}>
-        Change {type === "name" ? "Name" : "Username"}
+        {t(
+          type === "name"
+            ? "settings.changeNameModal.changeNameTitle"
+            : "settings.changeNameModal.changeUsernameTitle"
+        )}
       </Text>
 
       <Input
-        placeholder={type === "name" ? "First Name" : "Username"}
+        placeholder={t(
+          type === "name"
+            ? "settings.changeNameModal.firstNamePlaceholder"
+            : "settings.changeNameModal.usernamePlaceholder"
+        )}
         onChangeText={(text) => setNewName(text)}
         value={newName}
         autoCapitalize={type === "username" ? "none" : "sentences"}
@@ -266,7 +291,11 @@ export function ChangeNameModal({
 
       {type === "username" ? null : (
         <Input
-          placeholder={type === "name" ? "Last Name" : "Username"}
+          placeholder={t(
+            type === "name"
+              ? "settings.changeNameModal.lastNamePlaceholder"
+              : "settings.changeNameModal.usernamePlaceholder"
+          )}
           onChangeText={(text) => setNewSecondName(text)}
           value={newSecondName}
           backgroundColor={colors.white}
@@ -295,7 +324,11 @@ export function ChangeNameModal({
       )}
 
       <Button
-        text={"Change " + type}
+        text={t(
+          type === "name"
+            ? "settings.changeNameModal.changeNameButton"
+            : "settings.changeNameModal.changeUsernameButton"
+        )}
         color={colors.primary}
         textColor={colors.white}
         onPress={changeName}
@@ -303,7 +336,7 @@ export function ChangeNameModal({
       />
 
       <Button
-        text="Cancel"
+        text={t("common.cancel")}
         color={colors.white}
         textColor={colors.black}
         onPress={() => setPresentModal(false)}

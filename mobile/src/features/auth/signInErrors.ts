@@ -1,29 +1,35 @@
 export interface SignInErrorDetail {
   field: "email" | "password";
-  message: string;
+  messageKey: string;
 }
 
 export const SIGN_IN_ERROR_DETAILS: Record<string, SignInErrorDetail> = {
   "auth/user-not-found": {
     field: "email",
-    message: "No account found with this email"
+    messageKey: "auth.signInErrors.userNotFound"
   },
   "auth/wrong-password": {
     field: "password",
-    message: "Wrong password"
+    messageKey: "auth.signInErrors.wrongPassword"
   },
   "auth/too-many-requests": {
     field: "password",
-    message: "Too many requests"
+    messageKey: "auth.signInErrors.tooManyRequests"
   },
-  "auth/invalid-email": { field: "email", message: "Invalid email" },
-  "auth/user-disabled": { field: "email", message: "User disabled" },
+  "auth/invalid-email": {
+    field: "email",
+    messageKey: "auth.signInErrors.invalidEmail"
+  },
+  "auth/user-disabled": {
+    field: "email",
+    messageKey: "auth.signInErrors.userDisabled"
+  },
   "auth/network-request-failed": {
     field: "password",
-    message: "Network request failed"
+    messageKey: "auth.signInErrors.networkRequestFailed"
   },
   "auth/invalid-credential": {
     field: "password",
-    message: "Invalid credentials"
+    messageKey: "auth.signInErrors.invalidCredential"
   }
 };

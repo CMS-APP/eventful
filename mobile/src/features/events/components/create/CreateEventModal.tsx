@@ -1,4 +1,5 @@
 import { getAuth } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import React, { useCallback, useEffect, useState } from "react";
@@ -38,6 +39,7 @@ export function CreateEventModal({
   showModal,
   setShowModal
 }: CreateEventModalProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [eventName, setEventName] = useState("");
   const [draftEvent, setDraftEvent] = useState<Event>(() =>
@@ -65,9 +67,9 @@ export function CreateEventModal({
       navigation.navigate("EventEdit", { event });
     } catch (error) {
       log(`Error Creating Event: ${error}`, "error");
-      showErrorToast("Error Creating Event");
+      showErrorToast(t("events.createEvent.errorCreating"));
     }
-  }, [draftEvent, eventName, userId, navigation, setShowModal]);
+  }, [draftEvent, eventName, userId, navigation, setShowModal, t]);
 
   const [prevShowModal, setPrevShowModal] = useState(showModal);
   if (showModal !== prevShowModal) {
@@ -95,11 +97,11 @@ export function CreateEventModal({
       borderColor={colors.lightGray + "40"}
     >
       <Text type="header" color={colors.black}>
-        Create New Event
+        {t("events.createEvent.title")}
       </Text>
 
       <Input
-        placeholder="Event Name"
+        placeholder={t("events.createEvent.namePlaceholder")}
         value={eventName}
         onChangeText={setEventName}
         backgroundColor={colors.white}
@@ -114,7 +116,7 @@ export function CreateEventModal({
       />
 
       <Button
-        text="Create Event"
+        text={t("events.createEvent.createButton")}
         onPress={createEvent}
         color={colors.primary}
         textColor={colors.white}

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -24,7 +26,7 @@ export function SpotifyPlaylistItem({
   added,
   backgroundColor
 }: SpotifyPlaylistItemProps) {
-  const trackText = playlist?.tracks?.total === 1 ? "Track" : "Tracks";
+  const { t } = useTranslation();
 
   return (
     <TouchableOpacity onPress={onPress} hitSlop={getHitSlop("medium")}>
@@ -51,7 +53,9 @@ export function SpotifyPlaylistItem({
             {playlist?.name}
           </Text>
           <Text type="body" style={styles.trackCount}>
-            {playlist?.tracks.total} {trackText}
+            {t("events.spotify.trackCount", {
+              count: playlist?.tracks?.total ?? 0
+            })}
           </Text>
         </View>
 

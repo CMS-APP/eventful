@@ -13,6 +13,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { getUserInfo } from "@/services/firebase/user";
+import { buildUpdateMessage } from "@/services/notificationMessages";
 import { InAppNotification } from "@/types/InAppNotification";
 import { User } from "@/types/User";
 
@@ -41,6 +42,12 @@ export function HomeUpdateItem({ update }: HomeUpdateItemProps) {
     }
   }
 
+  const message =
+    update.params &&
+    (update.subType === "invite" || update.subType === "response")
+      ? buildUpdateMessage(update.subType, update.params)
+      : { title: update.title, body: update.body };
+
   const widgetStyle = [
     padding.mediumWidget,
     styles.container,
@@ -54,9 +61,9 @@ export function HomeUpdateItem({ update }: HomeUpdateItemProps) {
       <View style={widgetStyle}>
         <ProfilePicture user={userDetails as User} size={36} />
         <View style={styles.contentContainer}>
-          <Text type="subHeader">{update.title}</Text>
+          <Text type="subHeader">{message.title}</Text>
           <Text type="caption" color={colors.gray}>
-            {update.body}
+            {message.body}
           </Text>
         </View>
       </View>

@@ -1,6 +1,7 @@
 import PostalAddress, { addressFormats } from "i18n-postal-address";
 
 import { labelFromNameType } from "@/features/events/addressNameTypeLabels";
+import i18n from "@/locale/i18n";
 
 import {
   CountryAddressMetadata,
@@ -105,23 +106,35 @@ function getFieldLabel(
   metadata: CountryAddressMetadata | null
 ): string {
   if (key === "address1") {
-    return "Address";
+    return i18n.t("services.addressFormat.address");
   }
 
   if (key === "address2") {
-    return labelFromNameType(metadata?.sublocality_name_type, "Address line 2");
+    return labelFromNameType(
+      metadata?.sublocality_name_type,
+      i18n.t("services.addressFormat.addressLine2")
+    );
   }
 
   if (key === "city") {
-    return labelFromNameType(metadata?.locality_name_type, "City");
+    return labelFromNameType(
+      metadata?.locality_name_type,
+      i18n.t("services.addressFormat.city")
+    );
   }
 
   if (key === "postalCode") {
-    return labelFromNameType(metadata?.zip_name_type, "Postal code");
+    return labelFromNameType(
+      metadata?.zip_name_type,
+      i18n.t("services.addressFormat.postalCode")
+    );
   }
 
   if (ADMIN_AREA_FIELDS.has(key)) {
-    return labelFromNameType(metadata?.state_name_type, "State");
+    return labelFromNameType(
+      metadata?.state_name_type,
+      i18n.t("services.addressFormat.state")
+    );
   }
 
   return key;

@@ -1,4 +1,5 @@
 import { getAuth, signOut } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 
 import { useEffect } from "react";
 
@@ -28,6 +29,8 @@ interface OnboardingWelcomeScreenProps {
 export function OnboardingWelcomeScreen({
   navigation
 }: OnboardingWelcomeScreenProps) {
+  const { t } = useTranslation();
+
   async function handleExit() {
     try {
       const auth = getAuth();
@@ -35,7 +38,7 @@ export function OnboardingWelcomeScreen({
       await signOutNavigation();
     } catch (error) {
       log(`Error Signing Out: ${error}`, "error");
-      showErrorToast("Error Signing Out");
+      showErrorToast(t("onboarding.welcome.errorSigningOut"));
     }
   }
 
@@ -70,14 +73,14 @@ export function OnboardingWelcomeScreen({
     <OnboardingLayout
       step={1}
       onBack={handleExit}
-      title="You're in!"
-      subtitle="A couple of quick steps and you're ready to plan your first event"
+      title={t("onboarding.welcome.title")}
+      subtitle={t("onboarding.welcome.subtitle")}
       image={require("@/assets/onboarding/drinks.png")}
       imageSize={200}
       expandHero
     >
       <Button
-        text="Let's go"
+        text={t("onboarding.welcome.letsGo")}
         color={colors.primary}
         textColor={colors.white}
         onPress={handleNext}

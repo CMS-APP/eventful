@@ -1,5 +1,7 @@
 import * as RNLocalize from "react-native-localize";
 
+import i18n from "@/locale/i18n";
+
 export interface Country {
   code: string;
   name: string;
@@ -1018,4 +1020,12 @@ export function getDefaultCountryCode(): string {
     return deviceCode;
   }
   return "US";
+}
+
+export function getCountryDisplayName(code: string): string | undefined {
+  const englishName = getCountryByCode(code)?.name;
+  if (!englishName) {
+    return undefined;
+  }
+  return i18n.t(`countries.${code}`, { defaultValue: englishName });
 }

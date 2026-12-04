@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -7,6 +9,13 @@ import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/P
 import { CameraCollageDiagram } from "./CameraCollageDiagram";
 import { CustomiseCollageModal } from "./CustomiseCollageModal";
 
+const COLLAGE_STYLE_LABEL_KEYS: Record<string, string> = {
+  single: "photoBooth.selectedCollage.singleStyle",
+  column: "photoBooth.selectedCollage.columnStyle",
+  row: "photoBooth.selectedCollage.rowStyle",
+  square: "photoBooth.selectedCollage.squareStyle"
+};
+
 export function CameraSelectedCollage({
   show,
   setShow
@@ -14,6 +23,7 @@ export function CameraSelectedCollage({
   show: boolean;
   setShow: (show: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const { collageStyle } = usePhotoBoothSettings();
   let photoCount = 4;
   if (collageStyle === "row" || collageStyle === "column") {
@@ -30,10 +40,12 @@ export function CameraSelectedCollage({
       style={[styles.textContainer, isColumnStyle && styles.textContainerRow]}
     >
       <Text type="subHeader" color={colors.white}>
-        {collageStyle} Style
+        {COLLAGE_STYLE_LABEL_KEYS[collageStyle]
+          ? t(COLLAGE_STYLE_LABEL_KEYS[collageStyle])
+          : collageStyle}
       </Text>
       <Text type="body" color={colors.lightGray}>
-        {photoCount} {photoCount === 1 ? "Photo" : "Photos"} Total
+        {t("photoBooth.selectedCollage.photosTotal", { count: photoCount })}
       </Text>
     </View>
   );

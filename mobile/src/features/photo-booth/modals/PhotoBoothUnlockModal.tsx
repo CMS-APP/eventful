@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect, useState } from "react";
 
 import { Keyboard } from "react-native";
@@ -23,17 +25,18 @@ export function PhotoBoothUnlockModal({
   lockPin,
   setLockPin
 }: PhotoBoothUnlockModalProps) {
+  const { t } = useTranslation();
   const [input, setInput] = useState("");
   const [prevPresentModal, setPrevPresentModal] = useState(presentModal);
 
   const unlockButtonAction = useCallback(() => {
     if (lockPin.length !== 4) {
-      alert("Please enter a 4 digit pin.");
+      alert(t("photoBooth.shared.enterFourDigitPin"));
       return;
     }
 
     if (input !== lockPin) {
-      alert("Incorrect pin.");
+      alert(t("photoBooth.unlockModal.incorrectPin"));
       return;
     }
 
@@ -41,7 +44,7 @@ export function PhotoBoothUnlockModal({
     setInput("");
     setLocked(false);
     setPresentModal(false);
-  }, [lockPin, input, setLockPin, setInput, setLocked, setPresentModal]);
+  }, [lockPin, input, setLockPin, setInput, setLocked, setPresentModal, t]);
 
   useEffect(() => {
     if (input.length !== 4) return;
@@ -66,11 +69,11 @@ export function PhotoBoothUnlockModal({
       borderColor={colors.lightGray + "40"}
     >
       <Text type="header" color={colors.black}>
-        Unlock
+        {t("photoBooth.unlockModal.unlock")}
       </Text>
 
       <Input
-        placeholder="Enter Pin"
+        placeholder={t("photoBooth.unlockModal.enterPinPlaceholder")}
         value={input}
         onChangeText={setInput}
         keyboardType="number-pad"
@@ -80,7 +83,7 @@ export function PhotoBoothUnlockModal({
       />
 
       <Button
-        text="Unlock"
+        text={t("photoBooth.unlockModal.unlock")}
         leadingIcon="unlock"
         onPress={unlockButtonAction}
         color={colors.primary}
@@ -88,7 +91,7 @@ export function PhotoBoothUnlockModal({
       />
 
       <Button
-        text="Cancel"
+        text={t("common.cancel")}
         onPress={() => setPresentModal(false)}
         color={colors.white}
         textColor={colors.black}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -21,6 +22,7 @@ interface EventDrinkScreenEditProps {
 }
 
 export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
+  const { t } = useTranslation();
   const premium = useSelector((state: UserState) => state.premium);
   const { event, setEvent } = useEventEditor(route.params.event);
 
@@ -29,7 +31,7 @@ export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Drink",
+          title: t("events.budgetCategories.drink"),
           backgroundColor: colors.primaryTint,
           dark: true,
           backAction: true,
@@ -50,7 +52,11 @@ export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
           title="Drink"
         />
         <Input
-          placeholder={premium ? "Drink Notes" : "Drink"}
+          placeholder={
+            premium
+              ? t("events.categoryNotes.drinkPlaceholder")
+              : t("events.budgetCategories.drink")
+          }
           value={event.drink}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, drink: text ?? "" }))

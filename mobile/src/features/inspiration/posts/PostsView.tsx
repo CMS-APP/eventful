@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
 import { useCallback, useRef, useState } from "react";
@@ -21,6 +22,7 @@ interface PostsViewProps {
 }
 
 export function PostsView({ isAdmin }: PostsViewProps) {
+  const { t } = useTranslation();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const hasLoadedOnce = useRef(false);
@@ -43,7 +45,7 @@ export function PostsView({ isAdmin }: PostsViewProps) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text type="header">Posts</Text>
+        <Text type="header">{t("inspiration.posts.title")}</Text>
         {isAdmin && (
           <IconButton
             iconName="plus"
@@ -64,7 +66,7 @@ export function PostsView({ isAdmin }: PostsViewProps) {
 
       {!loading && posts.length === 0 && (
         <Text type="subHeader" style={styles.noPostsText}>
-          No posts found
+          {t("inspiration.posts.empty")}
         </Text>
       )}
 

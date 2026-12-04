@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect, useState } from "react";
 
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -11,6 +13,7 @@ import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
+import { getResponseLabelKey } from "@/features/invite/responseLabels";
 import { syncUserPicture } from "@/services/local/cache";
 import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
@@ -25,6 +28,7 @@ export function EventGuestListInvitedItem({
   user,
   invite
 }: EventGuestListInvitedItemProps) {
+  const { t } = useTranslation();
   const name = user.name;
   const response = invite.response === "pending" ? "maybe" : invite.response;
   const [userImage, setUserImage] = useState<string | null>(null);
@@ -83,13 +87,15 @@ export function EventGuestListInvitedItem({
 
           {invite.dietary && (
             <Text type="body" italic style={styles.dietaryText}>
-              Food: {invite.dietary}
+              {t("invite.guestItem.food", { dietary: invite.dietary })}
             </Text>
           )}
         </View>
         <View style={[styles.button, { backgroundColor: responseColor() }]}>
           <Text type="body" color="white" style={styles.responseText}>
-            {response}
+            {getResponseLabelKey(response)
+              ? t(getResponseLabelKey(response)!)
+              : response}
           </Text>
         </View>
       </View>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -24,6 +25,7 @@ export function EventDecorScreenEdit({
   navigation,
   route
 }: EventDecorScreenEditProps) {
+  const { t } = useTranslation();
   const { event, setEvent } = useEventEditor(route.params.event);
   const premium = useSelector((state: UserState) => state.premium);
 
@@ -32,7 +34,7 @@ export function EventDecorScreenEdit({
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Decor",
+          title: t("events.budgetCategories.decor"),
           backgroundColor: colors.primaryTint,
           dark: true,
           backAction: true,
@@ -54,7 +56,11 @@ export function EventDecorScreenEdit({
         />
 
         <Input
-          placeholder={premium ? "Decor Notes" : "Decor"}
+          placeholder={
+            premium
+              ? t("events.categoryNotes.decorPlaceholder")
+              : t("events.budgetCategories.decor")
+          }
           value={event.decor}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, decor: text ?? "" }))

@@ -14,6 +14,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { getUserInfo } from "@/services/firebase/user";
+import { buildUpdateMessage } from "@/services/notificationMessages";
 import { InAppNotification } from "@/types/InAppNotification";
 import { User } from "@/types/User";
 import { haptics } from "@/utils/haptics";
@@ -45,6 +46,13 @@ export function HomeFollowsItem({ notification }: HomeFollowsItemProps) {
   if (!userDetails) {
     return null;
   }
+  const message = buildUpdateMessage(
+    "follow",
+    notification.params ?? {
+      name: userDetails.name || notification.title,
+      username: userDetails.username
+    }
+  );
 
   const widgetStyle = [
     padding.mediumWidget,
@@ -61,10 +69,10 @@ export function HomeFollowsItem({ notification }: HomeFollowsItemProps) {
         <ProfilePicture user={userDetails} size={36} />
         <View style={styles.contentContainer}>
           <Text type="subHeader" style={styles.title}>
-            {notification.title}
+            {message.title}
           </Text>
           <Text type="caption" color={colors.gray}>
-            {notification.body}
+            {message.body}
           </Text>
         </View>
 

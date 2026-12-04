@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
@@ -13,6 +15,7 @@ import { EventTimelineEdit } from "../components/edit/EventTimelineEdit";
 import { EventToDoShoppingEdit } from "../components/edit/EventToDoShoppingEdit";
 import { EventEssentialsEdit } from "../components/essentials/EventEssentialsEdit";
 import { EventInvitesRSVPEdit } from "../components/guest-list/EventInvitesRSVPEdit";
+import { SECTION_LABEL_KEYS } from "../constants";
 import { useEventEditor } from "../hooks/useEventEditor";
 
 interface EventSectionScreenProps {
@@ -24,6 +27,7 @@ export function EventSectionScreen({
   navigation,
   route
 }: EventSectionScreenProps) {
+  const { t } = useTranslation();
   const { event, setEvent, saveNow } = useEventEditor(route.params.event);
   const section = route.params.section;
 
@@ -54,7 +58,9 @@ export function EventSectionScreen({
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: section,
+          title: SECTION_LABEL_KEYS[section]
+            ? t(SECTION_LABEL_KEYS[section])
+            : section,
           backgroundColor: getBackgroundColor(),
           dark: true,
           backAction: true,

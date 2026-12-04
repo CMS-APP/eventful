@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Screen } from "@/components/screen/Screen";
@@ -7,12 +9,13 @@ import { AccountSettings } from "../components/AccountSettings";
 import { DataSettings } from "../components/DataSettings";
 
 export function SettingsScreen() {
+  const { t } = useTranslation();
   return (
     <Screen
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Settings",
+          title: t("common.settings"),
           icon: "cog",
           color: colors.white,
           accountButton: false,

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -22,6 +23,7 @@ interface HomeButtonsProps {
 }
 
 export function HomeButtons({ scrollY }: HomeButtonsProps) {
+  const { t } = useTranslation();
   const premium = useSelector((state: UserState) => state.premium);
   const photoBooth = useSelector((state: UserState) => state.photoBooth);
   const buttonHeight = useAppDimensions().screenHeight > 1000 ? 200 : null;
@@ -67,7 +69,7 @@ export function HomeButtons({ scrollY }: HomeButtonsProps) {
             <View style={styles.row}>
               <HomePageButton
                 icon="book"
-                text={"New Event"}
+                text={t("home.buttons.newEvent")}
                 color={colors.primaryTint}
                 textColor={colors.white}
                 buttonAction={() => {
@@ -78,7 +80,7 @@ export function HomeButtons({ scrollY }: HomeButtonsProps) {
 
               <HomePageButton
                 icon="users"
-                text={"Contacts"}
+                text={t("home.buttons.contacts")}
                 color={colors.gray}
                 textColor={colors.white}
                 buttonAction={onContactsPress}
@@ -89,7 +91,7 @@ export function HomeButtons({ scrollY }: HomeButtonsProps) {
             <View style={styles.row}>
               <HomePageButton
                 icon="camera"
-                text={"Photo Booth"}
+                text={t("home.buttons.photoBooth")}
                 color={premium || photoBooth ? colors.secondary : colors.white}
                 textColor={premium || photoBooth ? colors.white : colors.black}
                 buttonAction={onPhotoBoothPress}
@@ -98,7 +100,7 @@ export function HomeButtons({ scrollY }: HomeButtonsProps) {
 
               <HomePageButton
                 icon="calendar"
-                text={"Calendar"}
+                text={t("home.buttons.calendar")}
                 color={colors.primaryTint2}
                 textColor={colors.white}
                 buttonAction={onCalendarPress}

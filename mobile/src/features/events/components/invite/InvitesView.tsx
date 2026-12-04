@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
@@ -15,6 +17,7 @@ export function InvitesView({
   upcomingEvents,
   pastEvents
 }: InvitesViewProps) {
+  const { t } = useTranslation();
   const renderEvents = (events: Event[], noEventsText: string, past = false) =>
     events.length > 0 ? (
       <View style={styles.eventsContainer}>
@@ -25,8 +28,8 @@ export function InvitesView({
     ) : (
       <View style={styles.emptyStateContainer}>
         <EmptyStateContainer
-          title="No Invites"
-          description="Ask your friends to invite you!"
+          title={t("events.invitesView.emptyTitle")}
+          description={t("events.invitesView.emptyDescription")}
           icon="inbox"
         />
       </View>

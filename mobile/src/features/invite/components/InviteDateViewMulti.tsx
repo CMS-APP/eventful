@@ -1,10 +1,16 @@
 import { Timestamp } from "@react-native-firebase/firestore";
+import { useTranslation } from "react-i18next";
 
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { parseDatabaseDate } from "@/utils/date";
+import {
+  formatMonth,
+  formatTime,
+  formatWeekday,
+  parseDatabaseDate
+} from "@/utils/date";
 
 interface InviteDateViewMultiProps {
   date: Timestamp;
@@ -16,19 +22,17 @@ export function InviteDateViewMulti({
   date,
   startDate = false
 }: InviteDateViewMultiProps) {
+  const { t } = useTranslation();
   const eventDate = parseDatabaseDate(date);
   const day = eventDate.getDate();
-  const month = eventDate.toLocaleString("default", { month: "long" });
-  const dayName = eventDate.toLocaleString("default", { weekday: "short" });
-  const time = eventDate.toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "numeric"
-  });
+  const month = formatMonth(eventDate, "long");
+  const dayName = formatWeekday(eventDate, "short");
+  const time = formatTime(eventDate);
 
   return (
     <View style={styles.container}>
       <Text type="caption" color={colors.gray} center>
-        {startDate ? "From" : "To"}
+        {t(startDate ? "invite.dateMulti.from" : "invite.dateMulti.to")}
       </Text>
       <Text type="caption" color={colors.black} center style={styles.month}>
         {month}

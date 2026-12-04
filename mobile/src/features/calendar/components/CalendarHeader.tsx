@@ -6,6 +6,7 @@ import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { getMonthName } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
 
 interface CalendarHeaderProps {
@@ -21,24 +22,6 @@ export function CalendarHeader({
   monthChange,
   refresh
 }: CalendarHeaderProps) {
-  function getMonthName(month: number) {
-    const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ];
-    return months[month];
-  }
-
   const handlePreviousPress = () => {
     haptics.soft();
     monthChange(-1);
@@ -67,7 +50,7 @@ export function CalendarHeader({
 
         <View style={styles.monthYearText}>
           <Text type="header" color={colors.black}>
-            {getMonthName(currentMonth)}
+            {getMonthName(currentMonth, "short")}
           </Text>
           <Text type="subHeader" color={colors.black}>
             {currentYear}

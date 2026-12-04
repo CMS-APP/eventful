@@ -6,6 +6,7 @@ import { Alert } from "react-native";
 
 import { useFocusEffect } from "@react-navigation/native";
 
+import i18n from "@/locale/i18n";
 import { updateUserInfo } from "@/services/firebase/user";
 import {
   clearCache as clearImageCache,
@@ -35,10 +36,13 @@ export function useDataActions() {
       setClearingCache(true);
       await clearImageCache();
       setCacheSize(getCacheSize());
-      Alert.alert("Success", "The cache has been cleared.");
+      Alert.alert(
+        i18n.t("common.success"),
+        i18n.t("settings.dataActions.cacheCleared")
+      );
     } catch {
       log("Error Clearing Cache", "error");
-      showErrorToast("Error Clearing Cache");
+      showErrorToast(i18n.t("settings.dataActions.errorClearingCache"));
     } finally {
       setClearingCache(false);
     }
@@ -46,12 +50,12 @@ export function useDataActions() {
 
   const clearCacheAlert = useCallback(() => {
     showOptionsAlert(
-      "Clear Cache",
-      "Are you sure? This will remove all cached images and cached data.",
+      i18n.t("settings.dataSettings.clearCache"),
+      i18n.t("settings.dataActions.clearCacheConfirm"),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: i18n.t("common.cancel"), style: "cancel" },
         {
-          text: "Yes",
+          text: i18n.t("common.yes"),
           style: "destructive",
           onPress: handleClearCache
         }
@@ -69,10 +73,13 @@ export function useDataActions() {
         }
       });
       dispatch(clearSpotifyData());
-      Alert.alert("Success", "Your Spotify data has been reset.");
+      Alert.alert(
+        i18n.t("common.success"),
+        i18n.t("settings.dataActions.spotifyDataReset")
+      );
     } catch (error) {
       log(`Error Resetting Spotify Data: ${error}`, "error");
-      showErrorToast("Error Resetting Spotify Data");
+      showErrorToast(i18n.t("settings.dataActions.errorResettingSpotify"));
     } finally {
       setResettingSpotify(false);
     }
@@ -80,12 +87,12 @@ export function useDataActions() {
 
   const resetSpotifyDataAlert = useCallback(() => {
     showOptionsAlert(
-      "Reset Spotify Data",
-      "This will remove all your Spotify authentication data from the app. Are you sure?",
+      i18n.t("settings.dataSettings.resetSpotifyData"),
+      i18n.t("settings.dataActions.resetSpotifyConfirm"),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: i18n.t("common.cancel"), style: "cancel" },
         {
-          text: "Yes",
+          text: i18n.t("common.yes"),
           style: "destructive",
           onPress: resetSpotifyData
         }

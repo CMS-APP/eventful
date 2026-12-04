@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -7,7 +9,11 @@ import { Input } from "@/design-system/components/inputs/Input";
 import { ModalView } from "@/design-system/components/overlays/ModalView";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { getCurrencySymbolForDevice } from "@/utils/currency";
+import {
+  formatAmountForInput,
+  getCurrencySymbolForDevice,
+  parseAmount
+} from "@/utils/currency";
 
 interface BudgetMaxEditModalProps {
   visible: boolean;
@@ -22,17 +28,18 @@ export function BudgetMaxEditModal({
   budgetMaximum,
   onSave
 }: BudgetMaxEditModalProps) {
+  const { t } = useTranslation();
   const [amountText, setAmountText] = useState(String(budgetMaximum || ""));
   const [prevVisible, setPrevVisible] = useState(visible);
   if (visible !== prevVisible) {
     setPrevVisible(visible);
     if (visible) {
-      setAmountText(budgetMaximum ? String(budgetMaximum) : "");
+      setAmountText(budgetMaximum ? formatAmountForInput(budgetMaximum) : "");
     }
   }
 
   const handleSave = () => {
-    onSave(Number(amountText) || 0);
+    onSave(parseAmount(amountText) ?? 0);
     setVisible(false);
   };
 
@@ -40,21 +47,23 @@ export function BudgetMaxEditModal({
     <ModalView show={visible} setShow={setVisible}>
       <View style={styles.headerContainer}>
         <Text type="header" color={colors.black}>
-          Edit Budget
+          {t("events.budgetMaxEdit.title")}
         </Text>
       </View>
 
       <Input
-        placeholder={`Budget (${getCurrencySymbolForDevice()})`}
+        placeholder={t("events.budgetMaxEdit.amountPlaceholder", {
+          currency: getCurrencySymbolForDevice()
+        })}
         value={amountText}
         onChangeText={setAmountText}
         backgroundColor={colors.lightGray}
         textColor={colors.black}
-        keyboardType="numeric"
+        keyboardType="decimal-pad"
       />
 
       <Button
-        text="Save"
+        text={t("common.save")}
         onPress={handleSave}
         color={colors.primary}
         textColor={colors.white}

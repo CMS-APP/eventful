@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -15,6 +16,7 @@ import { isValidUserId } from "@/utils/userId";
 import { GalleryEventListItem } from "./GalleryEventListItem";
 
 export function GalleryEventList() {
+  const { t } = useTranslation();
   const [events, setEvents] = useState<GalleryEvent[]>([]);
   const userId = useSelector((state: UserState) => state.uid);
 
@@ -41,8 +43,8 @@ export function GalleryEventList() {
         </>
       ) : (
         <EmptyStateContainer
-          title="No Past Events"
-          description="Take some photos to save photos to the cloud"
+          title={t("photoBooth.galleryEventList.noPastEvents")}
+          description={t("photoBooth.galleryEventList.noPastEventsDescription")}
           icon="camera"
         />
       )}

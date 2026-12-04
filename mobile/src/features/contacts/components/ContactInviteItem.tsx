@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback } from "react";
@@ -19,7 +20,7 @@ import { getUserInfo } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
 import { EventInvite } from "@/types/EventInvite";
 import { User } from "@/types/User";
-import { parseDatabaseDate } from "@/utils/date";
+import { formatDateTime, parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
 
 interface ContactInviteItemProps {
@@ -27,6 +28,7 @@ interface ContactInviteItemProps {
 }
 
 export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
+  const { t } = useTranslation();
   const event = eventInvite.event;
   const invite = eventInvite.invite;
   const response = invite.response;
@@ -48,9 +50,9 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
         host
       });
     } else {
-      Alert.alert("Error", "Host not found");
+      Alert.alert(t("common.error"), t("contacts.inviteItem.hostNotFound"));
     }
-  }, [event, invite, response, navigation]);
+  }, [event, invite, response, navigation, t]);
 
   if (!event) {
     return null;
@@ -62,13 +64,7 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
 
   const date = parseDatabaseDate(event.date);
 
-  const dateString = date.toLocaleString("en-UK", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+  const dateString = formatDateTime(date);
 
   return (
     <TouchableOpacity onPress={viewEvent} hitSlop={getHitSlop("medium")}>
@@ -100,14 +96,14 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
 
         <View>
           <Text type="subHeader" style={styles.eventName}>
-            {event.name.trim() || "Event"}
+            {event.name.trim() || t("contacts.shared.eventFallback")}
           </Text>
           <Text type="body">{dateString}</Text>
         </View>
 
         {invitedPics.length > 0 && (
           <View>
-            <Text type="body">Going</Text>
+            <Text type="body">{t("contacts.inviteItem.going")}</Text>
             <View style={styles.invitedPicsRow}>
               {invitedPics.map((user: string, index: number) => {
                 return <UserPicture uid={user} key={user} size={30} />;

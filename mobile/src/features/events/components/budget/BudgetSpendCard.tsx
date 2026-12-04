@@ -1,15 +1,15 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { BudgetSummary } from "@/features/events/utils/budget";
-import {
-  formatCurrencyAmount,
-  getCurrencySymbolForDevice
-} from "@/utils/currency";
+import { formatCurrency } from "@/utils/currency";
 
 import { BudgetSegmentedBar } from "./BudgetSegmentedBar";
+import { getCategoryLabel } from "./categoryLabel";
 
 interface BudgetSpendCardProps {
   title: string;
@@ -26,7 +26,8 @@ export function BudgetSpendCard({
   spent,
   summary
 }: BudgetSpendCardProps) {
-  const currency = getCurrencySymbolForDevice();
+  const { t } = useTranslation();
+  const category = getCategoryLabel(t, title).toUpperCase();
   const percentOfEvent =
     summary.totalSpent > 0 ? Math.round((spent / summary.totalSpent) * 100) : 0;
   const otherEssentials = Math.max(summary.totalSpent - spent, 0);
@@ -46,25 +47,30 @@ export function BudgetSpendCard({
       <View style={styles.topRow}>
         <View style={styles.spendColumn}>
           <Text type="caption" color={colors.gray}>
-            {title.toUpperCase()} SPEND
+            {t("events.budgetSpend.categorySpend", { category })}
           </Text>
           <Text type="title" color={colors.primary} style={styles.amount}>
-            {currency}
-            {formatCurrencyAmount(spent)}
+            {formatCurrency(spent)}
           </Text>
         </View>
 
         <View style={styles.overallColumn}>
           <Text type="caption" color={colors.gray}>
-            {percentOfEvent}% OF EVENT
+            {t("events.budgetSpend.percentOfEvent", {
+              percent: percentOfEvent
+            })}
           </Text>
           <Text
             type="caption"
             color={summary.overBudget ? colors.tertiary : colors.gray}
           >
-            {summary.overBudget ? "-" : ""}
-            {currency}
-            {formatCurrencyAmount(Math.abs(summary.remaining))} LEFT OVERALL
+            {t("events.budgetSpend.leftOverall", {
+              amount: formatCurrency(
+                summary.overBudget
+                  ? -Math.abs(summary.remaining)
+                  : Math.abs(summary.remaining)
+              )
+            })}
           </Text>
         </View>
       </View>
@@ -75,7 +81,7 @@ export function BudgetSpendCard({
         <View style={styles.legendItem}>
           <View style={[styles.dot, { backgroundColor: color }]} />
           <Text type="caption" color={colors.gray}>
-            {title.toUpperCase()}
+            {category}
           </Text>
         </View>
         <View style={styles.legendItem}>
@@ -83,13 +89,13 @@ export function BudgetSpendCard({
             style={[styles.dot, { backgroundColor: OTHER_ESSENTIALS_COLOR }]}
           />
           <Text type="caption" color={colors.gray}>
-            OTHER ESSENTIALS
+            {t("events.budgetSpend.otherEssentials")}
           </Text>
         </View>
         <View style={styles.legendItem}>
           <View style={[styles.dot, { backgroundColor: colors.lightGray }]} />
           <Text type="caption" color={colors.gray}>
-            UNSPENT
+            {t("events.budgetSpend.unspent")}
           </Text>
         </View>
       </View>

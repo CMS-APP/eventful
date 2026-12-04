@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -24,6 +26,7 @@ export function EventsList({
   newEventAction,
   declineEvents
 }: EventsListProps) {
+  const { t } = useTranslation();
   const renderEventList = useCallback(
     (events: Event[], isUpcoming: boolean, isDecline: boolean) => {
       return (
@@ -43,12 +46,12 @@ export function EventsList({
           ) : (
             <>
               <EmptyStateContainer
-                title="No Events Found"
-                description="Create a new event by using the button below"
+                title={t("events.eventsList.emptyTitle")}
+                description={t("events.eventsList.emptyDescription")}
                 icon="calendar-plus"
               />
               <Button
-                text="New Event"
+                text={t("events.eventsList.newEvent")}
                 onPress={newEventAction}
                 color={colors.primary}
                 textColor={colors.white}
@@ -59,7 +62,7 @@ export function EventsList({
         </View>
       );
     },
-    [newEventAction]
+    [newEventAction, t]
   );
 
   return (

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import {
@@ -39,6 +41,7 @@ export function AuthInput({
   prefix,
   ...inputProps
 }: AuthInputProps) {
+  const { t } = useTranslation();
   const [hidden, setHidden] = useState(secure);
 
   return (
@@ -71,7 +74,11 @@ export function AuthInput({
             onPress={() => setHidden(!hidden)}
             style={styles.toggle}
             accessibilityRole="button"
-            accessibilityLabel={hidden ? "Show password" : "Hide password"}
+            accessibilityLabel={t(
+              hidden
+                ? "auth.authInput.showPassword"
+                : "auth.authInput.hidePassword"
+            )}
           >
             <FontAwesome5
               name={hidden ? "eye" : "eye-slash"}

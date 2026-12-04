@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { captureRef } from "react-native-view-shot";
 
 import { type RefObject, useEffect, useRef, useState } from "react";
@@ -40,6 +41,7 @@ export function PhotoBoothResultsButtons({
   viewRef: RefObject<View | null>;
   captureSize: CollageSize | null;
 }) {
+  const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<PhotoBoothStackParamList>>();
 
   const { photos, setPhotos } = usePhotoBoothCamera();
@@ -69,7 +71,10 @@ export function PhotoBoothResultsButtons({
       setLoading(true);
 
       if (!viewRef.current) {
-        Alert.alert("Error", "Nothing to save");
+        Alert.alert(
+          t("common.error"),
+          t("photoBooth.resultsButtons.nothingToSave")
+        );
         return;
       }
 
@@ -100,17 +105,18 @@ export function PhotoBoothResultsButtons({
 
       trackPhotoBoothPhotoSaved();
       Alert.alert(
-        "Photo saved",
-        "Your photo has been saved to your camera roll"
+        t("photoBooth.resultsButtons.photoSavedTitle"),
+        t("photoBooth.resultsButtons.photoSavedMessage")
       );
     } catch (error) {
       if (isOutOfStorageError(error)) {
         log("Error saving photo: device is out of storage", "error");
-        showErrorToast(
-          "Your device is out of storage space. Free up some space and try saving again."
-        );
+        showErrorToast(t("photoBooth.resultsButtons.outOfStorage"));
       } else {
-        Alert.alert("Error", "Failed to save photo");
+        Alert.alert(
+          t("common.error"),
+          t("photoBooth.resultsButtons.failedToSavePhoto")
+        );
       }
     } finally {
       setLoading(false);
@@ -120,7 +126,10 @@ export function PhotoBoothResultsButtons({
   const handleShare = async () => {
     try {
       if (!viewRef.current) {
-        Alert.alert("Error", "Nothing to share");
+        Alert.alert(
+          t("common.error"),
+          t("photoBooth.resultsButtons.nothingToShare")
+        );
         return;
       }
 
@@ -132,7 +141,10 @@ export function PhotoBoothResultsButtons({
       await sharePhoto(capturedUri);
       trackPhotoBoothPhotoShared();
     } catch {
-      Alert.alert("Error", "Failed to share photo");
+      Alert.alert(
+        t("common.error"),
+        t("photoBooth.resultsButtons.failedToSharePhoto")
+      );
     }
   };
 
@@ -151,7 +163,7 @@ export function PhotoBoothResultsButtons({
         <PhotoBoothResultsButton
           onPress={handleRetake}
           icon="arrow-left"
-          title="Retake"
+          title={t("photoBooth.resultsButtons.retake")}
           color={colors.primary}
           textColor={colors.white}
         />
@@ -159,7 +171,7 @@ export function PhotoBoothResultsButtons({
         <PhotoBoothResultsButton
           onPress={handleSave}
           icon="save"
-          title="Save"
+          title={t("common.save")}
           color={colors.primary}
           textColor={colors.white}
           loading={loading}
@@ -168,7 +180,7 @@ export function PhotoBoothResultsButtons({
         <PhotoBoothResultsButton
           onPress={handleShare}
           icon="share-alt"
-          title="Share"
+          title={t("common.share")}
           color={colors.primary}
           textColor={colors.white}
         />
@@ -176,7 +188,7 @@ export function PhotoBoothResultsButtons({
         <PhotoBoothResultsButton
           onPress={() => setFlipPhotosHorizontally(!flipPhotosHorizontally)}
           icon="retweet"
-          title="Flip"
+          title={t("photoBooth.resultsButtons.flip")}
           color={colors.primary}
           textColor={colors.white}
         />

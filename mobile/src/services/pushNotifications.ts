@@ -5,6 +5,15 @@ import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
 
 import { textFormatter } from "@/design-system/tokens/fonts";
+import i18n, { type SupportedLanguage } from "@/locale/i18n";
+import { API_COLLECTIONS } from "@/services/api/constants";
+import { getDocument } from "@/services/api/get";
+import {
+  NotificationKind,
+  NotificationParams,
+  buildPushMessage,
+  getUserLanguage
+} from "@/services/notificationMessages";
 import { Event } from "@/types/Event";
 import { EventInvite } from "@/types/EventInvite";
 import { User } from "@/types/User";
@@ -42,7 +51,7 @@ export async function hasAcceptedNotifications() {
 export async function registerForPushNotificationsAsync() {
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("myNotificationChannel", {
-      name: "A channel is needed for the permissions prompt to appear",
+      name: i18n.t("services.pushNotifications.androidChannelName"),
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
       lightColor: "#FF231F7C"
@@ -62,8 +71,8 @@ export async function registerForPushNotificationsAsync() {
   }
   if (finalStatus !== "granted") {
     Alert.alert(
-      "Request Unsuccessful",
-      "Please enable push notifications in your settings."
+      i18n.t("services.pushNotifications.permissionDeniedTitle"),
+      i18n.t("services.pushNotifications.permissionDeniedMessage")
     );
     return null;
   } else {
@@ -120,16 +129,41 @@ async function schedulePushNotification(
   }
 }
 
+async function getRecipientLanguage(user: User): Promise<SupportedLanguage> {
+  const knownLanguage = getUserLanguage(user);
+  if (knownLanguage) {
+    return knownLanguage;
+  }
+  try {
+    const storedUser = (await getDocument(API_COLLECTIONS.USER, user.uid)) as
+      User | undefined;
+    return getUserLanguage(storedUser) ?? "en";
+  } catch {
+    return "en";
+  }
+}
+
+async function sendUserNotification(
+  user: User,
+  kind: NotificationKind,
+  params: NotificationParams,
+  data: any
+) {
+  const language = await getRecipientLanguage(user);
+  const { title, body } = buildPushMessage(kind, params, language);
+  await schedulePushNotification(user, title, body, data);
+}
+
 export async function sendFollowNotification(user: User, sender: User) {
   const data = {
     screen: "ContactView",
     params: { user: sender.uid, type: "contact" }
   };
 
-  await schedulePushNotification(
+  await sendUserNotification(
     user,
-    `${sender.name} (${sender.username}) followed you!`,
-    "Open the app to follow them back",
+    "follow",
+    { name: sender.name, username: sender.username },
     data
   );
 }
@@ -140,10 +174,10 @@ export async function sendInviteNotification(
   event: Event,
   invite: EventInvite
 ) {
-  await schedulePushNotification(
+  await sendUserNotification(
     user,
-    textFormatter(event.name.trim(), 50, "Event Invite"),
-    `${host.name} (${host.username}) invited you to a new event`,
+    "invite",
+    { name: host.name, username: host.username, eventName: event.name },
     {
       screen: "EventInvite",
       params: { event, invite, host: host.uid }
@@ -158,32 +192,15 @@ export async function updateResponseNotification(
   event: Event,
   response: string
 ) {
-  let responseMessage = "";
-
-  switch (response) {
-    case "accept":
-      responseMessage = `${name} (${username}) accepted your invite`;
-      break;
-    case "decline":
-      responseMessage = `${name} (${username}) declined your invite`;
-      break;
-    case "maybe":
-      responseMessage = `${name} (${username}) has marked your invite as maybe`;
-      break;
-    default:
-      responseMessage = `${name} (${username}) changed their response to your invite`;
-      break;
-  }
-
   const data = {
     screen: "EventEdit",
     params: { event }
   };
 
-  await schedulePushNotification(
+  await sendUserNotification(
     user,
-    `${textFormatter(event.name.trim(), 50, "Event")}`,
-    responseMessage,
+    "response",
+    { name, username, eventName: event.name, response },
     data
   );
 }
@@ -241,16 +258,31 @@ async function scheduleToDoShoppingNotification(event: Event, seconds: number) {
   const shoppingItems = shoppingList.filter((item) => item.complete === false);
 
   if (toDoItems.length > 0 || shoppingItems.length > 0) {
-    let title = textFormatter(event.name.trim(), 50, "Event") + " in one week";
+    const title = i18n.t("services.pushNotifications.oneWeekTitle", {
+      eventName: textFormatter(
+        event.name.trim(),
+        50,
+        i18n.t("services.notifications.eventFallback")
+      )
+    });
 
-    let body = "";
+    const bodyLines: string[] = [];
     if (toDoItems.length > 0) {
-      body += "To Do List Items remaining: " + toDoItems.length + "\n";
+      bodyLines.push(
+        i18n.t("services.pushNotifications.toDoRemaining", {
+          count: toDoItems.length
+        })
+      );
     }
 
     if (shoppingItems.length > 0) {
-      body += "Shopping List Items remaining: " + shoppingItems.length;
+      bodyLines.push(
+        i18n.t("services.pushNotifications.shoppingRemaining", {
+          count: shoppingItems.length
+        })
+      );
     }
+    const body = bodyLines.join("\n");
 
     const data = {
       screen: "EventEdit",
@@ -266,9 +298,21 @@ async function scheduleToDoShoppingNotification(event: Event, seconds: number) {
 
 export async function createNotificationForEvent(event: Event) {
   const reminders = [
-    { label: "in One Hour!", hours: 1, type: "hour" },
-    { label: "Tomorrow!", days: 1, type: "day" },
-    { label: "in One Week!", days: 7, type: "week" }
+    {
+      messageKey: "services.pushNotifications.reminderOneHour",
+      hours: 1,
+      type: "hour"
+    },
+    {
+      messageKey: "services.pushNotifications.reminderTomorrow",
+      days: 1,
+      type: "day"
+    },
+    {
+      messageKey: "services.pushNotifications.reminderOneWeek",
+      days: 7,
+      type: "week"
+    }
   ];
 
   const data = {
@@ -298,8 +342,14 @@ export async function createNotificationForEvent(event: Event) {
       if (!sent) {
         const identifier = `event-${event.id}-${reminder.type}`;
         await scheduleLocalNotification(
-          "Event Reminder",
-          `You have ${textFormatter(event.name.trim(), 50, "an event")} coming up ${reminder.label}`,
+          i18n.t("services.pushNotifications.reminderTitle"),
+          i18n.t(reminder.messageKey, {
+            eventName: textFormatter(
+              event.name.trim(),
+              50,
+              i18n.t("services.pushNotifications.reminderEventFallback")
+            )
+          }),
           seconds,
           data,
           identifier

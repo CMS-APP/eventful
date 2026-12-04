@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -40,6 +41,7 @@ export function AccountPictureCameraModal({
   photo,
   facing
 }: AccountPictureCameraModalProps) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const userId = useSelector((state: UserState) => state.uid);
   const [isLoading, setIsLoading] = useState(false);
@@ -81,7 +83,7 @@ export function AccountPictureCameraModal({
       navigation.goBack();
     } catch (error) {
       log(`Error Saving Photo: ${error}`, "error");
-      showErrorToast("Error Saving Photo");
+      showErrorToast(t("account.accountPictureCameraModal.errorSavingPhoto"));
     } finally {
       setIsLoading(false);
       setPresentModal(false);
@@ -97,7 +99,7 @@ export function AccountPictureCameraModal({
     >
       <View style={styles.container}>
         <Text type="header" color={colors.black}>
-          New Profile Picture
+          {t("account.accountPictureCameraModal.title")}
         </Text>
         {photo && (
           <Image
@@ -109,14 +111,14 @@ export function AccountPictureCameraModal({
         {isLoading ? (
           <View style={styles.loadingContainer}>
             <Text type="body" color={colors.black}>
-              Saving photo...
+              {t("account.accountPictureCameraModal.savingPhoto")}
             </Text>
             <ActivityIndicator size="large" color={colors.black} />
           </View>
         ) : (
           <>
             <Button
-              text="Save"
+              text={t("common.save")}
               onPress={savePhoto}
               color={colors.primary}
               textColor={colors.white}
@@ -124,7 +126,7 @@ export function AccountPictureCameraModal({
             />
 
             <Button
-              text="Cancel"
+              text={t("common.cancel")}
               onPress={() => setPresentModal(false)}
               color={colors.lightGray}
               textColor={colors.black}

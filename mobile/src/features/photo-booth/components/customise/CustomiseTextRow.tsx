@@ -1,4 +1,5 @@
 import Slider from "@react-native-community/slider";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 
@@ -31,6 +32,7 @@ export function CustomiseTextRow({
   customTitleFont,
   customTitleFontSize
 }: CustomiseTextRowProps) {
+  const { t } = useTranslation();
   const [draggingFontSize, setDraggingFontSize] = useState<number | null>(null);
 
   function handleSlidingComplete(size: number) {
@@ -52,7 +54,7 @@ export function CustomiseTextRow({
         </View>
         <View style={styles.fontContainer}>
           <Text type="body" color={colors.black}>
-            Font
+            {t("photoBooth.customiseTextRow.font")}
           </Text>
           <TouchableOpacity
             style={styles.controlButton}
@@ -73,7 +75,7 @@ export function CustomiseTextRow({
 
       <View style={styles.sizeRow}>
         <Text type="body" color={colors.black}>
-          Size
+          {t("photoBooth.customiseTextRow.size")}
         </Text>
         <Slider
           style={styles.slider}

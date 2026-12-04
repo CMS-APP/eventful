@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useSelector } from "react-redux";
 
@@ -40,6 +41,7 @@ export function InviteEventCard({
   user,
   disabled = false
 }: InviteEventCardProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation() as StackNavigationProp<AppStackParamList>;
   const [host, setHost] = useState<User | null>(null);
   const userId = useSelector((state: UserState) => state.uid);
@@ -91,33 +93,33 @@ export function InviteEventCard({
       }
     } catch (error) {
       log(`Error Inviting User: ${error}`, "error");
-      showErrorToast("Error Inviting User");
+      showErrorToast(t("invite.eventCard.inviteError"));
     }
-  }, [host, user, event]);
+  }, [host, user, event, t]);
 
   const inviteToEventAlert = useCallback(() => {
     showOptionsAlert(
-      "Invite to event",
-      `Are you sure you want to invite ${user?.name} to this event?`,
+      t("invite.eventCard.inviteTitle"),
+      t("invite.eventCard.inviteMessage", { name: user?.name }),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: "Invite",
+          text: t("invite.eventCard.inviteButton"),
           onPress: async () => {
             await handleInvite();
           }
         }
       ]
     );
-  }, [user, handleInvite]);
+  }, [user, handleInvite, t]);
 
   const alreadyInvitedAlert = useCallback(() => {
     Alert.alert(
-      "Already Invited",
-      `${user?.name} is already invited to this event.`,
-      [{ text: "OK", style: "cancel" }]
+      t("invite.shared.alreadyInvited"),
+      t("invite.eventCard.alreadyInvitedMessage", { name: user?.name }),
+      [{ text: t("common.ok"), style: "cancel" }]
     );
-  }, [user?.name]);
+  }, [user?.name, t]);
 
   const onPress = useCallback(() => {
     if (userId !== host?.uid) {
@@ -169,7 +171,7 @@ export function InviteEventCard({
           {invite && host && userId === host.uid && (
             <View style={styles.invitedBadge}>
               <Text type="body" color="white">
-                Already Invited
+                {t("invite.shared.alreadyInvited")}
               </Text>
             </View>
           )}
@@ -178,7 +180,9 @@ export function InviteEventCard({
             <InviteProfilePictures key={refreshKey} event={event} />
           </View>
           <View style={styles.eventInfo}>
-            <Text type="subHeader">{event.name.trim() || "Event"}</Text>
+            <Text type="subHeader">
+              {event.name.trim() || t("invite.shared.eventFallback")}
+            </Text>
             <Text type="body">
               {startDateString}
               {event.multiDate ? " - " + endDateString : ""}

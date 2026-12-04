@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -24,6 +25,7 @@ export function EventFoodScreenEdit({
   navigation,
   route
 }: EventFoodScreenEditProps) {
+  const { t } = useTranslation();
   const { event, setEvent } = useEventEditor(route.params.event);
   const premium = useSelector((state: UserState) => state.premium);
 
@@ -32,7 +34,7 @@ export function EventFoodScreenEdit({
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Food",
+          title: t("events.budgetCategories.food"),
           backgroundColor: colors.primaryTint,
           dark: true,
           backAction: true,
@@ -54,7 +56,11 @@ export function EventFoodScreenEdit({
         />
 
         <Input
-          placeholder={premium ? "Food Notes" : "Food"}
+          placeholder={
+            premium
+              ? t("events.categoryNotes.foodPlaceholder")
+              : t("events.budgetCategories.food")
+          }
           value={event.food}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, food: text ?? "" }))

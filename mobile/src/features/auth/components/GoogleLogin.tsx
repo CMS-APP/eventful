@@ -8,6 +8,7 @@ import {
   isErrorWithCode,
   statusCodes
 } from "@react-native-google-signin/google-signin";
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { useState } from "react";
@@ -25,6 +26,7 @@ import { showErrorToast } from "@/utils/toast";
 import { saveGoogleOnboardingName } from "../utils";
 
 export function GoogleLogin() {
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const dispatch = useDispatch();
 
@@ -77,7 +79,7 @@ export function GoogleLogin() {
       ) {
         return;
       }
-      showErrorToast("Error Signing In");
+      showErrorToast(t("auth.googleLogin.errorSigningIn"));
       log(error as string, "error");
     } finally {
       setIsSubmitting(false);
@@ -86,7 +88,7 @@ export function GoogleLogin() {
 
   return (
     <Button
-      text="Continue with Google"
+      text={t("auth.googleLogin.continueWithGoogle")}
       onPress={onGoogleButtonPress}
       color={colors.white}
       textColor={colors.black}

@@ -4,6 +4,7 @@ import {
   getAuth,
   signInWithCredential
 } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import React from "react";
@@ -27,6 +28,7 @@ import { showErrorToast } from "@/utils/toast";
 import { saveAppleOnboardingName } from "../utils";
 
 export function AppleLogin() {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { setLoading } = useLoadingModal() as ILoadingModalContext;
 
@@ -75,7 +77,7 @@ export function AppleLogin() {
     } catch (error: any) {
       if (error.code !== "1001") {
         log(`Error signing in with Apple: ${error}`, "error");
-        showErrorToast("Error signing in with Apple");
+        showErrorToast(t("auth.appleLogin.errorSigningIn"));
       }
     } finally {
       setLoading(false);
@@ -84,7 +86,7 @@ export function AppleLogin() {
 
   return (
     <Button
-      text="Continue with Apple"
+      text={t("auth.appleLogin.continueWithApple")}
       onPress={onAppleButtonPress}
       color={colors.black}
       textColor={colors.white}
