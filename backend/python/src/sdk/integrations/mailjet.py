@@ -5,11 +5,7 @@ import requests
 from mailjet_rest import Client
 
 from src.sdk.firebase.users import get_user_info
-from src.templates.email_copy import (
-    FORGOT_PASSWORD_COPY,
-    VERIFY_EMAIL_COPY,
-    resolve_email_language,
-)
+from src.templates.email_copy import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.feedback import feedback_email_template
 from src.templates.feedback_confirmation import (
     feedback_confirmation_email_subject,
@@ -17,6 +13,7 @@ from src.templates.feedback_confirmation import (
 )
 from src.templates.forgot_password import forgot_password_template
 from src.templates.verify_email import verify_email_template
+from src.utils.language import resolve_language
 
 FROM_EMAIL = "no-reply@eventfulapp.com"
 FROM_NAME = "Eventful Support"
@@ -123,7 +120,7 @@ def _build_feedback_data(raw_data: dict) -> dict:
         "type": raw_data.get("type") or "general",
         "username": raw_data.get("username") or "Anonymous",
         "timestamp": timestamp.isoformat(),
-        "language": resolve_email_language(raw_data.get("language"), user),
+        "language": resolve_language(raw_data.get("language"), user),
     }
 
 

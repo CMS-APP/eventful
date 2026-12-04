@@ -3,7 +3,10 @@ from datetime import datetime, timezone
 from firebase_admin import firestore
 from google.cloud.firestore import Query
 
+from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
+from src.templates.push_copy import new_event_response_message
+from src.utils.language import resolve_language
 
 COOLDOWN_SECONDS = 5 * 60
 
@@ -35,6 +38,12 @@ def _find_existing_response(db, event_id, email, device_id):
         .stream()
     )
     return emailSnap, deviceSnap
+
+
+def _notify_host(host_id, responder_label, event_name) -> None:
+    language = resolve_language(user=get_user_info(host_id))
+    title, body = new_event_response_message(language, responder_label, event_name)
+    send_expo_notifications(host_id, title=title, body=body)
 
 
 def record_event_response(
@@ -69,11 +78,7 @@ def record_event_response(
         )
 
         if host_id:
-            send_expo_notifications(
-                host_id,
-                title="New Event Response",
-                body=f"{responderLabel} just responded to your event ({event_name}).",
-            )
+            _notify_host(host_id, responderLabel, event_name)
         return "updated"
 
     now = datetime.now(timezone.utc)
@@ -93,11 +98,7 @@ def record_event_response(
     )
 
     if host_id:
-        send_expo_notifications(
-            host_id,
-            title="New Event Response",
-            body=f"{responderLabel} just responded to your event ({event_name}).",
-        )
+        _notify_host(host_id, responderLabel, event_name)
 
     return "created"
 
