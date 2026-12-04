@@ -25,12 +25,15 @@ export function InviteDateView({ date }: InviteDateViewProps) {
 
   return (
     <View>
-      <Text type="caption" color={colors.gray} style={styles.monthText} center>
-        {month}
-      </Text>
       <View style={styles.row}>
         <View style={styles.column}>
-          <Text type="subHeader" center>
+          <Text
+            type="subHeader"
+            center
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
             {dayName}
           </Text>
         </View>
@@ -38,6 +41,9 @@ export function InviteDateView({ date }: InviteDateViewProps) {
         <View style={styles.divider} />
 
         <View style={styles.column}>
+          <Text type="caption" color={colors.gray} center>
+            {month}
+          </Text>
           <Text type="title" color={colors.primary} center>
             {day}
           </Text>
@@ -49,7 +55,13 @@ export function InviteDateView({ date }: InviteDateViewProps) {
         <View style={styles.divider} />
 
         <View style={styles.column}>
-          <Text type="subHeader" center>
+          <Text
+            type="subHeader"
+            center
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
             {time}
           </Text>
         </View>
@@ -69,12 +81,10 @@ const styles = StyleSheet.create({
     height: "100%",
     width: 1
   },
-  monthText: {
-    marginBottom: 8
-  },
   row: {
     alignItems: "center",
     flexDirection: "row",
-    justifyContent: "center"
+    justifyContent: "center",
+    paddingVertical: 12
   }
 });
