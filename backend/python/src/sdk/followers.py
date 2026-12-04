@@ -51,10 +51,13 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
 
     if shouldSendNotification and data.get("status") == "active":
         followedUserInfo = get_user_info(user_a) or {}
+        name = followedUserInfo.get("name", "")
+        username = followedUserInfo.get("username", "")
         notification = {
             "type": "follow",
-            "title": followedUserInfo.get("name", ""),
-            "body": f"({followedUserInfo.get('username', '')}) started following you.",
+            "title": name,
+            "body": f"({username}) started following you.",
+            "params": {"name": name, "username": username},
             "timestamp": now,
             "userId": user_b,
             "senderId": user_a,
