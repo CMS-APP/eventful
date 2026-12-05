@@ -15,7 +15,8 @@ import {
   projectGoal
 } from "@/features/stats/utils/goalProjection";
 import { formatCurrency } from "@/lib/currency";
-import { formatMediumUtcDate } from "@/lib/dates";
+import { formatMediumUtcDate, localeFor } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 import {
   type RevenueCatDailyStat,
   getRevenueCatStats
@@ -27,15 +28,17 @@ const MRR_TARGET = 4000;
 const GOAL_HISTORY_DAYS = 1000;
 
 const HORIZONS: GoalHorizon[] = [
-  { label: "All time", days: null },
-  { label: "12 months", days: 365 },
-  { label: "6 months", days: 180 },
-  { label: "3 months", days: 90 },
-  { label: "1 month", days: 30 }
+  { id: "allTime", days: null },
+  { id: "months12", days: 365 },
+  { id: "months6", days: 180 },
+  { id: "months3", days: 90 },
+  { id: "month1", days: 30 }
 ];
 
 export default function GoalsPage() {
   const { user, loading, isAdmin, checkingAdmin } = useAdminGuard();
+  const { t, language } = useT();
+  const currency = (value: number) => formatCurrency(value, language);
   const [history, setHistory] = useState<RevenueCatDailyStat[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(true);
 
@@ -85,8 +88,8 @@ export default function GoalsPage() {
   if (!hasAccess) {
     return (
       <UnauthorizedAccess
-        title="Admin Access Required"
-        message="This page is restricted to administrators only. Please contact an administrator if you believe you should have access."
+        title={t("stats.common.adminRequiredTitle")}
+        message={t("stats.common.adminRequiredMessage")}
       />
     );
   }
@@ -97,22 +100,21 @@ export default function GoalsPage() {
         <div className="goals-header">
           <Link href="/stats" className="goals-back-link">
             <FontAwesomeIcon icon={faArrowLeft} />
-            <span>Back to Admin Panel</span>
+            <span>{t("stats.common.backToAdmin")}</span>
           </Link>
           <h1>
             <FontAwesomeIcon icon={faBullseye} />
-            Revenue Goals
+            {t("stats.goals.title")}
           </h1>
           <p className="goals-subtitle">
-            Linear projections for reaching {formatCurrency(MRR_TARGET)}/mo in
-            MRR (proceeds), based on the trend over each horizon below.
+            {t("stats.goals.subtitle", { target: currency(MRR_TARGET) })}
           </p>
         </div>
 
         {loadingHistory && (
           <div className="goals-loading" role="status" aria-live="polite">
             <span className="goals-spinner" aria-hidden />
-            <span>Crunching the numbers...</span>
+            <span>{t("stats.goals.crunching")}</span>
           </div>
         )}
 
@@ -120,22 +122,28 @@ export default function GoalsPage() {
           <>
             <section className="goals-summary-card">
               <div className="goals-summary-item">
-                <span className="goals-summary-label">Current MRR</span>
+                <span className="goals-summary-label">
+                  {t("stats.goals.currentMrr")}
+                </span>
                 <span className="goals-summary-value">
-                  {currentMrr !== null ? formatCurrency(currentMrr) : "—"}
+                  {currentMrr !== null ? currency(currentMrr) : "—"}
                 </span>
               </div>
               <div className="goals-summary-item">
-                <span className="goals-summary-label">Target</span>
+                <span className="goals-summary-label">
+                  {t("stats.goals.target")}
+                </span>
                 <span className="goals-summary-value">
-                  {formatCurrency(MRR_TARGET)}
+                  {currency(MRR_TARGET)}
                 </span>
               </div>
               <div className="goals-summary-item">
-                <span className="goals-summary-label">Remaining</span>
+                <span className="goals-summary-label">
+                  {t("stats.goals.remaining")}
+                </span>
                 <span className="goals-summary-value">
                   {currentMrr !== null
-                    ? formatCurrency(Math.max(0, MRR_TARGET - currentMrr))
+                    ? currency(Math.max(0, MRR_TARGET - currentMrr))
                     : "—"}
                 </span>
               </div>
@@ -144,24 +152,24 @@ export default function GoalsPage() {
             <section className="goals-card">
               {mrrHistory.length < 2 ? (
                 <p className="goals-empty">
-                  Not enough RevenueCat history yet to project a trend.
+                  {t("stats.goals.notEnoughHistory")}
                 </p>
               ) : (
                 <div className="goals-table-wrapper">
                   <table className="goals-table">
                     <thead>
                       <tr>
-                        <th>Horizon</th>
-                        <th>Growth / month</th>
-                        <th>Time remaining</th>
-                        <th>Projected date</th>
+                        <th>{t("stats.goals.horizon")}</th>
+                        <th>{t("stats.goals.growthPerMonth")}</th>
+                        <th>{t("stats.goals.timeRemaining")}</th>
+                        <th>{t("stats.goals.projectedDate")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {projections.map(({ horizon, projection }) => (
-                        <tr key={horizon.label}>
+                        <tr key={horizon.id}>
                           <td className="goals-table-horizon">
-                            {horizon.label}
+                            {t(`stats.horizons.${horizon.id}`)}
                           </td>
                           {projection ? (
                             <>
@@ -173,26 +181,33 @@ export default function GoalsPage() {
                                 }
                               >
                                 {projection.monthlyGrowth >= 0 ? "+" : ""}
-                                {formatCurrency(projection.monthlyGrowth)}
+                                {currency(projection.monthlyGrowth)}
                               </td>
                               <td>
                                 {projection.monthsRemaining === null
-                                  ? "Not on track"
+                                  ? t("stats.goals.notOnTrack")
                                   : projection.monthsRemaining === 0
-                                    ? "Target reached"
-                                    : `${projection.monthsRemaining.toFixed(1)} months`}
+                                    ? t("stats.goals.targetReached")
+                                    : t("stats.goals.months", {
+                                        value:
+                                          projection.monthsRemaining.toLocaleString(
+                                            localeFor(language),
+                                            { maximumFractionDigits: 1 }
+                                          )
+                                      })}
                               </td>
                               <td>
                                 {projection.projectedDate
                                   ? formatMediumUtcDate(
-                                      projection.projectedDate
+                                      projection.projectedDate,
+                                      language
                                     )
                                   : "—"}
                               </td>
                             </>
                           ) : (
                             <td colSpan={3} className="goals-table-empty">
-                              Not enough data for this horizon
+                              {t("stats.goals.notEnoughData")}
                             </td>
                           )}
                         </tr>

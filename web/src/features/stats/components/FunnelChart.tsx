@@ -1,5 +1,9 @@
+"use client";
+
 import { CHART_COLOR } from "@/features/stats/constants";
 import type { FunnelStep } from "@/lib/analytics";
+import { formatNumber, formatPercent } from "@/lib/currency";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 const FUNNEL_STEP_MIN_OPACITY = 0.15;
 
@@ -14,21 +18,19 @@ export function FunnelChart({
   steps: FunnelStep[];
   loading: boolean;
 }) {
+  const { t, language } = useT();
+
   if (loading) {
     return (
       <div className="chart-card-loading" role="status" aria-live="polite">
         <span className="chart-card-spinner" aria-hidden />
-        <span>Loading...</span>
+        <span>{t("common.loading")}</span>
       </div>
     );
   }
 
   if (steps.length === 0 || steps.every((step) => step.users === 0)) {
-    return (
-      <p className="chart-card-empty">
-        No funnel data yet from Firebase Analytics for this range.
-      </p>
-    );
+    return <p className="chart-card-empty">{t("stats.charts.noFunnelData")}</p>;
   }
 
   const maxUsers = Math.max(...steps.map((step) => step.users), 1);
@@ -104,11 +106,17 @@ export function FunnelChart({
               <div className="funnel-label" key={step.id}>
                 <span className="funnel-label-name">{step.label}</span>
                 <span className="funnel-label-value">
-                  {step.users.toLocaleString()}
+                  {formatNumber(step.users, language)}
                 </span>
                 {conversionFromPrevious !== null && (
                   <span className="funnel-label-conversion">
-                    {conversionFromPrevious.toFixed(0)}% of previous step
+                    {t("stats.charts.ofPreviousStep", {
+                      percent: formatPercent(
+                        conversionFromPrevious,
+                        language,
+                        0
+                      )
+                    })}
                   </span>
                 )}
               </div>
@@ -130,11 +138,17 @@ export function FunnelChart({
               <div className="funnel-vertical-text">
                 <span className="funnel-label-name">{step.label}</span>
                 <span className="funnel-label-value">
-                  {step.users.toLocaleString()}
+                  {formatNumber(step.users, language)}
                 </span>
                 {conversionFromPrevious !== null && (
                   <span className="funnel-label-conversion">
-                    {conversionFromPrevious.toFixed(0)}% of previous step
+                    {t("stats.charts.ofPreviousStep", {
+                      percent: formatPercent(
+                        conversionFromPrevious,
+                        language,
+                        0
+                      )
+                    })}
                   </span>
                 )}
               </div>

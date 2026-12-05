@@ -1,5 +1,5 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 
@@ -24,7 +24,7 @@ export function Button({
   loading = false,
   className = "",
   variant = "secondary",
-  icon,
+  icon
 }: ButtonProps) {
   const handleClick: MouseEventHandler<HTMLButtonElement> = (event) => {
     if (loading) return;

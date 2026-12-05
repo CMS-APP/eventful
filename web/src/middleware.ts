@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import {
+  DEFAULT_LANGUAGE,
   LANGUAGE_COOKIE,
   LANGUAGE_HEADER,
   LANGUAGE_QUERY_PARAM,
@@ -17,12 +18,11 @@ export function middleware(request: NextRequest) {
   const language =
     requested ??
     toLanguage(request.cookies.get(LANGUAGE_COOKIE)?.value) ??
-    languageFromAcceptLanguage(request.headers.get("accept-language"));
+    languageFromAcceptLanguage(request.headers.get("accept-language")) ??
+    DEFAULT_LANGUAGE;
 
   const requestHeaders = new Headers(request.headers);
-  if (language) {
-    requestHeaders.set(LANGUAGE_HEADER, language);
-  }
+  requestHeaders.set(LANGUAGE_HEADER, language);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   if (requested) {

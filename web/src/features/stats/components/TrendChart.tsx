@@ -1,3 +1,5 @@
+"use client";
+
 import {
   CartesianGrid,
   Line,
@@ -9,6 +11,7 @@ import {
 } from "recharts";
 
 import { formatShortUtcDate } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 const AXIS_TICK = { fontSize: 11, fill: "rgba(255, 255, 255, 0.55)" };
 const TOOLTIP_STYLE = {
@@ -44,11 +47,13 @@ export function TrendChart<T extends { date: string }>({
   startAtZero?: boolean;
   projectedMetric?: keyof T;
 }) {
+  const { t, language } = useT();
+
   if (loading) {
     return (
       <div className="chart-card-loading" role="status" aria-live="polite">
         <span className="chart-card-spinner" aria-hidden />
-        <span>Loading...</span>
+        <span>{t("common.loading")}</span>
       </div>
     );
   }
@@ -77,11 +82,13 @@ export function TrendChart<T extends { date: string }>({
 
     return (
       <div style={{ ...TOOLTIP_STYLE, padding: "8px 12px" }}>
-        <div>{formatShortUtcDate(String(label))}</div>
+        <div>{formatShortUtcDate(String(label), language)}</div>
         <div>{formatValue(Number(point[metric]) || 0)}</div>
         {showProjected && (
           <div style={{ opacity: 0.75 }}>
-            Projected: ~{formatValue(Number(projected) || 0)}
+            {t("stats.charts.projectedTooltip", {
+              value: formatValue(Number(projected) || 0)
+            })}
           </div>
         )}
         {secondaryMetric && point[secondaryMetric] != null && (
@@ -102,7 +109,9 @@ export function TrendChart<T extends { date: string }>({
         <span className="chart-card-summary-value">{formatValue(latest)}</span>
         {latestProjected != null && (
           <span className="chart-card-summary-label">
-            ~{formatValue(Number(latestProjected) || 0)} projected
+            {t("stats.charts.projectedSummary", {
+              value: formatValue(Number(latestProjected) || 0)
+            })}
           </span>
         )}
       </div>
@@ -114,7 +123,7 @@ export function TrendChart<T extends { date: string }>({
           <CartesianGrid stroke="rgba(255, 255, 255, 0.08)" vertical={false} />
           <XAxis
             dataKey="date"
-            tickFormatter={formatShortUtcDate}
+            tickFormatter={(date) => formatShortUtcDate(date, language)}
             tick={AXIS_TICK}
             axisLine={false}
             tickLine={false}

@@ -1,27 +1,41 @@
+export const EVENT_DATE_LOCALES: Record<string, string> = {
+  en: "en-GB",
+  fr: "fr-FR",
+  de: "de-DE"
+};
+
+export function localeFor(language: string) {
+  return EVENT_DATE_LOCALES[language] ?? language;
+}
+
 export function formatUtcDate(
   dateStr: string,
-  options: Intl.DateTimeFormatOptions
+  options: Intl.DateTimeFormatOptions,
+  language = "en"
 ): string {
   const date = new Date(`${dateStr}T00:00:00Z`);
-  return date.toLocaleDateString(undefined, { ...options, timeZone: "UTC" });
-}
-
-export function formatShortUtcDate(dateStr: string): string {
-  return formatUtcDate(dateStr, { month: "short", day: "numeric" });
-}
-
-export function formatMediumUtcDate(dateStr: string): string {
-  return formatUtcDate(dateStr, {
-    month: "short",
-    day: "numeric",
-    year: "numeric"
+  return date.toLocaleDateString(localeFor(language), {
+    ...options,
+    timeZone: "UTC"
   });
 }
 
-export function formatDateTime(iso: string): string {
+export function formatShortUtcDate(dateStr: string, language = "en"): string {
+  return formatUtcDate(dateStr, { month: "short", day: "numeric" }, language);
+}
+
+export function formatMediumUtcDate(dateStr: string, language = "en"): string {
+  return formatUtcDate(
+    dateStr,
+    { month: "short", day: "numeric", year: "numeric" },
+    language
+  );
+}
+
+export function formatDateTime(iso: string, language = "en"): string {
   try {
     const date = new Date(iso);
-    return date.toLocaleString(undefined, {
+    return date.toLocaleString(localeFor(language), {
       dateStyle: "medium",
       timeStyle: "short"
     });
@@ -30,18 +44,12 @@ export function formatDateTime(iso: string): string {
   }
 }
 
-const EVENT_DATE_LOCALES: Record<string, string> = {
-  en: "en-GB",
-  fr: "fr-FR",
-  de: "de-DE"
-};
-
 export function formatEventDateTime(
   dateTime: { seconds: number },
   language = "en"
 ) {
   const date = new Date(dateTime.seconds * 1000);
-  const locale = EVENT_DATE_LOCALES[language] ?? language;
+  const locale = localeFor(language);
   const formattedDate = new Intl.DateTimeFormat(locale, {
     weekday: "long",
     day: "numeric",
@@ -58,16 +66,16 @@ export function formatEventDateTime(
   return { dateLabel, timeLabel };
 }
 
-export function formatGalleryDate(date: string | null) {
+export function formatGalleryDate(date: string | null, language = "en") {
   if (!date) return null;
   return new Date(date)
-    .toLocaleDateString("en-GB", {
+    .toLocaleDateString(EVENT_DATE_LOCALES[language] ?? "en-GB", {
       weekday: "short",
       day: "numeric",
       month: "short",
       year: "numeric"
     })
-    .toUpperCase();
+    .toLocaleUpperCase(language);
 }
 
 export function formatTimeOfDay(timeCreated: string | null) {

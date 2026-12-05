@@ -35,3 +35,15 @@ export function languageFromAcceptLanguage(
   }
   return null;
 }
+
+export function detectBrowserLanguage(): Language {
+  const cookieValue = document.cookie
+    .split("; ")
+    .find((entry) => entry.startsWith(`${LANGUAGE_COOKIE}=`))
+    ?.split("=")[1];
+  return (
+    toLanguage(cookieValue) ??
+    navigator.languages.map(toLanguage).find((language) => language) ??
+    DEFAULT_LANGUAGE
+  );
+}

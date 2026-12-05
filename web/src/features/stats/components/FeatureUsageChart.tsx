@@ -1,5 +1,9 @@
+"use client";
+
 import { CHART_COLOR } from "@/features/stats/constants";
 import type { FeatureUsageStat } from "@/lib/analytics";
+import { formatNumber } from "@/lib/currency";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export function FeatureUsageChart({
   features,
@@ -8,20 +12,20 @@ export function FeatureUsageChart({
   features: FeatureUsageStat[];
   loading: boolean;
 }) {
+  const { t, language } = useT();
+
   if (loading) {
     return (
       <div className="chart-card-loading" role="status" aria-live="polite">
         <span className="chart-card-spinner" aria-hidden />
-        <span>Loading...</span>
+        <span>{t("common.loading")}</span>
       </div>
     );
   }
 
   if (features.length === 0) {
     return (
-      <p className="chart-card-empty">
-        No feature usage data yet from Firebase Analytics for this range.
-      </p>
+      <p className="chart-card-empty">{t("stats.charts.noFeatureData")}</p>
     );
   }
 
@@ -33,7 +37,10 @@ export function FeatureUsageChart({
         <div
           className="feature-usage-row"
           key={feature.event}
-          data-tooltip={`${feature.count.toLocaleString()} uses · ${feature.users.toLocaleString()} users`}
+          data-tooltip={t("stats.charts.featureTooltip", {
+            uses: formatNumber(feature.count, language),
+            users: formatNumber(feature.users, language)
+          })}
         >
           <span className="feature-usage-label">{feature.label}</span>
           <div className="feature-usage-row-bottom">
@@ -47,7 +54,7 @@ export function FeatureUsageChart({
               />
             </div>
             <span className="feature-usage-count">
-              {feature.count.toLocaleString()}
+              {formatNumber(feature.count, language)}
             </span>
           </div>
         </div>

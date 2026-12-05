@@ -77,7 +77,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   }, [pathname]);
 
   async function logout() {
-    if (confirm("Are you sure you want to log out?")) {
+    if (confirm(t("header.logOutConfirm"))) {
       await signOutUser();
       router.push("/");
     }
@@ -86,7 +86,11 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   return (
     <header className="app-header">
       <div className="app-header-left">
-        <Link href={accountHref} className="app-header-brand" aria-label="Home">
+        <Link
+          href={accountHref}
+          className="app-header-brand"
+          aria-label={t("common.home")}
+        >
           <Image
             src="/icon.png"
             alt=""

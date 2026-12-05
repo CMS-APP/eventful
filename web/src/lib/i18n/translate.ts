@@ -17,10 +17,22 @@ function lookup(language: Language, key: string): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
+function resolve(language: Language, key: string, count: unknown) {
+  if (typeof count === "number") {
+    const plural = new Intl.PluralRules(language).select(count);
+    return (
+      lookup(language, `${key}_${plural}`) ?? lookup(language, `${key}_other`)
+    );
+  }
+  return lookup(language, key);
+}
+
 export function createTranslator(language: Language): Translate {
   return (key, values) => {
     const template =
-      lookup(language, key) ?? lookup(DEFAULT_LANGUAGE, key) ?? key;
+      resolve(language, key, values?.count) ??
+      resolve(DEFAULT_LANGUAGE, key, values?.count) ??
+      key;
     if (!values) {
       return template;
     }

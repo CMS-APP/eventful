@@ -81,10 +81,10 @@ export function EventInvitePanel({
       <div className="event-response-install">
         <div className="event-response-install-text">
           <p className="event-response-install-title">
-            {t("rsvp.invite.installTitle")}
+            {t("common.installTitle")}
           </p>
           <p className="event-response-install-subtitle">
-            {t("rsvp.invite.installSubtitle")}
+            {t("common.installSubtitle")}
           </p>
         </div>
         <div className="event-response-install-links">

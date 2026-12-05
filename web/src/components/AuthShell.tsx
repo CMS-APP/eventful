@@ -1,3 +1,5 @@
+"use client";
+
 import { faApple, faGooglePlay } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
@@ -5,6 +7,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { APP_STORE_LINK, GOOGLE_PLAY_LINK } from "@/lib/appLinks";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 import "./AuthShell.css";
 
@@ -21,8 +24,9 @@ export function AuthShell({
   title,
   description,
   showDownloadLinks = false,
-  children,
+  children
 }: AuthShellProps) {
+  const { t } = useT();
   return (
     <main className="auth-page">
       <div className="auth-shell">
@@ -41,7 +45,9 @@ export function AuthShell({
 
           {showDownloadLinks && (
             <>
-              <p className="auth-info-download-label">Get the app</p>
+              <p className="auth-info-download-label">
+                {t("common.getTheApp")}
+              </p>
               <div className="auth-info-download-links">
                 <a
                   href={APP_STORE_LINK}

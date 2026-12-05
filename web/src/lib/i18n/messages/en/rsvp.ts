@@ -13,9 +13,6 @@ export const rsvp = {
     dateLabel: "Date",
     locationLabel: "Location",
     noAddress: "No address yet",
-    installTitle: "Get the Eventful app",
-    installSubtitle:
-      "Plan events, invite friends, and share photos - all in one app.",
     sentBy: "This invite was sent to you by {{hostName}} through Eventful",
     hostFallback: "The host"
   },

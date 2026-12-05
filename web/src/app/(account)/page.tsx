@@ -5,23 +5,25 @@ import {
   GoogleAuthProvider,
   OAuthProvider,
   signInWithEmailAndPassword,
-  signInWithPopup,
+  signInWithPopup
 } from "firebase/auth";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import React, { useEffect, useState } from "react";
 
-import { FIREBASE_AUTH } from "@/services/firebase/firebase";
 import { AuthShell } from "@/components/AuthShell";
 import { Button } from "@/components/Button";
 import { Loading } from "@/components/Loading";
 import { TextInput } from "@/components/TextInput";
 import { useUser } from "@/contexts/UserContext";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { FIREBASE_AUTH } from "@/services/firebase/firebase";
 
 import "./page.css";
 
 export default function WebApp() {
+  const { t } = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -51,7 +53,7 @@ export default function WebApp() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/account");
     } catch {
-      alert("Invalid email or password");
+      alert(t("signIn.invalidCredentials"));
       setEmail("");
       setPassword("");
       setSubmitting(false);
@@ -64,7 +66,7 @@ export default function WebApp() {
       await signInWithPopup(FIREBASE_AUTH, new GoogleAuthProvider());
       router.push("/account");
     } catch {
-      alert("Unable to sign in with Google");
+      alert(t("signIn.googleFailed"));
       setGoogleSubmitting(false);
     }
   }
@@ -78,7 +80,7 @@ export default function WebApp() {
       await signInWithPopup(FIREBASE_AUTH, provider);
       router.push("/account");
     } catch {
-      alert("Unable to sign in with Apple");
+      alert(t("signIn.appleFailed"));
       setAppleSubmitting(false);
     }
   }
@@ -89,32 +91,32 @@ export default function WebApp() {
 
   return (
     <AuthShell
-      eyebrow="The Ultimate Event Planner"
+      eyebrow={t("signIn.eyebrow")}
       title={
         <>
-          Plan with Ease,
+          {t("signIn.titleLine1")}
           <br />
-          Connect with Joy.
+          {t("signIn.titleLine2")}
         </>
       }
-      description="Eventful lives in the app - get the full experience, from invites to the photo booth, on your phone."
+      description={t("signIn.description")}
       showDownloadLinks
     >
-      <h2 className="auth-form-title">Welcome Back</h2>
-      <p className="auth-form-subtitle">Sign in to access your account</p>
+      <h2 className="auth-form-title">{t("signIn.formTitle")}</h2>
+      <p className="auth-form-subtitle">{t("signIn.formSubtitle")}</p>
 
       <div className="auth-form-fields">
         <TextInput
-          label="Email"
-          placeholder="Email"
+          label={t("signIn.emailLabel")}
+          placeholder={t("signIn.emailPlaceholder")}
           onChange={handleEmailChange}
           value={email}
           id="email"
         />
 
         <TextInput
-          label="Password"
-          placeholder="Password"
+          label={t("signIn.passwordLabel")}
+          placeholder={t("signIn.passwordPlaceholder")}
           onChange={handlePasswordChange}
           value={password}
           password
@@ -123,7 +125,7 @@ export default function WebApp() {
       </div>
 
       <Link href="/forgot-password" className="login-forgot-link">
-        Forgot Password?
+        {t("signIn.forgotPassword")}
       </Link>
 
       <Button
@@ -132,11 +134,11 @@ export default function WebApp() {
         variant="primary"
         icon={faRightToBracket}
       >
-        Sign In
+        {t("signIn.submit")}
       </Button>
 
       <div className="auth-divider">
-        <span>Or continue with</span>
+        <span>{t("signIn.orContinueWith")}</span>
       </div>
 
       <div className="oauth-buttons">
