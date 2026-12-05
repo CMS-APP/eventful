@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 import { type ReactNode, useEffect, useState } from "react";
 
 import {
@@ -40,7 +38,6 @@ export function AuthLayout({
   children,
   footer
 }: AuthLayoutProps) {
-  const { t } = useTranslation();
   const { safeArea } = useSafeAreaStyles();
   const [footerHeight, setFooterHeight] = useState(0);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
@@ -83,8 +80,6 @@ export function AuthLayout({
             onPress={onBack}
             hitSlop={getHitSlop("medium")}
             style={[styles.backButton, { top: safeArea.paddingTop + 6 }]}
-            accessibilityRole="button"
-            accessibilityLabel={t("common.back")}
           >
             <FontAwesome5 name="arrow-left" size={22} color={colors.white} />
           </TouchableOpacity>

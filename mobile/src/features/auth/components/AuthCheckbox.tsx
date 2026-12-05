@@ -24,12 +24,7 @@ export function AuthCheckbox({
   }
 
   return (
-    <Pressable
-      onPress={handlePress}
-      style={styles.container}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-    >
+    <Pressable onPress={handlePress} style={styles.container}>
       <View style={[styles.box, checked && styles.boxChecked]}>
         {checked && (
           <FontAwesome5 name="check" size={13} color={colors.white} />

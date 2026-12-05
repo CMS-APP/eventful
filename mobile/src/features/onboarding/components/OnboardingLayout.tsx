@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 import type { ReactNode } from "react";
 
 import {
@@ -44,7 +42,6 @@ export function OnboardingLayout({
   children,
   footer
 }: OnboardingLayoutProps) {
-  const { t } = useTranslation();
   const { safeArea } = useSafeAreaStyles();
   const contentPaddingBottom = footer ? 40 : 56 + safeArea.paddingBottom;
 
@@ -56,8 +53,6 @@ export function OnboardingLayout({
             onPress={onBack}
             hitSlop={getHitSlop("medium")}
             style={styles.backButton}
-            accessibilityRole="button"
-            accessibilityLabel={t("common.back")}
           >
             <FontAwesome5 name="arrow-left" size={20} color={colors.white} />
           </TouchableOpacity>
