@@ -1,8 +1,12 @@
+"use client";
+
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 
-import "./DeleteAccountModal.css";
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
+import { useT } from "@/lib/i18n/I18nProvider";
+
+import "./DeleteAccountModal.css";
 
 type DeleteAccountModalProps = {
   isOpen: boolean;
@@ -17,8 +21,9 @@ export function DeleteAccountModal({
   password,
   setPassword,
   onClose,
-  onDelete,
+  onDelete
 }: DeleteAccountModalProps) {
+  const { t } = useT();
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -44,7 +49,7 @@ export function DeleteAccountModal({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!password) {
-      setError("Please enter your password to confirm account deletion.");
+      setError("account.passwordRequired");
       return;
     }
 
@@ -52,7 +57,7 @@ export function DeleteAccountModal({
     try {
       await onDelete();
     } catch {
-      setError("Incorrect password. Please try again.");
+      setError("account.incorrectPassword");
     } finally {
       setIsSubmitting(false);
     }
@@ -68,21 +73,17 @@ export function DeleteAccountModal({
           className={`modal-container ${isOpen ? "slide-in" : "slide-out"}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <h2 className="modal-title">Delete Account</h2>
-          <p className="modal-description">
-            This action cannot be undone. Please enter your password to confirm
-            that you want to permanently delete your account and all associated
-            data.
-          </p>
+          <h2 className="modal-title">{t("account.deleteAccount")}</h2>
+          <p className="modal-description">{t("account.deleteDescription")}</p>
 
-          {error && <div className="modal-error">{error}</div>}
+          {error && <div className="modal-error">{t(error)}</div>}
 
           <form onSubmit={handleSubmit} className="modal-form">
             <div className="modal-input-group">
               <TextInput
                 id="password"
-                label="Password"
-                placeholder="Enter your password"
+                label={t("account.passwordLabel")}
+                placeholder={t("account.passwordPlaceholder")}
                 value={password}
                 onChange={handlePasswordChange}
                 password
@@ -93,7 +94,7 @@ export function DeleteAccountModal({
 
             <div className="modal-buttons">
               <Button type="submit" variant="danger" loading={isSubmitting}>
-                Delete Account
+                {t("account.deleteAccount")}
               </Button>
 
               <Button
@@ -102,7 +103,7 @@ export function DeleteAccountModal({
                 onClick={onClose}
                 disabled={isSubmitting}
               >
-                Cancel
+                {t("account.cancel")}
               </Button>
             </div>
           </form>

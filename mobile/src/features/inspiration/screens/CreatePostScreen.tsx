@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -27,6 +28,7 @@ interface CreatePostScreenProps {
 }
 
 export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
+  const { t } = useTranslation();
   const [postTitle, setPostTitle] = useState("");
   const [postDescription, setPostDescription] = useState("");
   const [loading, setLoading] = useState(false);
@@ -45,31 +47,35 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
       navigation.goBack();
     } catch (error) {
       log(`Error Creating Post: ${error}`, "error");
-      showErrorToast("Error Creating Post");
+      showErrorToast(t("inspiration.createPost.error"));
     } finally {
       setLoading(false);
     }
-  }, [postTitle, postDescription, photos, name, userId, navigation]);
+  }, [postTitle, postDescription, photos, name, userId, navigation, t]);
 
   function createNewPostAlert() {
     if (!postTitle || !postDescription) {
       return;
     }
 
-    showOptionsAlert("Are you sure?", "This will be visible to all users", [
-      {
-        text: "Cancel",
-        style: "cancel"
-      },
-      {
-        text: "Create Post",
-        onPress: createPost
-      }
-    ]);
+    showOptionsAlert(
+      t("inspiration.createPost.confirmTitle"),
+      t("inspiration.createPost.confirmMessage"),
+      [
+        {
+          text: t("common.cancel"),
+          style: "cancel"
+        },
+        {
+          text: t("inspiration.createPost.title"),
+          onPress: createPost
+        }
+      ]
+    );
   }
 
   const headerConfig: FlatHeaderProps = {
-    title: "Create Post",
+    title: t("inspiration.createPost.title"),
     backgroundColor: colors.white,
     backAction: true
   };
@@ -86,7 +92,7 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
           <FlatHeader {...headerConfig} />
           <View style={styles.contentContainer}>
             <Input
-              placeholder="Post Title"
+              placeholder={t("inspiration.createPost.titlePlaceholder")}
               value={postTitle}
               onChangeText={setPostTitle}
               backgroundColor={colors.lightGray}
@@ -94,7 +100,7 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
             />
 
             <Input
-              placeholder="Post Description"
+              placeholder={t("inspiration.createPost.descriptionPlaceholder")}
               value={postDescription}
               onChangeText={setPostDescription}
               backgroundColor={colors.lightGray}
@@ -110,7 +116,7 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
             <View style={styles.divider} />
 
             <Button
-              text={"Create New Post"}
+              text={t("inspiration.createPost.submitButton")}
               color={colors.primary}
               textColor={colors.white}
               onPress={createNewPostAlert}

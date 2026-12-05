@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { fetchGalleryInfo, parseGalleryId } from "@/features/gallery/api";
+import { getServerT } from "@/lib/i18n/server";
 
 import { GalleryClient } from "./GalleryClient";
 
@@ -16,12 +17,13 @@ export async function generateMetadata({
     ? await fetchGalleryInfo(parsed.userId, parsed.eventId)
     : null;
 
+  const t = await getServerT();
   const title = info?.eventTitle
-    ? `${info.eventTitle} - Photo Gallery`
-    : "Event Photo Gallery";
+    ? t("gallery.metaTitle", { eventTitle: info.eventTitle })
+    : t("gallery.metaTitleFallback");
   const description = info?.hostName
-    ? `See photos from ${info.hostName}'s event, shared via Eventful.`
-    : "See event photos shared via Eventful.";
+    ? t("gallery.metaDescription", { hostName: info.hostName })
+    : t("gallery.metaDescriptionFallback");
 
   const images = [{ url: "/og-image.png", width: 1200, height: 630 }];
 

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -24,6 +26,7 @@ interface CreatePollScreenProps {
 }
 
 export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
+  const { t } = useTranslation();
   const [pollTitle, setPollTitle] = useState("");
   const [pollSubtitle, setPollSubtitle] = useState("");
   const [pollOptions, setPollOptions] = useState<string[]>([]);
@@ -40,23 +43,27 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
       return;
     }
 
-    showOptionsAlert("Are you sure?", "This will replace your current poll", [
-      {
-        text: "Cancel",
-        style: "cancel"
-      },
-      {
-        text: "Create Poll",
-        onPress: () => {
-          createPollInDatabase(pollTitle, pollSubtitle, pollOptions);
-          navigation.goBack();
+    showOptionsAlert(
+      t("inspiration.createPoll.confirmTitle"),
+      t("inspiration.createPoll.confirmMessage"),
+      [
+        {
+          text: t("common.cancel"),
+          style: "cancel"
+        },
+        {
+          text: t("inspiration.createPoll.title"),
+          onPress: () => {
+            createPollInDatabase(pollTitle, pollSubtitle, pollOptions);
+            navigation.goBack();
+          }
         }
-      }
-    ]);
+      ]
+    );
   }
 
   const headerConfig: FlatHeaderProps = {
-    title: "Create Poll",
+    title: t("inspiration.createPoll.title"),
     backgroundColor: colors.white,
     backAction: true
   };
@@ -73,7 +80,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
           <FlatHeader {...headerConfig} />
           <View style={styles.contentContainer}>
             <Input
-              placeholder="Poll Title"
+              placeholder={t("inspiration.createPoll.titlePlaceholder")}
               value={pollTitle}
               onChangeText={setPollTitle}
               backgroundColor={colors.lightGray}
@@ -81,14 +88,16 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
             />
 
             <Input
-              placeholder="Poll Subtitle"
+              placeholder={t("inspiration.createPoll.subtitlePlaceholder")}
               value={pollSubtitle}
               onChangeText={setPollSubtitle}
               backgroundColor={colors.lightGray}
               textColor={colors.black}
             />
 
-            <Text type="subHeader">Poll Options</Text>
+            <Text type="subHeader">
+              {t("inspiration.createPoll.optionsHeader")}
+            </Text>
 
             {pollOptions.map((option, index) => (
               <View
@@ -97,7 +106,9 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
               >
                 <View style={styles.optionContent}>
                   <Text type="body" style={styles.optionLabel}>
-                    Option {index + 1}
+                    {t("inspiration.createPoll.optionLabel", {
+                      number: index + 1
+                    })}
                   </Text>
                   <Text type="body">{option}</Text>
                 </View>
@@ -112,7 +123,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
                 >
                   <View style={[padding.smallWidget, styles.removeButton]}>
                     <Text type="body" style={styles.removeButtonText}>
-                      Remove
+                      {t("common.remove")}
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -122,7 +133,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
             <Divider />
 
             <Input
-              placeholder="New Poll Option"
+              placeholder={t("inspiration.createPoll.newOptionPlaceholder")}
               value={pollOption}
               onChangeText={setPollOption}
               backgroundColor={colors.lightGray}
@@ -130,7 +141,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
             />
 
             <Button
-              text={"Add Poll Option"}
+              text={t("inspiration.createPoll.addOption")}
               color={colors.primary}
               textColor={colors.white}
               onPress={addPollOption}
@@ -140,7 +151,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
             <Divider />
 
             <Button
-              text={"Create New Poll"}
+              text={t("inspiration.createPoll.submitButton")}
               color={colors.primary}
               textColor={colors.white}
               onPress={createNewPollAlert}

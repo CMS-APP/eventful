@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -18,6 +19,7 @@ interface EventOutfitScreenEditProps {
 }
 
 export function EventOutfitScreenEdit({ route }: EventOutfitScreenEditProps) {
+  const { t } = useTranslation();
   const premium = useSelector((state: UserState) => state.premium);
   const { event, setEvent } = useEventEditor(route.params.event);
 
@@ -26,7 +28,7 @@ export function EventOutfitScreenEdit({ route }: EventOutfitScreenEditProps) {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Outfit",
+          title: t("events.budgetCategories.outfit"),
           backgroundColor: colors.primaryTint,
           dark: true,
           backAction: true,
@@ -48,7 +50,11 @@ export function EventOutfitScreenEdit({ route }: EventOutfitScreenEditProps) {
         />
 
         <Input
-          placeholder={premium ? "Outfit Notes" : "Outfit"}
+          placeholder={
+            premium
+              ? t("events.categoryNotes.outfitPlaceholder")
+              : t("events.budgetCategories.outfit")
+          }
           value={event.outfit}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, outfit: text ?? "" }))

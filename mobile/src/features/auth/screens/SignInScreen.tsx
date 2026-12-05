@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -32,6 +33,7 @@ interface FormErrors {
 type SignInScreenProps = NativeStackScreenProps<AuthStackParamList, "SignIn">;
 
 export function SignInScreen({ navigation, route }: SignInScreenProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState(route?.params?.email || "");
   const [password, setPassword] = useState(route?.params?.password || "");
   const emailRef = useRef(email);
@@ -52,18 +54,18 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
     const trimmedEmail = email.trim();
 
     if (!trimmedEmail) {
-      newErrors.email = "Please enter an email address.";
+      newErrors.email = t("auth.signIn.enterEmail");
     } else if (!emailValid(trimmedEmail)) {
-      newErrors.email = "Please enter a valid email address.";
+      newErrors.email = t("auth.signIn.enterValidEmail");
     }
 
     if (!password) {
-      newErrors.password = "Please enter a password.";
+      newErrors.password = t("auth.signIn.enterPassword");
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [email, password]);
+  }, [email, password, t]);
 
   const handleSignUp = () => {
     navigation.replace("SignUp");
@@ -73,46 +75,46 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
     navigation.navigate("ForgotPassword");
   };
 
-  const sendEmailVerificationAlert = useCallback(async (user: any) => {
-    try {
-      const result = await sendVerificationEmail(user);
-      if (result.ok) {
-        Alert.alert(
-          "Verification Link Sent",
-          "A new verification email has been sent. Please check your inbox."
-        );
-      } else {
-        if (result.status === 429) {
+  const sendEmailVerificationAlert = useCallback(
+    async (user: any) => {
+      try {
+        const result = await sendVerificationEmail(user);
+        if (result.ok) {
           Alert.alert(
-            "Too Many Requests",
-            "You have sent too many verification emails. Please try again later."
+            t("auth.signIn.verificationLinkSentTitle"),
+            t("auth.signIn.verificationLinkSentMessage")
           );
         } else {
-          Alert.alert(
-            "Error",
-            "We encountered an issue sending the verification email. Please try again later."
-          );
+          if (result.status === 429) {
+            Alert.alert(
+              t("auth.signIn.tooManyRequestsTitle"),
+              t("auth.signIn.tooManyRequestsMessage")
+            );
+          } else {
+            Alert.alert(
+              t("common.error"),
+              t("auth.signIn.verificationEmailError")
+            );
+          }
         }
+      } catch (error) {
+        log(`Error Sending Email: ${error}`, "error");
+        showErrorToast(t("auth.signIn.errorSendingEmail"));
+        Alert.alert(t("common.error"), t("auth.signIn.verificationEmailError"));
       }
-    } catch (error) {
-      log(`Error Sending Email: ${error}`, "error");
-      showErrorToast("Error Sending Email");
-      Alert.alert(
-        "Error",
-        "We encountered an issue sending the verification email. Please try again later."
-      );
-    }
-  }, []);
+    },
+    [t]
+  );
 
   const emailVerificationAlert = useCallback(
     (user: any) => {
       showOptionsAlert(
-        "Email Not Verified",
-        "Your email has not been verified. Would you like us to send you a verification email?",
+        t("auth.signIn.emailNotVerifiedTitle"),
+        t("auth.signIn.emailNotVerifiedMessage"),
         [
-          { text: "No", style: "cancel" },
+          { text: t("common.no"), style: "cancel" },
           {
-            text: "Send Link",
+            text: t("auth.signIn.sendLink"),
             onPress: () => {
               sendEmailVerificationAlert(user);
             }
@@ -120,7 +122,7 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
         ]
       );
     },
-    [sendEmailVerificationAlert]
+    [sendEmailVerificationAlert, t]
   );
 
   const signIn = useCallback(
@@ -157,27 +159,27 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
           const detail = code ? SIGN_IN_ERROR_DETAILS[code] : undefined;
 
           if (detail) {
-            setErrors({ [detail.field]: detail.message });
+            setErrors({ [detail.field]: t(detail.messageKey) });
           } else {
             log(`Error Logging In: ${error}`, "error");
-            showErrorToast("Error Logging In");
+            showErrorToast(t("auth.signIn.errorLoggingIn"));
           }
         }
       } finally {
         setIsSigningIn(false);
       }
     },
-    [validateForm, dispatch, emailVerificationAlert]
+    [validateForm, dispatch, emailVerificationAlert, t]
   );
 
   return (
     <AuthLayout
-      title="Welcome back"
-      subtitle="Sign in to access your account"
+      title={t("auth.signIn.title")}
+      subtitle={t("auth.signIn.subtitle")}
       footer={
         <AuthSwitchLink
-          prompt="New to Eventful?"
-          action="Sign up"
+          prompt={t("auth.signIn.newToEventful")}
+          action={t("auth.signIn.signUp")}
           onPress={handleSignUp}
         />
       }
@@ -185,8 +187,8 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
       <SocialLogins />
 
       <AuthInput
-        label="Email"
-        placeholder="you@example.com"
+        label={t("auth.shared.emailLabel")}
+        placeholder={t("auth.shared.emailPlaceholder")}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
@@ -198,8 +200,8 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
       />
 
       <AuthInput
-        label="Password"
-        placeholder="Your password"
+        label={t("auth.shared.passwordLabel")}
+        placeholder={t("auth.signIn.passwordPlaceholder")}
         value={password}
         onChangeText={setPassword}
         autoCapitalize="none"
@@ -216,11 +218,11 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
         onPress={handleForgotPassword}
         textAlign="right"
         textColor={colors.primary}
-        text="Forgot Password?"
+        text={t("auth.signIn.forgotPassword")}
       />
 
       <Button
-        text="Sign In"
+        text={t("auth.signIn.signInButton")}
         onPress={signIn}
         color={colors.primary}
         textColor={colors.white}

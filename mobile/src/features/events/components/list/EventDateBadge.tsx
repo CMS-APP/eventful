@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { parseDatabaseDate } from "@/utils/date";
+import { formatMonth, formatWeekday, parseDatabaseDate } from "@/utils/date";
 
 interface EventDateBadgeProps {
   date: any;
@@ -24,12 +24,8 @@ export function EventDateBadge({
 
   const isMultiDay = multiDate && !!endDateParsed;
 
-  const weekday = startDate
-    .toLocaleDateString("en-GB", { weekday: "short" })
-    .toUpperCase();
-  const month = startDate
-    .toLocaleDateString("en-GB", { month: "short" })
-    .toUpperCase();
+  const weekday = formatWeekday(startDate, "short").toLocaleUpperCase();
+  const month = formatMonth(startDate, "short").toLocaleUpperCase();
 
   return (
     <View style={[styles.container, { backgroundColor: color }]}>

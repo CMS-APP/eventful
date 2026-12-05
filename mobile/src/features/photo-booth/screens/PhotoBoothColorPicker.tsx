@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import ColorPicker from "react-native-wheel-color-picker";
 
@@ -19,6 +20,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 export function PhotoBoothColorPicker() {
+  const { t } = useTranslation();
   const route =
     useRoute<RouteProp<PhotoBoothStackParamList, "PhotoBoothColorPicker">>();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
@@ -48,8 +50,12 @@ export function PhotoBoothColorPicker() {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Photo Booth",
-          subTitle: "Color Picker - " + type,
+          title: t("photoBooth.shared.photoBooth"),
+          subTitle: t(
+            type === "frame"
+              ? "photoBooth.colorPicker.subtitleFrame"
+              : "photoBooth.colorPicker.subtitleText"
+          ),
           icon: "camera",
           color: colors.white,
           accountButton: false,
@@ -79,7 +85,9 @@ export function PhotoBoothColorPicker() {
           </View>
 
           <View style={styles.selectedColorContainer}>
-            <Text type="subHeader">Selected Color</Text>
+            <Text type="subHeader">
+              {t("photoBooth.colorPicker.selectedColor")}
+            </Text>
 
             <View
               style={[
@@ -91,7 +99,7 @@ export function PhotoBoothColorPicker() {
             />
 
             <Button
-              text="Save Color"
+              text={t("photoBooth.colorPicker.saveColor")}
               onPress={saveColor}
               color={colors.secondary}
               textColor={colors.white}

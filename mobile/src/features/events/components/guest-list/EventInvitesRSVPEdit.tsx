@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useMemo, useState } from "react";
@@ -11,6 +12,10 @@ import { EventsStackParamList } from "@/app/navigation";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import {
+  RSVP_RESPONSES,
+  responseLabel
+} from "@/features/invite/responseLabels";
 import { getEventInfo } from "@/services/firebase/event";
 import {
   getRSVPAppUsers,
@@ -37,6 +42,7 @@ export function EventInvitesRSVPEdit({
   setEvent,
   saveNow
 }: EventInvitesRSVPEditProps) {
+  const { t } = useTranslation();
   const [fetchingData, setFetchingData] = useState(false);
   const [appList, setAppList] = useState<UserInvite[]>([]);
   const [linkList, setLinkList] = useState<UserInvite[]>([]);
@@ -82,7 +88,10 @@ export function EventInvitesRSVPEdit({
     setFetchingData(false);
   }, [event.id, userId, saveValues]);
 
-  const selections = useMemo(() => ["accept", "maybe", "decline"], []);
+  const selectionLabels = useMemo(
+    () => RSVP_RESPONSES.map((response) => responseLabel(t, response)),
+    [t]
+  );
   const selectionValues = useMemo(
     () => [acceptNum.toString(), maybeNum.toString(), declineNum.toString()],
     [acceptNum, maybeNum, declineNum]
@@ -105,8 +114,8 @@ export function EventInvitesRSVPEdit({
     const date = new Date();
     if (parseDatabaseDate(event.date) < date) {
       Alert.alert(
-        "Unable to Invite Guests",
-        "You can't invite guests to a past events"
+        t("events.invitesRsvp.unableToInviteTitle"),
+        t("events.invitesRsvp.pastEventMessage")
       );
       return;
     }
@@ -115,14 +124,14 @@ export function EventInvitesRSVPEdit({
       "EventInviteGuest",
       { event }
     );
-  }, [event, navigation]);
+  }, [event, navigation, t]);
 
   const openInviteLink = useCallback(() => {
     const date = new Date();
     if (parseDatabaseDate(event.date) < date) {
       Alert.alert(
-        "Unable to Invite Guests",
-        "You can't invite guests to a past events"
+        t("events.invitesRsvp.unableToInviteTitle"),
+        t("events.invitesRsvp.pastEventMessage")
       );
       return;
     }
@@ -130,7 +139,7 @@ export function EventInvitesRSVPEdit({
       "EventInviteGuestLink",
       { event, linkList: linkList }
     );
-  }, [event, navigation, linkList]);
+  }, [event, navigation, linkList, t]);
 
   const openManualGuest = useCallback(() => {
     (navigation as StackNavigationProp<EventsStackParamList>).navigate(
@@ -153,33 +162,34 @@ export function EventInvitesRSVPEdit({
       </View>
 
       <Text type="caption" color={colors.gray} style={styles.sectionLabel}>
-        Invite More
+        {t("events.invitesRsvp.inviteMoreLabel")}
       </Text>
       <View style={styles.section}>
         <EventInviteMoreRow
           icon="users"
-          label="In-App Friends"
+          label={t("events.invitesRsvp.inAppFriends")}
           count={appList.length}
           onPress={openInviteFriends}
         />
 
         <EventInviteMoreRow
           icon="link"
-          label="Invite Via Link"
+          label={t("events.invitesRsvp.inviteViaLink")}
           count={linkList.length}
           onPress={openInviteLink}
         />
 
         <EventInviteMoreRow
           icon="user-plus"
-          label="Manual Guests"
+          label={t("events.invitesRsvp.manualGuests")}
           count={manualList.length}
           onPress={openManualGuest}
         />
       </View>
 
       <SegmentedControl
-        selections={selections}
+        selections={RSVP_RESPONSES}
+        labels={selectionLabels}
         selectionValues={selectionValues}
         selectedButton={selectedButton}
         setSelectedButton={setSelectedButton}

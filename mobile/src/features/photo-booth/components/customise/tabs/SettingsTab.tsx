@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -11,6 +13,7 @@ import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/P
 import { trackPhotoBoothCustomised } from "@/services/analytics/events";
 
 export function SettingsTab() {
+  const { t } = useTranslation();
   const {
     autoSave,
     setAutoSave,
@@ -77,10 +80,10 @@ export function SettingsTab() {
 
   return (
     <View style={styles.container}>
-      <Text type="subHeader">Settings</Text>
+      <Text type="subHeader">{t("common.settings")}</Text>
 
       <Input
-        placeholder="Photo Timer Duration (seconds)"
+        placeholder={t("photoBooth.settingsTab.timerDurationPlaceholder")}
         value={timerDurationLocal.toString()}
         onChangeText={(text) => setTimerDurationLocal(text)}
         keyboardType="number-pad"
@@ -91,50 +94,50 @@ export function SettingsTab() {
       <SwitchButtonGroup>
         <SwitchButton
           icon="save"
-          title="Auto Save"
-          subtitle="Saves each collage to the camera roll"
+          title={t("photoBooth.settingsTab.autoSave")}
+          subtitle={t("photoBooth.settingsTab.autoSaveSubtitle")}
           value={autoSave}
           onChange={handleAutoSaveChange}
         />
         <SwitchButton
           icon="images"
-          title="Save Individual Photos"
-          subtitle="Also saves every photo on its own"
+          title={t("photoBooth.settingsTab.saveIndividualPhotos")}
+          subtitle={t("photoBooth.settingsTab.saveIndividualPhotosSubtitle")}
           value={saveIndividualPhotos}
           onChange={handleSaveIndividualPhotosChange}
         />
         <SwitchButton
           icon="arrows-alt-h"
-          title="Flip Photos Horizontally"
-          subtitle="Mirrors photos like a selfie"
+          title={t("photoBooth.settingsTab.flipPhotos")}
+          subtitle={t("photoBooth.settingsTab.flipPhotosSubtitle")}
           value={flipPhotosHorizontally}
           onChange={handleFlipPhotosHorizontallyChange}
         />
         <SwitchButton
           icon="bolt"
-          title="Flash"
-          subtitle="Uses the camera flash for each photo"
+          title={t("photoBooth.settingsTab.flash")}
+          subtitle={t("photoBooth.settingsTab.flashSubtitle")}
           value={flash}
           onChange={handleFlashChange}
         />
         <SwitchButton
           icon="comment-dots"
-          title="Photo Prompts"
-          subtitle={'Shows ideas like "Strike your best pose!"'}
+          title={t("photoBooth.settingsTab.photoPrompts")}
+          subtitle={t("photoBooth.settingsTab.photoPromptsSubtitle")}
           value={photoPromptsEnabled}
           onChange={handlePhotoPromptsEnabledChange}
         />
         <SwitchButton
           icon="th-large"
-          title="Layout Change"
-          subtitle="Guests can pick a different layout for their collage"
+          title={t("photoBooth.settingsTab.layoutChange")}
+          subtitle={t("photoBooth.settingsTab.layoutChangeSubtitle")}
           value={canChangeCollage}
           onChange={handleCanChangeCollageChange}
         />
         <SwitchButton
           icon="redo"
-          title="Retake Photos"
-          subtitle="Guests can tap a photo on the result to retake it"
+          title={t("photoBooth.settingsTab.retakePhotos")}
+          subtitle={t("photoBooth.settingsTab.retakePhotosSubtitle")}
           value={canRetakePhoto}
           onChange={handleCanRetakePhotoChange}
         />

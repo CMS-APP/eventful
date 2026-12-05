@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -30,6 +31,7 @@ interface HomeScreenProps {
 }
 
 export function HomeScreen(_: HomeScreenProps) {
+  const { t } = useTranslation();
   const [scrollY, setScrollY] = useState(0);
   const uid = useSelector((state: UserState) => state.uid);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -41,9 +43,9 @@ export function HomeScreen(_: HomeScreenProps) {
       setIsAdmin(isAdmin);
     } catch (error) {
       log("Error checking if user is admin: " + error, "error");
-      showErrorToast("Error checking if user is admin");
+      showErrorToast(t("home.home.adminCheckError"));
     }
-  }, [uid]);
+  }, [uid, t]);
 
   useEffect(() => {
     if (uid && isOnline) {
@@ -65,7 +67,7 @@ export function HomeScreen(_: HomeScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Home",
+          title: t("home.home.title"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "home"

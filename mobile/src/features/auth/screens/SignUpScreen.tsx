@@ -1,3 +1,5 @@
+import { Trans, useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import { Alert, StyleSheet, View } from "react-native";
@@ -29,6 +31,7 @@ interface SignUpErrors {
 type SignUpScreenProps = NativeStackScreenProps<AuthStackParamList, "SignUp">;
 
 export function SignUpScreen({ navigation }: SignUpScreenProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -56,7 +59,7 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
     const trimmedEmail = email.trim();
 
     if (!emailValid(trimmedEmail)) {
-      setErrors({ email: "Enter a valid email" });
+      setErrors({ email: t("auth.shared.enterValidEmail") });
       return;
     }
 
@@ -88,34 +91,34 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
 
       if (verificationSent) {
         Alert.alert(
-          "Account Created",
-          "Check your email for a verification link to activate your account."
+          t("auth.signUp.accountCreatedTitle"),
+          t("auth.signUp.accountCreatedCheckEmail")
         );
       } else {
         Alert.alert(
-          "Account Created",
-          "We couldn't send your verification email. Sign in to resend it."
+          t("auth.signUp.accountCreatedTitle"),
+          t("auth.signUp.accountCreatedEmailFailed")
         );
       }
 
       navigation.replace("SignIn", { email: trimmedEmail, password });
     } catch (error) {
       log(`Error Signing Up: ${error}`, "error");
-      showErrorToast("Error Signing Up");
-      Alert.alert("Error", "An unexpected error occurred. Please try again.");
+      showErrorToast(t("auth.signUp.errorSigningUp"));
+      Alert.alert(t("common.error"), t("auth.shared.unexpectedError"));
     } finally {
       setIsSigningUp(false);
     }
-  }, [canCreateAccount, email, password, navigation]);
+  }, [canCreateAccount, email, password, navigation, t]);
 
   return (
     <AuthLayout
-      title="Create account"
-      subtitle="Plan with ease, connect with joy"
+      title={t("auth.signUp.title")}
+      subtitle={t("auth.shared.tagline")}
       footer={
         <AuthSwitchLink
-          prompt="Already have an account?"
-          action="Sign in"
+          prompt={t("auth.signUp.alreadyHaveAccount")}
+          action={t("auth.signUp.signIn")}
           onPress={handleSignIn}
         />
       }
@@ -123,8 +126,8 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
       <SocialLogins />
 
       <AuthInput
-        label="Email"
-        placeholder="you@example.com"
+        label={t("auth.shared.emailLabel")}
+        placeholder={t("auth.shared.emailPlaceholder")}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
@@ -137,8 +140,8 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
 
       <View>
         <AuthInput
-          label="Password"
-          placeholder="At least 8 characters"
+          label={t("auth.shared.passwordLabel")}
+          placeholder={t("auth.signUp.passwordPlaceholder")}
           value={password}
           onChangeText={setPassword}
           autoCapitalize="none"
@@ -154,29 +157,40 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
         onChange={() => setAcceptedTerms(!acceptedTerms)}
       >
         <Text type="caption" color={colors.darkGray}>
-          I agree to the{" "}
-          <Text
-            type="caption"
-            color={colors.primary}
-            style={styles.link}
-            onPress={() => openWebView("Terms of Service", TERMS_URL)}
-          >
-            Terms
-          </Text>{" "}
-          and{" "}
-          <Text
-            type="caption"
-            color={colors.primary}
-            style={styles.link}
-            onPress={() => openWebView("Privacy Policy", PRIVACY_URL)}
-          >
-            Privacy Policy
-          </Text>
+          <Trans
+            i18nKey="auth.signUp.agreeToTerms"
+            components={{
+              termsLink: (
+                <Text
+                  type="caption"
+                  color={colors.primary}
+                  style={styles.link}
+                  onPress={() =>
+                    openWebView(t("auth.legal.termsOfService"), TERMS_URL)
+                  }
+                >
+                  {null}
+                </Text>
+              ),
+              privacyLink: (
+                <Text
+                  type="caption"
+                  color={colors.primary}
+                  style={styles.link}
+                  onPress={() =>
+                    openWebView(t("auth.legal.privacyPolicy"), PRIVACY_URL)
+                  }
+                >
+                  {null}
+                </Text>
+              )
+            }}
+          />
         </Text>
       </AuthCheckbox>
 
       <Button
-        text="Create Account"
+        text={t("auth.signUp.createAccountButton")}
         onPress={signUp}
         color={colors.primary}
         textColor={colors.white}

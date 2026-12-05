@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -8,10 +10,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { BudgetItem } from "@/types/BudgetItem";
-import {
-  formatCurrencyAmount,
-  getCurrencySymbolForDevice
-} from "@/utils/currency";
+import { formatCurrency } from "@/utils/currency";
 import { haptics } from "@/utils/haptics";
 
 interface BudgetItemRowProps {
@@ -29,7 +28,7 @@ export function BudgetItemRow({
   onPress,
   onPaywallPress
 }: BudgetItemRowProps) {
-  const currency = getCurrencySymbolForDevice();
+  const { t } = useTranslation();
   const quantity = item.quantity && item.quantity > 0 ? item.quantity : 1;
   const paid = item.paid ?? false;
   const hasCost = item.cost !== null && item.cost !== undefined;
@@ -72,19 +71,26 @@ export function BudgetItemRow({
 
       <TouchableOpacity onPress={handlePress} style={styles.itemContainer}>
         <Text type="body" color={colors.black} numberOfLines={1}>
-          {item.item}
-          {quantity > 1 ? ` x${quantity}` : ""}
+          {quantity > 1
+            ? t("events.budgetItemRow.itemWithQuantity", {
+                item: item.item,
+                quantity
+              })
+            : item.item}
         </Text>
         {quantity > 1 && hasCost && (
           <Text type="caption" color={colors.gray}>
-            {currency}
-            {(item.cost! / quantity).toFixed(2)} EACH
+            {t("events.budgetItemRow.pricePerItem", {
+              amount: formatCurrency(item.cost! / quantity)
+            })}
           </Text>
         )}
       </TouchableOpacity>
 
       <Text type="body" color={hasCost ? colors.black : colors.gray}>
-        {hasCost ? `${currency}${formatCurrencyAmount(item.cost!)}` : "TBC"}
+        {hasCost
+          ? formatCurrency(item.cost!)
+          : t("events.budgetItemRow.costTbc")}
       </Text>
     </View>
   );

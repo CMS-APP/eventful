@@ -1,4 +1,5 @@
 import { Timestamp } from "@react-native-firebase/firestore";
+import { useTranslation } from "react-i18next";
 
 import { useCallback, useMemo, useState } from "react";
 
@@ -37,6 +38,7 @@ export function EventDateTimeRangeEditor({
   handleSaveChanges,
   showSaveChanges = true
 }: EventDateTimeRangeEditorProps) {
+  const { t } = useTranslation();
   const startDate = useMemo(() => {
     return event.date ? parseDatabaseDate(event.date) : null;
   }, [event.date]);
@@ -134,7 +136,7 @@ export function EventDateTimeRangeEditor({
   return (
     <View style={styles.container}>
       <Text type="body" color={dark ? colors.white : colors.black}>
-        Date
+        {t("events.dateTimeEditor.dateLabel")}
       </Text>
 
       <View style={styles.content}>
@@ -161,8 +163,8 @@ export function EventDateTimeRangeEditor({
         <SwitchButtonGroup>
           <SwitchButton
             icon="calendar-alt"
-            title="Multi-Day Event?"
-            subtitle="Add an end date and time"
+            title={t("events.dateTimeEditor.multiDayTitle")}
+            subtitle={t("events.dateTimeEditor.multiDaySubtitle")}
             value={multiDate}
             onChange={handleSwitchChange}
           />
@@ -208,11 +210,11 @@ export function EventDateTimeRangeEditor({
       {showSaveChanges && (
         <View style={styles.column}>
           <Text type="body" color="white">
-            Save Changes
+            {t("events.dateTimeEditor.saveChanges")}
           </Text>
 
           <Button
-            text="Save Changes"
+            text={t("events.dateTimeEditor.saveChanges")}
             onPress={handleSaveChanges}
             color={colors.primaryTint}
             textColor={colors.white}

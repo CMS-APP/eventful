@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
@@ -10,6 +12,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { useDataActions } from "@/features/settings/hooks/useDataActions";
 import { useDeleteAccount } from "@/features/settings/hooks/useDeleteAccount";
+import i18n from "@/locale/i18n";
 
 import { SettingsCard } from "./SettingsCard";
 import { SettingsPasswordModal } from "./SettingsPasswordModal";
@@ -18,12 +21,15 @@ import { SettingsSectionHeader } from "./SettingsSectionHeader";
 function formatCacheSize(bytes: number): string {
   const megabytes = bytes / (1024 * 1024);
   if (megabytes < 1) {
-    return "< 1 MB";
+    return i18n.t("settings.dataSettings.cacheSizeUnderOneMb");
   }
-  return `${Math.round(megabytes)} MB`;
+  return i18n.t("settings.dataSettings.cacheSizeMb", {
+    size: Math.round(megabytes)
+  });
 }
 
 export function DataSettings() {
+  const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
 
   const {
@@ -46,7 +52,7 @@ export function DataSettings() {
 
   const openPrivacyPolicy = () => {
     navigation.navigate("WebView", {
-      title: "Privacy Policy",
+      title: t("auth.legal.privacyPolicy"),
       uri: "https://app.eventfulapp.com/about/privacy-headerless"
     });
   };
@@ -66,19 +72,19 @@ export function DataSettings() {
       />
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Data" />
+        <SettingsSectionHeader title={t("settings.dataSettings.dataSection")} />
         <SettingsCard
           rows={[
             {
               icon: "spotify",
-              label: "Reset Spotify Data",
+              label: t("settings.dataSettings.resetSpotifyData"),
               onPress: resetSpotifyDataAlert,
               showChevron: false,
               loading: resettingSpotify
             },
             {
               icon: "database",
-              label: "Clear Cache",
+              label: t("settings.dataSettings.clearCache"),
               value: formatCacheSize(cacheSize),
               onPress: clearCacheAlert,
               showChevron: false,
@@ -89,17 +95,19 @@ export function DataSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Support" />
+        <SettingsSectionHeader
+          title={t("settings.dataSettings.supportSection")}
+        />
         <SettingsCard
           rows={[
             {
               icon: "comment-dots",
-              label: "App Feedback",
+              label: t("settings.dataSettings.appFeedback"),
               onPress: openFeedback
             },
             {
               icon: "lock",
-              label: "Privacy Policy",
+              label: t("auth.legal.privacyPolicy"),
               onPress: openPrivacyPolicy
             }
           ]}
@@ -107,12 +115,14 @@ export function DataSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Account Actions" />
+        <SettingsSectionHeader
+          title={t("settings.dataSettings.accountActionsSection")}
+        />
         <SettingsCard
           rows={[
             {
               icon: "trash-alt",
-              label: "Delete Account",
+              label: t("settings.dataSettings.deleteAccount"),
               onPress: handleDeleteAccount,
               showChevron: false,
               destructive: true,
@@ -121,13 +131,15 @@ export function DataSettings() {
           ]}
         />
         <Text type="caption" color={colors.gray} style={styles.disclaimer}>
-          This removes all your data permanently
+          {t("settings.dataSettings.deleteAccountDisclaimer")}
         </Text>
       </View>
 
       <Text type="body" color={colors.gray} style={styles.version}>
-        Eventful {Application.nativeApplicationVersion} (
-        {Application.nativeBuildVersion})
+        {t("settings.dataSettings.appVersion", {
+          version: Application.nativeApplicationVersion,
+          build: Application.nativeBuildVersion
+        })}
       </Text>
     </View>
   );

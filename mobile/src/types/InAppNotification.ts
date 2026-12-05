@@ -1,5 +1,7 @@
 import { Timestamp } from "@react-native-firebase/firestore";
 
+import type { NotificationParams } from "@/services/notificationMessages";
+
 export interface InAppNotification {
   id: string;
   body: string;
@@ -10,4 +12,5 @@ export interface InAppNotification {
   timestamp: Timestamp;
   title: string;
   userId: string;
+  params?: NotificationParams;
 }

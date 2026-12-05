@@ -1,9 +1,12 @@
+import { useTranslation } from "react-i18next";
+
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { FilterWrapper } from "@/features/photo-booth/components/customise/FilterWrapper";
+import { FILTER_LABEL_KEYS } from "@/features/photo-booth/filters";
 
 const SIZE = 84;
 
@@ -18,6 +21,7 @@ export function FilterButton({
   onPress,
   isSelected
 }: FilterButtonProps) {
+  const { t } = useTranslation();
   const imageSource = require(`@/assets/backgrounds/welcome-background.png`);
   const needsGrain =
     filter === "Black & White" || filter === "Vintage" || filter === "Polaroid";
@@ -46,7 +50,7 @@ export function FilterButton({
         style={styles.label}
         numberOfLines={2}
       >
-        {filter}
+        {t(FILTER_LABEL_KEYS[filter] ?? filter)}
       </Text>
     </TouchableOpacity>
   );

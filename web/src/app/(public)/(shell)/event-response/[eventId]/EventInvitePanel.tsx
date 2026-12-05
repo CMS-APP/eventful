@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 
 import { APP_STORE_LINK, GOOGLE_PLAY_LINK } from "@/lib/appLinks";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 import { EventGuest, EventGuestList } from "./EventGuestList";
 
@@ -27,14 +28,15 @@ export function EventInvitePanel({
   eventAddress,
   guests
 }: EventInvitePanelProps) {
+  const { t } = useT();
   const [showGuestList, setShowGuestList] = useState(false);
 
   return (
     <div className="event-response-panel event-response-panel--invite">
-      <p className="event-response-eyebrow">You&apos;re invited</p>
+      <p className="event-response-eyebrow">{t("rsvp.invite.eyebrow")}</p>
       <h1 className="event-response-event-name">{eventName}</h1>
       <p className="event-response-hosted-by">
-        Hosted by <span>{hostName}</span>
+        {t("rsvp.invite.hostedBy")} <span>{hostName}</span>
       </p>
 
       <div className="event-response-divider" />
@@ -45,7 +47,9 @@ export function EventInvitePanel({
           className="event-response-detail-icon"
         />
         <div>
-          <p className="event-response-detail-label">Date</p>
+          <p className="event-response-detail-label">
+            {t("rsvp.invite.dateLabel")}
+          </p>
           <p className="event-response-detail-value">{eventDateLabel}</p>
           {eventTimeLabel && (
             <p className="event-response-detail-sub">{eventTimeLabel}</p>
@@ -59,9 +63,11 @@ export function EventInvitePanel({
           className="event-response-detail-icon"
         />
         <div>
-          <p className="event-response-detail-label">Location</p>
+          <p className="event-response-detail-label">
+            {t("rsvp.invite.locationLabel")}
+          </p>
           <p className="event-response-detail-value">
-            {eventAddress || "No address yet"}
+            {eventAddress || t("rsvp.invite.noAddress")}
           </p>
         </div>
       </div>
@@ -74,9 +80,11 @@ export function EventInvitePanel({
 
       <div className="event-response-install">
         <div className="event-response-install-text">
-          <p className="event-response-install-title">Get the Eventful app</p>
+          <p className="event-response-install-title">
+            {t("common.installTitle")}
+          </p>
           <p className="event-response-install-subtitle">
-            Plan events, invite friends, and share photos - all in one app.
+            {t("common.installSubtitle")}
           </p>
         </div>
         <div className="event-response-install-links">

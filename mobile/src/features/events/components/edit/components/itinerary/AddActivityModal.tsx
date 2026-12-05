@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useMemo, useState } from "react";
 
 import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -38,6 +40,7 @@ export function AddActivityModal({
   onSave,
   onDelete
 }: AddActivityModalProps) {
+  const { t } = useTranslation();
   const isEditing = !!initialActivity;
 
   const initialStart = useMemo(() => {
@@ -102,7 +105,11 @@ export function AddActivityModal({
         <View style={styles.flex} />
 
         <Text type="header" color={colors.black}>
-          {isEditing ? "Edit Activity" : "Add Activity"}
+          {t(
+            isEditing
+              ? "events.itinerary.editActivity"
+              : "events.itinerary.addActivity"
+          )}
         </Text>
 
         <View style={styles.flex}>
@@ -123,7 +130,7 @@ export function AddActivityModal({
         showsVerticalScrollIndicator={false}
       >
         <Input
-          placeholder="Activity Name"
+          placeholder={t("events.itinerary.activityNamePlaceholder")}
           value={name}
           onChangeText={setName}
           backgroundColor={colors.lightGray}
@@ -131,7 +138,7 @@ export function AddActivityModal({
         />
 
         <Input
-          placeholder="Location"
+          placeholder={t("events.itinerary.locationPlaceholder")}
           value={location}
           onChangeText={setLocation}
           backgroundColor={colors.lightGray}
@@ -147,7 +154,7 @@ export function AddActivityModal({
         />
 
         <Input
-          placeholder="Notes"
+          placeholder={t("events.itinerary.notesPlaceholder")}
           value={notes}
           onChangeText={setNotes}
           backgroundColor={colors.lightGray}
@@ -156,7 +163,11 @@ export function AddActivityModal({
         />
 
         <Button
-          text={isEditing ? "Save Changes" : "Add Activity"}
+          text={t(
+            isEditing
+              ? "events.itinerary.saveChanges"
+              : "events.itinerary.addActivity"
+          )}
           onPress={handleSave}
           color={colors.primary}
           textColor={colors.white}

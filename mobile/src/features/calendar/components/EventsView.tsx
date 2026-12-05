@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -23,6 +25,7 @@ export function EventsView({
   currentMonth,
   currentYear
 }: EventsViewProps) {
+  const { t } = useTranslation();
   const [currentEvents, setCurrentEvents] = useState<Event[]>([]);
 
   useEffect(() => {
@@ -61,14 +64,14 @@ export function EventsView({
   return (
     <View style={styles.container}>
       <Text type="header" style={styles.eventsHeaderText}>
-        Events
+        {t("calendar.eventsView.header")}
       </Text>
 
       {currentEvents.length === 0 && (
         <EmptyStateContainer
           dark
-          title="No Events Found"
-          description="Create a new event in the Events screen"
+          title={t("calendar.eventsView.emptyTitle")}
+          description={t("calendar.eventsView.emptyDescription")}
           icon="calendar-plus"
         />
       )}

@@ -1,7 +1,9 @@
 from urllib.parse import parse_qs, urlencode, urlparse
 
 
-def build_auth_action_link(page_url: str, mode: str, admin_generated_link: str) -> str:
+def build_auth_action_link(
+    page_url: str, mode: str, admin_generated_link: str, language: str
+) -> str:
     parsed_admin_link = urlparse(admin_generated_link)
     oob_code = parse_qs(parsed_admin_link.query).get("oobCode", [None])[0]
     if oob_code is None:
@@ -11,5 +13,6 @@ def build_auth_action_link(page_url: str, mode: str, admin_generated_link: str) 
     query = parse_qs(parsed_page_url.query)
     query["mode"] = [mode]
     query["oobCode"] = [oob_code]
+    query["lang"] = [language]
 
     return parsed_page_url._replace(query=urlencode(query, doseq=True)).geturl()

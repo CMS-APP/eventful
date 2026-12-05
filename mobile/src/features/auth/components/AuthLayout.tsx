@@ -80,8 +80,6 @@ export function AuthLayout({
             onPress={onBack}
             hitSlop={getHitSlop("medium")}
             style={[styles.backButton, { top: safeArea.paddingTop + 6 }]}
-            accessibilityRole="button"
-            accessibilityLabel="Back"
           >
             <FontAwesome5 name="arrow-left" size={22} color={colors.white} />
           </TouchableOpacity>
@@ -92,7 +90,14 @@ export function AuthLayout({
             source={require("@/assets/logos/eventful-logo.png")}
             style={styles.logo}
           />
-          <Text type="title" color={colors.white} center>
+          <Text
+            type="title"
+            color={colors.white}
+            center
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
             {title}
           </Text>
           <Text type="body" color={colors.white} center>

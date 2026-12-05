@@ -53,8 +53,6 @@ export function OnboardingLayout({
             onPress={onBack}
             hitSlop={getHitSlop("medium")}
             style={styles.backButton}
-            accessibilityRole="button"
-            accessibilityLabel="Back"
           >
             <FontAwesome5 name="arrow-left" size={20} color={colors.white} />
           </TouchableOpacity>

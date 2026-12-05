@@ -1,4 +1,5 @@
 import { deleteField } from "@react-native-firebase/firestore";
+import { useTranslation } from "react-i18next";
 
 import { useCallback } from "react";
 
@@ -32,6 +33,7 @@ export function SpotifySignInButton({
   setPlaylists,
   getPlaylists
 }: SpotifySignInButtonProps) {
+  const { t } = useTranslation();
   const { promptAsync, resetProcessedResponse } = useSpotifyAuth({
     userId,
     onSuccess: (accessToken) => {
@@ -58,21 +60,21 @@ export function SpotifySignInButton({
   const signOutOfSpotifyAlert = useCallback(() => {
     haptics.soft();
     showOptionsAlert(
-      "Sign Out",
-      "Are you sure you want to sign out of Spotify?",
+      t("events.spotify.signOut"),
+      t("events.spotify.signOutMessage"),
       [
         {
-          text: "Cancel",
+          text: t("common.cancel"),
           style: "cancel"
         },
         {
-          text: "Sign Out",
+          text: t("events.spotify.signOut"),
           style: "destructive",
           onPress: signOutOfSpotify
         }
       ]
     );
-  }, [signOutOfSpotify]);
+  }, [signOutOfSpotify, t]);
 
   return (
     <TouchableOpacity
@@ -88,7 +90,11 @@ export function SpotifySignInButton({
         </View>
 
         <Text type="body" style={styles.text}>
-          Sign {signedIn ? "Out Of" : "Into"} Spotify
+          {t(
+            signedIn
+              ? "events.spotify.signOutOfSpotify"
+              : "events.spotify.signIn"
+          )}
         </Text>
 
         {signedIn && (

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
@@ -19,6 +21,7 @@ interface BudgetNotesRowProps {
 }
 
 export function BudgetNotesRow({ event }: BudgetNotesRowProps) {
+  const { t } = useTranslation();
   const navigation =
     useNavigation() as StackNavigationProp<EventsStackParamList>;
 
@@ -38,7 +41,7 @@ export function BudgetNotesRow({ event }: BudgetNotesRowProps) {
 
         <View style={styles.textContainer}>
           <Text type="body" color={colors.black}>
-            Notes
+            {t("events.budgetNotesRow.label")}
           </Text>
         </View>
 

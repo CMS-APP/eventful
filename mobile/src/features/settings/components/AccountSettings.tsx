@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -18,6 +19,7 @@ import { SettingsCard, SettingsCardRow } from "./SettingsCard";
 import { SettingsSectionHeader } from "./SettingsSectionHeader";
 
 export function AccountSettings() {
+  const { t } = useTranslation();
   const [presentModal, setPresentModal] = useState(false);
   const [type, setType] = useState("");
   const [isRestoring, setIsRestoring] = useState(false);
@@ -46,9 +48,11 @@ export function AccountSettings() {
       trackSettingsNotificationsToggled("email", newValue);
     } catch (error) {
       log(`Error Updating Email Notifications: ${error}`, "error");
-      showErrorToast("Error Updating Email Notifications");
+      showErrorToast(
+        t("settings.accountSettings.errorUpdatingEmailNotifications")
+      );
     }
-  }, [emailNotifications, userId, dispatch]);
+  }, [emailNotifications, userId, dispatch, t]);
 
   const toggleModal = useCallback(
     () => setPresentModal(!presentModal),
@@ -75,31 +79,37 @@ export function AccountSettings() {
       await restorePermissions();
     } catch (error) {
       log(`Error Restoring Purchases: ${error}`, "error");
-      showErrorToast("Error Restoring Purchases");
+      showErrorToast(t("settings.accountSettings.errorRestoringPurchases"));
     } finally {
       setIsRestoring(false);
     }
-  }, [restorePermissions]);
+  }, [restorePermissions, t]);
 
   const handleManageSubscriptionPress = useCallback(async () => {
     try {
       await openSubscriptionManagement();
     } catch (error) {
       log(`Error Opening Settings: ${error}`, "error");
-      showErrorToast("Error Opening Settings");
+      showErrorToast(t("settings.accountSettings.errorOpeningSettings"));
     }
-  }, []);
+  }, [t]);
 
   const subscriptionRows: SettingsCardRow[] = [
     {
       icon: "crown",
-      label: "Manage Subscription",
-      value: premium ? "Premium" : photoBooth ? "Photo Booth" : "Free",
+      label: t("settings.accountSettings.manageSubscription"),
+      value: t(
+        premium
+          ? "paywall.plans.premium"
+          : photoBooth
+            ? "paywall.plans.photoBooth"
+            : "paywall.plans.free"
+      ),
       onPress: handleManageSubscriptionPress
     },
     {
       icon: "shopping-cart",
-      label: "Restore Purchases",
+      label: t("settings.accountSettings.restorePurchases"),
       onPress: handleRestorePurchasesPress,
       showChevron: false,
       loading: isRestoring
@@ -115,18 +125,20 @@ export function AccountSettings() {
       />
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Account" />
+        <SettingsSectionHeader
+          title={t("settings.accountSettings.accountSection")}
+        />
         <SettingsCard
           rows={[
             {
               icon: "user-edit",
-              label: "Name",
+              label: t("settings.accountSettings.name"),
               value: name,
               onPress: handleNamePress
             },
             {
               icon: "at",
-              label: "Username",
+              label: t("settings.accountSettings.username"),
               value: username,
               onPress: handleUsernamePress
             }
@@ -135,12 +147,14 @@ export function AccountSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Notifications" />
+        <SettingsSectionHeader
+          title={t("settings.accountSettings.notificationsSection")}
+        />
         <SettingsCard
           rows={[
             {
               icon: "bell",
-              label: "Push Notifications",
+              label: t("settings.accountSettings.pushNotifications"),
               toggle: {
                 value: pushNotifications,
                 onToggle: togglePushNotifications
@@ -148,7 +162,7 @@ export function AccountSettings() {
             },
             {
               icon: "envelope",
-              label: "Email Notifications",
+              label: t("settings.accountSettings.emailNotifications"),
               toggle: {
                 value: emailNotifications,
                 onToggle: handleToggleEmailNotifications
@@ -159,7 +173,9 @@ export function AccountSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader title="Subscription" />
+        <SettingsSectionHeader
+          title={t("settings.accountSettings.subscriptionSection")}
+        />
         <SettingsCard rows={subscriptionRows} />
       </View>
     </View>

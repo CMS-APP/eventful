@@ -4,7 +4,6 @@ import { colors } from "@/design-system/tokens/colors";
 
 export type CollageOption = {
   style: string;
-  label: string;
   columns: number;
   rows: number;
 };

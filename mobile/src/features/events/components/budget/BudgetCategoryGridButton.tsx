@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -9,13 +11,11 @@ import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
-import {
-  formatCurrencyAmount,
-  getCurrencySymbolForDevice
-} from "@/utils/currency";
+import { formatCurrency } from "@/utils/currency";
 import { haptics } from "@/utils/haptics";
 
 import { BudgetSegmentedBar } from "./BudgetSegmentedBar";
+import { getCategoryLabel } from "./categoryLabel";
 
 interface BudgetCategoryGridButtonProps {
   title: string;
@@ -36,7 +36,7 @@ export function BudgetCategoryGridButton({
   itemCount,
   onPress
 }: BudgetCategoryGridButtonProps) {
-  const currency = getCurrencySymbolForDevice();
+  const { t } = useTranslation();
 
   const handlePress = useCallback(() => {
     haptics.soft();
@@ -56,12 +56,11 @@ export function BudgetCategoryGridButton({
         </View>
 
         <Text type="body" color={colors.black}>
-          {title}
+          {getCategoryLabel(t, title)}
         </Text>
 
         <Text type="header" color={colors.primary} style={styles.amount}>
-          {currency}
-          {formatCurrencyAmount(spent)}
+          {formatCurrency(spent)}
         </Text>
 
         <BudgetSegmentedBar
@@ -71,7 +70,7 @@ export function BudgetCategoryGridButton({
         />
 
         <Text type="caption" color={colors.gray}>
-          {itemCount} {itemCount === 1 ? "ITEM" : "ITEMS"}
+          {t("events.budgetCategoryGrid.itemCount", { count: itemCount })}
         </Text>
       </View>
     </TouchableOpacity>

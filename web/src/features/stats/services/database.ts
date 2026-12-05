@@ -11,8 +11,8 @@ import {
   where
 } from "firebase/firestore";
 
-import { FIRESTORE_DB } from "@/services/firebase/firebase";
 import { HOUR_MS, readLocalCache, writeLocalCache } from "@/lib/localCache";
+import { FIRESTORE_DB } from "@/services/firebase/firebase";
 
 export interface FeedbackItem {
   id: string;
@@ -36,7 +36,7 @@ export async function getAllFeedback(): Promise<FeedbackItem[]> {
         message: data.message ?? "",
         email: data.email ?? "",
         type: data.type ?? "general",
-        username: data.username ?? "Anonymous",
+        username: data.username ?? "",
         timestamp:
           timestamp?.toDate?.()?.toISOString?.() ?? new Date().toISOString()
       };
@@ -235,8 +235,7 @@ export async function getTotalUserStatsHistory(): Promise<
         const data = d.data();
         return {
           date: typeof data.date === "string" ? data.date : d.id,
-          totalUsers:
-            typeof data.totalUsers === "number" ? data.totalUsers : 0
+          totalUsers: typeof data.totalUsers === "number" ? data.totalUsers : 0
         };
       })
       .sort((a, b) => a.date.localeCompare(b.date));

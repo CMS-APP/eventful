@@ -1,5 +1,6 @@
 import { Linking, Platform } from "react-native";
 
+import i18n from "@/locale/i18n";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -20,7 +21,7 @@ async function openGoogleMaps(query: string) {
 
 function openOrShowError(action: () => Promise<void>) {
   action().catch((error) => {
-    showErrorToast("Error Opening Maps");
+    showErrorToast(i18n.t("services.maps.openError"));
     log("Error Opening Maps: " + error, "error");
   });
 }
@@ -38,19 +39,23 @@ export async function openInMaps(address: string) {
       return;
     }
 
-    showOptionsAlert("Open Directions", "Choose an app", [
-      {
-        text: "Apple Maps",
-        onPress: () => openOrShowError(() => openAppleMaps(address))
-      },
-      {
-        text: "Google Maps",
-        onPress: () => openOrShowError(() => openGoogleMaps(address))
-      },
-      { text: "Cancel", style: "cancel" }
-    ]);
+    showOptionsAlert(
+      i18n.t("services.maps.chooserTitle"),
+      i18n.t("services.maps.chooserMessage"),
+      [
+        {
+          text: i18n.t("services.maps.appleMaps"),
+          onPress: () => openOrShowError(() => openAppleMaps(address))
+        },
+        {
+          text: i18n.t("services.maps.googleMaps"),
+          onPress: () => openOrShowError(() => openGoogleMaps(address))
+        },
+        { text: i18n.t("common.cancel"), style: "cancel" }
+      ]
+    );
   } catch (error) {
-    showErrorToast("Error Opening Maps");
+    showErrorToast(i18n.t("services.maps.openError"));
     log("Error Opening Maps: " + error, "error");
   }
 }

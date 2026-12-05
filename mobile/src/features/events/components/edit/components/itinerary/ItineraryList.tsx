@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
@@ -33,6 +35,7 @@ export function ItineraryList({
   theme = "dark",
   disabled = false
 }: ItineraryListProps) {
+  const { t } = useTranslation();
   const isLight = theme === "light";
   const dayHeaderTextStyle = [
     styles.dayHeaderText,
@@ -50,10 +53,7 @@ export function ItineraryList({
     styles.card,
     isLight ? styles.freeCardLight : styles.freeCard
   ];
-  const cardTitleStyle = [
-    styles.cardTitle,
-    isLight && styles.cardTitleLight
-  ];
+  const cardTitleStyle = [styles.cardTitle, isLight && styles.cardTitleLight];
 
   const eventStart = parseDatabaseDate(event.date);
   const eventEnd = event.endDate ? parseDatabaseDate(event.endDate) : null;
@@ -65,8 +65,8 @@ export function ItineraryList({
   if (disabled && itinerary.length === 0) {
     return (
       <EmptyStateContainer
-        title="No Activities Yet"
-        description="The host hasn't added any activities to this event yet."
+        title={t("events.itinerary.emptyTitle")}
+        description={t("events.itinerary.emptyDescription")}
         icon="calendar"
       />
     );
@@ -132,10 +132,15 @@ export function ItineraryList({
 
               <View style={freeCardStyle}>
                 <Text style={cardTitleStyle}>
-                  Free time ({humanDurationShortBetween(b.start, b.end)})
+                  {t("events.itinerary.freeTime", {
+                    duration: humanDurationShortBetween(b.start, b.end)
+                  })}
                 </Text>
-                <Text type="body" color={isLight ? colors.darkGray : colors.white}>
-                  {b.hint ?? "Tap Add Activity to drop something in this gap."}
+                <Text
+                  type="body"
+                  color={isLight ? colors.darkGray : colors.white}
+                >
+                  {b.hint ?? t("events.itinerary.freeTimeHint")}
                 </Text>
               </View>
             </View>

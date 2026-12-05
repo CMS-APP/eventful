@@ -17,6 +17,7 @@ import {
   checkIfPhotoBoothSubscription,
   checkIfPremiumSubscription
 } from "@/app/context/payment/const";
+import i18n from "@/locale/i18n";
 import {
   trackSubscriptionPurchased,
   trackSubscriptionRestored
@@ -112,13 +113,13 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
 
     if (customer.activeSubscriptions.length > 0) {
       Alert.alert(
-        "Subscription Restored",
-        "Your subscription has been restored"
+        i18n.t("app.paymentProvider.subscriptionRestoredTitle"),
+        i18n.t("app.paymentProvider.subscriptionRestoredMessage")
       );
     } else {
       Alert.alert(
-        "No active subscriptions",
-        "You do not have any active subscriptions"
+        i18n.t("app.paymentProvider.noActiveSubscriptionsTitle"),
+        i18n.t("app.paymentProvider.noActiveSubscriptionsMessage")
       );
     }
     return customer;

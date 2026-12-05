@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -22,6 +23,7 @@ import { isValidUserId } from "@/utils/userId";
 import { ContactInviteItem } from "./ContactInviteItem";
 
 export function ContactsInviteInfo() {
+  const { t } = useTranslation();
   const navigation =
     useNavigation() as StackNavigationProp<ContactsStackParamList>;
   const [sortedInvites, setSortedInvites] = useState<Invites>({
@@ -79,7 +81,7 @@ export function ContactsInviteInfo() {
   return (
     <View style={styles.container}>
       <Text type="header" color={colors.black}>
-        Invites
+        {t("contacts.shared.invites")}
       </Text>
 
       {invites.length > 0 ? (
@@ -93,14 +95,14 @@ export function ContactsInviteInfo() {
         </>
       ) : (
         <EmptyStateContainer
-          title="No Invites"
-          description="No invites found"
+          title={t("contacts.inviteInfo.emptyTitle")}
+          description={t("contacts.inviteInfo.emptyDescription")}
           icon="inbox"
         />
       )}
 
       <Button
-        text="View All Invites"
+        text={t("contacts.inviteInfo.viewAll")}
         onPress={goToInvites}
         leadingIcon="inbox"
         color={colors.primary}

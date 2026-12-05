@@ -1,7 +1,8 @@
-import photoPrompts from "@/assets/data/photoPrompts.json";
+import i18n from "@/locale/i18n";
 
 export function getRandomPrompts(count: number): string[] {
-  const pool = [...photoPrompts];
+  const prompts = i18n.t("photoBooth.photoPrompts", { returnObjects: true });
+  const pool = Array.isArray(prompts) ? [...(prompts as string[])] : [];
   const result: string[] = [];
 
   for (let i = 0; i < count && pool.length > 0; i++) {

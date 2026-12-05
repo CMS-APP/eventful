@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { useCallback } from "react";
 
+import i18n from "@/locale/i18n";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
 import { removeExpoToken, updateUserInfo } from "@/services/firebase/user";
 import { registerForPushNotificationsAsync } from "@/services/pushNotifications";
@@ -42,7 +43,9 @@ export function usePushNotificationsToggle() {
       trackSettingsNotificationsToggled("push", true);
     } catch (error) {
       log(`Error Toggling Push Notifications: ${error}`, "error");
-      showErrorToast("Error Updating Notifications");
+      showErrorToast(
+        i18n.t("app.pushNotificationsToggle.errorUpdatingNotifications")
+      );
     }
   }, [pushNotifications, userId, dispatch]);
 

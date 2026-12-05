@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import {
@@ -18,13 +20,11 @@ import {
   getBudgetSummary
 } from "@/features/events/utils/budget";
 import { Event } from "@/types/Event";
-import {
-  formatCurrencyAmount,
-  getCurrencySymbolForDevice
-} from "@/utils/currency";
+import { formatCurrency } from "@/utils/currency";
 
 import { BudgetMaxEditModal } from "./BudgetMaxEditModal";
 import { BudgetSegmentedBar } from "./BudgetSegmentedBar";
+import { getCategoryLabel } from "./categoryLabel";
 
 interface BudgetOverviewCardProps {
   event: Event;
@@ -39,8 +39,8 @@ export function BudgetOverviewCard({
   premium,
   onPaywallPress
 }: BudgetOverviewCardProps) {
+  const { t } = useTranslation();
   const [showEditModal, setShowEditModal] = useState(false);
-  const currency = getCurrencySymbolForDevice();
   const summary = getBudgetSummary(event);
 
   const handleEditPress = useCallback(() => {
@@ -76,28 +76,31 @@ export function BudgetOverviewCard({
       <View style={[styles.container, { opacity }]}>
         <View style={styles.topRow}>
           <Text type="caption" color={colors.gray}>
-            TOTAL SPENT
+            {t("events.budgetOverview.totalSpent")}
           </Text>
           {summary.overBudget ? (
             <Text type="caption" color={colors.tertiary}>
-              {currency}
-              {formatCurrencyAmount(summary.overAmount)} OVER
+              {t("events.budgetOverview.overAmount", {
+                amount: formatCurrency(summary.overAmount)
+              })}
             </Text>
           ) : (
             <Text type="caption" color={colors.gray}>
-              {summary.totalItemCount} ITEMS
+              {t("events.budgetOverview.itemCount", {
+                count: summary.totalItemCount
+              })}
             </Text>
           )}
         </View>
 
         <View style={styles.spentRow}>
           <Text type="title" color={colors.primary}>
-            {currency}
-            {formatCurrencyAmount(summary.totalSpent)}
+            {formatCurrency(summary.totalSpent)}
           </Text>
           <Text type="body" color={colors.gray} style={styles.spentOfText}>
-            OF {currency}
-            {formatCurrencyAmount(summary.budgetMaximum)}
+            {t("events.budgetOverview.ofBudget", {
+              amount: formatCurrency(summary.budgetMaximum)
+            })}
           </Text>
         </View>
 
@@ -108,8 +111,8 @@ export function BudgetOverviewCard({
             <View key={category.field} style={styles.legendItem}>
               <View style={[styles.dot, { backgroundColor: category.color }]} />
               <Text type="caption" color={colors.black}>
-                {category.title.toUpperCase()} {currency}
-                {formatCurrencyAmount(summary.perCategory[category.field].spent)}
+                {getCategoryLabel(t, category.title).toUpperCase()}{" "}
+                {formatCurrency(summary.perCategory[category.field].spent)}
               </Text>
             </View>
           ))}
@@ -125,27 +128,28 @@ export function BudgetOverviewCard({
           >
             <View style={styles.statLabelRow}>
               <Text type="caption" color={colors.gray}>
-                BUDGET
+                {t("events.budgetOverview.budgetLabel")}
               </Text>
               <FontAwesome5 name="edit" size={12} color={colors.gray} />
             </View>
             <Text type="subHeader" color={colors.black}>
-              {currency}
-              {formatCurrencyAmount(summary.budgetMaximum)}
+              {formatCurrency(summary.budgetMaximum)}
             </Text>
           </TouchableOpacity>
 
           <View style={styles.statColumn}>
             <Text type="caption" color={colors.gray}>
-              LEFT
+              {t("events.budgetOverview.leftLabel")}
             </Text>
             <Text
               type="subHeader"
               color={summary.overBudget ? colors.tertiary : colors.black}
             >
-              {summary.overBudget ? "-" : ""}
-              {currency}
-              {formatCurrencyAmount(Math.abs(summary.remaining))}
+              {formatCurrency(
+                summary.overBudget
+                  ? -Math.abs(summary.remaining)
+                  : Math.abs(summary.remaining)
+              )}
             </Text>
           </View>
         </View>

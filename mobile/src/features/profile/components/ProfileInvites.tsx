@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useSelector } from "react-redux";
 
@@ -23,6 +24,7 @@ interface ProfileInvitesProps {
 }
 
 export function ProfileInvites({ user }: ProfileInvitesProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,7 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
   return (
     <View style={styles.container}>
       <Text type="header" center>
-        Invites
+        {t("profile.profileInvites.title")}
       </Text>
 
       {loading ? (
@@ -64,8 +66,8 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
         </>
       ) : (
         <EmptyStateContainer
-          title="No Invites Found"
-          description="Ask your friends to invite you!"
+          title={t("profile.profileInvites.emptyTitle")}
+          description={t("profile.profileInvites.emptyDescription")}
           icon="calendar"
         />
       )}

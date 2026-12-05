@@ -12,6 +12,7 @@ import * as MediaLibrary from "expo-media-library/legacy";
 
 import { PhotoBoothPermissionsContext } from "@/features/photo-booth/context/permissions/PhotoBoothPermissionsContext";
 import type { PhotoBoothPermissionsContextValue } from "@/features/photo-booth/context/permissions/PhotoBoothPermissionsContext";
+import i18n from "@/locale/i18n";
 import { showOptionsAlert } from "@/utils/alertModal";
 
 const defaultCameraPermission = {
@@ -61,15 +62,15 @@ export function PhotoBoothPermissionsProvider({
 
   const photoBoothPermissionAlert = useCallback(() => {
     showOptionsAlert(
-      "Photo Booth Permissions",
-      "We need your permission to use your camera and photo library",
+      i18n.t("photoBooth.permissions.title"),
+      i18n.t("photoBooth.permissions.message"),
       [
         {
-          text: "Cancel",
+          text: i18n.t("common.cancel"),
           style: "cancel"
         },
         {
-          text: "Go to Settings",
+          text: i18n.t("photoBooth.permissions.goToSettings"),
           onPress: () => Linking.openSettings()
         }
       ]

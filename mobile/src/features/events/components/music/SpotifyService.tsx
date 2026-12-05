@@ -1,5 +1,6 @@
 import { Linking } from "react-native";
 
+import i18n from "@/locale/i18n";
 import { SpotifyPlaylist } from "@/types/SpotifyPlaylist";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -17,6 +18,6 @@ export async function viewSpotifyPlaylist(playlist: SpotifyPlaylist) {
     }
   } catch (error) {
     log(`Error Opening Playlist: ${error}`, "error");
-    showErrorToast("Error Opening Playlist");
+    showErrorToast(i18n.t("events.spotify.errorOpeningPlaylist"));
   }
 }

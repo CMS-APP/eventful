@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { PhotoBoothSettingsValue } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { PhotoBoothSettingsContext } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
+import i18n from "@/locale/i18n";
 import {
   getPhotoBoothConfig,
   savePhotoBoothConfig
@@ -131,7 +132,9 @@ export function PhotoBoothSettingsProvider({
       setConfig(appliedConfig);
     } catch (error) {
       log(`Error Loading Settings: ${error}`, "error");
-      showErrorToast("Error Loading Settings");
+      showErrorToast(
+        i18n.t("photoBooth.settingsProvider.errorLoadingSettings")
+      );
       const defaultConfig = getDefaultConfig();
       setConfig(defaultConfig);
     } finally {

@@ -1,7 +1,10 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { formatPercent } from "@/utils/number";
 
 import { LoadingIndicator } from "./LoadingIndicator";
 
@@ -16,6 +19,7 @@ export function LoadingProgressIndicator({
   currentStep = "",
   totalSteps = 0
 }: LoadingProgressIndicatorProps) {
+  const { t } = useTranslation();
   const progressPercentage = Math.min(progress / totalSteps, 1);
 
   return (
@@ -33,7 +37,7 @@ export function LoadingProgressIndicator({
               />
             </View>
             <Text type="body" color="white" style={styles.progressText}>
-              {Math.round(progressPercentage * 100)}%
+              {formatPercent(progressPercentage)}
             </Text>
           </>
         )}
@@ -42,13 +46,16 @@ export function LoadingProgressIndicator({
       <View style={styles.stepContainer}>
         {currentStep && progress > 0 && (
           <Text type="body" color="white">
-            {currentStep}
+            {t(currentStep)}
           </Text>
         )}
 
         {totalSteps > 0 && progress > 0 && (
           <Text type="body" color="white">
-            Step {progress} of {totalSteps}
+            {t("app.loadingProgress.stepOfTotal", {
+              current: progress,
+              total: totalSteps
+            })}
           </Text>
         )}
       </View>

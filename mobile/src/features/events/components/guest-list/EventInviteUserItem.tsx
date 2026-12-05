@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect, useState } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -33,12 +35,6 @@ import { showOptionsAlert } from "@/utils/alertModal";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
-const inviteTypeLabels: Record<string, string> = {
-  app: "In-App Friend",
-  link: "Via Link",
-  manual: "Added Manually"
-};
-
 const inviteTypeColors: Record<string, string> = {
   app: colors.primary,
   link: colors.primaryTint,
@@ -62,6 +58,7 @@ export function EventInviteUserItem({
   deleteGuestManual,
   setResponseManual
 }: EventInviteUserItemProps) {
+  const { t } = useTranslation();
   const [inviteId, setInviteId] = useState<string | null>(null);
   const navigation =
     useNavigation() as StackNavigationProp<AccountStackParamList>;
@@ -100,7 +97,7 @@ export function EventInviteUserItem({
         await deleteInviteFromDatabase(inviteId ?? "");
       } catch (error) {
         log(`Error Removing User: ${error}`, "error");
-        showErrorToast("Error Removing User");
+        showErrorToast(t("events.removeUser.error"));
       }
     } else if (invite.type === "link") {
       await deleteEventLinkResponse(invite.id);
@@ -111,7 +108,7 @@ export function EventInviteUserItem({
     if (refreshUsers) {
       refreshUsers();
     }
-  }, [invite, event, user, inviteId, deleteGuestManual, refreshUsers]);
+  }, [invite, event, user, inviteId, deleteGuestManual, refreshUsers, t]);
 
   const moveToResponse = useCallback(
     async (response: string) => {
@@ -131,16 +128,16 @@ export function EventInviteUserItem({
   const onEllipsisPress = useCallback(() => {
     if (appUser) {
       showOptionsAlert(
-        "Remove User",
-        "Are you sure you want to remove this user from the event?",
+        t("events.removeUser.title"),
+        t("events.removeUser.message"),
         [
           {
-            text: "Remove User",
+            text: t("events.removeUser.title"),
             style: "destructive",
             onPress: deleteGuest
           },
           {
-            text: "Cancel",
+            text: t("common.cancel"),
             style: "cancel"
           }
         ]
@@ -154,7 +151,7 @@ export function EventInviteUserItem({
       let allOptions: AlertOptions[] = [];
       newResponses.forEach((response: string) => {
         allOptions.push({
-          text: "Move to " + response,
+          text: t(`events.inviteUserItem.moveTo.${response}`),
           onPress: () => {
             moveToResponse(response);
           }
@@ -162,20 +159,24 @@ export function EventInviteUserItem({
       });
 
       allOptions.push({
-        text: "Cancel",
+        text: t("common.cancel"),
         style: "cancel",
         onPress: () => {}
       });
 
       allOptions.push({
-        text: "Remove User",
+        text: t("events.removeUser.title"),
         style: "destructive",
         onPress: deleteGuest
       });
 
-      showOptionsAlert("User Options", "Select an option", allOptions);
+      showOptionsAlert(
+        t("events.inviteUserItem.userOptionsTitle"),
+        t("events.inviteUserItem.selectOption"),
+        allOptions
+      );
     }
-  }, [appUser, invite.response, moveToResponse, deleteGuest]);
+  }, [appUser, invite.response, moveToResponse, deleteGuest, t]);
 
   return (
     <View style={styles.container}>
@@ -196,7 +197,10 @@ export function EventInviteUserItem({
               {user.name}
             </Text>
             <Text type="body" color={colors.gray} style={styles.userName}>
-              {inviteTypeLabels[invite.type ?? ""] ?? invite.type}
+              {invite.type &&
+                t(`events.inviteUserItem.inviteType.${invite.type}`, {
+                  defaultValue: invite.type
+                })}
             </Text>
           </View>
         </View>

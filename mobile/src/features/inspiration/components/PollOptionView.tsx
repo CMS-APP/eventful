@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -34,6 +35,7 @@ export function PollOptionView({
   userVote,
   setUserVote
 }: PollOptionViewProps) {
+  const { t } = useTranslation();
   const isUserVote = userVote?.option === option;
   const userId = useSelector((state: UserState) => state.uid);
   const [animatedWidth] = useState(() => new Animated.Value(0));
@@ -91,17 +93,19 @@ export function PollOptionView({
       trackPollVoted();
     } catch (error) {
       log(`Error Voting: ${error}`, "error");
-      showErrorToast("Error Voting");
+      showErrorToast(t("inspiration.pollOption.voteError"));
       throw error;
     }
-  }, [poll, userId, option, votes, userVote, setVotes, setUserVote]);
+  }, [poll, userId, option, votes, userVote, setVotes, setUserVote, t]);
 
   return (
     <View style={styles.container}>
       <View style={styles.optionContainer}>
         <Text type="body">{option}</Text>
         <Text type="body" italic style={styles.votesText}>
-          Votes: {votes.filter((v: PollVote) => v.option === option).length}
+          {t("inspiration.pollOption.votes", {
+            count: votes.filter((v: PollVote) => v.option === option).length
+          })}
         </Text>
 
         <View style={styles.progressRow}>
@@ -130,7 +134,7 @@ export function PollOptionView({
                 type="body"
                 color={isUserVote ? colors.white : colors.primary}
               >
-                Vote
+                {t("inspiration.pollOption.vote")}
               </Text>
             </View>
           </TouchableOpacity>

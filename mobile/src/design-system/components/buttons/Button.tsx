@@ -150,6 +150,8 @@ export function Button({
             color={textColor}
             style={styles.text}
             numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
           >
             {text}
           </Text>

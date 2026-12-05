@@ -21,7 +21,7 @@ def handle_send_verification_email_request(req, mjApiKey, mjSecret):
     email = req.get("email", "")
 
     try:
-        send_email_verification(mjApiKey, mjSecret, email)
+        send_email_verification(mjApiKey, mjSecret, email, req.get("language"))
     except UserNotFound:
         return response("User not found", 400)
     except EmailAlreadyVerified:
@@ -59,7 +59,7 @@ def handle_forgot_password_request(req, recaptchaSecret, mjApiKey, mjSecret):
     )
 
     try:
-        request_password_reset(mjApiKey, mjSecret, email)
+        request_password_reset(mjApiKey, mjSecret, email, req.get("language"))
     except Exception as exc:
         print(f"Error in forgotPassword: {exc}")
         return response("Internal Server Error", 500)

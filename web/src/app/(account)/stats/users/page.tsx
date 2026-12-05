@@ -11,31 +11,34 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Loading } from "@/components/Loading";
+import { AuthProviderChart } from "@/features/stats/components/AuthProviderChart";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
-import { formatMediumUtcDate } from "@/lib/dates";
-
+import { WorldMap } from "@/features/stats/components/WorldMap";
+import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
 import {
   type CountryUserStats,
   type UserDeviceStatsRow,
   getUsersByCountryStats,
   getUsersForDeviceStats
 } from "@/features/stats/services/database";
-import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
-import { AuthProviderChart } from "@/features/stats/components/AuthProviderChart";
-import { WorldMap } from "@/features/stats/components/WorldMap";
 import {
   aggregateBy,
   aggregateDeviceType,
   compareVersionsDescending,
   regionName
 } from "@/features/stats/utils/userStats";
+import { formatNumber, formatPercent } from "@/lib/currency";
+import { formatMediumUtcDate } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
+
 import "./users.css";
 
 export default function UserStatsPage() {
   const { loading, isAdmin, checkingAdmin } = useAdminGuard();
+  const { t, language } = useT();
   const [rows, setRows] = useState<UserDeviceStatsRow[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [countryStats, setCountryStats] = useState<CountryUserStats>({
@@ -110,8 +113,8 @@ export default function UserStatsPage() {
   if (!isAdmin) {
     return (
       <UnauthorizedAccess
-        title="Admin Access Required"
-        message="This page is restricted to administrators only. Please contact an administrator if you believe you should have access."
+        title={t("stats.common.adminRequiredTitle")}
+        message={t("stats.common.adminRequiredMessage")}
       />
     );
   }
@@ -123,19 +126,25 @@ export default function UserStatsPage() {
           <div className="user-stats-header">
             <Link href="/stats" className="user-stats-back-link">
               <FontAwesomeIcon icon={faArrowLeft} />
-              <span>Back to Admin Panel</span>
+              <span>{t("stats.common.backToAdmin")}</span>
             </Link>
-            <h1>User stats</h1>
+            <h1>{t("stats.users.title")}</h1>
             <p className="user-stats-subtitle">
-              Platform, version, region and device breakdown ({stats.total}{" "}
-              users active in the last 90 days)
+              {t("stats.users.subtitle", {
+                count: stats.total,
+                number: formatNumber(stats.total, language)
+              })}
             </p>
           </div>
 
           {loadingData && (
-            <div className="user-stats-loading" role="status" aria-live="polite">
+            <div
+              className="user-stats-loading"
+              role="status"
+              aria-live="polite"
+            >
               <span className="user-stats-spinner" aria-hidden />
-              <span>Loading user stats...</span>
+              <span>{t("stats.users.loading")}</span>
             </div>
           )}
 
@@ -144,14 +153,14 @@ export default function UserStatsPage() {
               <section className="user-stats-card">
                 <h2 className="user-stats-card-title">
                   <FontAwesomeIcon icon={faMobileScreen} />
-                  Platform
+                  {t("stats.users.platform")}
                 </h2>
                 <ul className="user-stats-list">
                   {stats.byPlatform.map(({ value, count }) => (
                     <li key={value} className="user-stats-row">
                       <span className="user-stats-label">{value}</span>
                       <span className="user-stats-count">
-                        {count.toLocaleString()}
+                        {formatNumber(count, language)}
                       </span>
                     </li>
                   ))}
@@ -161,14 +170,16 @@ export default function UserStatsPage() {
               <section className="user-stats-card">
                 <h2 className="user-stats-card-title">
                   <FontAwesomeIcon icon={faLaptop} />
-                  Device type
+                  {t("stats.users.deviceType")}
                 </h2>
                 <ul className="user-stats-list">
                   {stats.byDeviceType.map(({ value, count }) => (
                     <li key={value} className="user-stats-row">
-                      <span className="user-stats-label">{value}</span>
+                      <span className="user-stats-label">
+                        {t(`stats.deviceTypes.${value}`)}
+                      </span>
                       <span className="user-stats-count">
-                        {count.toLocaleString()}
+                        {formatNumber(count, language)}
                       </span>
                     </li>
                   ))}
@@ -178,14 +189,14 @@ export default function UserStatsPage() {
               <section className="user-stats-card">
                 <h2 className="user-stats-card-title">
                   <FontAwesomeIcon icon={faChartColumn} />
-                  App version
+                  {t("stats.users.appVersion")}
                 </h2>
                 <ul className="user-stats-list">
                   {stats.byAppVersion.map(({ value, count }) => (
                     <li key={value} className="user-stats-row">
                       <span className="user-stats-label">{value}</span>
                       <span className="user-stats-count">
-                        {count.toLocaleString()}
+                        {formatNumber(count, language)}
                       </span>
                     </li>
                   ))}
@@ -195,7 +206,7 @@ export default function UserStatsPage() {
               <section className="user-stats-card">
                 <h2 className="user-stats-card-title">
                   <FontAwesomeIcon icon={faKey} />
-                  Sign-in method
+                  {t("stats.users.signInMethod")}
                 </h2>
                 <AuthProviderChart stats={stats.byAuthProvider} />
               </section>
@@ -206,12 +217,14 @@ export default function UserStatsPage() {
             <section className="user-stats-card user-stats-map-card">
               <h2 className="user-stats-card-title">
                 <FontAwesomeIcon icon={faMapMarkerAlt} />
-                Users by country
+                {t("stats.users.byCountry")}
               </h2>
               {countryStats.date && countryStats.total > 0 && (
                 <p className="user-stats-map-caption">
-                  {countryStats.total.toLocaleString()} users total as of{" "}
-                  {formatMediumUtcDate(countryStats.date)}
+                  {t("stats.users.totalAsOf", {
+                    total: formatNumber(countryStats.total, language),
+                    date: formatMediumUtcDate(countryStats.date, language)
+                  })}
                 </p>
               )}
               <WorldMap
@@ -223,20 +236,26 @@ export default function UserStatsPage() {
                 {countryStats.byRegion
                   .filter(({ region }) => region !== "unknown")
                   .map(({ region, count }) => (
-                    <li key={region} className="user-stats-row user-stats-map-row">
+                    <li
+                      key={region}
+                      className="user-stats-row user-stats-map-row"
+                    >
                       <span className="user-stats-map-region">
                         <span className="user-stats-label">{region}</span>
                         <span className="user-stats-map-country-name">
-                          {regionName(region)}
+                          {regionName(region, language)}
                         </span>
                       </span>
                       <span className="user-stats-map-count-group">
                         <span className="user-stats-count">
-                          {count.toLocaleString()}
+                          {formatNumber(count, language)}
                         </span>
                         {countryMapData.knownTotal > 0 && (
                           <span className="user-stats-map-percentage">
-                            {((count / countryMapData.knownTotal) * 100).toFixed(1)}%
+                            {formatPercent(
+                              (count / countryMapData.knownTotal) * 100,
+                              language
+                            )}
                           </span>
                         )}
                       </span>

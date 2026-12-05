@@ -1,3 +1,5 @@
+import { Trans, useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -19,23 +21,41 @@ export function ResetLinkSent({
   sending,
   onResend
 }: ResetLinkSentProps) {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
       <View style={styles.iconContainer}>
         <FontAwesome5 name="envelope" size={28} color={colors.primary} />
       </View>
       <Text type="header" color={colors.black} center>
-        Check your inbox
+        {t("auth.resetLinkSent.title")}
       </Text>
       <Text type="body" color={colors.darkGray} center>
-        If an account exists for{" "}
-        <Text type="body" color={colors.primary} italic style={styles.email}>
-          {email}
-        </Text>
-        , we&apos;ve sent a link to reset your password.
+        <Trans
+          i18nKey="auth.resetLinkSent.message"
+          values={{ email }}
+          components={{
+            email: (
+              <Text
+                type="body"
+                color={colors.primary}
+                italic
+                style={styles.email}
+              >
+                {null}
+              </Text>
+            )
+          }}
+        />
       </Text>
       <TextButton
-        text={sending ? "Sending..." : resent ? "Sent again" : "Resend link"}
+        text={t(
+          sending
+            ? "auth.resetLinkSent.sending"
+            : resent
+              ? "auth.resetLinkSent.sentAgain"
+              : "auth.resetLinkSent.resendLink"
+        )}
         textColor={colors.primary}
         textAlign="center"
         type="body"

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import i18n from "@/locale/i18n";
 import { trackSpotifyPlaylistAdded } from "@/services/analytics/events";
 import { Event } from "@/types/Event";
 import { SpotifyPlaylist } from "@/types/SpotifyPlaylist";
@@ -27,9 +28,7 @@ export function useSpotifyPlaylists({
     event.playlists ?? []
   );
 
-  const [prevEventPlaylists, setPrevEventPlaylists] = useState(
-    event.playlists
-  );
+  const [prevEventPlaylists, setPrevEventPlaylists] = useState(event.playlists);
   if (event.playlists !== prevEventPlaylists) {
     setPrevEventPlaylists(event.playlists);
     setAddedPlaylists(event.playlists ?? []);
@@ -42,11 +41,9 @@ export function useSpotifyPlaylists({
     } catch (error) {
       log("Error Loading Playlists: " + error, "error");
       if ((error as { status?: number })?.status === 403) {
-        showErrorToast(
-          "A Spotify Premium account is required for this feature"
-        );
+        showErrorToast(i18n.t("events.spotify.premiumRequired"));
       } else {
-        showErrorToast("Error Loading Playlists");
+        showErrorToast(i18n.t("events.spotify.errorLoadingPlaylists"));
       }
     }
   }, []);

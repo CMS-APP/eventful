@@ -70,8 +70,6 @@ export function AuthInput({
           <TouchableOpacity
             onPress={() => setHidden(!hidden)}
             style={styles.toggle}
-            accessibilityRole="button"
-            accessibilityLabel={hidden ? "Show password" : "Hide password"}
           >
             <FontAwesome5
               name={hidden ? "eye" : "eye-slash"}

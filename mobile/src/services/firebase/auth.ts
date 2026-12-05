@@ -12,6 +12,7 @@ import { Platform } from "react-native";
 
 import { setBadgeCountAsync } from "expo-notifications";
 
+import i18n from "@/locale/i18n";
 import {
   trackAuthSignIn,
   trackAuthSignOut,
@@ -80,7 +81,7 @@ export async function handleSignUp(
     return userCredential.user;
   } catch (error) {
     if ((error as { code: string }).code === "auth/email-already-in-use") {
-      return "Email already in use.";
+      return i18n.t("services.auth.emailInUse");
     }
     throw error;
   }

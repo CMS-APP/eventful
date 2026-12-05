@@ -15,6 +15,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useUser } from "@/contexts/UserContext";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { getUserInitials } from "@/lib/initials";
 import { signOutUser } from "@/services/firebase/user";
 
@@ -28,6 +29,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { userData, isAdmin } = useUser();
+  const { t } = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navMenuOpen, setNavMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -39,7 +41,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
     (pathname === "/account" || pathname.startsWith("/account/"));
   const statsActive = pathname.startsWith("/stats");
   const initials = getUserInitials(userData?.name, userData?.email);
-  const label = userData?.name || userData?.username || "Account";
+  const label = userData?.name || userData?.username || t("header.account");
 
   useEffect(() => {
     if (!menuOpen && !navMenuOpen) return;
@@ -75,7 +77,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   }, [pathname]);
 
   async function logout() {
-    if (confirm("Are you sure you want to log out?")) {
+    if (confirm(t("header.logOutConfirm"))) {
       await signOutUser();
       router.push("/");
     }
@@ -84,7 +86,11 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   return (
     <header className="app-header">
       <div className="app-header-left">
-        <Link href={accountHref} className="app-header-brand" aria-label="Home">
+        <Link
+          href={accountHref}
+          className="app-header-brand"
+          aria-label={t("common.home")}
+        >
           <Image
             src="/icon.png"
             alt=""
@@ -103,7 +109,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
               className={`app-header-nav-link${accountActive ? " is-active" : ""}`}
             >
               <FontAwesomeIcon icon={faUser} />
-              <span>Account</span>
+              <span>{t("header.account")}</span>
             </Link>
 
             {isAdmin && (
@@ -112,7 +118,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
                 className={`app-header-nav-link${statsActive ? " is-active" : ""}`}
               >
                 <FontAwesomeIcon icon={faChartLine} />
-                <span>Stats</span>
+                <span>{t("header.stats")}</span>
               </Link>
             )}
           </nav>
@@ -128,7 +134,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
               onClick={() => setNavMenuOpen((open) => !open)}
               aria-expanded={navMenuOpen}
               aria-haspopup="menu"
-              aria-label="Menu"
+              aria-label={t("header.menu")}
             >
               <FontAwesomeIcon icon={faBars} />
             </button>
@@ -141,7 +147,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
                   role="menuitem"
                 >
                   <FontAwesomeIcon icon={faUser} />
-                  <span>Account</span>
+                  <span>{t("header.account")}</span>
                 </Link>
 
                 {isAdmin && (
@@ -151,7 +157,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
                     role="menuitem"
                   >
                     <FontAwesomeIcon icon={faChartLine} />
-                    <span>Stats</span>
+                    <span>{t("header.stats")}</span>
                   </Link>
                 )}
 
@@ -164,7 +170,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
                   role="menuitem"
                 >
                   <FontAwesomeIcon icon={faRightFromBracket} />
-                  <span>Log out</span>
+                  <span>{t("header.logOut")}</span>
                 </button>
               </div>
             )}
@@ -173,7 +179,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
           <Link
             href={accountHref}
             className="app-header-avatar-link"
-            aria-label="Account"
+            aria-label={t("header.account")}
           >
             <span className="app-header-avatar" aria-hidden="true">
               {initials}
@@ -207,7 +213,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
                   role="menuitem"
                 >
                   <FontAwesomeIcon icon={faRightFromBracket} />
-                  <span>Log out</span>
+                  <span>{t("header.logOut")}</span>
                 </button>
               </div>
             )}

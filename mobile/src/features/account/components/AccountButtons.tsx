@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { useState } from "react";
@@ -16,6 +17,7 @@ import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function AccountButtons() {
+  const { t } = useTranslation();
   const [signingOut, setSigningOut] = useState(false);
   const dispatch = useDispatch();
   const navigation = useNavigation<StackNavigationProp<AllStackParamList>>();
@@ -27,24 +29,28 @@ export function AccountButtons() {
       signOutNavigation();
     } catch (error) {
       log(`Error Signing Out: ${error}`, "error");
-      showErrorToast("Error Signing Out");
+      showErrorToast(t("account.accountButtons.errorSigningOut"));
     } finally {
       setSigningOut(false);
     }
   }
 
   function signOutAlert() {
-    showOptionsAlert("Sign Out", "Are you sure you want to sign out?", [
-      {
-        text: "Yes",
-        style: "destructive",
-        onPress: signOut
-      },
-      {
-        text: "Cancel",
-        style: "cancel"
-      }
-    ]);
+    showOptionsAlert(
+      t("account.accountButtons.signOut"),
+      t("account.accountButtons.signOutConfirm"),
+      [
+        {
+          text: t("common.yes"),
+          style: "destructive",
+          onPress: signOut
+        },
+        {
+          text: t("common.cancel"),
+          style: "cancel"
+        }
+      ]
+    );
   }
 
   function signOutNavigation() {
@@ -64,7 +70,7 @@ export function AccountButtons() {
   return (
     <View style={styles.container}>
       <Button
-        text="Subscriptions"
+        text={t("account.accountButtons.subscriptions")}
         color={colors.secondary}
         textColor={colors.white}
         flex={undefined}
@@ -75,7 +81,7 @@ export function AccountButtons() {
       />
 
       <Button
-        text="Settings"
+        text={t("common.settings")}
         color={colors.primaryTint}
         textColor={colors.white}
         flex={undefined}
@@ -86,7 +92,7 @@ export function AccountButtons() {
       />
 
       <Button
-        text="Sign out"
+        text={t("account.accountButtons.signOut")}
         color={colors.primary}
         textColor={colors.white}
         flex={undefined}

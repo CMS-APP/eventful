@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -13,6 +15,7 @@ interface EventMusicEditProps {
 }
 
 export function EventMusicEdit({ event, setEvent }: EventMusicEditProps) {
+  const { t } = useTranslation();
   const setEventMusic = useCallback(
     (text: string) => {
       setEvent({
@@ -26,7 +29,7 @@ export function EventMusicEdit({ event, setEvent }: EventMusicEditProps) {
   return (
     <View style={styles.container}>
       <Input
-        placeholder="Music"
+        placeholder={t("events.musicEdit.placeholder")}
         value={event.music}
         onChangeText={setEventMusic}
         backgroundColor={colors.white}

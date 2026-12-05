@@ -1,4 +1,5 @@
 import { FirebaseAuthTypes, getAuth } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
 import { useEffect, useRef, useState } from "react";
@@ -26,6 +27,7 @@ interface ContactsSearchScreenProps {
 }
 
 export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);
@@ -47,7 +49,7 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
       trackContactsSearchPerformed();
     } catch (error) {
       log(`Error Loading Users: ${error}`, "error");
-      showErrorToast("Error Loading Users");
+      showErrorToast(t("contacts.search.loadUsersError"));
     } finally {
       setLoading(false);
     }
@@ -80,8 +82,8 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Contacts",
-          subTitle: "Search",
+          title: t("contacts.shared.title"),
+          subTitle: t("common.search"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "search",
@@ -103,7 +105,7 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
       <View style={styles.usersContainer}>
         {loading ? (
           <View style={styles.loadingContainer}>
-            <Text type="body">Searching</Text>
+            <Text type="body">{t("contacts.search.searching")}</Text>
             <ActivityIndicator size="small" color={colors.secondary} />
           </View>
         ) : search.trim() ? (
@@ -114,15 +116,19 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
               ))}
             {users.length === 0 && (
               <View style={styles.noUsersContainer}>
-                <Text type="subHeader">No users found</Text>
-                <Text type="body">Try searching for a different name</Text>
+                <Text type="subHeader">
+                  {t("contacts.search.noResultsTitle")}
+                </Text>
+                <Text type="body">
+                  {t("contacts.search.noResultsDescription")}
+                </Text>
               </View>
             )}
           </View>
         ) : (
           <EmptyStateContainer
-            title="No Users Found"
-            description="Please input a search item"
+            title={t("contacts.search.emptyTitle")}
+            description={t("contacts.search.emptyDescription")}
             icon="search"
           />
         )}

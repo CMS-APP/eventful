@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -25,6 +26,7 @@ interface EventItemProps {
 }
 
 export function EventItem({ index, event }: EventItemProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [userDetails, setUserDetails] = useState<User | null>(null);
   const navigationEvents =
@@ -69,14 +71,18 @@ export function EventItem({ index, event }: EventItemProps) {
           host: userDetails
         });
       } else {
-        Alert.alert("Invite Not Found", "This invite was not found", [
-          { text: "OK" }
-        ]);
+        Alert.alert(
+          t("calendar.shared.inviteNotFoundTitle"),
+          t("calendar.shared.inviteNotFoundMessage"),
+          [{ text: t("common.ok") }]
+        );
       }
     } else if (event.userId !== userId && userDetails) {
-      Alert.alert("Past Event", "This event has already passed", [
-        { text: "OK" }
-      ]);
+      Alert.alert(
+        t("calendar.shared.pastEventTitle"),
+        t("calendar.shared.pastEventMessage"),
+        [{ text: t("common.ok") }]
+      );
     }
   }
 
@@ -118,7 +124,7 @@ export function EventItem({ index, event }: EventItemProps) {
         </Text>
         <View style={styles.eventInfoContainer}>
           <Text type="body" style={styles.eventNameText} numberOfLines={1}>
-            {event.name.trim() || "Event"}
+            {event.name.trim() || t("calendar.shared.eventFallback")}
           </Text>
           {event.userId !== userId && userDetails && (
             <Text

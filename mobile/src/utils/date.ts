@@ -1,3 +1,4 @@
+import i18n, { getFormattingLocale } from "@/locale/i18n";
 import { Event } from "@/types/Event";
 
 export function parseDatabaseDate(date: any) {
@@ -24,7 +25,9 @@ export function formatDate(date: any) {
     year: "2-digit"
   };
 
-  return newDate.toLocaleDateString("en-GB", options).replace(/,\s/, " ");
+  return newDate
+    .toLocaleDateString(getFormattingLocale(), options)
+    .replace(/,\s/, " ");
 }
 
 export function formatTime(date: any) {
@@ -33,7 +36,35 @@ export function formatTime(date: any) {
     hour: "numeric",
     minute: "numeric"
   };
-  return newDate.toLocaleTimeString("en-GB", options);
+  return newDate.toLocaleTimeString(getFormattingLocale(), options);
+}
+
+export function formatWeekday(date: Date, style: "short" | "long") {
+  return date.toLocaleDateString(getFormattingLocale(), { weekday: style });
+}
+
+export function formatMonth(date: Date, style: "short" | "long") {
+  return date.toLocaleDateString(getFormattingLocale(), { month: style });
+}
+
+export function getMonthName(month: number, style: "short" | "long") {
+  return formatMonth(new Date(2024, month, 1), style);
+}
+
+export function getWeekdayNamesFromMonday(style: "short" | "long") {
+  return Array.from({ length: 7 }, (_, index) =>
+    formatWeekday(new Date(2024, 0, 1 + index), style)
+  );
+}
+
+export function formatDateTime(date: Date) {
+  return date.toLocaleString(getFormattingLocale(), {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 }
 
 export function getMonthLength(date: Date) {
@@ -135,15 +166,19 @@ export function calculateTimeAgo(date: Date) {
   const difference = currentDate.getTime() - date.getTime();
 
   if (difference < 60000) {
-    return "just now";
+    return i18n.t("services.date.justNow");
   }
 
   if (difference < 3600000) {
-    return `${Math.floor(difference / 60000)} minutes ago`;
+    return i18n.t("services.date.minutesAgo", {
+      count: Math.floor(difference / 60000)
+    });
   }
 
   if (difference < 86400000) {
-    return `${Math.floor(difference / 3600000)} hours ago`;
+    return i18n.t("services.date.hoursAgo", {
+      count: Math.floor(difference / 3600000)
+    });
   }
 
   return formatDate(date);
@@ -184,8 +219,12 @@ export function minutesBetween(a: Date, b: Date): number {
 export function humanDurationShortBetween(a: Date, b: Date): string {
   const { days, hours, minutes } = calculateTimeDifferenceBetweenDates(a, b);
   const parts: string[] = [];
-  if (days) parts.push(`${days}d`);
-  if (hours) parts.push(`${hours}h`);
-  if (minutes) parts.push(`${minutes}m`);
-  return parts.length ? parts.join(" ") : "0m";
+  if (days) parts.push(i18n.t("services.date.durationDays", { value: days }));
+  if (hours)
+    parts.push(i18n.t("services.date.durationHours", { value: hours }));
+  if (minutes)
+    parts.push(i18n.t("services.date.durationMinutes", { value: minutes }));
+  return parts.length
+    ? parts.join(" ")
+    : i18n.t("services.date.durationMinutes", { value: 0 });
 }

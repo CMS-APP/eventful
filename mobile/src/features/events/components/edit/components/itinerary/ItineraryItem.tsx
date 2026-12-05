@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -28,6 +30,7 @@ export function ItineraryItem({
   theme = "dark",
   disabled = false
 }: ItineraryItemProps) {
+  const { t } = useTranslation();
   const isLight = theme === "light";
   const titleStyle = [styles.title, isLight && styles.titleLight];
   const metaStyle = [styles.meta, isLight && styles.metaLight];
@@ -43,10 +46,14 @@ export function ItineraryItem({
     >
       <View style={cardStyle}>
         <View style={styles.cardTop}>
-          <Text style={titleStyle}>{activity.name || "Untitled"}</Text>
+          <Text style={titleStyle}>
+            {activity.name || t("events.itinerary.untitled")}
+          </Text>
           {isOverlap && (
             <View style={styles.badgeWarn}>
-              <Text style={styles.badgeWarnText}>Overlaps</Text>
+              <Text style={styles.badgeWarnText}>
+                {t("events.itinerary.overlaps")}
+              </Text>
             </View>
           )}
         </View>

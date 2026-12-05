@@ -1,4 +1,5 @@
 import { getAuth } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +11,8 @@ import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { ContactsSearch } from "@/features/contacts/components/ContactsSearch";
-import { getCountryByCode } from "@/features/events/countries";
+import { getCountryName, isKnownCountry } from "@/features/events/countries";
+import i18n from "@/locale/i18n";
 import {
   AddressField,
   AddressFieldKey,
@@ -51,9 +53,8 @@ interface LocationSearchProps {
 }
 
 export function LocationSearch({ event, setEvent }: LocationSearchProps) {
-  const [initialAddress] = useState(() =>
-    normalizeEventAddress(event.address)
-  );
+  const { t } = useTranslation();
+  const [initialAddress] = useState(() => normalizeEventAddress(event.address));
 
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
@@ -139,7 +140,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         } catch (error) {
           if (!cancelled) {
             log("Error Loading Locations " + error, "error");
-            showErrorToast("Error Loading Locations");
+            showErrorToast(i18n.t("events.location.errorLoadingLocations"));
           }
         } finally {
           if (!cancelled) {
@@ -278,19 +279,21 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         details.addressComponents,
         details.formattedAddress
       );
-      const country = raw.countryCode
-        ? getCountryByCode(raw.countryCode)
+      const knownCountryCode = isKnownCountry(raw.countryCode)
+        ? raw.countryCode
         : undefined;
 
-      const fields = country
-        ? await getAddressFieldsForCountry(country.code)
+      const fields = knownCountryCode
+        ? await getAddressFieldsForCountry(knownCountryCode)
         : [];
       const values = {
         ...createEmptyAddressValues(fields),
         ...mapRawPlaceAddressToFields(raw, fields)
       };
-      const nextCountryCode = country?.code ?? raw.countryCode ?? "";
-      const nextCountryName = country?.name ?? raw.countryCode ?? "";
+      const nextCountryCode = knownCountryCode ?? raw.countryCode ?? "";
+      const nextCountryName = knownCountryCode
+        ? getCountryName(knownCountryCode)
+        : (raw.countryCode ?? "");
 
       setAddressFields(fields);
       setAddressValues(values);
@@ -309,7 +312,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       sessionTokenRef.current = generateUUID();
     } catch (error) {
       log(`Error Loading Location Details: ${error}`, "error");
-      showErrorToast("Error Loading Location Details");
+      showErrorToast(t("events.location.errorLoadingLocationDetails"));
     } finally {
       setLoading(false);
     }
@@ -319,7 +322,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text type="body" color={colors.white}>
-          Location Search
+          {t("events.location.searchLabel")}
         </Text>
 
         {loading && <ActivityIndicator size={16} color={colors.white} />}
@@ -328,7 +331,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       <ContactsSearch
         search={query}
         setSearch={handleQueryChange}
-        placeholder="Search for an address or venue..."
+        placeholder={t("events.location.searchPlaceholder")}
         accessoryId="placeSearchInput"
         showSeparator={false}
         inset={false}
@@ -356,7 +359,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       ) : (
         !query.trim() && (
           <Input
-            placeholder="Address"
+            placeholder={t("events.location.addressPlaceholder")}
             value={manualAddress}
             onChangeText={handleManualAddressChange}
             dark
@@ -373,7 +376,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       {addressFields.length > 0 && <Divider dark />}
 
       <Input
-        placeholder="Directions / Other Information"
+        placeholder={t("events.location.directionsPlaceholder")}
         value={directions}
         onChangeText={handleDirectionsChange}
         dark

@@ -34,9 +34,6 @@ export function SwitchButton({
     <Pressable
       onPress={handlePress}
       style={({ pressed }) => pressed && styles.pressed}
-      accessibilityRole="switch"
-      accessibilityState={{ checked: value }}
-      accessibilityLabel={title}
     >
       <View style={styles.row}>
         {icon && (

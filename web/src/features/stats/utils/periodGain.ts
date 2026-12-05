@@ -1,7 +1,7 @@
 export type GainInterval = "day" | "week" | "month" | "quarter";
 
 export interface GainRange {
-  label: string;
+  id: string;
   days: number | null;
 }
 
@@ -12,22 +12,21 @@ export interface GainPoint {
 }
 
 export const GAIN_RANGES: GainRange[] = [
-  { label: "Last month", days: 30 },
-  { label: "Last 3 months", days: 91 },
-  { label: "Last 6 months", days: 182 },
-  { label: "Last 12 months", days: 365 },
-  { label: "All time", days: null }
+  { id: "lastMonth", days: 30 },
+  { id: "last3Months", days: 91 },
+  { id: "last6Months", days: 182 },
+  { id: "last12Months", days: 365 },
+  { id: "allTime", days: null }
 ];
 
 export const GAIN_INTERVALS: {
   value: GainInterval;
-  label: string;
   days: number;
 }[] = [
-  { value: "day", label: "Daily", days: 1 },
-  { value: "week", label: "Weekly", days: 7 },
-  { value: "month", label: "Monthly", days: 30 },
-  { value: "quarter", label: "Quarterly", days: 91 }
+  { value: "day", days: 1 },
+  { value: "week", days: 7 },
+  { value: "month", days: 30 },
+  { value: "quarter", days: 91 }
 ];
 
 export function isIntervalAvailable(range: GainRange, interval: GainInterval) {

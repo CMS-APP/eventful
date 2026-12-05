@@ -1,6 +1,7 @@
 import { getIdToken, reload } from "@react-native-firebase/auth";
 import { Timestamp } from "@react-native-firebase/firestore";
 import * as Sentry from "@sentry/react-native";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -50,6 +51,7 @@ export function OnboardingNameInputScreen({
   const [helperText, setHelperText] = useState("");
   const [editable, setEditable] = useState(true);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   async function handleBack() {
     navigation.goBack();
@@ -68,7 +70,7 @@ export function OnboardingNameInputScreen({
       try {
         if (await checkUsernameExists(user.toLowerCase())) {
           setUsernameValid(false);
-          setHelperText("Username already exists.");
+          setHelperText(t("onboarding.nameInput.usernameExists"));
           return;
         }
       } catch (error) {
@@ -102,9 +104,9 @@ export function OnboardingNameInputScreen({
       navigation.navigate("OnboardingNotifications");
     } catch (error) {
       log(`Error Creating Account: ${error}`, "error");
-      showErrorToast("Error Creating Account");
+      showErrorToast(t("onboarding.nameInput.errorCreatingAccount"));
     }
-  }, [firstName, lastName, username, userId, dispatch, navigation, email]);
+  }, [firstName, lastName, username, userId, dispatch, navigation, email, t]);
 
   const [prevUsername, setPrevUsername] = useState(username);
   if (username !== prevUsername) {
@@ -124,10 +126,10 @@ export function OnboardingNameInputScreen({
       try {
         if (await checkUsernameExists(username.trim().toLowerCase())) {
           setUsernameValid(false);
-          setHelperText("Username already exists.");
+          setHelperText(t("onboarding.nameInput.usernameExists"));
         } else {
           setUsernameValid(true);
-          setHelperText("Username Available");
+          setHelperText(t("onboarding.nameInput.usernameAvailable"));
         }
       } catch (error) {
         const errorMessage = "Username validation failed";
@@ -146,12 +148,10 @@ export function OnboardingNameInputScreen({
           API_COLLECTIONS.FEEDBACK
         );
         setUsernameValid(false);
-        setHelperText(
-          "Couldn't validate username right now. Please try again."
-        );
+        setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }
     })();
-  }, [username, email, userId]);
+  }, [username, email, userId, t]);
 
   useEffect(() => {
     (async () => {
@@ -172,12 +172,12 @@ export function OnboardingNameInputScreen({
     <OnboardingLayout
       step={2}
       onBack={handleBack}
-      title="Make it yours"
-      subtitle="This is how friends find you"
+      title={t("onboarding.nameInput.title")}
+      subtitle={t("onboarding.nameInput.subtitle")}
     >
       <AuthInput
-        label="First name"
-        placeholder="First name"
+        label={t("onboarding.nameInput.firstName")}
+        placeholder={t("onboarding.nameInput.firstName")}
         value={firstName}
         onChangeText={setFirstName}
         autoCapitalize="words"
@@ -187,8 +187,8 @@ export function OnboardingNameInputScreen({
       />
 
       <AuthInput
-        label="Last name"
-        placeholder="Last name"
+        label={t("onboarding.nameInput.lastName")}
+        placeholder={t("onboarding.nameInput.lastName")}
         value={lastName}
         onChangeText={setLastName}
         autoCapitalize="words"
@@ -199,8 +199,8 @@ export function OnboardingNameInputScreen({
 
       <View style={styles.usernameContainer}>
         <AuthInput
-          label="Username"
-          placeholder="username"
+          label={t("onboarding.nameInput.usernameLabel")}
+          placeholder={t("onboarding.nameInput.usernamePlaceholder")}
           prefix="@"
           value={username}
           onChangeText={setUsername}
@@ -221,13 +221,13 @@ export function OnboardingNameInputScreen({
           </View>
         ) : (
           <Text type="caption" color={colors.primaryTint3}>
-            Letters, numbers, dots, dashes and underscores
+            {t("onboarding.nameInput.usernameHint")}
           </Text>
         )}
       </View>
 
       <Button
-        text="Continue"
+        text={t("common.continue")}
         color={colors.primary}
         textColor={colors.white}
         onPress={handleNext}

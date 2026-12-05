@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -35,6 +36,7 @@ import { showErrorToast, showWarningToast } from "@/utils/toast";
 import { GalleryPhotoItem } from "../components/gallery/GalleryPhotoItem";
 
 export function PhotoBoothPhoto() {
+  const { t } = useTranslation();
   const { photo: initialPhoto } =
     useRoute<RouteProp<PhotoBoothStackParamList, "PhotoBoothPhoto">>().params;
   const navigation = useNavigation<PhotoBoothStackNavigation>();
@@ -51,11 +53,11 @@ export function PhotoBoothPhoto() {
 
   function getSubTitle() {
     if (photo.type === "cloud") {
-      return "Uploaded";
+      return t("photoBooth.photo.statusUploaded");
     } else if (photo.type === "local") {
-      return "On Device";
+      return t("photoBooth.photo.statusOnDevice");
     } else if (photo.type === "both") {
-      return "Sycnded";
+      return t("photoBooth.photo.statusSynced");
     }
   }
 
@@ -64,16 +66,16 @@ export function PhotoBoothPhoto() {
   const handleShare = useCallback(() => {
     const source = photo.url ?? photo.uri;
     if (!source?.trim()) {
-      Alert.alert("Share", "No image is available to share.");
+      Alert.alert(t("common.share"), t("photoBooth.photo.noImageToShare"));
       return;
     }
     trackPhotoBoothPhotoShared();
     void sharePhoto(source);
-  }, [photo]);
+  }, [photo, t]);
 
   const handleDelete = useCallback(async () => {
     if (!isOnline && photo.type !== "local") {
-      showWarningToast("Connect to the internet to delete uploaded photos");
+      showWarningToast(t("photoBooth.photo.connectToDeleteUploaded"));
       return;
     }
 
@@ -87,39 +89,47 @@ export function PhotoBoothPhoto() {
       navigation.goBack();
     } catch (error) {
       if (error instanceof PhotoDeletionCancelledError) {
-        showWarningToast("Photo deletion cancelled");
+        showWarningToast(t("photoBooth.photo.deletionCancelled"));
         return;
       }
       log(`Error deleting photo: ${error} ${JSON.stringify(photo)}`, "error");
-      showErrorToast("Error Deleting Photo");
+      showErrorToast(t("photoBooth.photo.errorDeletingPhoto"));
     }
-  }, [navigation, userId, photo, isOnline]);
+  }, [navigation, userId, photo, isOnline, t]);
 
   const deletePhotoAlert = useCallback(() => {
     showOptionsAlert(
-      "Delete Photo",
-      "Are you sure you want to delete this photo?",
+      t("photoBooth.photo.deletePhotoTitle"),
+      t("photoBooth.photo.deletePhotoMessage"),
       [
-        { text: "Cancel", style: "cancel" },
-        { text: "Delete", style: "destructive", onPress: handleDelete }
+        { text: t("common.cancel"), style: "cancel" },
+        {
+          text: t("common.delete"),
+          style: "destructive",
+          onPress: handleDelete
+        }
       ]
     );
-  }, [handleDelete]);
+  }, [handleDelete, t]);
 
   const handlePhotoPress = useCallback(() => {
-    showOptionsAlert("Photo Booth Photo", "Choose an action", [
-      {
-        text: "Share",
-        onPress: handleShare
-      },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: deletePhotoAlert
-      },
-      { text: "Cancel", style: "cancel" }
-    ]);
-  }, [handleShare, deletePhotoAlert]);
+    showOptionsAlert(
+      t("photoBooth.photo.title"),
+      t("photoBooth.photo.chooseAction"),
+      [
+        {
+          text: t("common.share"),
+          onPress: handleShare
+        },
+        {
+          text: t("common.delete"),
+          style: "destructive",
+          onPress: deletePhotoAlert
+        },
+        { text: t("common.cancel"), style: "cancel" }
+      ]
+    );
+  }, [handleShare, deletePhotoAlert, t]);
 
   const handleUpload = useCallback(async () => {
     if (!isOnline) return;
@@ -161,11 +171,11 @@ export function PhotoBoothPhoto() {
       setPhoto({ ...photo, type: "both" });
     } catch (error) {
       log(`Error Downloading Photo: ${error}`, "error");
-      showErrorToast("Error Downloading Photo");
+      showErrorToast(t("photoBooth.photo.errorDownloadingPhoto"));
     } finally {
       setDownloading(false);
     }
-  }, [photo, userId, isOnline]);
+  }, [photo, userId, isOnline, t]);
 
   return (
     <Screen
@@ -173,7 +183,7 @@ export function PhotoBoothPhoto() {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Photo Booth Photo",
+          title: t("photoBooth.photo.title"),
           subTitle: subTitle,
           icon: "image",
           color: colors.white,
@@ -190,12 +200,12 @@ export function PhotoBoothPhoto() {
           <Button
             text={
               !isOnline
-                ? "Connect to upload"
+                ? t("photoBooth.photo.connectToUpload")
                 : premium
                   ? isUploadingGlobal && !uploading
-                    ? "Waiting for other upload..."
-                    : "Upload"
-                  : "Upgrade to upload"
+                    ? t("photoBooth.photo.waitingForOtherUpload")
+                    : t("photoBooth.photo.upload")
+                  : t("photoBooth.photo.upgradeToUpload")
             }
             leadingIcon="upload"
             onPress={handleUpload}
@@ -208,7 +218,11 @@ export function PhotoBoothPhoto() {
 
         {photo.type === "cloud" && (
           <Button
-            text={isOnline ? "Download" : "Connect to download"}
+            text={t(
+              isOnline
+                ? "photoBooth.photo.download"
+                : "photoBooth.photo.connectToDownload"
+            )}
             leadingIcon="download"
             onPress={handleDownload}
             color={colors.primary}

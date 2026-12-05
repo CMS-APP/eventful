@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
@@ -16,6 +18,7 @@ interface ProfileScreenProps {
 }
 
 export function ProfileScreen({ route }: ProfileScreenProps) {
+  const { t } = useTranslation();
   const user = route.params?.user;
 
   if (!user) {
@@ -27,7 +30,7 @@ export function ProfileScreen({ route }: ProfileScreenProps) {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Profile",
+          title: t("profile.profileScreen.title"),
           dark: true,
           backAction: true
         },

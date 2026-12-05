@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useState } from "react";
 
 import { Alert } from "react-native";
@@ -25,6 +27,7 @@ type ForgotPasswordScreenProps = NativeStackScreenProps<
 export function ForgotPasswordScreen({
   navigation
 }: ForgotPasswordScreenProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
@@ -34,7 +37,7 @@ export function ForgotPasswordScreen({
   const sendResetLink = useCallback(async () => {
     const trimmedEmail = email.trim();
     if (!emailValid(trimmedEmail)) {
-      setError("Enter a valid email");
+      setError(t("auth.shared.enterValidEmail"));
       return false;
     }
     setError(undefined);
@@ -48,13 +51,13 @@ export function ForgotPasswordScreen({
       return true;
     } catch (error) {
       log(`Error requesting password reset: ${error}`, "error");
-      showErrorToast("Error Sending Reset Link");
-      Alert.alert("Error", "An unexpected error occurred. Please try again.");
+      showErrorToast(t("auth.forgotPassword.errorSendingResetLink"));
+      Alert.alert(t("common.error"), t("auth.shared.unexpectedError"));
       return false;
     } finally {
       setLoading(false);
     }
-  }, [email]);
+  }, [email, t]);
 
   const handleSubmit = useCallback(async () => {
     if (sent) {
@@ -76,12 +79,16 @@ export function ForgotPasswordScreen({
 
   return (
     <AuthLayout
-      title="Reset password"
-      subtitle="Plan with ease, connect with joy"
+      title={t("auth.forgotPassword.title")}
+      subtitle={t("auth.shared.tagline")}
       onBack={navigation.goBack}
       footer={
         <Button
-          text={sent ? "Back to Sign In" : "Send Reset Link"}
+          text={t(
+            sent
+              ? "auth.forgotPassword.backToSignIn"
+              : "auth.forgotPassword.sendResetLink"
+          )}
           color={colors.primary}
           textColor={colors.white}
           onPress={handleSubmit}
@@ -100,13 +107,12 @@ export function ForgotPasswordScreen({
       ) : (
         <>
           <Text type="body" color={colors.darkGray} center>
-            Enter your email and we&apos;ll send you a link to reset your
-            password.
+            {t("auth.forgotPassword.instructions")}
           </Text>
 
           <AuthInput
-            label="Email"
-            placeholder="you@example.com"
+            label={t("auth.shared.emailLabel")}
+            placeholder={t("auth.shared.emailPlaceholder")}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"

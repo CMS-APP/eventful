@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useState } from "react";
@@ -25,6 +26,7 @@ interface OnboardingNotificationsScreenProps {
 export function OnboardingNotificationsScreen({
   navigation
 }: OnboardingNotificationsScreenProps) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const userId = useSelector((state: UserState) => state.uid);
   const [emailNotifications, setEmailNotificationsLocal] = useState(true);
@@ -44,12 +46,12 @@ export function OnboardingNotificationsScreen({
   return (
     <OnboardingLayout
       step={3}
-      title="Stay in the loop"
-      subtitle="Choose how we let you know"
+      title={t("onboarding.notifications.title")}
+      subtitle={t("onboarding.notifications.subtitle")}
       image={require("@/assets/onboarding/notifications.png")}
       footer={
         <Button
-          text="Finish"
+          text={t("onboarding.notifications.finish")}
           color={colors.secondary}
           textColor={colors.white}
           onPress={finishNotificationsStep}
@@ -60,22 +62,22 @@ export function OnboardingNotificationsScreen({
       <SwitchButtonGroup>
         <SwitchButton
           icon="bell"
-          title="Push Notifications"
-          subtitle="To-do reminders and RSVP updates"
+          title={t("onboarding.notifications.pushTitle")}
+          subtitle={t("onboarding.notifications.pushSubtitle")}
           value={pushNotifications}
           onChange={togglePushNotifications}
         />
         <SwitchButton
           icon="envelope"
-          title="Email"
-          subtitle="Event summaries and party ideas"
+          title={t("onboarding.notifications.emailTitle")}
+          subtitle={t("onboarding.notifications.emailSubtitle")}
           value={emailNotifications}
           onChange={() => setEmailNotificationsLocal(!emailNotifications)}
         />
       </SwitchButtonGroup>
 
       <Text type="caption" color={colors.gray} center>
-        You can change this any time in settings
+        {t("onboarding.notifications.changeAnyTime")}
       </Text>
     </OnboardingLayout>
   );

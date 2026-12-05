@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AppState, Platform } from "react-native";
@@ -37,6 +39,7 @@ type RedoPhotoRoute = RouteProp<
 >;
 
 export function PhotoBoothRedoPhoto() {
+  const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
   const isFocused = useIsFocused();
 
@@ -145,8 +148,8 @@ export function PhotoBoothRedoPhoto() {
       }
     >
       <CameraOverlayHeader
-        title="Photo Booth"
-        subtitle={`Redo Photo ${index + 1}`}
+        title={t("photoBooth.shared.photoBooth")}
+        subtitle={t("photoBooth.redoPhoto.subtitle", { number: index + 1 })}
         visible={!isBoothRunning}
       />
 

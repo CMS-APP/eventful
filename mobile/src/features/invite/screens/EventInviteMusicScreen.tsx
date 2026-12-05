@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { Linking, StyleSheet, View } from "react-native";
@@ -18,6 +20,7 @@ type Props = NativeStackScreenProps<
 >;
 
 export function EventInviteMusicScreen({ route }: Props) {
+  const { t } = useTranslation();
   const { event } = route.params;
 
   const openPlaylist = useCallback((playlist: SpotifyPlaylist) => {
@@ -30,7 +33,7 @@ export function EventInviteMusicScreen({ route }: Props) {
         type: "flat",
         backgroundColor: colors.white,
         flatHeaderProps: {
-          title: "Music",
+          title: t("invite.music.title"),
           backgroundColor: colors.white,
           backAction: true,
           icon: "play-circle"
@@ -49,7 +52,7 @@ export function EventInviteMusicScreen({ route }: Props) {
         )}
 
         <Text type="subHeader" color={colors.black} center>
-          Playlists
+          {t("invite.music.playlists")}
         </Text>
 
         {event.playlists?.length > 0 ? (
@@ -64,8 +67,8 @@ export function EventInviteMusicScreen({ route }: Props) {
           ))
         ) : (
           <EmptyStateContainer
-            title="No playlists found"
-            description="No playlists found"
+            title={t("invite.music.empty")}
+            description={t("invite.music.empty")}
             icon="play-circle"
           />
         )}

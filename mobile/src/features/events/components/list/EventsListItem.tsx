@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -36,6 +37,7 @@ export function EventsListItem({
   isUpcoming,
   isDecline
 }: EventsListItemProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const [host, setHost] = useState("");
   const isOwner = event.userId === userId;
@@ -60,11 +62,13 @@ export function EventsListItem({
         });
       }
     } else {
-      Alert.alert("Past Event", "This event has already passed", [
-        { text: "OK" }
-      ]);
+      Alert.alert(
+        t("events.eventsListItem.pastEventTitle"),
+        t("events.eventsListItem.pastEventMessage"),
+        [{ text: t("common.ok") }]
+      );
     }
-  }, [event, userId, navigation, navEvents, isUpcoming, isDecline, isOwner]);
+  }, [event, userId, navigation, navEvents, isUpcoming, isDecline, isOwner, t]);
 
   useEffect(() => {
     if (userId && !isOwner) {
@@ -97,12 +101,16 @@ export function EventsListItem({
 
         <View style={styles.contentContainer}>
           <Text type="subHeader" color={colors.black} numberOfLines={1}>
-            {textFormatter(event.name.trim(), 50, "Event")}
+            {textFormatter(
+              event.name.trim(),
+              50,
+              t("events.eventEdit.headerFallbackTitle")
+            )}
           </Text>
           <View style={styles.detailRow}>
             <FontAwesome5 name="user" size={12} color={colors.gray} />
             <Text type="caption" color={colors.black} numberOfLines={1}>
-              {isOwner ? "You" : host}
+              {isOwner ? t("events.eventsListItem.you") : host}
             </Text>
             <FontAwesome5 name="clock" size={12} color={colors.gray} />
             <Text type="caption" color={colors.black}>
@@ -114,7 +122,9 @@ export function EventsListItem({
           </View>
           {daysDuration && (
             <Text type="caption" color={colors.black}>
-              {daysDuration} DAY{daysDuration > 1 ? "S" : ""}
+              {t("events.eventsListItem.daysDuration", {
+                count: daysDuration
+              })}
             </Text>
           )}
         </View>

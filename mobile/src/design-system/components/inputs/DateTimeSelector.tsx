@@ -1,4 +1,5 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { useTranslation } from "react-i18next";
 
 import { useCallback, useState } from "react";
 
@@ -9,6 +10,7 @@ import { ModalView } from "@/design-system/components/overlays/ModalView";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { formatDate, formatTime } from "@/utils/date";
 
 interface DateTimeSelectorProps {
   date: Date;
@@ -25,6 +27,7 @@ export function DateTimeSelector({
   setShowPicker,
   mode = "date"
 }: DateTimeSelectorProps) {
+  const { t } = useTranslation();
   const [show, setShow] = useState(true);
 
   function onChangeValue(selectedDate: Date) {
@@ -33,14 +36,18 @@ export function DateTimeSelector({
 
   const getDisplayValue = useCallback(() => {
     if (mode === "date") {
-      return date.toLocaleDateString();
+      return formatDate(date);
     }
-    return date.toLocaleTimeString();
+    return formatTime(date);
   }, [date, mode]);
 
   const getTitle = useCallback(() => {
-    return mode === "date" ? "Date Picker" : "Time Picker";
-  }, [mode]);
+    return t(
+      mode === "date"
+        ? "components.dateTimeSelector.datePickerTitle"
+        : "components.dateTimeSelector.timePickerTitle"
+    );
+  }, [mode, t]);
 
   return (
     <ModalView
@@ -84,7 +91,7 @@ export function DateTimeSelector({
       </View>
 
       <Button
-        text="Save"
+        text={t("common.save")}
         textColor={colors.white}
         color={colors.primary}
         onPress={() => setShowPicker(false)}

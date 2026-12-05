@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useMemo, useState } from "react";
 
 import { Image, StyleSheet, View } from "react-native";
@@ -45,6 +47,7 @@ function getHighlightStyle(
 }
 
 export function PhotoBoothGuidedAccessInfo() {
+  const { t } = useTranslation();
   const { screenWidth, screenHeight } = useAppDimensions();
   const [containerSize, setContainerSize] = useState({
     width: screenWidth,
@@ -90,8 +93,8 @@ export function PhotoBoothGuidedAccessInfo() {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Photo Booth",
-          subTitle: "Guided Access Info",
+          title: t("photoBooth.shared.photoBooth"),
+          subTitle: t("photoBooth.guidedAccessInfo.subtitle"),
           icon: "camera",
           color: colors.white,
           accountButton: false,
@@ -128,7 +131,7 @@ export function PhotoBoothGuidedAccessInfo() {
 
         <View style={styles.buttonContainer}>
           <Button
-            text="Previous"
+            text={t("photoBooth.guidedAccessInfo.previous")}
             color={currentStep === 0 ? colors.primary + "60" : colors.primary}
             textColor={colors.white}
             onPress={handlePrevious}
@@ -138,7 +141,7 @@ export function PhotoBoothGuidedAccessInfo() {
           />
 
           <Button
-            text="Next"
+            text={t("common.next")}
             color={
               currentStep === IMAGES.length - 1
                 ? colors.primary + "60"

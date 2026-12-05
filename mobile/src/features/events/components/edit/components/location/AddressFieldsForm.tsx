@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { TextButton } from "@/design-system/components/buttons/TextButton";
@@ -26,6 +28,7 @@ export function AddressFieldsForm({
   onCountryNameChange,
   onClear
 }: AddressFieldsFormProps) {
+  const { t } = useTranslation();
   return (
     <View style={styles.addressFields}>
       {fields.map((field) => (
@@ -41,7 +44,7 @@ export function AddressFieldsForm({
       ))}
 
       <Input
-        placeholder="Country"
+        placeholder={t("events.location.countryPlaceholder")}
         value={countryName}
         onChangeText={onCountryNameChange}
         dark
@@ -51,7 +54,7 @@ export function AddressFieldsForm({
 
       <View style={styles.clearAddressButton}>
         <TextButton
-          text="Clear Address"
+          text={t("events.location.clearAddress")}
           textColor={colors.white}
           textAlign="center"
           type="body"

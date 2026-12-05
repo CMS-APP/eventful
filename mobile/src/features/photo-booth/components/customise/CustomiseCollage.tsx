@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -9,13 +11,30 @@ import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/P
 import { CollageDiagram, type CollageOption } from "./CollageDiagram";
 
 const COLLAGE_OPTIONS: CollageOption[] = [
-  { style: "single", label: "Single", columns: 1, rows: 1 },
-  { style: "column", label: "Strip of 3", columns: 1, rows: 3 },
-  { style: "row", label: "Row of 3", columns: 3, rows: 1 },
-  { style: "square", label: "Grid", columns: 2, rows: 2 }
+  {
+    style: "single",
+    columns: 1,
+    rows: 1
+  },
+  {
+    style: "column",
+    columns: 1,
+    rows: 3
+  },
+  {
+    style: "row",
+    columns: 3,
+    rows: 1
+  },
+  {
+    style: "square",
+    columns: 2,
+    rows: 2
+  }
 ];
 
 export function CustomiseCollage() {
+  const { t } = useTranslation();
   const { collageStyle, setCollageStyle } = usePhotoBoothSettings();
 
   return (
@@ -32,7 +51,7 @@ export function CustomiseCollage() {
         >
           <CollageDiagram {...option} />
           <Text type="body" color={colors.black} style={styles.label}>
-            {option.label}
+            {t(`photoBooth.customiseCollage.styles.${option.style}`)}
           </Text>
         </TouchableOpacity>
       ))}

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -17,10 +19,23 @@ export function EventInvitesStatsCard({
   maybeNum,
   declineNum
 }: EventInvitesStatsCardProps) {
+  const { t } = useTranslation();
   const stats = [
-    { label: "Accepted", count: acceptNum, color: colors.primary },
-    { label: "Maybe", count: maybeNum, color: colors.secondary },
-    { label: "Declined", count: declineNum, color: colors.tertiary }
+    {
+      label: t("events.invitesStats.accepted"),
+      count: acceptNum,
+      color: colors.primary
+    },
+    {
+      label: t("events.invitesStats.maybe"),
+      count: maybeNum,
+      color: colors.secondary
+    },
+    {
+      label: t("events.invitesStats.declined"),
+      count: declineNum,
+      color: colors.tertiary
+    }
   ];
 
   return (
@@ -28,7 +43,7 @@ export function EventInvitesStatsCard({
       <View style={styles.totalColumn}>
         <Text type="title">{total}</Text>
         <Text type="caption" color={colors.gray} style={styles.totalLabel}>
-          Guests Invited
+          {t("events.invitesStats.guestsInvited")}
         </Text>
       </View>
 

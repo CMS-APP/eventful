@@ -1,4 +1,11 @@
-import { authProviderColor, authProviderLabel } from "@/features/stats/utils/userStats";
+"use client";
+
+import {
+  authProviderColor,
+  authProviderLabelKey
+} from "@/features/stats/utils/userStats";
+import { formatNumber, formatPercent } from "@/lib/currency";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export interface AuthProviderStat {
   value: string;
@@ -6,10 +13,11 @@ export interface AuthProviderStat {
 }
 
 export function AuthProviderChart({ stats }: { stats: AuthProviderStat[] }) {
+  const { t, language } = useT();
   const total = stats.reduce((sum, stat) => sum + stat.count, 0);
 
   if (total === 0) {
-    return <p className="user-stats-label">No sign-in data yet.</p>;
+    return <p className="user-stats-label">{t("stats.charts.noSignInData")}</p>;
   }
 
   const maxCount = Math.max(...stats.map((stat) => stat.count), 1);
@@ -29,7 +37,7 @@ export function AuthProviderChart({ stats }: { stats: AuthProviderStat[] }) {
                 aria-hidden
               />
               <span className="user-stats-label">
-                {authProviderLabel(stat.value)}
+                {t(authProviderLabelKey(stat.value))}
               </span>
             </span>
             <div className="auth-provider-row-bottom">
@@ -43,10 +51,10 @@ export function AuthProviderChart({ stats }: { stats: AuthProviderStat[] }) {
                 />
               </div>
               <span className="user-stats-count">
-                {stat.count.toLocaleString()}
+                {formatNumber(stat.count, language)}
               </span>
               <span className="auth-provider-percentage">
-                {percentage.toFixed(1)}%
+                {formatPercent(percentage, language)}
               </span>
             </div>
           </li>

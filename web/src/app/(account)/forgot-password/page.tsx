@@ -14,6 +14,7 @@ import { AuthShell } from "@/components/AuthShell";
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
 import { BACKEND_URL } from "@/lib/backendUrl";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 
 declare global {
@@ -27,6 +28,7 @@ declare global {
 const FORGOT_PASSWORD_URL = `${BACKEND_URL}/forgotPassword`;
 
 export default function ForgotPassword() {
+  const { t, language } = useT();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState<AuthFormMessageState>({
@@ -40,14 +42,14 @@ export default function ForgotPassword() {
 
     if (!recaptchaToken) {
       setMessage({
-        text: "Please complete the reCAPTCHA verification",
+        text: t("forgotPassword.recaptchaRequired"),
         type: "error"
       });
       return;
     }
 
     if (!email) {
-      setMessage({ text: "Please enter your email address", type: "error" });
+      setMessage({ text: t("forgotPassword.emailRequired"), type: "error" });
       return;
     }
 
@@ -62,7 +64,8 @@ export default function ForgotPassword() {
         },
         body: JSON.stringify({
           email,
-          recaptchaToken
+          recaptchaToken,
+          language
         })
       });
 
@@ -72,7 +75,7 @@ export default function ForgotPassword() {
       }
 
       setMessage({
-        text: "If your email is registered, you will receive a password reset link.",
+        text: t("forgotPassword.success"),
         type: "success"
       });
 
@@ -91,12 +94,12 @@ export default function ForgotPassword() {
         error.message.includes("Too many requests")
       ) {
         setMessage({
-          text: error.message,
+          text: t("forgotPassword.tooManyRequests"),
           type: "error"
         });
       } else {
         setMessage({
-          text: "An error occurred. Please try again later.",
+          text: t("forgotPassword.genericError"),
           type: "error"
         });
       }
@@ -113,27 +116,24 @@ export default function ForgotPassword() {
 
   return (
     <AuthShell
-      eyebrow="Account Recovery"
+      eyebrow={t("forgotPassword.eyebrow")}
       title={
         <>
-          Back to the party
+          {t("forgotPassword.titleLine1")}
           <br />
-          in a minute.
+          {t("forgotPassword.titleLine2")}
         </>
       }
-      description="Your events, guests and galleries are all still here."
+      description={t("forgotPassword.description")}
     >
-      <h2 className="auth-form-title">Forgot password</h2>
-      <p className="auth-form-subtitle">
-        Enter your email address and we will send you a link to reset your
-        password.
-      </p>
+      <h2 className="auth-form-title">{t("forgotPassword.formTitle")}</h2>
+      <p className="auth-form-subtitle">{t("forgotPassword.formSubtitle")}</p>
 
       <form onSubmit={handleSubmit} className="auth-form-fields">
         <TextInput
-          label="Email"
+          label={t("forgotPassword.emailLabel")}
           id="email"
-          placeholder="Email"
+          placeholder={t("forgotPassword.emailPlaceholder")}
           value={email}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setEmail(e.target.value)
@@ -144,6 +144,7 @@ export default function ForgotPassword() {
           sitekey={RECAPTCHA_SITE_KEY}
           onChange={handleRecaptchaChange}
           size="normal"
+          hl={language}
         />
 
         <AuthFormMessage text={message.text} type={message.type} />
@@ -154,14 +155,14 @@ export default function ForgotPassword() {
           variant="primary"
           icon={faPaperPlane}
         >
-          Send Reset Link
+          {t("forgotPassword.submit")}
         </Button>
       </form>
 
       <p className="auth-form-footer">
-        Remembered it?{" "}
+        {t("forgotPassword.remembered")}{" "}
         <Link href="/" className="auth-form-footer-link">
-          Back To Login
+          {t("common.backToLogin")}
         </Link>
       </p>
     </AuthShell>

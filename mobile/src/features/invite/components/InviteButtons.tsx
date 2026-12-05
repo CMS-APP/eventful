@@ -1,4 +1,5 @@
 import { getAuth } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -25,6 +26,7 @@ export function InviteButtons({
   invite: Invite;
   host: User;
 }) {
+  const { t } = useTranslation();
   const [guestCount, setGuestCount] = useState(0);
   const navigation =
     useNavigation() as StackNavigationProp<EventInviteStackParamList>;
@@ -58,7 +60,7 @@ export function InviteButtons({
   return (
     <View style={styles.container}>
       <InviteMenuRow
-        text={"Attendees: " + guestCount}
+        text={t("invite.buttons.attendees", { count: guestCount })}
         icon="user"
         onPress={() =>
           navigation.navigate("EventInviteGuests", { invite, event, host })
@@ -66,7 +68,7 @@ export function InviteButtons({
       />
 
       <InviteMenuRow
-        text={"Activities: " + getActivityCount()}
+        text={t("invite.buttons.activities", { count: getActivityCount() })}
         icon="calendar"
         onPress={() =>
           navigation.navigate("EventInviteItinerary", { invite, event, host })
@@ -74,7 +76,7 @@ export function InviteButtons({
       />
 
       <InviteMenuRow
-        text={"Music: " + getPlaylistCount()}
+        text={t("invite.buttons.music", { count: getPlaylistCount() })}
         icon="play-circle"
         onPress={() =>
           navigation.navigate("EventInviteMusic", { invite, event, host })
@@ -82,7 +84,7 @@ export function InviteButtons({
       />
 
       <InviteMenuRow
-        text="Food & Drink"
+        text={t("invite.shared.foodAndDrink")}
         icon="coffee"
         onPress={() =>
           navigation.navigate("EventInviteDietary", { invite, event, host })

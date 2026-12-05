@@ -20,11 +20,13 @@ import { GalleryImageView } from "@/features/gallery/components/GalleryImageView
 import { GalleryImage, GalleryInfo } from "@/features/gallery/types";
 import { APP_STORE_LINK, GOOGLE_PLAY_LINK } from "@/lib/appLinks";
 import { formatGalleryDate } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { getGalleryImages } from "@/services/firebase/firebaseFunctions";
 
 import "./page.css";
 
 export function GalleryClient({ galleryId }: { galleryId: string }) {
+  const { t, language } = useT();
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
   const [galleryInfo, setGalleryInfo] = useState<GalleryInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -38,7 +40,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
 
     if (!parsed) {
       console.log("Invalid gallery link");
-      setError("Invalid gallery link format");
+      setError("gallery.invalidLink");
       setIsLoading(false);
       return;
     }
@@ -62,7 +64,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
       console.log("Gallery loaded successfully:", images);
     } catch (error) {
       console.error("Error loading gallery:", error);
-      setError("Failed to load gallery images");
+      setError("gallery.loadFailed");
     } finally {
       setIsLoading(false);
     }
@@ -107,23 +109,23 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
   async function shareGallery() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      alert("Gallery link copied to clipboard");
+      alert(t("gallery.linkCopied"));
     } catch {
-      alert("Failed to copy gallery link");
+      alert(t("gallery.copyFailed"));
     }
   }
 
   if (isLoading) {
-    return <Loading message="Loading gallery..." />;
+    return <Loading message={t("gallery.loading")} />;
   }
 
   if (error) {
     return (
       <main className="gallery-page">
         <div className="gallery-page-error">
-          <p className="mb-4">{error}</p>
+          <p className="mb-4">{t(error)}</p>
           <Link href="/" className="text-[#FEBA12] hover:underline">
-            Return to Home
+            {t("gallery.returnHome")}
           </Link>
         </div>
       </main>
@@ -131,13 +133,15 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
   }
 
   const hasImages = galleryImages.length > 0;
-  const formattedDate = formatGalleryDate(galleryInfo?.date ?? null);
+  const formattedDate = formatGalleryDate(galleryInfo?.date ?? null, language);
 
   return (
     <>
       {isDownloadingAll && (
         <Loading
-          message={`Creating gallery zip... ${Math.round(downloadProgress)}%`}
+          message={t("gallery.creatingZip", {
+            progress: Math.round(downloadProgress)
+          })}
         />
       )}
       <main className="gallery-page">
@@ -145,20 +149,22 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
           <div className="gallery-page-banner-inner">
             <div className="gallery-page-badge">
               <FontAwesomeIcon icon={faCamera} />
-              <span>Photo Booth Gallery</span>
+              <span>{t("gallery.badge")}</span>
             </div>
 
             <div className="gallery-page-heading-row">
               <div className="gallery-page-heading-text">
                 <h1 className="gallery-page-title">
-                  {galleryInfo?.eventTitle || "Event Gallery"}
+                  {galleryInfo?.eventTitle || t("gallery.titleFallback")}
                 </h1>
                 <div className="gallery-page-meta">
                   {[
                     formattedDate,
                     galleryInfo?.hostName &&
-                      `HOSTED BY ${galleryInfo.hostName.toUpperCase()}`,
-                    `${galleryImages.length} ${galleryImages.length === 1 ? "PHOTO" : "PHOTOS"}`
+                      t("gallery.hostedBy", {
+                        host: galleryInfo.hostName.toLocaleUpperCase(language)
+                      }),
+                    t("gallery.photoCount", { count: galleryImages.length })
                   ]
                     .filter(Boolean)
                     .map((item, index, all) => (
@@ -181,7 +187,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
                   className="gallery-page-button"
                   onClick={() => downloadAllImages(galleryImages)}
                 >
-                  Download All
+                  {t("gallery.downloadAll")}
                 </Button>
                 <Button
                   variant="muted"
@@ -189,7 +195,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
                   className="gallery-page-button"
                   onClick={shareGallery}
                 >
-                  Share Gallery
+                  {t("gallery.share")}
                 </Button>
               </div>
             </div>
@@ -197,11 +203,10 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
             <div className="gallery-page-install">
               <div className="gallery-page-install-text">
                 <p className="gallery-page-install-title">
-                  Get the Eventful app
+                  {t("common.installTitle")}
                 </p>
                 <p className="gallery-page-install-subtitle">
-                  Plan events, invite friends, and share photos - all in one
-                  app.
+                  {t("common.installSubtitle")}
                 </p>
               </div>
               <div className="gallery-page-install-links">
@@ -236,10 +241,10 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
                 className="gallery-page-empty-icon"
               />
               <p className="gallery-page-empty-title">
-                No photos in this gallery yet
+                {t("gallery.emptyTitle")}
               </p>
               <p className="gallery-page-empty-subtitle">
-                Photos will appear here once they are uploaded
+                {t("gallery.emptySubtitle")}
               </p>
             </div>
           ) : (

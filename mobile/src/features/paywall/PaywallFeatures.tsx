@@ -1,53 +1,56 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
+import { PlanType } from "@/app/context/payment/payments";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 
 import { PaywallFeature } from "./PaywallFeature";
 
 interface PaywallFeaturesProps {
-  selectedSubscriptionType: string;
+  plan: PlanType;
 }
 
-export function PaywallFeatures({
-  selectedSubscriptionType
-}: PaywallFeaturesProps) {
+export function PaywallFeatures({ plan }: PaywallFeaturesProps) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
       <Text type="header" color={colors.black} style={styles.title}>
-        Features
+        {t("paywall.paywallFeatures.title")}
       </Text>
 
-      {selectedSubscriptionType === "Photo Booth" && (
+      {plan === "photoBooth" && (
         <>
           <PaywallFeature
             icon="image"
-            description="Create memorable photos with your guests using our photo booth"
+            description={t("paywall.paywallFeatures.photoBoothCreateMemories")}
           />
           <PaywallFeature
             icon="camera"
-            description="Save and share your photos with friends and family"
+            description={t("paywall.paywallFeatures.photoBoothSaveShare")}
           />
         </>
       )}
 
-      {selectedSubscriptionType === "Premium" && (
+      {plan === "premium" && (
         <>
           <PaywallFeature
             icon="plus"
-            description="All features in the Photo Booth Subscription"
+            description={t("paywall.paywallFeatures.premiumAllPhotoBooth")}
           />
           <PaywallFeature
             icon="list-ul"
-            description="Create custom food and drink lists for your events"
+            description={t("paywall.paywallFeatures.premiumFoodDrinkLists")}
           />
           <PaywallFeature
             icon="heart"
-            description="Remove the Eventful watermark from your photos"
+            description={t("paywall.paywallFeatures.premiumRemoveWatermark")}
           />
           <PaywallFeature
             icon="credit-card"
-            description="Budget your event with our financial tools"
+            description={t("paywall.paywallFeatures.premiumBudget")}
           />
         </>
       )}

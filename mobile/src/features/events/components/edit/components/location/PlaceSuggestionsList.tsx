@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -19,6 +21,7 @@ export function PlaceSuggestionsList({
   onSelect,
   onClose
 }: PlaceSuggestionsListProps) {
+  const { t } = useTranslation();
   return (
     <View style={styles.resultsContainer}>
       <View style={styles.resultsList}>
@@ -27,10 +30,10 @@ export function PlaceSuggestionsList({
             <View style={styles.emptyState}>
               <FontAwesome5 name="search" size={24} color={colors.black} />
               <Text type="subHeader" color={colors.black} center>
-                No results found
+                {t("events.location.noResultsTitle")}
               </Text>
               <Text type="body" color={colors.gray} center>
-                Please try again with a different search.
+                {t("events.location.noResultsDescription")}
               </Text>
             </View>
           ) : (
@@ -58,7 +61,7 @@ export function PlaceSuggestionsList({
       </View>
 
       <TextButton
-        text="Close Results"
+        text={t("events.location.closeResults")}
         textColor={colors.white}
         textAlign="center"
         type="body"

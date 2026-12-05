@@ -1,26 +1,28 @@
-export const ADDRESS_NAME_TYPE_LABELS: Record<string, string> = {
-  area: "Area",
-  city: "City",
-  county: "County",
-  department: "Department",
-  district: "District",
-  do_si: "Province",
-  eircode: "Eircode",
-  emirate: "Emirate",
-  island: "Island",
-  neighborhood: "Neighborhood",
-  oblast: "Oblast",
-  parish: "Parish",
-  pin: "PIN code",
-  post_town: "Town/City",
-  postal: "Postcode",
-  prefecture: "Prefecture",
-  province: "Province",
-  state: "State",
-  suburb: "Suburb",
-  townland: "Townland",
-  village_township: "Village/Township",
-  zip: "ZIP code"
+import i18n from "@/locale/i18n";
+
+export const ADDRESS_NAME_TYPE_LABEL_KEYS: Record<string, string> = {
+  area: "events.addressFieldLabels.area",
+  city: "events.addressFieldLabels.city",
+  county: "events.addressFieldLabels.county",
+  department: "events.addressFieldLabels.department",
+  district: "events.addressFieldLabels.district",
+  do_si: "events.addressFieldLabels.province",
+  eircode: "events.addressFieldLabels.eircode",
+  emirate: "events.addressFieldLabels.emirate",
+  island: "events.addressFieldLabels.island",
+  neighborhood: "events.addressFieldLabels.neighborhood",
+  oblast: "events.addressFieldLabels.oblast",
+  parish: "events.addressFieldLabels.parish",
+  pin: "events.addressFieldLabels.pinCode",
+  post_town: "events.addressFieldLabels.postTown",
+  postal: "events.addressFieldLabels.postcode",
+  prefecture: "events.addressFieldLabels.prefecture",
+  province: "events.addressFieldLabels.province",
+  state: "events.addressFieldLabels.state",
+  suburb: "events.addressFieldLabels.suburb",
+  townland: "events.addressFieldLabels.townland",
+  village_township: "events.addressFieldLabels.villageTownship",
+  zip: "events.addressFieldLabels.zipCode"
 };
 
 export function labelFromNameType(
@@ -31,8 +33,12 @@ export function labelFromNameType(
     return fallback;
   }
 
-  return (
-    ADDRESS_NAME_TYPE_LABELS[nameType] ??
-    nameType.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase())
-  );
+  const key = ADDRESS_NAME_TYPE_LABEL_KEYS[nameType];
+  if (key) {
+    return i18n.t(key);
+  }
+
+  return nameType
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }

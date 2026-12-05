@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import * as AuthSession from "expo-auth-session";
 
+import i18n from "@/locale/i18n";
 import { trackSpotifyConnected } from "@/services/analytics/events";
 import { updateUserInfo } from "@/services/firebase/user";
 import { setSpotifyData } from "@/store/UserSlice";
@@ -68,7 +69,7 @@ export function useSpotifyAuth({ userId, onSuccess }: UseSpotifyAuthOptions) {
           processedResponseRef.current = null;
         }
         log(`Error signing into Spotify: ${error}`, "error");
-        showErrorToast("Error Connecting Spotify");
+        showErrorToast(i18n.t("events.spotify.errorConnecting"));
       }
     };
 

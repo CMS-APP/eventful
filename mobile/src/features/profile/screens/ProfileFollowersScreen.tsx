@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
 import { useCallback, useState } from "react";
@@ -26,6 +27,7 @@ interface ProfileFollowersScreenProps {
 }
 
 export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
+  const { t } = useTranslation();
   const { user, type } = route.params;
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,11 +46,11 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
       setUsers(users);
     } catch (error) {
       log("Error getting users: " + error, "error");
-      showErrorToast("Error getting users");
+      showErrorToast(t("profile.profileFollowers.errorGettingUsers"));
     } finally {
       setLoading(false);
     }
-  }, [user.uid, type]);
+  }, [user.uid, type, t]);
 
   useFocusEffect(
     useCallback(() => {
@@ -61,7 +63,12 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: type || "",
+          title:
+            type === "Followers"
+              ? t("profile.shared.followers")
+              : type === "Following"
+                ? t("profile.shared.following")
+                : "",
           subTitle: user.name,
           color: colors.white,
           backgroundColor: colors.primary,
@@ -88,8 +95,8 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
               </>
             ) : (
               <EmptyStateContainer
-                title="No Users Found"
-                description="No users found"
+                title={t("profile.profileFollowers.emptyTitle")}
+                description={t("profile.profileFollowers.emptyDescription")}
                 icon="user"
               />
             )}

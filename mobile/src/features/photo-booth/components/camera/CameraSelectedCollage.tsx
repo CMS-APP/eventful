@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
@@ -14,6 +16,7 @@ export function CameraSelectedCollage({
   show: boolean;
   setShow: (show: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const { collageStyle } = usePhotoBoothSettings();
   let photoCount = 4;
   if (collageStyle === "row" || collageStyle === "column") {
@@ -30,10 +33,12 @@ export function CameraSelectedCollage({
       style={[styles.textContainer, isColumnStyle && styles.textContainerRow]}
     >
       <Text type="subHeader" color={colors.white}>
-        {collageStyle} Style
+        {t(`photoBooth.selectedCollage.styles.${collageStyle}`, {
+          defaultValue: collageStyle
+        })}
       </Text>
       <Text type="body" color={colors.lightGray}>
-        {photoCount} {photoCount === 1 ? "Photo" : "Photos"} Total
+        {t("photoBooth.selectedCollage.photosTotal", { count: photoCount })}
       </Text>
     </View>
   );

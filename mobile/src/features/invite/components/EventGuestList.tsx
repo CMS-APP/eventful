@@ -1,4 +1,5 @@
 import { getAuth } from "@react-native-firebase/auth";
+import { useTranslation } from "react-i18next";
 
 import { useCallback, useState } from "react";
 
@@ -11,6 +12,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { padding } from "@/design-system/tokens/padding";
+import { responseLabel } from "@/features/invite/responseLabels";
 import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { log } from "@/utils/logging";
@@ -33,6 +35,7 @@ function getInitials(name: string) {
 }
 
 export function EventGuestList({ event }: EventGuestListProps) {
+  const { t } = useTranslation();
   const [guests, setGuests] = useState<EventGuest[]>([]);
 
   const fetchData = useCallback(async () => {
@@ -56,13 +59,13 @@ export function EventGuestList({ event }: EventGuestListProps) {
   return (
     <View style={styles.container}>
       <Text type="subHeader" color={colors.black}>
-        Invited Guests:
+        {t("invite.guestList.invitedGuests")}
       </Text>
 
       {guests.length === 0 && (
         <EmptyStateContainer
-          title="No other guests"
-          description="No other guests have been invited to this event"
+          title={t("invite.guestList.emptyTitle")}
+          description={t("invite.guestList.emptyDescription")}
           icon="users"
         />
       )}
@@ -82,7 +85,7 @@ export function EventGuestList({ event }: EventGuestListProps) {
             ]}
           >
             <Text type="body" color="white" style={styles.pillText}>
-              {guest.response}
+              {responseLabel(t, guest.response)}
             </Text>
           </View>
         </View>

@@ -1,4 +1,5 @@
 import { deleteField } from "@react-native-firebase/firestore";
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -37,6 +38,7 @@ import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function AccountPicture() {
+  const { t } = useTranslation();
   const [permission, requestPermission] = useCameraPermissions();
   const [image, setImage] = useState<string | null>(null);
   const [imageLoading, setImageLoading] = useState(true);
@@ -82,7 +84,11 @@ export function AccountPicture() {
 
           await saveLocalImageToCache(uri, "profilePicture", true);
           setImage(uri);
-          await uploadImageAsync(uri, `profilePhotos/${userId}/profilePicture`, 0);
+          await uploadImageAsync(
+            uri,
+            `profilePhotos/${userId}/profilePicture`,
+            0
+          );
 
           const imageHash = await computeImageHash(uri);
           await updateUserInfo(userId, {
@@ -93,11 +99,11 @@ export function AccountPicture() {
       }, 10);
     } catch (error) {
       log(`Error Opening Photos: ${error}`, "error");
-      showErrorToast("Error Opening Photos");
+      showErrorToast(t("account.accountPicture.errorOpeningPhotos"));
     } finally {
       setImageLoading(false);
     }
-  }, [userId, dispatch]);
+  }, [userId, dispatch, t]);
 
   const requestPermissions = useCallback(async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -105,11 +111,11 @@ export function AccountPicture() {
       openImagePicker();
     } else {
       Alert.alert(
-        "Permission Denied",
-        "You need to grant permission to access your photos."
+        t("account.accountPicture.permissionDenied"),
+        t("account.accountPicture.photosPermissionMessage")
       );
     }
-  }, [openImagePicker]);
+  }, [openImagePicker, t]);
 
   const deleteImage = useCallback(async () => {
     try {
@@ -123,11 +129,11 @@ export function AccountPicture() {
       dispatch(setProfilePictureHash(undefined));
     } catch (error) {
       log(`Error Deleting Photo: ${error}`, "error");
-      showErrorToast("Error Deleting Photo");
+      showErrorToast(t("account.accountPicture.errorDeletingPhoto"));
     } finally {
       setImageLoading(false);
     }
-  }, [userId, dispatch]);
+  }, [userId, dispatch, t]);
 
   const cameraAlertButton = useCallback(async () => {
     if (permission?.granted) {
@@ -138,37 +144,47 @@ export function AccountPicture() {
     const result = await requestPermission();
     if (!result?.granted && permission) {
       Alert.alert(
-        "Permission Denied",
-        "You need to grant permission to access your camera."
+        t("account.accountPicture.permissionDenied"),
+        t("account.accountPicture.cameraPermissionMessage")
       );
       return;
     }
     navigation.navigate("AccountPictureCamera" as never);
-  }, [permission, navigation, requestPermission]);
+  }, [permission, navigation, requestPermission, t]);
 
   const buttonPress = useCallback(() => {
     showOptionsAlert(
-      "Profile Picture",
-      "Would you like to use your camera or photo library?",
+      t("account.accountPicture.profilePicture"),
+      t("account.accountPicture.cameraOrLibrary"),
       [
-        { text: "Camera", onPress: cameraAlertButton },
-        { text: "Photo Library", onPress: requestPermissions },
-        { text: "Cancel", style: "cancel" }
+        {
+          text: t("account.accountPicture.camera"),
+          onPress: cameraAlertButton
+        },
+        {
+          text: t("account.accountPicture.photoLibrary"),
+          onPress: requestPermissions
+        },
+        { text: t("common.cancel"), style: "cancel" }
       ]
     );
-  }, [cameraAlertButton, requestPermissions]);
+  }, [cameraAlertButton, requestPermissions, t]);
 
   const photoAlert = useCallback(() => {
     showOptionsAlert(
-      "Profile Picture",
-      "Would you like to edit or remove your picture?",
+      t("account.accountPicture.profilePicture"),
+      t("account.accountPicture.editOrRemove"),
       [
-        { text: "Cancel", style: "cancel" },
-        { text: "Edit", onPress: buttonPress },
-        { text: "Remove", style: "destructive", onPress: deleteImage }
+        { text: t("common.cancel"), style: "cancel" },
+        { text: t("common.edit"), onPress: buttonPress },
+        {
+          text: t("common.remove"),
+          style: "destructive",
+          onPress: deleteImage
+        }
       ]
     );
-  }, [buttonPress, deleteImage]);
+  }, [buttonPress, deleteImage, t]);
 
   const addPhoto = useCallback(() => {
     haptics.soft();
@@ -194,13 +210,13 @@ export function AccountPicture() {
           style={styles.image}
           onError={() => {
             log("Error Loading Photo", "error");
-            showErrorToast("Error Loading Photo");
+            showErrorToast(t("account.accountPicture.errorLoadingPhoto"));
           }}
         />
       );
     }
     return <FontAwesome5 name="camera" size={44} color={colors.primary} />;
-  }, [imageLoading, image]);
+  }, [imageLoading, image, t]);
 
   return (
     <TouchableOpacity onPress={addPhoto} hitSlop={getHitSlop("medium")}>

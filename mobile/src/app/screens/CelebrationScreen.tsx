@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import {
@@ -31,6 +33,7 @@ export function CelebrationScreen({
   navigation,
   route
 }: CelebrationScreenProps) {
+  const { t } = useTranslation();
   const type = (route.params as { type: string })?.type || "premium";
   const width = useAppDimensions().screenWidth;
   const [scaleValue] = useState(() => new Animated.Value(0));
@@ -104,21 +107,23 @@ export function CelebrationScreen({
         </View>
 
         <Text type="subHeader" color={colors.secondary}>
-          Thank you for subscribing to
+          {t("app.celebrationScreen.thankYouForSubscribingTo")}
         </Text>
         <Text type="header" color={colors.white}>
           Eventful!
         </Text>
         <Text type="body" color={colors.white}>
-          {type === "photoBooth"
-            ? "Welcome to the photo booth experience"
-            : "Welcome to the premium experience"}
+          {t(
+            type === "photoBooth"
+              ? "app.celebrationScreen.welcomePhotoBooth"
+              : "app.celebrationScreen.welcomePremium"
+          )}
         </Text>
       </Animated.View>
 
       <View style={styles.buttonContainer}>
         <Button
-          text="Let's get started!"
+          text={t("app.celebrationScreen.getStarted")}
           onPress={() => {
             navigation.goBack();
           }}
@@ -128,7 +133,7 @@ export function CelebrationScreen({
         />
 
         <Button
-          text="Leave a review"
+          text={t("app.celebrationScreen.leaveReview")}
           onPress={handleLeaveReview}
           color={colors.primaryTint}
           textColor={colors.white}

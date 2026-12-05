@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -41,6 +42,7 @@ export function EventInviteHomeScreen({
   navigation,
   route
 }: EventInviteHomeScreenProps) {
+  const { t } = useTranslation();
   const { invite, event, host } = route.params;
   const name = useSelector((state: UserState) => state.name);
 
@@ -69,10 +71,10 @@ export function EventInviteHomeScreen({
         );
       } catch (error) {
         log(`Error Updating Response: ${error}`, "error");
-        showErrorToast("Error Updating Response");
+        showErrorToast(t("invite.home.updateResponseError"));
       }
     },
-    [invite, host, name, username, event]
+    [invite, host, name, username, event, t]
   );
 
   const duration =
@@ -116,7 +118,7 @@ export function EventInviteHomeScreen({
               style={styles.eventText}
               center
             >
-              You Are Invited To
+              {t("invite.home.youAreInvitedTo")}
             </Text>
           </View>
 
@@ -126,7 +128,9 @@ export function EventInviteHomeScreen({
             style={styles.eventText}
             center
           >
-            {(host.firstName ?? host.name) + "'s"}
+            {t("invite.home.hostPossessive", {
+              name: host.firstName ?? host.name
+            })}
           </Text>
           <Text
             type="subHeader"
@@ -134,7 +138,11 @@ export function EventInviteHomeScreen({
             style={styles.eventText}
             center
           >
-            {textFormatter(event.name.trim(), 50, "Event")}
+            {textFormatter(
+              event.name.trim(),
+              50,
+              t("invite.shared.eventFallback")
+            )}
           </Text>
 
           <View style={styles.divider} />
@@ -170,8 +178,15 @@ export function EventInviteHomeScreen({
                 <View style={styles.durationPill}>
                   <FontAwesome6 name="clock" size={12} color={colors.white} />
                   <Text type="caption" color={colors.white}>
-                    {duration.days} Days · {duration.nights} Nights ·{" "}
-                    {duration.year}
+                    {t("invite.home.durationSummary", {
+                      days: t("invite.home.durationDays", {
+                        count: duration.days
+                      }),
+                      nights: t("invite.home.durationNights", {
+                        count: duration.nights
+                      }),
+                      year: duration.year
+                    })}
                   </Text>
                 </View>
               )}
@@ -211,7 +226,7 @@ export function EventInviteHomeScreen({
               style={styles.themeText}
               center
             >
-              Theme: {event.theme}
+              {t("invite.home.theme", { theme: event.theme })}
             </Text>
           )}
 
@@ -219,13 +234,13 @@ export function EventInviteHomeScreen({
 
           <View style={styles.rsvpSection}>
             <Text type="header" style={styles.rsvpText} center>
-              RSVP
+              {t("invite.home.rsvp")}
             </Text>
 
             <View style={styles.responseButtonsContainer}>
               <InviteRSVPButton
                 icon="check"
-                label="Accept"
+                label={t("invite.home.accept")}
                 value="accept"
                 color={colors.primary}
                 updateResponse={handleUpdateResponse}
@@ -234,7 +249,7 @@ export function EventInviteHomeScreen({
 
               <InviteRSVPButton
                 icon="question"
-                label="Maybe"
+                label={t("invite.home.maybe")}
                 value="maybe"
                 color={colors.secondary}
                 updateResponse={handleUpdateResponse}
@@ -243,7 +258,7 @@ export function EventInviteHomeScreen({
 
               <InviteRSVPButton
                 icon="times"
-                label="Decline"
+                label={t("invite.home.decline")}
                 value="decline"
                 color={colors.tertiary}
                 updateResponse={handleUpdateResponse}

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
@@ -14,6 +16,7 @@ interface EventNotesScreenEditProps {
 }
 
 export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
+  const { t } = useTranslation();
   const { event, setEvent } = useEventEditor(route.params.event);
 
   return (
@@ -21,7 +24,7 @@ export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Notes",
+          title: t("events.notesScreen.title"),
           backgroundColor: colors.primaryTint,
           dark: true,
           backAction: true,
@@ -36,7 +39,7 @@ export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
     >
       <View style={styles.container}>
         <Input
-          placeholder="Notes"
+          placeholder={t("events.notesScreen.title")}
           value={event.notes ?? ""}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, notes: text ?? "" }))

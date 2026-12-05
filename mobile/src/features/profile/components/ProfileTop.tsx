@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -27,6 +28,7 @@ import { isValidUserId } from "@/utils/userId";
 import { ProfilePicture } from "./ProfilePicture";
 
 export function ProfileTop({ user }: { user: User }) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
 
   const [isFollowing, setIsFollowing] = useState(false);
@@ -57,20 +59,24 @@ export function ProfileTop({ user }: { user: User }) {
     })();
   }, [getUsers, checkIsFollowing]);
 
-  function followText(title: string, length: number) {
+  function followText(
+    type: "Followers" | "Following",
+    label: string,
+    length: number
+  ) {
     return (
       <TouchableOpacity
         style={styles.followButton}
         onPress={() =>
           (
             navigation as any as StackNavigationProp<ProfileStackParamList>
-          ).navigate("ProfileFollowers", { user, type: title })
+          ).navigate("ProfileFollowers", { user, type })
         }
         hitSlop={getHitSlop("large")}
       >
         <View style={styles.followButtonContent}>
           <Text type="body" color={colors.white}>
-            {title}
+            {label}
           </Text>
           <Text type="subHeader" color={colors.white}>
             {length}
@@ -87,9 +93,17 @@ export function ProfileTop({ user }: { user: User }) {
   return (
     <View style={styles.container}>
       <View style={styles.statsContainer}>
-        {followText("Followers", followers.length)}
+        {followText(
+          "Followers",
+          t("profile.shared.followers"),
+          followers.length
+        )}
         <ProfilePicture user={user} size={100} />
-        {followText("Following", following.length)}
+        {followText(
+          "Following",
+          t("profile.shared.following"),
+          following.length
+        )}
       </View>
 
       <View style={styles.nameContainer}>
@@ -97,21 +111,17 @@ export function ProfileTop({ user }: { user: User }) {
           {user.name}
         </Text>
         <Text type="body" color={colors.gray}>
-          Username: {user.username}
+          {t("profile.profileTop.username", { username: user.username })}
         </Text>
       </View>
 
       <View style={styles.buttonsContainer}>
-        <FollowButton
-          user={user}
-          flex={1}
-          onFollowingChange={setIsFollowing}
-        />
+        <FollowButton user={user} flex={1} onFollowingChange={setIsFollowing} />
 
         {isFollowing && (
           <Button
             size="small"
-            text="Invite To Event"
+            text={t("profile.profileTop.inviteToEvent")}
             onPress={inviteToEvent}
             color={colors.primaryTint}
             textColor={colors.white}

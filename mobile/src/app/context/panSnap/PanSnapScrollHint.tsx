@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
 import { type ReactNode } from "react";
@@ -18,6 +19,7 @@ type PanSnapScrollHintProps = {
 };
 
 export function PanSnapScrollHint({ labels, header }: PanSnapScrollHintProps) {
+  const { t } = useTranslation();
   const { activeIndex, count, itemCount, layoutWidth, pageWidth, translateX } =
     usePanSnapContext();
 
@@ -58,7 +60,7 @@ export function PanSnapScrollHint({ labels, header }: PanSnapScrollHintProps) {
           )}
         </View>
         <Text type="body" color={colors.primary}>
-          Swipe for filters
+          {t("app.panSnapScrollHint.swipeForFilters")}
         </Text>
         <View style={styles.arrowIconContainer}>
           {activeIndex < count - 1 && (

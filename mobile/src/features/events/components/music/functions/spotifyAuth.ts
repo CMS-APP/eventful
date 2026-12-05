@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 
 import * as AuthSession from "expo-auth-session";
 
+import i18n from "@/locale/i18n";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
@@ -113,7 +114,7 @@ export async function processAuthResponse(
 
   if (response.type === "error") {
     log(`Spotify sign in error: ${response.error?.message}`, "error");
-    showErrorToast("Error Connecting Spotify");
+    showErrorToast(i18n.t("events.spotify.errorConnecting"));
     throw new Error(response.error?.message ?? "Error signing into Spotify");
   }
 

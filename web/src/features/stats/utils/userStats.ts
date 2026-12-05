@@ -1,12 +1,13 @@
-import { getName, registerLocale } from "i18n-iso-countries";
-import enCountryNames from "i18n-iso-countries/langs/en.json";
-
 import type { UserDeviceStatsRow } from "@/features/stats/services/database";
 
-registerLocale(enCountryNames);
-
-export function regionName(region: string): string {
-  return getName(region, "en") ?? region;
+export function regionName(region: string, language: string): string {
+  try {
+    return (
+      new Intl.DisplayNames([language], { type: "region" }).of(region) ?? region
+    );
+  } catch {
+    return region;
+  }
 }
 
 export function aggregateBy(
@@ -23,19 +24,15 @@ export function aggregateBy(
     .sort((a, b) => b.count - a.count);
 }
 
-export function deviceTypeLabel(code: string): string {
-  switch (code) {
-    case "1":
-      return "Phone";
-    case "2":
-      return "Tablet";
-    case "3":
-      return "Desktop";
-    case "4":
-      return "TV";
-    default:
-      return "Unknown";
-  }
+const DEVICE_TYPES: Record<string, string> = {
+  "1": "phone",
+  "2": "tablet",
+  "3": "desktop",
+  "4": "tv"
+};
+
+export function deviceType(code: string): string {
+  return DEVICE_TYPES[code] ?? "unknown";
 }
 
 export function aggregateDeviceType(
@@ -43,22 +40,22 @@ export function aggregateDeviceType(
 ): { value: string; count: number }[] {
   const map = new Map<string, number>();
   for (const row of rows) {
-    const label = deviceTypeLabel(row.deviceType);
-    map.set(label, (map.get(label) ?? 0) + 1);
+    const type = deviceType(row.deviceType);
+    map.set(type, (map.get(type) ?? 0) + 1);
   }
   return Array.from(map.entries())
     .map(([value, count]) => ({ value, count }))
     .sort((a, b) => b.count - a.count);
 }
 
-const AUTH_PROVIDER_LABELS: Record<string, string> = {
-  password: "Email",
-  "apple.com": "Apple",
-  "google.com": "Google"
+const AUTH_PROVIDER_LABEL_KEYS: Record<string, string> = {
+  password: "stats.authProviders.email",
+  "apple.com": "stats.authProviders.apple",
+  "google.com": "stats.authProviders.google"
 };
 
-export function authProviderLabel(value: string): string {
-  return AUTH_PROVIDER_LABELS[value] ?? "Unknown";
+export function authProviderLabelKey(value: string): string {
+  return AUTH_PROVIDER_LABEL_KEYS[value] ?? "stats.common.unknown";
 }
 
 const AUTH_PROVIDER_COLORS: Record<string, string> = {

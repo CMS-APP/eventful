@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useEffect } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -23,6 +25,7 @@ export function HomeFollowsScreen({
   navigation,
   route
 }: HomeFollowsScreenProps) {
+  const { t } = useTranslation();
   const { follows } = route.params || [];
 
   const markFollowsAsRead = useCallback(async () => {
@@ -43,7 +46,7 @@ export function HomeFollowsScreen({
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Follows",
+          title: t("home.shared.follows"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "user-plus",
@@ -61,8 +64,8 @@ export function HomeFollowsScreen({
           ))
         ) : (
           <EmptyStateContainer
-            title="No New Follows"
-            description="Come back later to check for follows."
+            title={t("home.follows.emptyTitle")}
+            description={t("home.follows.emptyDescription")}
             icon="user-plus"
           />
         )}

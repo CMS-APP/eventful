@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, View } from "react-native";
 
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -13,6 +15,7 @@ type Props = NativeStackScreenProps<
 >;
 
 export function EventInviteItineraryScreen({ route }: Props) {
+  const { t } = useTranslation();
   const { event } = route.params;
 
   return (
@@ -21,7 +24,7 @@ export function EventInviteItineraryScreen({ route }: Props) {
         type: "flat",
         backgroundColor: colors.white,
         flatHeaderProps: {
-          title: "Itinerary",
+          title: t("invite.itinerary.title"),
           backgroundColor: colors.white,
           backAction: true,
           icon: "calendar"

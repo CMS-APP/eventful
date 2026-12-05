@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { useFocusEffect } from "@react-navigation/native";
 
+import i18n from "@/locale/i18n";
 import { trackEventUpdated } from "@/services/analytics/events";
 import { getEventInfo, updateEventInDatabase } from "@/services/firebase/event";
 import { updateEventLinkInDatabase } from "@/services/firebase/invite";
@@ -57,7 +58,7 @@ export function useEventEditor(seedEvent: Event): UseEventEditorResult {
           baselineRef.current = eventData;
         } else {
           log("Error Loading Event: Event not found", "error");
-          showErrorToast("Error Loading Event");
+          showErrorToast(i18n.t("events.eventEditor.errorLoading"));
         }
       }
 

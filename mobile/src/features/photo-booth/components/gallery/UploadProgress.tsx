@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useMemo, useState } from "react";
@@ -36,6 +37,7 @@ export function UploadProgress({
   event: GalleryEvent;
   refreshEvent: (event: GalleryEvent) => Promise<void>;
 }) {
+  const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
   const premium = useSelector((state: UserState) => state.premium);
   const userId = useSelector((state: UserState) => state.uid);
@@ -79,11 +81,11 @@ export function UploadProgress({
       await refreshEvent(event);
     } catch (error) {
       log(`Error Downloading Photos: ${error}`, "error");
-      showErrorToast("Error Downloading Photos");
+      showErrorToast(t("photoBooth.uploadProgress.errorDownloadingPhotos"));
     } finally {
       setDownloading(false);
     }
-  }, [event, isOnline, isSyncing, photoState.cloud, refreshEvent]);
+  }, [event, isOnline, isSyncing, photoState.cloud, refreshEvent, t]);
 
   const uploadPhotos = useCallback(async () => {
     if (
@@ -117,12 +119,12 @@ export function UploadProgress({
       const hash = await convertEventTitleToHash(event.eventTitle);
       const url = `https://app.eventfulapp.com/gallery/${userId}=${hash}`;
       Clipboard.setString(url);
-      showSuccessToast("Gallery link copied to clipboard");
+      showSuccessToast(t("photoBooth.uploadProgress.linkCopied"));
     } catch (error) {
       log(`Error Copying Link: ${error}`, "error");
-      showErrorToast("Error Copying Link");
+      showErrorToast(t("photoBooth.uploadProgress.errorCopyingLink"));
     }
-  }, [canCopyWebGalleryLink, event.eventTitle, isSyncing, userId]);
+  }, [canCopyWebGalleryLink, event.eventTitle, isSyncing, userId, t]);
 
   const attachLinkToSync = showSyncRow && canCopyWebGalleryLink;
   const attachLinkToDownload =
@@ -134,13 +136,13 @@ export function UploadProgress({
     <View style={styles.container}>
       {noPhotos && (
         <Text type="body" color={colors.darkGray} numberOfLines={3}>
-          No photos for this event yet.
+          {t("photoBooth.uploadProgress.noPhotosYet")}
         </Text>
       )}
 
       {allSynced && (
         <Text type="body" color={colors.darkGray} numberOfLines={3}>
-          All photos are synced across your device and the cloud.
+          {t("photoBooth.uploadProgress.allSynced")}
         </Text>
       )}
 
@@ -152,19 +154,24 @@ export function UploadProgress({
               ? ((totalPhotos - photoState.local.length) / totalPhotos) * 100
               : 0
           }
-          title={`Sync ${photoState.local.length} of ${totalPhotos}`}
-          subtitle={
+          title={t("photoBooth.uploadProgress.syncProgress", {
+            pending: photoState.local.length,
+            total: totalPhotos
+          })}
+          subtitle={t(
             uploading
-              ? "Uploading..."
+              ? "photoBooth.uploadProgress.uploading"
               : !isOnline
-                ? "Connect to the internet to sync"
+                ? "photoBooth.uploadProgress.connectToSync"
                 : isUploadingGlobal
-                  ? "Waiting for other upload to finish..."
-                  : "Tap to sync"
-          }
-          actionLabel={`Sync ${photoState.local.length} photo${photoState.local.length === 1 ? "" : "s"}`}
+                  ? "photoBooth.uploadProgress.waitingForOtherUpload"
+                  : "photoBooth.uploadProgress.tapToSync"
+          )}
+          actionLabel={t("photoBooth.uploadProgress.syncPhotos", {
+            count: photoState.local.length
+          })}
           actionIcon="cloud-upload-alt"
-          caption="Keeps your photos backed up in the cloud"
+          caption={t("photoBooth.uploadProgress.syncCaption")}
           onPress={uploadPhotos}
           loading={uploading}
           disabled={!isOnline || downloading || isUploadingGlobal}
@@ -183,17 +190,22 @@ export function UploadProgress({
               ? ((totalPhotos - photoState.cloud.length) / totalPhotos) * 100
               : 0
           }
-          title={`Download ${photoState.cloud.length} of ${totalPhotos}`}
-          subtitle={
+          title={t("photoBooth.uploadProgress.downloadProgress", {
+            pending: photoState.cloud.length,
+            total: totalPhotos
+          })}
+          subtitle={t(
             downloading
-              ? "Downloading..."
+              ? "photoBooth.uploadProgress.downloading"
               : !isOnline
-                ? "Connect to the internet to download"
-                : "Tap to download"
-          }
-          actionLabel={`Download ${photoState.cloud.length} photo${photoState.cloud.length === 1 ? "" : "s"}`}
+                ? "photoBooth.uploadProgress.connectToDownload"
+                : "photoBooth.uploadProgress.tapToDownload"
+          )}
+          actionLabel={t("photoBooth.uploadProgress.downloadPhotos", {
+            count: photoState.cloud.length
+          })}
           actionIcon="download"
-          caption="Saves the cloud photos to this device"
+          caption={t("photoBooth.uploadProgress.downloadCaption")}
           onPress={downloadPhotos}
           loading={downloading}
           disabled={!isOnline || uploading}
@@ -208,7 +220,7 @@ export function UploadProgress({
 
       {showStandaloneLink && (
         <Button
-          text="Copy gallery link"
+          text={t("photoBooth.uploadProgress.copyGalleryLink")}
           onPress={premium ? copyWebGalleryLink : handlePaywallPress}
           color={colors.primary}
           textColor={colors.white}

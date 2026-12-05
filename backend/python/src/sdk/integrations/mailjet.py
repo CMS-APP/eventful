@@ -11,7 +11,9 @@ from src.templates.feedback_confirmation import (
     feedback_confirmation_email_template,
 )
 from src.templates.forgot_password import forgot_password_template
+from src.templates.messages import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.verify_email import verify_email_template
+from src.utils.language import resolve_language
 
 FROM_EMAIL = "no-reply@eventfulapp.com"
 FROM_NAME = "Eventful Support"
@@ -22,15 +24,15 @@ def _client(mj_api_key, mj_secret) -> Client:
     return Client(auth=(mj_api_key.value, mj_secret.value), version="v3")
 
 
-def send_verification_email(mj_api_key, mj_secret, to, verification_link) -> None:
+def send_verification_email(mj_api_key, mj_secret, to, verification_link, language) -> None:
     client = _client(mj_api_key, mj_secret)
     payload = {
         "FromEmail": FROM_EMAIL,
         "FromName": FROM_NAME,
         "ReplyTo": REPLY_TO,
         "Recipients": [{"Email": to, "Name": to}],
-        "Subject": "Eventful: Verify your email",
-        "Html-part": verify_email_template(verification_link),
+        "Subject": VERIFY_EMAIL_COPY[language]["subject"],
+        "Html-part": verify_email_template(verification_link, language),
     }
 
     try:
@@ -45,7 +47,9 @@ def send_verification_email(mj_api_key, mj_secret, to, verification_link) -> Non
             raise RuntimeError("Mailjet connection reset after retry") from retry_exc
 
 
-def send_forgot_password_email(mj_api_key, mj_secret, to: str, forgot_password_link: str) -> None:
+def send_forgot_password_email(
+    mj_api_key, mj_secret, to: str, forgot_password_link: str, language: str
+) -> None:
     client = _client(mj_api_key, mj_secret)
     client.send.create(
         data={
@@ -53,8 +57,8 @@ def send_forgot_password_email(mj_api_key, mj_secret, to: str, forgot_password_l
             "FromName": FROM_NAME,
             "ReplyTo": REPLY_TO,
             "Recipients": [{"Email": to, "Name": to}],
-            "Subject": "Eventful: Reset your password",
-            "Html-part": forgot_password_template(forgot_password_link),
+            "Subject": FORGOT_PASSWORD_COPY[language]["subject"],
+            "Html-part": forgot_password_template(forgot_password_link, language),
         }
     )
 
@@ -84,6 +88,7 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
     name = feedback_data.get("name")
     username = feedback_data.get("username")
     type_ = feedback_data.get("type")
+    language = feedback_data["language"]
     recipient_name = name or username or email
 
     client = _client(mj_api_key, mj_secret)
@@ -93,8 +98,8 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
             "FromName": FROM_NAME,
             "ReplyTo": REPLY_TO,
             "Recipients": [{"Email": email, "Name": recipient_name}],
-            "Subject": feedback_confirmation_email_subject(type_),
-            "Html-part": feedback_confirmation_email_template(feedback_data),
+            "Subject": feedback_confirmation_email_subject(type_, language),
+            "Html-part": feedback_confirmation_email_template(feedback_data, language),
         }
     )
 
@@ -102,10 +107,8 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
 def _build_feedback_data(raw_data: dict) -> dict:
     timestamp = raw_data.get("timestamp") or datetime.now(timezone.utc)
 
-    name = ""
-    if userId := raw_data.get("userId"):
-        user = get_user_info(userId)
-        name = (user or {}).get("name") or ""
+    user = get_user_info(uid) if (uid := raw_data.get("userId")) else None
+    name = (user or {}).get("name") or ""
 
     return {
         "message": raw_data.get("message") or "",
@@ -114,6 +117,7 @@ def _build_feedback_data(raw_data: dict) -> dict:
         "type": raw_data.get("type") or "general",
         "username": raw_data.get("username") or "Anonymous",
         "timestamp": timestamp.isoformat(),
+        "language": resolve_language(raw_data.get("language"), user),
     }
 
 

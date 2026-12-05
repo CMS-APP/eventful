@@ -3,6 +3,7 @@
 import { faUserGroup } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+import { useT } from "@/lib/i18n/I18nProvider";
 import { getGuestInitials } from "@/lib/initials";
 
 export type EventGuestResponse = "accept" | "maybe" | "decline";
@@ -12,10 +13,10 @@ export interface EventGuest {
   response: EventGuestResponse;
 }
 
-const GUEST_RESPONSE_LABELS: Record<EventGuestResponse, string> = {
-  accept: "Going",
-  maybe: "Maybe",
-  decline: "Declined"
+const GUEST_RESPONSE_LABEL_KEYS: Record<EventGuestResponse, string> = {
+  accept: "rsvp.guests.going",
+  maybe: "rsvp.guests.maybe",
+  decline: "rsvp.guests.declined"
 };
 
 const GUEST_RESPONSE_ORDER: EventGuestResponse[] = [
@@ -35,6 +36,8 @@ export function EventGuestList({
   expanded,
   onToggle
 }: EventGuestListProps) {
+  const { t, language } = useT();
+
   return (
     <div className="event-response-detail">
       <FontAwesomeIcon
@@ -42,7 +45,7 @@ export function EventGuestList({
         className="event-response-detail-icon"
       />
       <div className="event-response-guest-list-container">
-        <p className="event-response-detail-label">Guest list</p>
+        <p className="event-response-detail-label">{t("rsvp.guests.label")}</p>
         {guests.length > 0 ? (
           <>
             <div className="event-response-guest-summary">
@@ -51,7 +54,7 @@ export function EventGuestList({
                   key={status}
                   className={`event-response-guest-summary-item event-response-guest-summary-item--${status}`}
                 >
-                  {GUEST_RESPONSE_LABELS[status]} (
+                  {t(GUEST_RESPONSE_LABEL_KEYS[status])} (
                   {guests.filter((guest) => guest.response === status).length})
                 </span>
               ))}
@@ -62,7 +65,7 @@ export function EventGuestList({
               className="event-response-guest-toggle"
               onClick={onToggle}
             >
-              {expanded ? "Hide" : "See who's going"}
+              {expanded ? t("rsvp.guests.hide") : t("rsvp.guests.seeWhosGoing")}
             </button>
 
             {expanded && (
@@ -82,7 +85,9 @@ export function EventGuestList({
                       className={`event-response-guest-status event-response-guest-status--${guest.response}`}
                     >
                       <span className="event-response-guest-status-dot" />
-                      {GUEST_RESPONSE_LABELS[guest.response].toUpperCase()}
+                      {t(
+                        GUEST_RESPONSE_LABEL_KEYS[guest.response]
+                      ).toLocaleUpperCase(language)}
                     </span>
                   </div>
                 ))}
@@ -90,7 +95,9 @@ export function EventGuestList({
             )}
           </>
         ) : (
-          <p className="event-response-detail-value">No replies yet</p>
+          <p className="event-response-detail-value">
+            {t("rsvp.guests.noReplies")}
+          </p>
         )}
       </div>
     </div>

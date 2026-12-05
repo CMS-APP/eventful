@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -22,6 +23,7 @@ import { AccountButtons } from "../components/AccountButtons";
 import { AccountPicture } from "../components/AccountPicture";
 
 export function AccountScreen() {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const name = useSelector((state: UserState) => state.name);
   const username = useSelector((state: UserState) => state.username);
@@ -67,7 +69,11 @@ export function AccountScreen() {
     });
   }
 
-  function followersText(type: string, count: number) {
+  function followersText(
+    type: "Followers" | "Following",
+    label: string,
+    count: number
+  ) {
     return (
       <TouchableOpacity
         onPress={() => {
@@ -77,7 +83,7 @@ export function AccountScreen() {
         hitSlop={getHitSlop("medium")}
       >
         <Text type="body" color={colors.white}>
-          {type}
+          {label}
         </Text>
         <Text type="subHeader" color={colors.white}>
           {count}
@@ -88,11 +94,11 @@ export function AccountScreen() {
 
   function getAccountType() {
     if (photoBooth) {
-      return "Photo Booth";
+      return t("paywall.plans.photoBooth");
     } else if (premium) {
-      return "Premium";
+      return t("paywall.plans.premium");
     } else {
-      return "Free";
+      return t("paywall.plans.free");
     }
   }
 
@@ -101,7 +107,7 @@ export function AccountScreen() {
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Account",
+          title: t("account.accountScreen.title"),
           backgroundColor: colors.primary,
           dark: true,
           backAction: true
@@ -115,9 +121,17 @@ export function AccountScreen() {
     >
       <View style={styles.accountCard}>
         <View style={styles.infoRow}>
-          {followersText("Followers", userFollowers)}
+          {followersText(
+            "Followers",
+            t("profile.shared.followers"),
+            userFollowers
+          )}
           <AccountPicture />
-          {followersText("Following", userFollowing)}
+          {followersText(
+            "Following",
+            t("profile.shared.following"),
+            userFollowing
+          )}
         </View>
 
         <View>
@@ -127,7 +141,7 @@ export function AccountScreen() {
               color={colors.secondary}
               style={styles.accountLabel}
             >
-              Account:
+              {t("account.accountScreen.accountLabel")}
             </Text>
             <Text
               type="subHeader"
@@ -147,11 +161,11 @@ export function AccountScreen() {
               {name}
             </Text>
             <Text type="body" color={colors.gray}>
-              Username: {username}
+              {t("account.accountScreen.username", { username })}
             </Text>
 
             <Text type="body" color={colors.gray}>
-              Email: {email}
+              {t("account.accountScreen.email", { email })}
             </Text>
           </View>
         </View>

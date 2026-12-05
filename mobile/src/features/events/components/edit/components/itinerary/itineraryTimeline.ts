@@ -1,3 +1,4 @@
+import i18n from "@/locale/i18n";
 import { Itinerary } from "@/types/Itinerary";
 import {
   addDays,
@@ -89,7 +90,7 @@ export function buildItineraryTimelineBlocks(params: {
         start: eventStart,
         end: eventEnd,
         key: `free-empty-${eventStart.toISOString()}-${eventEnd.toISOString()}`,
-        hint: "Your event is currently empty — tap to add your first moment."
+        hint: i18n.t("events.itinerary.emptyEventHint")
       });
     }
     return { blocks, overlaps };

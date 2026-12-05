@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -18,6 +20,7 @@ interface InviteProfilePicturesProps {
 }
 
 export function InviteProfilePictures({ event }: InviteProfilePicturesProps) {
+  const { t } = useTranslation();
   const [users, setUsers] = useState<User[]>([]);
   const maxDisplayUsers = 4;
   const [remainder, setRemainder] = useState(0);
@@ -42,7 +45,7 @@ export function InviteProfilePictures({ event }: InviteProfilePicturesProps) {
 
   return (
     <View style={styles.container}>
-      <Text type="body">Going</Text>
+      <Text type="body">{t("invite.shared.going")}</Text>
       <View style={styles.picturesRow}>
         {users.map((user: User) => (
           <ProfilePicture key={user.uid} user={user} size={30} />

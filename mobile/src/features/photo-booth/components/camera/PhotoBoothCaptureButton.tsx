@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { CameraActionButton } from "@/components/camera/CameraActionButton";
@@ -14,6 +16,7 @@ export function PhotoBoothCaptureButton({
   disabled = false,
   redo = false
 }: PhotoBoothCaptureButtonProps) {
+  const { t } = useTranslation();
   const { isBoothRunning, setIsBoothRunning } = usePhotoBoothSession();
   const { isCameraReady, setPhotos } = usePhotoBoothCamera();
 
@@ -29,7 +32,11 @@ export function PhotoBoothCaptureButton({
 
   return (
     <CameraActionButton
-      label={isBoothRunning ? "Stop" : "Capture"}
+      label={t(
+        isBoothRunning
+          ? "photoBooth.captureButton.stop"
+          : "photoBooth.captureButton.capture"
+      )}
       onPress={handlePress}
       disabled={disabled || !isCameraReady}
     />

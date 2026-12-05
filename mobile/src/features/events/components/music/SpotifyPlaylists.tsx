@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
@@ -29,6 +30,7 @@ interface SpotifyPlaylistsProps {
 }
 
 export function SpotifyPlaylists({ event, setEvent }: SpotifyPlaylistsProps) {
+  const { t } = useTranslation();
   const userId = useSelector((state: UserState) => state.uid);
   const spotifyData = useSelector((state: UserState) => state.spotify);
 
@@ -65,62 +67,62 @@ export function SpotifyPlaylists({ event, setEvent }: SpotifyPlaylistsProps) {
         await viewSpotifyPlaylist(playlist);
       } catch (error) {
         log(`Error Opening Playlist: ${error}`, "error");
-        showErrorToast("Error Opening Playlist");
+        showErrorToast(t("events.spotify.errorOpeningPlaylist"));
       } finally {
         setLoading(false);
       }
     },
-    [setLoading]
+    [setLoading, t]
   );
 
   const addedPlaylistPressAlert = useCallback(
     (playlist: SpotifyPlaylist) => {
       showOptionsAlert(
-        "Spotify Playlist",
-        `Would you like to remove or view the playlist: ${playlist.name}?`,
+        t("events.spotify.playlistAlertTitle"),
+        t("events.spotify.removeOrViewPrompt", { name: playlist.name }),
         [
           {
-            text: "Remove",
+            text: t("common.remove"),
             onPress: () => removePlaylist(playlist),
             style: "destructive"
           },
           {
-            text: "View",
+            text: t("events.spotify.view"),
             onPress: () => viewPlaylist(playlist)
           },
           {
-            text: "Cancel",
+            text: t("common.cancel"),
             style: "cancel"
           }
         ]
       );
     },
-    [removePlaylist, viewPlaylist]
+    [removePlaylist, viewPlaylist, t]
   );
 
   const playlistPressAlert = useCallback(
     (playlist: SpotifyPlaylist) => {
       showOptionsAlert(
-        "Spotify Playlist",
-        `Would you like to add or view the playlist: ${playlist.name}?`,
+        t("events.spotify.playlistAlertTitle"),
+        t("events.spotify.addOrViewPrompt", { name: playlist.name }),
         [
           {
-            text: "Add",
+            text: t("common.add"),
             onPress: () => addPlaylist(playlist)
           },
           {
-            text: "View",
+            text: t("events.spotify.view"),
             onPress: () => viewPlaylist(playlist)
           },
 
           {
-            text: "Cancel",
+            text: t("common.cancel"),
             style: "cancel"
           }
         ]
       );
     },
-    [addPlaylist, viewPlaylist]
+    [addPlaylist, viewPlaylist, t]
   );
 
   return (
@@ -134,7 +136,7 @@ export function SpotifyPlaylists({ event, setEvent }: SpotifyPlaylistsProps) {
       />
 
       <Text type="subHeader" style={styles.addedPlaylistsHeader}>
-        Added Spotify Playlists
+        {t("events.spotify.addedPlaylistsHeader")}
       </Text>
 
       <View style={styles.addedPlaylistsContainer}>
@@ -154,7 +156,7 @@ export function SpotifyPlaylists({ event, setEvent }: SpotifyPlaylistsProps) {
           <SpotifyPlaylistItem
             added={false}
             playlist={{
-              name: "No playlist added yet",
+              name: t("events.spotify.noPlaylistAdded"),
               tracks: { total: 0 },
               icon: null
             }}
@@ -166,7 +168,7 @@ export function SpotifyPlaylists({ event, setEvent }: SpotifyPlaylistsProps) {
       {playlists && (
         <View>
           <Text type="subHeader" style={styles.yourPlaylistsHeader}>
-            Your Spotify Playlists
+            {t("events.spotify.yourPlaylistsHeader")}
           </Text>
           {playlists.map((playlist: SpotifyPlaylist) => (
             <View key={playlist.id}>

@@ -44,8 +44,9 @@ import {
   getFunnelStats,
   getRealtimeActiveUsers
 } from "@/lib/analytics";
-import { formatCurrency } from "@/lib/currency";
+import { formatCurrency, formatNumber } from "@/lib/currency";
 import { formatMediumUtcDate } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 import {
   type RevenueCatDailyStat,
   getRevenueCatStats
@@ -57,12 +58,15 @@ const ROLLING_MONTH_WINDOW_DAYS = 30;
 const ROLLING_MONTH_CHART_SPAN_DAYS = 90;
 
 const ACTIVE_USER_METRICS = [
-  { key: "dau", label: "Daily active users" },
-  { key: "mau", label: "Monthly active users" }
+  { key: "dau", labelKey: "stats.overview.dau" },
+  { key: "mau", labelKey: "stats.overview.mau" }
 ] as const;
 
 export default function Stats() {
   const { user, loading, isAdmin, checkingAdmin } = useAdminGuard();
+  const { t, language } = useT();
+  const currency = (value: number) => formatCurrency(value, language);
+  const number = (value: number) => formatNumber(value, language);
   const [totalUser, setTotalUser] = useState(0);
   const [activeUserHistory, setActiveUserHistory] = useState<
     ActiveUserStatsPoint[]
@@ -109,8 +113,8 @@ export default function Stats() {
     );
   }, [totalUserHistory, totalUser, gainRange, gainInterval]);
 
-  function handleGainRangeChange(label: string) {
-    const range = GAIN_RANGES.find((r) => r.label === label)!;
+  function handleGainRangeChange(id: string) {
+    const range = GAIN_RANGES.find((r) => r.id === id)!;
     setGainRange(range);
     if (!isIntervalAvailable(range, gainInterval)) {
       const fallback = [...GAIN_INTERVALS]
@@ -258,8 +262,8 @@ export default function Stats() {
   if (!isAdmin) {
     return (
       <UnauthorizedAccess
-        title="Admin Access Required"
-        message="This page is restricted to administrators only. Please contact an administrator if you believe you should have access."
+        title={t("stats.common.adminRequiredTitle")}
+        message={t("stats.common.adminRequiredMessage")}
       />
     );
   }
@@ -268,8 +272,8 @@ export default function Stats() {
     <main className="flex flex-1 flex-col p-4 md:p-10">
       <div className="stats-container">
         <div className="stats-header">
-          <h1>App Statistics</h1>
-          <p className="stats-subtitle">Revenue, Usage, and Funnel Growth</p>
+          <h1>{t("stats.overview.title")}</h1>
+          <p className="stats-subtitle">{t("stats.overview.subtitle")}</p>
         </div>
 
         <div className="stats-grid">
@@ -281,8 +285,10 @@ export default function Stats() {
               <FontAwesomeIcon icon={faCommentDots} className="stat-icon" />
             </div>
             <div className="stat-content">
-              <h2 className="stat-label">App Feedback</h2>
-              <p className="stat-value stat-value-link">View all</p>
+              <h2 className="stat-label">{t("stats.overview.appFeedback")}</h2>
+              <p className="stat-value stat-value-link">
+                {t("stats.overview.viewAll")}
+              </p>
             </div>
           </Link>
 
@@ -294,14 +300,16 @@ export default function Stats() {
               <FontAwesomeIcon icon={faUsers} className="stat-icon" />
             </div>
             <div className="stat-content">
-              <h2 className="stat-label">Total Users</h2>
-              <p className="stat-value">{totalUser.toLocaleString()}</p>
+              <h2 className="stat-label">{t("stats.overview.totalUsers")}</h2>
+              <p className="stat-value">{number(totalUser)}</p>
               {realtimeUsers !== null && (
                 <p
                   className={`stat-realtime${realtimeUsers > 0 ? " stat-realtime-active" : ""}`}
                 >
                   <span className="stat-realtime-dot" aria-hidden />
-                  {realtimeUsers.toLocaleString()} online in the last 30 mins
+                  {t("stats.overview.onlineNow", {
+                    number: number(realtimeUsers)
+                  })}
                 </p>
               )}
             </div>
@@ -310,11 +318,13 @@ export default function Stats() {
 
         <div className="charts-section">
           <div className="charts-section-header">
-            <h2 className="charts-section-title">Revenue</h2>
+            <h2 className="charts-section-title">
+              {t("stats.overview.revenue")}
+            </h2>
             {user?.email === GOALS_ACCESS_EMAIL && (
               <Link href="/stats/goals" className="charts-section-goals-link">
                 <FontAwesomeIcon icon={faBullseye} />
-                Goals
+                {t("stats.overview.goals")}
               </Link>
             )}
           </div>
@@ -322,38 +332,41 @@ export default function Stats() {
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faCoins} />
-                MRR (proceeds)
+                {t("stats.overview.mrr")}
               </h2>
               {!loadingSubscriptions && activeSubscriptions !== null && (
                 <p className="chart-card-active-subs">
                   <FontAwesomeIcon icon={faUsers} />
-                  {activeSubscriptions.toLocaleString()} active subscriptions
+                  {t("stats.overview.activeSubscriptions", {
+                    count: activeSubscriptions,
+                    number: number(activeSubscriptions)
+                  })}
                 </p>
               )}
               <TrendChart
                 history={subscriptionHistory}
                 metric="mrr"
                 color={CHART_COLOR}
-                formatValue={formatCurrency}
-                emptyMessage="No subscription data yet from RevenueCat for this range."
+                formatValue={currency}
+                emptyMessage={t("stats.overview.noSubscriptionData")}
                 loading={loadingSubscriptions}
                 secondaryMetric="activeSubs"
-                secondaryLabel="Subscribers"
-                formatSecondaryValue={(v) => v.toLocaleString()}
+                secondaryLabel={t("stats.overview.subscribers")}
+                formatSecondaryValue={number}
               />
             </section>
 
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faCoins} />
-                Proceeds per day
+                {t("stats.overview.proceedsPerDay")}
               </h2>
               <TrendChart
                 history={subscriptionHistory}
                 metric="proceeds"
                 color={CHART_COLOR}
-                formatValue={formatCurrency}
-                emptyMessage="No subscription data yet from RevenueCat for this range."
+                formatValue={currency}
+                emptyMessage={t("stats.overview.noSubscriptionData")}
                 loading={loadingSubscriptions}
               />
             </section>
@@ -361,35 +374,37 @@ export default function Stats() {
         </div>
 
         <div className="charts-section">
-          <h2 className="charts-section-title">Growth</h2>
+          <h2 className="charts-section-title">{t("stats.overview.growth")}</h2>
           <p className="charts-section-subtitle">
-            Updates daily at 12:00 UTC
+            {t("stats.overview.updatesDaily")}
             {growthLastUpdated
-              ? ` · Data last updated ${formatMediumUtcDate(growthLastUpdated)}`
+              ? ` · ${t("stats.overview.dataLastUpdated", {
+                  date: formatMediumUtcDate(growthLastUpdated, language)
+                })}`
               : ""}
           </p>
           <section className="chart-card chart-card-full">
             <div className="chart-card-header">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faUsers} />
-                Users gained
+                {t("stats.overview.usersGained")}
               </h2>
               <div className="chart-card-controls">
                 <select
                   className="chart-card-select"
-                  aria-label="Time frame"
-                  value={gainRange.label}
+                  aria-label={t("stats.overview.timeFrame")}
+                  value={gainRange.id}
                   onChange={(e) => handleGainRangeChange(e.target.value)}
                 >
                   {GAIN_RANGES.map((range) => (
-                    <option key={range.label} value={range.label}>
-                      {range.label}
+                    <option key={range.id} value={range.id}>
+                      {t(`stats.ranges.${range.id}`)}
                     </option>
                   ))}
                 </select>
                 <select
                   className="chart-card-select"
-                  aria-label="Interval"
+                  aria-label={t("stats.overview.interval")}
                   value={gainInterval}
                   onChange={(e) =>
                     setGainInterval(e.target.value as GainInterval)
@@ -401,7 +416,7 @@ export default function Stats() {
                       value={interval.value}
                       disabled={!isIntervalAvailable(gainRange, interval.value)}
                     >
-                      {interval.label}
+                      {t(`stats.intervals.${interval.value}`)}
                     </option>
                   ))}
                 </select>
@@ -413,8 +428,8 @@ export default function Stats() {
               color={CHART_COLOR}
               startAtZero
               projectedMetric="projected"
-              formatValue={(v) => v.toLocaleString()}
-              emptyMessage="Not enough user history yet to show gains for this time frame."
+              formatValue={number}
+              emptyMessage={t("stats.overview.notEnoughGain")}
               loading={loadingUsers}
             />
           </section>
@@ -422,14 +437,14 @@ export default function Stats() {
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faUsers} />
-                New users per day
+                {t("stats.overview.newUsersPerDay")}
               </h2>
               <TrendChart
                 history={newUserHistory}
                 metric="newUsers"
                 color={CHART_COLOR}
-                formatValue={(v) => v.toLocaleString()}
-                emptyMessage="No new-user history yet — daily tracking started today. Check back tomorrow to see the trend build up."
+                formatValue={number}
+                emptyMessage={t("stats.overview.newUsersEmpty")}
                 loading={loadingUsers}
               />
             </section>
@@ -437,30 +452,30 @@ export default function Stats() {
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faUsers} />
-                New users per month (rolling)
+                {t("stats.overview.newUsersRolling")}
               </h2>
               <TrendChart
                 history={newUserRollingMonthlyHistory}
                 metric="newUsersRollingMonth"
                 color={CHART_COLOR}
-                formatValue={(v) => v.toLocaleString()}
-                emptyMessage="Needs 30 days of history to compute a rolling monthly trend. Check back once tracking has run for a month."
+                formatValue={number}
+                emptyMessage={t("stats.overview.rollingEmpty")}
                 loading={loadingUsers}
               />
             </section>
 
-            {ACTIVE_USER_METRICS.map(({ key, label }) => (
+            {ACTIVE_USER_METRICS.map(({ key, labelKey }) => (
               <section className="chart-card" key={key}>
                 <h2 className="chart-card-title">
                   <FontAwesomeIcon icon={faChartLine} />
-                  {label}
+                  {t(labelKey)}
                 </h2>
                 <TrendChart
                   history={activeUserHistory}
                   metric={key}
                   color={CHART_COLOR}
-                  formatValue={(v) => v.toLocaleString()}
-                  emptyMessage="No activity history yet — daily tracking started today. Check back tomorrow to see the trend build up."
+                  formatValue={number}
+                  emptyMessage={t("stats.overview.activityEmpty")}
                   loading={loadingUsers}
                 />
               </section>
@@ -469,22 +484,26 @@ export default function Stats() {
         </div>
 
         <div className="charts-section">
-          <h2 className="charts-section-title">Acquisition funnel</h2>
+          <h2 className="charts-section-title">
+            {t("stats.overview.acquisitionFunnel")}
+          </h2>
           <section className="chart-card chart-card-full">
             <h2 className="chart-card-title">
               <FontAwesomeIcon icon={faFilter} />
-              Downloads → Signup → Onboarding
+              {t("stats.overview.acquisitionSteps")}
             </h2>
             <FunnelChart steps={funnelSteps} loading={loadingFunnel} />
           </section>
         </div>
 
         <div className="charts-section">
-          <h2 className="charts-section-title">Paywall conversion funnel</h2>
+          <h2 className="charts-section-title">
+            {t("stats.overview.paywallFunnel")}
+          </h2>
           <section className="chart-card chart-card-full">
             <h2 className="chart-card-title">
               <FontAwesomeIcon icon={faFilter} />
-              Viewed → Purchased
+              {t("stats.overview.paywallSteps")}
             </h2>
             <FunnelChart
               steps={paywallFunnelSteps}
@@ -494,16 +513,18 @@ export default function Stats() {
         </div>
 
         <div className="charts-section">
-          <h2 className="charts-section-title">Feature usage</h2>
+          <h2 className="charts-section-title">
+            {t("stats.overview.featureUsage")}
+          </h2>
           <p className="charts-section-subtitle">
-            Most-used actions by feature area · last 30 days
+            {t("stats.overview.featureUsageSubtitle")}
           </p>
           <div className="charts-grid">
             {loadingFeatureUsage ? (
               <section className="chart-card chart-card-full">
                 <h2 className="chart-card-title">
                   <FontAwesomeIcon icon={faListOl} />
-                  Top features
+                  {t("stats.overview.topFeatures")}
                 </h2>
                 <FeatureUsageChart features={[]} loading />
               </section>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -22,6 +23,7 @@ import { GalleryPhotoItem } from "../components/gallery/GalleryPhotoItem";
 import { UploadProgress } from "../components/gallery/UploadProgress";
 
 export function PhotoBoothEventGallery() {
+  const { t } = useTranslation();
   const { event: initialEvent } =
     useRoute<RouteProp<PhotoBoothStackParamList, "PhotoBoothEventGallery">>()
       .params;
@@ -62,7 +64,7 @@ export function PhotoBoothEventGallery() {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Photo Booth",
+          title: t("photoBooth.shared.photoBooth"),
           subTitle: event.eventTitle,
           icon: "folder",
           color: colors.white,

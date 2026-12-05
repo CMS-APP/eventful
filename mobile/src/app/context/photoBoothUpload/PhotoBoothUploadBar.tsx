@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useEffect, useMemo, useState } from "react";
@@ -30,6 +31,7 @@ export function PhotoBoothUploadBar({
   visible,
   onDismiss
 }: PhotoBoothUploadBarProps) {
+  const { t } = useTranslation();
   const [animation] = useState(() => new Animated.Value(0));
   const insets = useSafeAreaInsets();
 
@@ -78,10 +80,13 @@ export function PhotoBoothUploadBar({
   const color = isUploading ? colors.primary : toastColors[toastType];
 
   const message = isUploading
-    ? `Uploading ${settledCount} of ${total} photo${total === 1 ? "" : "s"}`
+    ? t("app.photoBoothUploadBar.uploading", {
+        settled: settledCount,
+        count: total
+      })
     : errorCount > 0
-      ? `${errorCount} of ${total} photo${total === 1 ? "" : "s"} failed to upload`
-      : `${total} photo${total === 1 ? "" : "s"} uploaded`;
+      ? t("app.photoBoothUploadBar.failed", { errorCount, count: total })
+      : t("app.photoBoothUploadBar.uploaded", { count: total });
 
   const bottom = TAB_BAR_HEIGHT + insets.bottom + 24;
 

@@ -22,6 +22,7 @@ import {
   getAppleCredentialForReauthentication,
   revokeSignInWithAppleToken
 } from "@/features/settings/utils/apple";
+import i18n from "@/locale/i18n";
 import { trackAuthAccountDeleted } from "@/services/analytics/events";
 import { deleteUserData } from "@/services/firebase/user";
 import { removeAllData } from "@/services/local/async";
@@ -102,8 +103,8 @@ export function useDeleteAccount() {
       signOutNavigation();
 
       Alert.alert(
-        "Sorry to see you go",
-        "Your account and data has been deleted - we hope to see you soon."
+        i18n.t("settings.deleteAccount.goodbyeTitle"),
+        i18n.t("settings.deleteAccount.goodbyeMessage")
       );
     },
     [deleteAllUserData, dispatch, signOutNavigation]
@@ -142,7 +143,7 @@ export function useDeleteAccount() {
         }
       } catch (error) {
         log(`Error Deleting Account (${method}): ${error}`, "error");
-        showErrorToast("Error Deleting Account");
+        showErrorToast(i18n.t("settings.deleteAccount.errorDeletingAccount"));
       } finally {
         setDeleting(false);
       }
@@ -171,8 +172,8 @@ export function useDeleteAccount() {
 
     if (!method) {
       Alert.alert(
-        "Unable to delete account",
-        "We could not determine how you signed in. Please contact support for help."
+        i18n.t("settings.deleteAccount.unableToDeleteTitle"),
+        i18n.t("settings.deleteAccount.unableToDeleteMessage")
       );
       return;
     }
@@ -183,11 +184,16 @@ export function useDeleteAccount() {
     }
 
     showOptionsAlert(
-      "Delete account",
-      `You will need to sign in with ${REAUTH_METHOD_LABEL[method]} again to confirm deletion.`,
+      i18n.t("settings.dataSettings.deleteAccount"),
+      i18n.t("settings.deleteAccount.reauthMessage", {
+        provider: REAUTH_METHOD_LABEL[method]
+      }),
       [
-        { text: "Cancel", style: "cancel" },
-        { text: "Continue", onPress: () => void reauthAndDelete(method) }
+        { text: i18n.t("common.cancel"), style: "cancel" },
+        {
+          text: i18n.t("common.continue"),
+          onPress: () => void reauthAndDelete(method)
+        }
       ]
     );
   }, [reauthAndDelete]);
@@ -212,10 +218,13 @@ export function useDeleteAccount() {
         (error as any).code === "auth/wrong-password" ||
         (error as any).code === "auth/invalid-credential"
       ) {
-        Alert.alert("Error", "Incorrect password, please try again.");
+        Alert.alert(
+          i18n.t("common.error"),
+          i18n.t("settings.deleteAccount.incorrectPassword")
+        );
       } else {
         log(`Error Deleting Account (password): ${error}`, "error");
-        showErrorToast("Error Deleting Account");
+        showErrorToast(i18n.t("settings.deleteAccount.errorDeletingAccount"));
       }
     } finally {
       setDeleting(false);

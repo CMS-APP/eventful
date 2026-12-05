@@ -7,12 +7,11 @@ export interface GoalHistoryPoint {
 }
 
 export interface GoalHorizon {
-  label: string;
+  id: string;
   days: number | null;
 }
 
 export interface GoalProjection {
-  label: string;
   pointCount: number;
   monthlyGrowth: number;
   currentValue: number;
@@ -71,7 +70,6 @@ export function projectGoal(
 
   if (slope <= 0 || currentValue >= targetValue) {
     return {
-      label: horizon.label,
       pointCount: windowPoints.length,
       monthlyGrowth,
       currentValue,
@@ -89,7 +87,6 @@ export function projectGoal(
     .slice(0, 10);
 
   return {
-    label: horizon.label,
     pointCount: windowPoints.length,
     monthlyGrowth,
     currentValue,

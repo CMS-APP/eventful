@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
@@ -17,6 +18,7 @@ import { CustomiseText } from "../CustomiseText";
 import { LivePreview } from "../LivePreview";
 
 export function TextColorsTab() {
+  const { t } = useTranslation();
   const navigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const premium = useSelector((state: UserState) => state.premium);
@@ -34,15 +36,15 @@ export function TextColorsTab() {
     <View style={styles.container}>
       <LivePreview />
 
-      <Text type="subHeader">Text</Text>
+      <Text type="subHeader">{t("photoBooth.textColorsTab.text")}</Text>
       <CustomiseText />
 
       <SwitchButtonGroup>
         <SwitchButton
           icon="crown"
           iconColor={colors.secondary}
-          title="Remove Watermark"
-          subtitle="Premium"
+          title={t("photoBooth.textColorsTab.removeWatermark")}
+          subtitle={t("photoBooth.textColorsTab.premium")}
           value={premium && removeWatermark}
           onChange={handleRemoveWatermarkChange}
         />

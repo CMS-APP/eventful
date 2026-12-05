@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useSelector } from "react-redux";
 
@@ -46,6 +47,7 @@ export function HomeNextEvent({
   event = null,
   edit = false
 }: HomeNextEventProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation() as StackNavigationProp<MainStackParamList>;
   const eventNav = useNavigation() as StackNavigationProp<EventsStackParamList>;
   const appNavigation =
@@ -135,7 +137,7 @@ export function HomeNextEvent({
               numberOfLines={1}
               style={styles.headerText}
             >
-              {nextEvent.name.trim() || "Event"}
+              {nextEvent.name.trim() || t("home.nextEvent.eventFallback")}
             </Text>
           )}
 
@@ -144,7 +146,7 @@ export function HomeNextEvent({
             <View style={styles.invitesButton}>
               <FontAwesome5 name="envelope" size={20} color={colors.black} />
               <Text type="body" color={colors.black}>
-                Invites
+                {t("home.nextEvent.invites")}
               </Text>
             </View>
 
@@ -164,7 +166,7 @@ export function HomeNextEvent({
                     />
                   </View>
                   <Text type="body" color={colors.black}>
-                    Add Guests...
+                    {t("home.nextEvent.addGuests")}
                   </Text>
                 </View>
               )}
@@ -175,7 +177,7 @@ export function HomeNextEvent({
             <NextEventCountdown event={nextEvent} />
             <SemiCircleProgressBar
               percentage={percentageComplete}
-              title="Progress"
+              title={t("home.nextEvent.progress")}
               showProgress={true}
               colorScheme={[
                 colors.primary,

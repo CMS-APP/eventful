@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useEffect, useRef } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -11,6 +13,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { haptics } from "@/utils/haptics";
 
 export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation();
   const { isOnline } = useNetwork();
   const wasOnlineRef = useRef(isOnline);
 
@@ -31,16 +34,15 @@ export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
       <FontAwesome5 name="wifi" size={64} color={colors.white} />
 
       <Text type="header" color={colors.white}>
-        You&apos;re offline
+        {t("app.offlineScreen.title")}
       </Text>
 
       <Text type="body" color={colors.white} center>
-        Eventful needs an internet connection right now. We&apos;ll carry on
-        automatically once you&apos;re back online, or tap below to try again.
+        {t("app.offlineScreen.message")}
       </Text>
 
       <Button
-        text="Try Again"
+        text={t("common.tryAgain")}
         onPress={handleRetry}
         color={colors.primaryTint}
         textColor={colors.white}

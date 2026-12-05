@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -13,6 +15,7 @@ interface EventDetailsEditProps {
 }
 
 export function EventDetailsEdit({ event, setEvent }: EventDetailsEditProps) {
+  const { t } = useTranslation();
   const setEventName = useCallback(
     (text: string) => {
       setEvent({
@@ -36,14 +39,14 @@ export function EventDetailsEdit({ event, setEvent }: EventDetailsEditProps) {
   return (
     <View style={styles.container}>
       <Input
-        placeholder="Event Name"
+        placeholder={t("events.eventDetails.namePlaceholder")}
         value={event.name}
         onChangeText={(text) => setEventName(text)}
         dark
       />
 
       <Input
-        placeholder="Theme"
+        placeholder={t("events.eventDetails.themePlaceholder")}
         value={event.theme}
         onChangeText={(text) => setEventTheme(text)}
         dark

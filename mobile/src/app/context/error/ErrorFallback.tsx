@@ -8,6 +8,7 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
+import i18n from "@/locale/i18n";
 
 interface ErrorFallbackProps {
   error: Error;
@@ -20,11 +21,10 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
       <View style={styles.content}>
         <FontAwesome5 name="exclamation-circle" size={64} color={colors.red} />
         <Text type="header" color={colors.red} style={styles.title}>
-          Something went wrong
+          {i18n.t("common.somethingWentWrong")}
         </Text>
         <Text type="subHeader" color={colors.darkGray} style={styles.message}>
-          We are sorry, but something unexpected happened. Please try restarting
-          the app.
+          {i18n.t("app.errorFallback.message")}
         </Text>
         {__DEV__ && error && (
           <View style={styles.errorDetails}>
@@ -43,7 +43,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
         )}
         <View style={styles.buttonContainer}>
           <Button
-            text="Restart App"
+            text={i18n.t("app.errorFallback.restartApp")}
             color={colors.primary}
             textColor={colors.white}
             onPress={resetError}

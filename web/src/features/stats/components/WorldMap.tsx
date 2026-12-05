@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { ComposableMap, Geographies, Geography } from "react-simple-maps";
-
 import type { GeoJsonObject } from "geojson";
-
-import { alpha2ToNumeric } from "i18n-iso-countries";
+import { alpha2ToNumeric, numericToAlpha2 } from "i18n-iso-countries";
+import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import worldAtlasJson from "world-atlas/countries-110m.json";
+
+import { useMemo, useRef, useState } from "react";
+
+import { regionName } from "@/features/stats/utils/userStats";
+import { formatNumber, formatPercent } from "@/lib/currency";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 import "./WorldMap.css";
 
@@ -26,6 +29,7 @@ interface TooltipState {
 }
 
 export function WorldMap({ data, total, loading }: WorldMapProps) {
+  const { t, language } = useT();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
@@ -53,7 +57,7 @@ export function WorldMap({ data, total, loading }: WorldMapProps) {
     return (
       <div className="world-map-loading" role="status" aria-live="polite">
         <span className="user-stats-spinner" aria-hidden />
-        <span>Loading map...</span>
+        <span>{t("stats.charts.loadingMap")}</span>
       </div>
     );
   }
@@ -78,10 +82,12 @@ export function WorldMap({ data, total, loading }: WorldMapProps) {
                   count > 0 && maxCount > 0
                     ? 0.12 + 0.83 * Math.sqrt(count / maxCount)
                     : 0.05;
-                const name =
-                  typeof geo.properties?.name === "string"
+                const alpha2 = numericToAlpha2(String(geo.id));
+                const name = alpha2
+                  ? regionName(alpha2, language)
+                  : typeof geo.properties?.name === "string"
                     ? geo.properties.name
-                    : "Unknown";
+                    : t("stats.common.unknown");
 
                 return (
                   <Geography
@@ -116,10 +122,15 @@ export function WorldMap({ data, total, loading }: WorldMapProps) {
           <div className="world-map-tooltip-name">{tooltip.name}</div>
           <div className="world-map-tooltip-count">
             {tooltip.count > 0
-              ? `${tooltip.count.toLocaleString()} user${tooltip.count === 1 ? "" : "s"}${
-                  total ? ` (${((tooltip.count / total) * 100).toFixed(1)}%)` : ""
+              ? `${t("stats.charts.mapUsers", {
+                  count: tooltip.count,
+                  number: formatNumber(tooltip.count, language)
+                })}${
+                  total
+                    ? ` (${formatPercent((tooltip.count / total) * 100, language)})`
+                    : ""
                 }`
-              : "No users"}
+              : t("stats.charts.noUsers")}
           </div>
         </div>
       )}

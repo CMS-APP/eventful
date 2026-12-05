@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useSelector } from "react-redux";
 
@@ -23,6 +24,7 @@ interface AccountButtonProps {
 export function AccountButton({
   textColor = colors.secondary
 }: AccountButtonProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation();
 
   const name = useSelector((state: UserState) => state.name);
@@ -37,7 +39,11 @@ export function AccountButton({
     haptics.soft();
   }
 
-  const accountType = photoBooth ? "Booth" : premium ? "Premium" : "Free";
+  const accountBadge = photoBooth
+    ? t("paywall.plans.boothBadge")
+    : premium
+      ? t("paywall.plans.premium")
+      : null;
 
   const getPulseColor = () => {
     if (photoBooth) {
@@ -65,7 +71,9 @@ export function AccountButton({
                     style={styles.image}
                     onError={() => {
                       log("Error Loading Photo", "error");
-                      showErrorToast("Error Loading Photo");
+                      showErrorToast(
+                        t("account.accountPicture.errorLoadingPhoto")
+                      );
                     }}
                   />
                 ) : (
@@ -80,9 +88,9 @@ export function AccountButton({
           </View>
         </View>
       </TouchableOpacity>
-      {accountType !== "Free" && (
+      {accountBadge && (
         <Text type="caption" color={pulseColor} style={styles.accountTypeText}>
-          {accountType}
+          {accountBadge}
         </Text>
       )}
     </View>

@@ -1,9 +1,12 @@
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { getWeekdayNamesFromMonday } from "@/utils/date";
 
 export function CalendarDayHeader() {
-  const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  const days = getWeekdayNamesFromMonday("short").map((day) =>
+    day.toLocaleLowerCase()
+  );
   return (
     <View style={styles.daysRow}>
       {days.map((day) => (

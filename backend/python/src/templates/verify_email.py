@@ -1,11 +1,16 @@
-def verify_email_template(verification_link: str) -> str:
+from src.templates.messages import COMMON_COPY, VERIFY_EMAIL_COPY
+
+
+def verify_email_template(verification_link: str, language: str) -> str:
+    copy = VERIFY_EMAIL_COPY[language]
+    common = COMMON_COPY[language]
     return f"""
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{language}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Let's Make this Official - Eventful</title>
+    <title>{copy["title"]}</title>
     <style>
     body, html {{
       font-family: "Poppins", sans-serif;
@@ -76,23 +81,21 @@ def verify_email_template(verification_link: str) -> str:
             <tr>
               <td style="text-align: left">
                 <h2 style="color: #0a3b2e; font-weight: 600">
-                  Let's Make This Official 🎉
+                  {copy["heading"]}
                 </h2>
-                <p>Hey there 👋</p>
+                <p>{common["greeting"]}</p>
                 <p>
-                  We're so excited you joined Eventful.
-                  Before you can get started, we just need you to verify your email. It only takes a second!
+                  {copy["intro"]}
                 </p>
 
                 <p style="text-align: center; margin: 30px 0">
-                  <a href="{verification_link}" class="button">Verify My Email</a>
+                  <a href="{verification_link}" class="button">{copy["button"]}</a>
                 </p>
 
-                <p>Once you're verified, you're all set to start creating events 🎊</p>
+                <p>{copy["after"]}</p>
 
                 <p style="color: #999999; font-size: 12px; line-height: 1.5">
-                  If you didn't request this, just ignore this email and we'll
-                  leave you alone (promise).
+                  {common["ignore"]}
                 </p>
               </td>
             </tr>
@@ -102,13 +105,13 @@ def verify_email_template(verification_link: str) -> str:
     </table>
 
     <div class="footer">
-      &copy; 2025 Eventful. All vibes reserved.<br />
+      {common["copyright"]}<br />
       <a
         href="https://www.eventfulapp.com"
         class="footer-link"
         style="color: #ffffff; text-decoration: none; font-weight: 600"
       >
-        Need help? Hit us up anytime!
+        {common["help"]}
       </a>
     </div>
   </body>

@@ -1,5 +1,7 @@
 import { FieldValue, Timestamp } from "@react-native-firebase/firestore";
 
+import type { SupportedLanguage } from "@/locale/i18n";
+
 export interface User {
   uid: string;
   email?: string;
@@ -25,6 +27,7 @@ export interface User {
   isPhysicalDevice?: boolean;
   region?: string;
   locale?: string;
+  language?: SupportedLanguage;
   databaseUpdate?: string;
   lastLaunchedAt?: Timestamp | FieldValue;
   profilePictureHash?: string;

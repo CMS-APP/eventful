@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useCallback, useMemo } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
@@ -55,6 +57,7 @@ function CountPill({
 }
 
 export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
 
   const { eventTitle, photos, date } = event;
@@ -85,13 +88,17 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
 
           <CountPill
             icon="images"
-            label={`${photos.length} Photo${photos.length === 1 ? "" : "s"}`}
+            label={t("photoBooth.galleryEventListItem.photoCount", {
+              count: photos.length
+            })}
             variant="outline"
           />
         </View>
 
         <Text type="caption" color={colors.gray}>
-          Event {formatDate(date)}
+          {t("photoBooth.galleryEventListItem.eventDate", {
+            date: formatDate(date)
+          })}
         </Text>
 
         <View style={styles.divider} />
@@ -101,14 +108,18 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
             {cloudCount > 0 && (
               <CountPill
                 icon="cloud"
-                label={`${cloudCount} Cloud`}
+                label={t("photoBooth.galleryEventListItem.cloudCount", {
+                  number: cloudCount
+                })}
                 variant="cloud"
               />
             )}
             {phoneCount > 0 && (
               <CountPill
                 icon="mobile-alt"
-                label={`${phoneCount} Phone`}
+                label={t("photoBooth.galleryEventListItem.phoneCount", {
+                  number: phoneCount
+                })}
                 variant="phone"
               />
             )}

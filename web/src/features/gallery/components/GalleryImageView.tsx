@@ -1,9 +1,12 @@
+"use client";
+
 import { faDownload, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 
 import { GalleryImage } from "@/features/gallery/types";
 import { formatTimeOfDay } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export function GalleryImageView({
   url,
@@ -20,6 +23,8 @@ export function GalleryImageView({
   downloadingImage: string | null;
   setDownloadingImage: (image: string | null) => void;
 }) {
+  const { t } = useT();
+
   async function downloadImage(image: GalleryImage) {
     try {
       setDownloadingImage(image.name);
@@ -37,7 +42,7 @@ export function GalleryImageView({
       document.body.removeChild(link);
       URL.revokeObjectURL(blobUrl);
     } catch {
-      alert("Failed to download image. Please try again.");
+      alert(t("gallery.downloadFailed"));
     } finally {
       setDownloadingImage(null);
     }
@@ -50,7 +55,7 @@ export function GalleryImageView({
       <div className="gallery-photo-card-image">
         <Image
           src={url}
-          alt={`Gallery photo ${index + 1}`}
+          alt={t("gallery.photoAlt", { number: index + 1 })}
           width={600}
           height={900}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
@@ -72,8 +77,8 @@ export function GalleryImageView({
             onClick={() =>
               downloadImage({ url, name, fullPath: "", size: 0, timeCreated })
             }
-            title="Download photo"
-            aria-label="Download photo"
+            title={t("gallery.downloadPhoto")}
+            aria-label={t("gallery.downloadPhoto")}
           >
             <FontAwesomeIcon
               icon={isDownloading ? faSpinner : faDownload}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
@@ -16,6 +17,7 @@ import { isValidUserId } from "@/utils/userId";
 import { SuggestedFollowCard } from "./SuggestedFollowCard";
 
 export function SuggestedFollows() {
+  const { t } = useTranslation();
   const [suggestions, setSuggestions] = useState<User[]>([]);
   const userId = useSelector((state: UserState) => state.uid);
 
@@ -39,7 +41,7 @@ export function SuggestedFollows() {
   return (
     <View style={styles.container}>
       <Text type="header" color={colors.black} style={styles.title}>
-        Suggested Users
+        {t("contacts.suggestedFollows.title")}
       </Text>
 
       <ScrollView

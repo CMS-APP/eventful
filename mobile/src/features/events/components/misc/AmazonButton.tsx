@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import {
   Image,
   Linking,
@@ -22,11 +24,27 @@ import { trackEventAmazonLinkOpened } from "@/services/analytics/events";
 import { haptics } from "@/utils/haptics";
 import { log } from "@/utils/logging";
 
+const AMAZON_LABEL_KEYS = {
+  Food: {
+    shop: "events.amazonButton.shopFood",
+    search: "events.amazonButton.searchFood"
+  },
+  Drink: {
+    shop: "events.amazonButton.shopDrink",
+    search: "events.amazonButton.searchDrink"
+  },
+  Decor: {
+    shop: "events.amazonButton.shopDecor",
+    search: "events.amazonButton.searchDecor"
+  }
+};
+
 interface AmazonButtonProps {
   type: "Food" | "Drink" | "Decor";
 }
 
 export function AmazonButton({ type }: AmazonButtonProps) {
+  const { t } = useTranslation();
   const navigation = useNavigation() as StackNavigationProp<AppStackParamList>;
   const links = {
     Food: "https://link.amazon/B0ddzQA5w",
@@ -66,14 +84,14 @@ export function AmazonButton({ type }: AmazonButtonProps) {
               style={styles.title}
               numberOfLines={1}
             >
-              Shop {type}
+              {t(AMAZON_LABEL_KEYS[type].shop)}
             </Text>
           </View>
           <Text type="caption" color={colors.gray} style={styles.subtitle}>
-            Search Amazon for party {type.toLowerCase()}
+            {t(AMAZON_LABEL_KEYS[type].search)}
           </Text>
         </View>
-        <Tooltip text="We receive a small commission from Amazon for each purchase made through this link.">
+        <Tooltip text={t("events.amazonButton.commissionTooltip")}>
           <FontAwesome6 name="circle-info" size={14} color={colors.gray} />
         </Tooltip>
         <FontAwesome6 name="chevron-right" size={16} color={colors.gray} />

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import { StyleSheet, View } from "react-native";
@@ -21,6 +23,7 @@ interface EventsScreenProps {
 }
 
 export function EventsScreen({ navigation, route }: EventsScreenProps) {
+  const { t } = useTranslation();
   const [selectedButton, setSelectedButton] = useState("Upcoming");
   const [showModal, setShowModal] = useState(false);
 
@@ -44,7 +47,7 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
       headerConfig={{
         type: "curvy",
         curvyHeaderProps: {
-          title: "Events",
+          title: t("events.eventsScreen.title"),
           color: colors.white,
           backgroundColor: colors.primary,
           icon: "book"
@@ -66,6 +69,11 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
 
           <SegmentedControl
             selections={["Upcoming", "Past", "Declined"]}
+            labels={[
+              t("events.eventsScreen.upcomingTab"),
+              t("events.eventsScreen.pastTab"),
+              t("events.eventsScreen.declinedTab")
+            ]}
             selectedButton={selectedButton}
             setSelectedButton={setSelectedButton}
             pressColor={colors.primary}

@@ -2,23 +2,30 @@
 
 import { useEffect, useState } from "react";
 
-import { formatEventDateTime } from "@/lib/dates";
 import { BACKEND_URL } from "@/lib/backendUrl";
+import { formatEventDateTime } from "@/lib/dates";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { checkEventLink } from "@/services/firebase/firebaseFunctions";
 
 import { EventGuest } from "./EventGuestList";
 import { EventInvitePanel } from "./EventInvitePanel";
 import { EventRsvpForm } from "./EventRsvpForm";
-
+import {
+  LEGACY_EVENT_NAME,
+  LEGACY_NO_ADDRESS,
+  cleanLinkText
+} from "./linkText";
 import "./page.css";
 
 export function EventResponseClient({ eventId }: { eventId: string }) {
+  const { t, language } = useT();
   const [hostId, setHostId] = useState("");
   const [hostName, setHostName] = useState("");
   const [eventName, setEventName] = useState("");
   const [eventAddress, setEventAddress] = useState("");
-  const [eventDateLabel, setEventDateLabel] = useState("");
-  const [eventTimeLabel, setEventTimeLabel] = useState("");
+  const [eventDateTime, setEventDateTime] = useState<{
+    seconds: number;
+  } | null>(null);
   const [guests, setGuests] = useState<EventGuest[]>([]);
 
   async function fetchGuestList(id: string) {
@@ -45,28 +52,28 @@ export function EventResponseClient({ eventId }: { eventId: string }) {
 
       setHostId(data.userId);
       setHostName(data.hostName);
-      setEventName(data.eventName);
-      setEventAddress(data.address ?? "");
+      setEventName(cleanLinkText(data.eventName, LEGACY_EVENT_NAME));
+      setEventAddress(cleanLinkText(data.address, LEGACY_NO_ADDRESS));
 
-      if (data.dateTime) {
-        const { dateLabel, timeLabel } = formatEventDateTime(data.dateTime);
-        setEventDateLabel(dateLabel);
-        setEventTimeLabel(timeLabel);
-      }
+      setEventDateTime(data.dateTime ?? null);
     }
 
     checkLink(eventId);
     fetchGuestList(eventId);
   }, [eventId]);
 
-  const hostFirstName = hostName.split(" ")[0] || "The host";
+  const { dateLabel: eventDateLabel, timeLabel: eventTimeLabel } = eventDateTime
+    ? formatEventDateTime(eventDateTime, language)
+    : { dateLabel: "", timeLabel: "" };
+
+  const hostFirstName = hostName.split(" ")[0] || t("rsvp.invite.hostFallback");
 
   return (
     <main className="event-response-page">
       <div className="event-response-shell">
         <div className="event-response-card">
           <EventInvitePanel
-            eventName={eventName}
+            eventName={eventName || t("rsvp.invite.eventFallback")}
             hostName={hostName}
             eventDateLabel={eventDateLabel}
             eventTimeLabel={eventTimeLabel}
@@ -85,7 +92,7 @@ export function EventResponseClient({ eventId }: { eventId: string }) {
 
         {hostName && (
           <p className="event-response-sent-by">
-            This invite was sent to you by {hostName} through Eventful
+            {t("rsvp.invite.sentBy", { hostName })}
           </p>
         )}
       </div>

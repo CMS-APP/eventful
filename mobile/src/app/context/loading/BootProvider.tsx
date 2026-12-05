@@ -3,14 +3,14 @@ import React, { useState } from "react";
 import { BootContext } from "@/app/context/loading/BootContext";
 
 const steps = [
-  "Initialising app...",
-  "Checking authentication...",
-  "Checking required updates...",
-  "Checking onboarding status...",
-  "Checking paywall status...",
-  "Updating your information...",
-  "Checking notifications...",
-  "Finishing up..."
+  "app.boot.initialising",
+  "app.boot.checkingAuthentication",
+  "app.boot.checkingUpdates",
+  "app.boot.checkingOnboarding",
+  "app.boot.checkingPaywall",
+  "app.boot.updatingInformation",
+  "app.boot.checkingNotifications",
+  "app.boot.finishingUp"
 ];
 
 const TOTAL_STEPS = steps.length - 1;

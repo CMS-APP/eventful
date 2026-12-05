@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -15,6 +16,10 @@ import { Input } from "@/design-system/components/inputs/Input";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { EventInviteUserItem } from "@/features/events/components/guest-list/EventInviteUserItem";
+import {
+  RSVP_RESPONSES,
+  responseLabel
+} from "@/features/invite/responseLabels";
 import { trackInviteSent } from "@/services/analytics/events";
 import { updateEventInDatabase } from "@/services/firebase/event";
 import { UserState } from "@/store/UserSlice";
@@ -34,6 +39,7 @@ export function EventInviteGuestManualScreen({
   navigation,
   route
 }: EventInviteGuestManualScreenProps) {
+  const { t } = useTranslation();
   const event = route.params?.event;
   const [guestList, setGuestList] = useState<Guest[]>(event?.guestList || []);
   const [selectedButton, setSelectedButton] = useState("accept");
@@ -176,7 +182,7 @@ export function EventInviteGuestManualScreen({
       headerConfig={{
         type: "flat",
         flatHeaderProps: {
-          title: "Manual Guests",
+          title: t("invite.guestManual.title"),
           backgroundColor: colors.darkGray,
           dark: true,
           backAction: true,
@@ -192,7 +198,7 @@ export function EventInviteGuestManualScreen({
         <View style={styles.inputContainer}>
           <View style={styles.inputContainerInner}>
             <Input
-              placeholder={"New Guest Name"}
+              placeholder={t("invite.guestManual.namePlaceholder")}
               onChangeText={setNewGuest}
               value={newGuest}
               backgroundColor={colors.lightGray}
@@ -212,12 +218,13 @@ export function EventInviteGuestManualScreen({
         </View>
 
         <Text type="caption" color={colors.gray}>
-          Manual guests do not get a notification. You set their response.
+          {t("invite.guestManual.caption")}
         </Text>
       </View>
 
       <SegmentedControl
-        selections={["accept", "maybe", "decline"]}
+        selections={RSVP_RESPONSES}
+        labels={RSVP_RESPONSES.map((value) => responseLabel(t, value))}
         selectionValues={[
           acceptNum.toString(),
           maybeNum.toString(),

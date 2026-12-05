@@ -1,0 +1,6 @@
+{
+  "NSCameraUsageDescription": "Eventful utilise votre appareil photo pour vous permettre de prendre des photos pour vos pages d’événement ou votre profil.",
+  "NSPhotoLibraryUsageDescription": "Eventful a besoin d’accéder à votre photothèque pour importer des photos sur votre compte et vos événements.",
+  "NSPhotoLibraryAddUsageDescription": "Eventful a besoin d’accéder à votre photothèque pour enregistrer les photos de vos événements.",
+  "NSMicrophoneUsageDescription": "Autoriser Eventful à accéder à votre micro"
+}

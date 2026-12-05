@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import {
   InputAccessoryView,
   Keyboard,
@@ -22,6 +24,7 @@ export function InputAccessory({
   nativeID?: string;
   password?: boolean;
 }) {
+  const { t } = useTranslation();
   const handleKeyboardDismiss = () => {
     Keyboard.dismiss();
   };
@@ -44,7 +47,7 @@ export function InputAccessory({
             hitSlop={getHitSlop("small")}
           >
             <Text type="subHeader" color={colors.primary}>
-              Done
+              {t("common.done")}
             </Text>
           </TouchableOpacity>
         </View>
