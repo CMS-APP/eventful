@@ -22,6 +22,7 @@ from src.functions.http_handlers import (
     subscriptionStats,
 )
 from src.functions.scheduled_handlers import (
+    deleteMailjetContacts,
     snapshotActiveUsers,
     snapshotTotalUsers,
     snapshotUsersByCountry,

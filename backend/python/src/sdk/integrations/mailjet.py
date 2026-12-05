@@ -18,6 +18,9 @@ from src.utils.language import resolve_language
 FROM_EMAIL = "no-reply@eventfulapp.com"
 FROM_NAME = "Eventful Support"
 REPLY_TO = "help@eventfulapp.com"
+MJ_API_URL = "https://api.mailjet.com"
+PAGE_SIZE = 1000
+BLOCKED_STATS = ("SpamComplaintCount", "HardBouncedCount", "BlockedCount", "UnsubscribedCount")
 
 
 def _client(mj_api_key, mj_secret) -> Client:
@@ -47,9 +50,7 @@ def send_verification_email(mj_api_key, mj_secret, to, verification_link, langua
             raise RuntimeError("Mailjet connection reset after retry") from retry_exc
 
 
-def send_forgot_password_email(
-    mj_api_key, mj_secret, to: str, forgot_password_link: str, language: str
-) -> None:
+def send_forgot_password_email(mj_api_key, mj_secret, to, forgot_password_link, language) -> None:
     client = _client(mj_api_key, mj_secret)
     client.send.create(
         data={
@@ -63,7 +64,7 @@ def send_forgot_password_email(
     )
 
 
-def send_feedback_email(mj_api_key, mj_secret, feedback_data: dict) -> None:
+def send_feedback_email(mj_api_key, mj_secret, feedback_data) -> None:
     client = _client(mj_api_key, mj_secret)
     client.send.create(
         data={
@@ -80,7 +81,7 @@ def send_feedback_email(mj_api_key, mj_secret, feedback_data: dict) -> None:
     )
 
 
-def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict) -> None:
+def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data) -> None:
     email = feedback_data.get("email")
     if not email:
         return
@@ -104,7 +105,7 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
     )
 
 
-def _build_feedback_data(raw_data: dict) -> dict:
+def _build_feedback_data(raw_data):
     timestamp = raw_data.get("timestamp") or datetime.now(timezone.utc)
 
     user = get_user_info(uid) if (uid := raw_data.get("userId")) else None
@@ -121,8 +122,41 @@ def _build_feedback_data(raw_data: dict) -> dict:
     }
 
 
-def send_feedback_emails(mj_api_key, mj_secret, feedback_id: str, raw_data: dict) -> None:
+def send_feedback_emails(mj_api_key, mj_secret, feedback_id, raw_data) -> None:
     data = _build_feedback_data(raw_data)
     send_feedback_email(mj_api_key, mj_secret, data)
     send_feedback_confirmation_email(mj_api_key, mj_secret, data)
     print(f"Feedback emails sent for document: {feedback_id}")
+
+
+def get_pages(auth, endpoint):
+    results = []
+    offset = 0
+    while page := get_page(auth, endpoint, offset):
+        results.extend(page)
+        offset += PAGE_SIZE
+    return results
+
+
+def get_page(auth, endpoint, offset):
+    url = f"{MJ_API_URL}/v3/REST/{endpoint}"
+    params = {"Limit": PAGE_SIZE, "Offset": offset}
+    response = requests.get(url, auth=auth, params=params, timeout=30)
+    response.raise_for_status()
+    return response.json()["Data"]
+
+
+def delete_contact(auth, contact):
+    url = f"{MJ_API_URL}/v4/contacts/{contact['ID']}"
+    requests.delete(url, auth=auth, timeout=30)
+
+
+def delete_all_contacts(mj_api_key, mj_secret):
+    auth = (mj_api_key.value, mj_secret.value)
+    contact_stats = get_pages(auth, "contactstatistics")
+    contacts = get_pages(auth, "contact")
+    suppressed = [s for s in contact_stats if any(s[name] > 0 for name in BLOCKED_STATS)]
+    suppressed_ids = {s["ContactID"] for s in suppressed}
+    deletable_contacts = [c for c in contacts if c["ID"] not in suppressed_ids]
+    for contact in deletable_contacts:
+        delete_contact(auth, contact)
