@@ -7,37 +7,18 @@
     "delete": "Supprimer",
     "edit": "Modifier",
     "continue": "Continuer",
-    "back": "Retour",
     "next": "Suivant",
-    "close": "Fermer",
-    "confirm": "Confirmer",
     "tryAgain": "Réessayer",
     "yes": "Oui",
     "no": "Non",
-    "loading": "Chargement…",
     "error": "Erreur",
     "success": "Succès",
     "share": "Partager",
-    "skip": "Passer",
     "search": "Rechercher",
     "add": "Ajouter",
     "remove": "Retirer",
-    "upgrade": "Passer à Premium",
-    "notNow": "Pas maintenant",
     "settings": "Réglages",
-    "somethingWentWrong": "Un problème est survenu",
-    "pleaseTryAgain": "Veuillez réessayer.",
-    "noInternet": "Pas de connexion Internet",
-    "today": "Aujourd’hui",
-    "tomorrow": "Demain",
-    "yesterday": "Hier",
-    "seeAll": "Tout voir",
-    "send": "Envoyer",
-    "submit": "Envoyer",
-    "create": "Créer",
-    "update": "Mettre à jour",
-    "select": "Sélectionner",
-    "optional": "Facultatif"
+    "somethingWentWrong": "Un problème est survenu"
   },
   "app": {
     "celebrationScreen": {
@@ -153,10 +134,6 @@
     "googleLogin": {
       "continueWithGoogle": "Continuer avec Google",
       "errorSigningIn": "Erreur de connexion"
-    },
-    "authInput": {
-      "showPassword": "Afficher le mot de passe",
-      "hidePassword": "Masquer le mot de passe"
     },
     "resetLinkSent": {
       "title": "Consultez votre boîte de réception",
@@ -589,14 +566,18 @@
       "error": "Erreur lors du retrait de l’utilisateur"
     },
     "inviteUserItem": {
-      "inviteTypeApp": "Ami dans l’app",
-      "inviteTypeLink": "Via un lien",
-      "inviteTypeManual": "Ajouté manuellement",
-      "moveToAccept": "Déplacer vers « Acceptés »",
-      "moveToMaybe": "Déplacer vers « Peut-être »",
-      "moveToDecline": "Déplacer vers « Refusés »",
       "userOptionsTitle": "Options de l’utilisateur",
-      "selectOption": "Sélectionnez une option"
+      "selectOption": "Sélectionnez une option",
+      "inviteType": {
+        "app": "Ami dans l’app",
+        "link": "Via un lien",
+        "manual": "Ajouté manuellement"
+      },
+      "moveTo": {
+        "accept": "Déplacer vers « Acceptés »",
+        "maybe": "Déplacer vers « Peut-être »",
+        "decline": "Déplacer vers « Refusés »"
+      }
     },
     "invitesRsvp": {
       "unableToInviteTitle": "Impossible d’inviter des invités",
@@ -604,10 +585,7 @@
       "inviteMoreLabel": "Inviter plus de personnes",
       "inAppFriends": "Amis dans l’app",
       "inviteViaLink": "Inviter via un lien",
-      "manualGuests": "Invités ajoutés manuellement",
-      "acceptTab": "Acceptés",
-      "maybeTab": "Peut-être",
-      "declineTab": "Refusés"
+      "manualGuests": "Invités ajoutés manuellement"
     },
     "invitesStats": {
       "accepted": "Acceptés",
@@ -837,10 +815,12 @@
       "title": "Personnaliser le collage"
     },
     "selectedCollage": {
-      "singleStyle": "Style simple",
-      "columnStyle": "Style colonne",
-      "rowStyle": "Style ligne",
-      "squareStyle": "Style carré",
+      "styles": {
+        "single": "Style simple",
+        "column": "Style colonne",
+        "row": "Style ligne",
+        "square": "Style carré"
+      },
       "photosTotal_one": "{{count}} photo au total",
       "photosTotal_many": "{{count}} photos au total",
       "photosTotal_other": "{{count}} photos au total"
@@ -883,10 +863,12 @@
       "copyGalleryLink": "Copier le lien de la galerie"
     },
     "customiseCollage": {
-      "single": "Simple",
-      "stripOfThree": "Bande de 3",
-      "rowOfThree": "Rangée de 3",
-      "grid": "Grille"
+      "styles": {
+        "single": "Simple",
+        "column": "Bande de 3",
+        "row": "Rangée de 3",
+        "square": "Grille"
+      }
     },
     "colorButton": {
       "textColor": "Couleur du texte",
@@ -1051,7 +1033,6 @@
       "maxReachedMessage_one": "Vous pouvez importer {{count}} photo au maximum.",
       "maxReachedMessage_many": "Vous pouvez importer {{count}} photos au maximum.",
       "maxReachedMessage_other": "Vous pouvez importer {{count}} photos au maximum.",
-      "photoTitle": "Photo {{number}}",
       "limitedTitle": "Photos limitées",
       "limitedMessage_one": "Seule {{count}} photo a été ajoutée pour respecter la limite.",
       "limitedMessage_many": "Seules {{count}} photos ont été ajoutées pour respecter la limite.",
@@ -1075,7 +1056,8 @@
     "responseStatus": {
       "accept": "accepté",
       "maybe": "peut-être",
-      "decline": "refusé"
+      "decline": "refusé",
+      "pending": "peut-être"
     },
     "home": {
       "youAreInvitedTo": "Invitation de",

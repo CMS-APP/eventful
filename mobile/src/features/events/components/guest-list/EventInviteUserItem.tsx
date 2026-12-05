@@ -35,18 +35,6 @@ import { showOptionsAlert } from "@/utils/alertModal";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
-const inviteTypeLabelKeys: Record<string, string> = {
-  app: "events.inviteUserItem.inviteTypeApp",
-  link: "events.inviteUserItem.inviteTypeLink",
-  manual: "events.inviteUserItem.inviteTypeManual"
-};
-
-const moveToResponseKeys: Record<string, string> = {
-  accept: "events.inviteUserItem.moveToAccept",
-  maybe: "events.inviteUserItem.moveToMaybe",
-  decline: "events.inviteUserItem.moveToDecline"
-};
-
 const inviteTypeColors: Record<string, string> = {
   app: colors.primary,
   link: colors.primaryTint,
@@ -163,7 +151,7 @@ export function EventInviteUserItem({
       let allOptions: AlertOptions[] = [];
       newResponses.forEach((response: string) => {
         allOptions.push({
-          text: t(moveToResponseKeys[response]),
+          text: t(`events.inviteUserItem.moveTo.${response}`),
           onPress: () => {
             moveToResponse(response);
           }
@@ -209,9 +197,10 @@ export function EventInviteUserItem({
               {user.name}
             </Text>
             <Text type="body" color={colors.gray} style={styles.userName}>
-              {inviteTypeLabelKeys[invite.type ?? ""]
-                ? t(inviteTypeLabelKeys[invite.type ?? ""])
-                : invite.type}
+              {invite.type &&
+                t(`events.inviteUserItem.inviteType.${invite.type}`, {
+                  defaultValue: invite.type
+                })}
             </Text>
           </View>
         </View>

@@ -18,7 +18,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { EventInviteUserItem } from "@/features/events/components/guest-list/EventInviteUserItem";
 import {
   RSVP_RESPONSES,
-  getResponseLabelKey
+  responseLabel
 } from "@/features/invite/responseLabels";
 import { trackInviteSent } from "@/services/analytics/events";
 import { updateEventInDatabase } from "@/services/firebase/event";
@@ -224,7 +224,7 @@ export function EventInviteGuestManualScreen({
 
       <SegmentedControl
         selections={RSVP_RESPONSES}
-        labels={RSVP_RESPONSES.map((value) => t(getResponseLabelKey(value)!))}
+        labels={RSVP_RESPONSES.map((value) => responseLabel(t, value))}
         selectionValues={[
           acceptNum.toString(),
           maybeNum.toString(),

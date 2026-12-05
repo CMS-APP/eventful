@@ -5,7 +5,7 @@ COMMON_COPY = {
         "help": "Need help? Hit us up anytime!",
         "ignore": "If you didn't request this, just ignore this email and we'll leave you alone (promise).",
         "hi": "Hi {name},",
-        "fallback_name": "there",
+        "hi_no_name": "Hi there,",
         "sign_off": "The Eventful Team",
     },
     "fr": {
@@ -14,7 +14,7 @@ COMMON_COPY = {
         "help": "Besoin d'aide ? Écrivez-nous quand vous voulez !",
         "ignore": "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail et nous vous laisserons tranquille (promis).",
         "hi": "Bonjour {name},",
-        "fallback_name": "",
+        "hi_no_name": "Bonjour,",
         "sign_off": "L'équipe Eventful",
     },
     "de": {
@@ -23,7 +23,7 @@ COMMON_COPY = {
         "help": "Brauchst du Hilfe? Schreib uns jederzeit!",
         "ignore": "Falls du das nicht angefordert hast, ignoriere diese E-Mail einfach – wir lassen dich dann in Ruhe (versprochen).",
         "hi": "Hallo {name},",
-        "fallback_name": "",
+        "hi_no_name": "Hallo,",
         "sign_off": "Dein Eventful-Team",
     },
 }
@@ -144,3 +144,30 @@ FEEDBACK_CONFIRMATION_COPY = {
         },
     },
 }
+
+NEW_EVENT_RESPONSE_COPY = {
+    "en": {
+        "title": "New Event Response",
+        "body": "{responder} just responded to your event ({event_name}).",
+        "body_no_event": "{responder} just responded to your event.",
+    },
+    "fr": {
+        "title": "Nouvelle réponse à votre événement",
+        "body": "{responder} vient de répondre à votre événement ({event_name}).",
+        "body_no_event": "{responder} vient de répondre à votre événement.",
+    },
+    "de": {
+        "title": "Neue Antwort auf dein Event",
+        "body": "{responder} hat gerade auf dein Event ({event_name}) geantwortet.",
+        "body_no_event": "{responder} hat gerade auf dein Event geantwortet.",
+    },
+}
+
+
+def new_event_response_message(
+    language: str, responder: str, event_name: str | None
+) -> tuple[str, str]:
+    copy = NEW_EVENT_RESPONSE_COPY[language]
+    if name := (event_name or "").strip():
+        return copy["title"], copy["body"].format(responder=responder, event_name=name)
+    return copy["title"], copy["body_no_event"].format(responder=responder)

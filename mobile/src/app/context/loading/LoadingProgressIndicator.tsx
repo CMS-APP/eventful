@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { formatPercent } from "@/utils/number";
 
 import { LoadingIndicator } from "./LoadingIndicator";
 
@@ -18,12 +19,8 @@ export function LoadingProgressIndicator({
   currentStep = "",
   totalSteps = 0
 }: LoadingProgressIndicatorProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const progressPercentage = Math.min(progress / totalSteps, 1);
-  const percentFormatter = new Intl.NumberFormat(i18n.language, {
-    style: "percent",
-    maximumFractionDigits: 0
-  });
 
   return (
     <View style={styles.container}>
@@ -40,7 +37,7 @@ export function LoadingProgressIndicator({
               />
             </View>
             <Text type="body" color="white" style={styles.progressText}>
-              {percentFormatter.format(progressPercentage)}
+              {formatPercent(progressPercentage)}
             </Text>
           </>
         )}

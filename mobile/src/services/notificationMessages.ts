@@ -1,7 +1,8 @@
 import { textFormatter } from "@/design-system/tokens/fonts";
 import i18n, {
   type SupportedLanguage,
-  supportedLanguages
+  appLanguage,
+  toSupportedLanguage
 } from "@/locale/i18n";
 import type { User } from "@/types/User";
 
@@ -29,21 +30,14 @@ function responseKeySuffix(response?: string) {
   return RESPONSE_KEY_SUFFIX[response ?? ""] ?? "responseChanged";
 }
 
-function isSupportedLanguage(value?: string): value is SupportedLanguage {
-  return supportedLanguages.includes(value as SupportedLanguage);
-}
-
 export function getUserLanguage(
   user?: Pick<User, "language" | "locale"> | null
-): SupportedLanguage | null {
-  if (isSupportedLanguage(user?.language)) {
-    return user.language;
-  }
-  const localeLanguage = user?.locale?.split(/[-_]/)[0]?.toLowerCase();
-  if (isSupportedLanguage(localeLanguage)) {
-    return localeLanguage;
-  }
-  return user?.language || user?.locale ? "en" : null;
+): SupportedLanguage {
+  return (
+    toSupportedLanguage(user?.language) ??
+    toSupportedLanguage(user?.locale) ??
+    "en"
+  );
 }
 
 export function buildPushMessage(
@@ -87,7 +81,7 @@ export function buildPushMessage(
 export function buildUpdateMessage(
   kind: NotificationKind,
   params: NotificationParams,
-  language: SupportedLanguage = i18n.language as SupportedLanguage
+  language: SupportedLanguage = appLanguage
 ): NotificationMessage {
   const t = i18n.getFixedT(language);
 

@@ -10,15 +10,22 @@ import fr from "./fr.json";
 export const supportedLanguages = ["en", "fr", "de"] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
-const isSupported = (
-  code: string | null | undefined
-): code is SupportedLanguage =>
-  supportedLanguages.includes(code as SupportedLanguage);
+export const toSupportedLanguage = (
+  value: string | null | undefined
+): SupportedLanguage | null => {
+  const code = value?.split(/[-_]/)[0]?.toLowerCase();
+  return supportedLanguages.includes(code as SupportedLanguage)
+    ? (code as SupportedLanguage)
+    : null;
+};
 
 export const getDeviceLanguage = (): SupportedLanguage =>
   getLocales()
-    .map(({ languageCode }) => languageCode)
-    .find(isSupported) ?? "en";
+    .map(({ languageCode }) => toSupportedLanguage(languageCode))
+    .find((language) => language !== null) ?? "en";
+
+export const appLanguage: SupportedLanguage =
+  toSupportedLanguage(process.env.EXPO_PUBLIC_LANGUAGE) ?? getDeviceLanguage();
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -26,22 +33,17 @@ i18n.use(initReactI18next).init({
     fr: { translation: fr },
     de: { translation: de }
   },
-  lng: isSupported(process.env.EXPO_PUBLIC_LANGUAGE)
-    ? process.env.EXPO_PUBLIC_LANGUAGE
-    : getDeviceLanguage(),
+  lng: appLanguage,
   fallbackLng: "en",
   interpolation: { escapeValue: false },
   returnNull: false
 });
 
-let formattingLocale: string | null = null;
+const deviceRegion = getLocales()[0]?.regionCode;
+const formattingLocale = deviceRegion
+  ? `${appLanguage}-${deviceRegion}`
+  : appLanguage;
 
-export const getFormattingLocale = (): string => {
-  if (formattingLocale === null) {
-    const region = getLocales()[0]?.regionCode;
-    formattingLocale = region ? `${i18n.language}-${region}` : i18n.language;
-  }
-  return formattingLocale;
-};
+export const getFormattingLocale = (): string => formattingLocale;
 
 export default i18n;

@@ -23,8 +23,9 @@ export function EventResponseClient({ eventId }: { eventId: string }) {
   const [hostName, setHostName] = useState("");
   const [eventName, setEventName] = useState("");
   const [eventAddress, setEventAddress] = useState("");
-  const [eventDateLabel, setEventDateLabel] = useState("");
-  const [eventTimeLabel, setEventTimeLabel] = useState("");
+  const [eventDateTime, setEventDateTime] = useState<{
+    seconds: number;
+  } | null>(null);
   const [guests, setGuests] = useState<EventGuest[]>([]);
 
   async function fetchGuestList(id: string) {
@@ -54,19 +55,16 @@ export function EventResponseClient({ eventId }: { eventId: string }) {
       setEventName(cleanLinkText(data.eventName, LEGACY_EVENT_NAME));
       setEventAddress(cleanLinkText(data.address, LEGACY_NO_ADDRESS));
 
-      if (data.dateTime) {
-        const { dateLabel, timeLabel } = formatEventDateTime(
-          data.dateTime,
-          language
-        );
-        setEventDateLabel(dateLabel);
-        setEventTimeLabel(timeLabel);
-      }
+      setEventDateTime(data.dateTime ?? null);
     }
 
     checkLink(eventId);
     fetchGuestList(eventId);
-  }, [eventId, language]);
+  }, [eventId]);
+
+  const { dateLabel: eventDateLabel, timeLabel: eventTimeLabel } = eventDateTime
+    ? formatEventDateTime(eventDateTime, language)
+    : { dateLabel: "", timeLabel: "" };
 
   const hostFirstName = hostName.split(" ")[0] || t("rsvp.invite.hostFallback");
 

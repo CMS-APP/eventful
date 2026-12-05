@@ -18,7 +18,7 @@ export function InvitesView({
   pastEvents
 }: InvitesViewProps) {
   const { t } = useTranslation();
-  const renderEvents = (events: Event[], noEventsText: string, past = false) =>
+  const renderEvents = (events: Event[], past = false) =>
     events.length > 0 ? (
       <View style={styles.eventsContainer}>
         {events.map((event) => (
@@ -37,10 +37,8 @@ export function InvitesView({
 
   return (
     <View>
-      {selectedButton === "Upcoming" &&
-        renderEvents(upcomingEvents, "No Upcoming Invites", false)}
-      {selectedButton === "Past" &&
-        renderEvents(pastEvents, "No Past Invites", true)}
+      {selectedButton === "Upcoming" && renderEvents(upcomingEvents)}
+      {selectedButton === "Past" && renderEvents(pastEvents, true)}
     </View>
   );
 }

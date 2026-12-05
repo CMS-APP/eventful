@@ -12,6 +12,10 @@ import { EventsStackParamList } from "@/app/navigation";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import {
+  RSVP_RESPONSES,
+  responseLabel
+} from "@/features/invite/responseLabels";
 import { getEventInfo } from "@/services/firebase/event";
 import {
   getRSVPAppUsers,
@@ -84,13 +88,8 @@ export function EventInvitesRSVPEdit({
     setFetchingData(false);
   }, [event.id, userId, saveValues]);
 
-  const selections = useMemo(() => ["accept", "maybe", "decline"], []);
   const selectionLabels = useMemo(
-    () => [
-      t("events.invitesRsvp.acceptTab"),
-      t("events.invitesRsvp.maybeTab"),
-      t("events.invitesRsvp.declineTab")
-    ],
+    () => RSVP_RESPONSES.map((response) => responseLabel(t, response)),
     [t]
   );
   const selectionValues = useMemo(
@@ -189,7 +188,7 @@ export function EventInvitesRSVPEdit({
       </View>
 
       <SegmentedControl
-        selections={selections}
+        selections={RSVP_RESPONSES}
         labels={selectionLabels}
         selectionValues={selectionValues}
         selectedButton={selectedButton}

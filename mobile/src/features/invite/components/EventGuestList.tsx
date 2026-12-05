@@ -12,7 +12,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { padding } from "@/design-system/tokens/padding";
-import { getResponseLabelKey } from "@/features/invite/responseLabels";
+import { responseLabel } from "@/features/invite/responseLabels";
 import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { log } from "@/utils/logging";
@@ -85,9 +85,7 @@ export function EventGuestList({ event }: EventGuestListProps) {
             ]}
           >
             <Text type="body" color="white" style={styles.pillText}>
-              {getResponseLabelKey(guest.response)
-                ? t(getResponseLabelKey(guest.response)!)
-                : guest.response}
+              {responseLabel(t, guest.response)}
             </Text>
           </View>
         </View>

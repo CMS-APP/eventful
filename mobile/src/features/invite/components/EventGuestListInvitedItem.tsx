@@ -13,7 +13,7 @@ import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
-import { getResponseLabelKey } from "@/features/invite/responseLabels";
+import { responseLabel } from "@/features/invite/responseLabels";
 import { syncUserPicture } from "@/services/local/cache";
 import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
@@ -93,9 +93,7 @@ export function EventGuestListInvitedItem({
         </View>
         <View style={[styles.button, { backgroundColor: responseColor() }]}>
           <Text type="body" color="white" style={styles.responseText}>
-            {getResponseLabelKey(response)
-              ? t(getResponseLabelKey(response)!)
-              : response}
+            {responseLabel(t, response)}
           </Text>
         </View>
       </View>

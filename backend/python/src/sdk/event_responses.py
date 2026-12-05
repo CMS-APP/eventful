@@ -5,7 +5,7 @@ from google.cloud.firestore import Query
 
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
-from src.templates.push_copy import new_event_response_message
+from src.templates.messages import new_event_response_message
 from src.utils.language import resolve_language
 
 COOLDOWN_SECONDS = 5 * 60

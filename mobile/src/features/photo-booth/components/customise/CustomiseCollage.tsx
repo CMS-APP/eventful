@@ -13,25 +13,21 @@ import { CollageDiagram, type CollageOption } from "./CollageDiagram";
 const COLLAGE_OPTIONS: CollageOption[] = [
   {
     style: "single",
-    labelKey: "photoBooth.customiseCollage.single",
     columns: 1,
     rows: 1
   },
   {
     style: "column",
-    labelKey: "photoBooth.customiseCollage.stripOfThree",
     columns: 1,
     rows: 3
   },
   {
     style: "row",
-    labelKey: "photoBooth.customiseCollage.rowOfThree",
     columns: 3,
     rows: 1
   },
   {
     style: "square",
-    labelKey: "photoBooth.customiseCollage.grid",
     columns: 2,
     rows: 2
   }
@@ -55,7 +51,7 @@ export function CustomiseCollage() {
         >
           <CollageDiagram {...option} />
           <Text type="body" color={colors.black} style={styles.label}>
-            {t(option.labelKey)}
+            {t(`photoBooth.customiseCollage.styles.${option.style}`)}
           </Text>
         </TouchableOpacity>
       ))}

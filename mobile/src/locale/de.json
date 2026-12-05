@@ -7,37 +7,18 @@
     "delete": "Löschen",
     "edit": "Bearbeiten",
     "continue": "Weiter",
-    "back": "Zurück",
     "next": "Weiter",
-    "close": "Schließen",
-    "confirm": "Bestätigen",
     "tryAgain": "Erneut versuchen",
     "yes": "Ja",
     "no": "Nein",
-    "loading": "Wird geladen…",
     "error": "Fehler",
     "success": "Erfolg",
     "share": "Teilen",
-    "skip": "Überspringen",
     "search": "Suchen",
     "add": "Hinzufügen",
     "remove": "Entfernen",
-    "upgrade": "Upgrade",
-    "notNow": "Nicht jetzt",
     "settings": "Einstellungen",
-    "somethingWentWrong": "Etwas ist schiefgelaufen",
-    "pleaseTryAgain": "Bitte versuche es erneut.",
-    "noInternet": "Keine Internetverbindung",
-    "today": "Heute",
-    "tomorrow": "Morgen",
-    "yesterday": "Gestern",
-    "seeAll": "Alle anzeigen",
-    "send": "Senden",
-    "submit": "Absenden",
-    "create": "Erstellen",
-    "update": "Aktualisieren",
-    "select": "Auswählen",
-    "optional": "Optional"
+    "somethingWentWrong": "Etwas ist schiefgelaufen"
   },
   "app": {
     "celebrationScreen": {
@@ -150,10 +131,6 @@
     "googleLogin": {
       "continueWithGoogle": "Weiter mit Google",
       "errorSigningIn": "Fehler bei der Anmeldung"
-    },
-    "authInput": {
-      "showPassword": "Passwort anzeigen",
-      "hidePassword": "Passwort verbergen"
     },
     "resetLinkSent": {
       "title": "Schau in dein Postfach",
@@ -582,14 +559,18 @@
       "error": "Fehler beim Entfernen des Nutzers"
     },
     "inviteUserItem": {
-      "inviteTypeApp": "Freund in der App",
-      "inviteTypeLink": "Per Link",
-      "inviteTypeManual": "Manuell hinzugefügt",
-      "moveToAccept": "Zu „Zugesagt“ verschieben",
-      "moveToMaybe": "Zu „Vielleicht“ verschieben",
-      "moveToDecline": "Zu „Abgesagt“ verschieben",
       "userOptionsTitle": "Nutzeroptionen",
-      "selectOption": "Wähle eine Option"
+      "selectOption": "Wähle eine Option",
+      "inviteType": {
+        "app": "Freund in der App",
+        "link": "Per Link",
+        "manual": "Manuell hinzugefügt"
+      },
+      "moveTo": {
+        "accept": "Zu „Zugesagt“ verschieben",
+        "maybe": "Zu „Vielleicht“ verschieben",
+        "decline": "Zu „Abgesagt“ verschieben"
+      }
     },
     "invitesRsvp": {
       "unableToInviteTitle": "Gäste können nicht eingeladen werden",
@@ -597,10 +578,7 @@
       "inviteMoreLabel": "Mehr einladen",
       "inAppFriends": "Freunde in der App",
       "inviteViaLink": "Per Link einladen",
-      "manualGuests": "Manuelle Gäste",
-      "acceptTab": "Zugesagt",
-      "maybeTab": "Vielleicht",
-      "declineTab": "Abgesagt"
+      "manualGuests": "Manuelle Gäste"
     },
     "invitesStats": {
       "accepted": "Zugesagt",
@@ -828,10 +806,12 @@
       "title": "Collage anpassen"
     },
     "selectedCollage": {
-      "singleStyle": "Einzel-Stil",
-      "columnStyle": "Spalten-Stil",
-      "rowStyle": "Reihen-Stil",
-      "squareStyle": "Quadrat-Stil",
+      "styles": {
+        "single": "Einzel-Stil",
+        "column": "Spalten-Stil",
+        "row": "Reihen-Stil",
+        "square": "Quadrat-Stil"
+      },
       "photosTotal_one": "{{count}} Foto insgesamt",
       "photosTotal_other": "{{count}} Fotos insgesamt"
     },
@@ -870,10 +850,12 @@
       "copyGalleryLink": "Galerie-Link kopieren"
     },
     "customiseCollage": {
-      "single": "Einzeln",
-      "stripOfThree": "Streifen (3)",
-      "rowOfThree": "Reihe (3)",
-      "grid": "Raster"
+      "styles": {
+        "single": "Einzeln",
+        "column": "Streifen (3)",
+        "row": "Reihe (3)",
+        "square": "Raster"
+      }
     },
     "colorButton": {
       "textColor": "Textfarbe",
@@ -1034,7 +1016,6 @@
       "maxReachedTitle": "Maximale Fotoanzahl erreicht",
       "maxReachedMessage_one": "Du kannst höchstens {{count}} Foto hochladen.",
       "maxReachedMessage_other": "Du kannst höchstens {{count}} Fotos hochladen.",
-      "photoTitle": "Foto {{number}}",
       "limitedTitle": "Fotos begrenzt",
       "limitedMessage_one": "Nur {{count}} Foto wurde hinzugefügt, um das Limit einzuhalten.",
       "limitedMessage_other": "Nur {{count}} Fotos wurden hinzugefügt, um das Limit einzuhalten.",
@@ -1056,7 +1037,8 @@
     "responseStatus": {
       "accept": "zugesagt",
       "maybe": "vielleicht",
-      "decline": "abgesagt"
+      "decline": "abgesagt",
+      "pending": "vielleicht"
     },
     "home": {
       "youAreInvitedTo": "Einladung von",

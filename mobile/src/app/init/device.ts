@@ -5,7 +5,7 @@ import { Platform } from "react-native";
 import * as Application from "expo-application";
 import * as Device from "expo-device";
 
-import i18n, { type SupportedLanguage } from "@/locale/i18n";
+import { appLanguage } from "@/locale/i18n";
 import type { UserUpdateData } from "@/services/firebase/user";
 import { log } from "@/utils/logging";
 
@@ -30,7 +30,7 @@ export function getDeviceInfo(): UserUpdateData {
     if (first?.languageTag) {
       payload.locale = first.languageTag;
     }
-    payload.language = i18n.language as SupportedLanguage;
+    payload.language = appLanguage;
   } catch (error) {
     log(`Error getting device info: ${error}`, "error");
     return {};

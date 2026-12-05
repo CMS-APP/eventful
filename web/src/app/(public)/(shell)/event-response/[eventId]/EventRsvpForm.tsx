@@ -19,24 +19,9 @@ import { useT } from "@/lib/i18n/I18nProvider";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 
 const RESPONSES = [
-  {
-    key: "Accept",
-    labelKey: "rsvp.form.accept",
-    icon: faCheck,
-    modifier: "accept"
-  },
-  {
-    key: "Maybe",
-    labelKey: "rsvp.form.maybe",
-    icon: faClock,
-    modifier: "maybe"
-  },
-  {
-    key: "Decline",
-    labelKey: "rsvp.form.decline",
-    icon: faXmark,
-    modifier: "decline"
-  }
+  { key: "Accept", modifier: "accept", icon: faCheck },
+  { key: "Maybe", modifier: "maybe", icon: faClock },
+  { key: "Decline", modifier: "decline", icon: faXmark }
 ] as const;
 
 const COOLDOWN_SECONDS_PATTERN = /(\d+)\s*seconds?/i;
@@ -168,7 +153,7 @@ export function EventRsvpForm({
       </p>
 
       <div className="event-response-choices">
-        {RESPONSES.map(({ key, labelKey, icon, modifier }) => (
+        {RESPONSES.map(({ key, icon, modifier }) => (
           <button
             key={key}
             type="button"
@@ -178,7 +163,7 @@ export function EventRsvpForm({
             onClick={() => handleResponse(key)}
           >
             <FontAwesomeIcon icon={icon} />
-            <span>{t(labelKey)}</span>
+            <span>{t(`rsvp.form.${modifier}`)}</span>
           </button>
         ))}
       </div>

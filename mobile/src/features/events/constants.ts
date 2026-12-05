@@ -1,17 +1,3 @@
-export const TIMELINE_TEXT_LIST: string[] = [
-  "Plan Event",
-  "Confirm Venue",
-  "Invite",
-  "Plan Entertainment",
-  "Sort Food, Drinks & Snacks",
-  "Make Playlist",
-  "Decor",
-  "Shopping List",
-  "Buy Supplies",
-  "Prep",
-  "Party"
-];
-
 export const TIMELINE_LABEL_KEYS: Record<string, string> = {
   "Plan Event": "events.timeline.planEvent",
   "Confirm Venue": "events.timeline.confirmVenue",
@@ -25,6 +11,8 @@ export const TIMELINE_LABEL_KEYS: Record<string, string> = {
   Prep: "events.timeline.prep",
   Party: "events.timeline.party"
 };
+
+export const TIMELINE_TEXT_LIST: string[] = Object.keys(TIMELINE_LABEL_KEYS);
 
 export const SECTION_LABEL_KEYS: Record<string, string> = {
   Details: "events.sections.details",

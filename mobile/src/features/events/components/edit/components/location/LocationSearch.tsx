@@ -11,10 +11,7 @@ import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { ContactsSearch } from "@/features/contacts/components/ContactsSearch";
-import {
-  getCountryByCode,
-  getCountryDisplayName
-} from "@/features/events/countries";
+import { getCountryName, isKnownCountry } from "@/features/events/countries";
 import i18n from "@/locale/i18n";
 import {
   AddressField,
@@ -282,22 +279,21 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         details.addressComponents,
         details.formattedAddress
       );
-      const country = raw.countryCode
-        ? getCountryByCode(raw.countryCode)
+      const knownCountryCode = isKnownCountry(raw.countryCode)
+        ? raw.countryCode
         : undefined;
 
-      const fields = country
-        ? await getAddressFieldsForCountry(country.code)
+      const fields = knownCountryCode
+        ? await getAddressFieldsForCountry(knownCountryCode)
         : [];
       const values = {
         ...createEmptyAddressValues(fields),
         ...mapRawPlaceAddressToFields(raw, fields)
       };
-      const nextCountryCode = country?.code ?? raw.countryCode ?? "";
-      const nextCountryName =
-        (country && getCountryDisplayName(country.code)) ??
-        raw.countryCode ??
-        "";
+      const nextCountryCode = knownCountryCode ?? raw.countryCode ?? "";
+      const nextCountryName = knownCountryCode
+        ? getCountryName(knownCountryCode)
+        : (raw.countryCode ?? "");
 
       setAddressFields(fields);
       setAddressValues(values);

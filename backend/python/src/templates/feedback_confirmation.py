@@ -1,4 +1,4 @@
-from src.templates.email_copy import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
+from src.templates.messages import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
 
 
 def _get_first_name(name: str | None, username: str | None) -> str | None:
@@ -11,9 +11,7 @@ def _get_first_name(name: str | None, username: str | None) -> str | None:
 
 def _greeting(first_name: str | None, language: str) -> str:
     common = COMMON_COPY[language]
-    if name := first_name or common["fallback_name"]:
-        return common["hi"].format(name=name)
-    return common["hi"].replace(" {name}", "")
+    return common["hi"].format(name=n) if (n := first_name) else common["hi_no_name"]
 
 
 def _is_bug_report(type_: str | None) -> bool:
@@ -25,7 +23,7 @@ def _copy_for(type_: str | None, language: str) -> dict:
     return copies["bug"] if _is_bug_report(type_) else copies["feature"]
 
 
-def feedback_confirmation_email_template(feedback_data: dict, language: str = "en") -> str:
+def feedback_confirmation_email_template(feedback_data: dict, language: str) -> str:
     type_ = feedback_data.get("type")
     name = feedback_data.get("name")
     username = feedback_data.get("username")
@@ -122,5 +120,5 @@ def feedback_confirmation_email_template(feedback_data: dict, language: str = "e
 """
 
 
-def feedback_confirmation_email_subject(type_: str | None, language: str = "en") -> str:
+def feedback_confirmation_email_subject(type_: str | None, language: str) -> str:
     return _copy_for(type_, language)["subject"]

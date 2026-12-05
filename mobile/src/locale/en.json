@@ -7,37 +7,18 @@
     "delete": "Delete",
     "edit": "Edit",
     "continue": "Continue",
-    "back": "Back",
     "next": "Next",
-    "close": "Close",
-    "confirm": "Confirm",
     "tryAgain": "Try again",
     "yes": "Yes",
     "no": "No",
-    "loading": "Loading…",
     "error": "Error",
     "success": "Success",
     "share": "Share",
-    "skip": "Skip",
     "search": "Search",
     "add": "Add",
     "remove": "Remove",
-    "upgrade": "Upgrade",
-    "notNow": "Not now",
     "settings": "Settings",
-    "somethingWentWrong": "Something went wrong",
-    "pleaseTryAgain": "Please try again.",
-    "noInternet": "No internet connection",
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "seeAll": "See all",
-    "send": "Send",
-    "submit": "Submit",
-    "create": "Create",
-    "update": "Update",
-    "select": "Select",
-    "optional": "Optional"
+    "somethingWentWrong": "Something went wrong"
   },
   "app": {
     "celebrationScreen": {
@@ -150,10 +131,6 @@
     "googleLogin": {
       "continueWithGoogle": "Continue with Google",
       "errorSigningIn": "Error Signing In"
-    },
-    "authInput": {
-      "showPassword": "Show password",
-      "hidePassword": "Hide password"
     },
     "resetLinkSent": {
       "title": "Check your inbox",
@@ -582,14 +559,18 @@
       "error": "Error Removing User"
     },
     "inviteUserItem": {
-      "inviteTypeApp": "In-App Friend",
-      "inviteTypeLink": "Via Link",
-      "inviteTypeManual": "Added Manually",
-      "moveToAccept": "Move to accept",
-      "moveToMaybe": "Move to maybe",
-      "moveToDecline": "Move to decline",
       "userOptionsTitle": "User Options",
-      "selectOption": "Select an option"
+      "selectOption": "Select an option",
+      "inviteType": {
+        "app": "In-App Friend",
+        "link": "Via Link",
+        "manual": "Added Manually"
+      },
+      "moveTo": {
+        "accept": "Move to accept",
+        "maybe": "Move to maybe",
+        "decline": "Move to decline"
+      }
     },
     "invitesRsvp": {
       "unableToInviteTitle": "Unable to Invite Guests",
@@ -597,10 +578,7 @@
       "inviteMoreLabel": "Invite More",
       "inAppFriends": "In-App Friends",
       "inviteViaLink": "Invite Via Link",
-      "manualGuests": "Manual Guests",
-      "acceptTab": "accept",
-      "maybeTab": "maybe",
-      "declineTab": "decline"
+      "manualGuests": "Manual Guests"
     },
     "invitesStats": {
       "accepted": "Accepted",
@@ -828,10 +806,12 @@
       "title": "Customise Collage"
     },
     "selectedCollage": {
-      "singleStyle": "Single Style",
-      "columnStyle": "Column Style",
-      "rowStyle": "Row Style",
-      "squareStyle": "Square Style",
+      "styles": {
+        "single": "Single Style",
+        "column": "Column Style",
+        "row": "Row Style",
+        "square": "Square Style"
+      },
       "photosTotal_one": "{{count}} Photo Total",
       "photosTotal_other": "{{count}} Photos Total"
     },
@@ -870,10 +850,12 @@
       "copyGalleryLink": "Copy gallery link"
     },
     "customiseCollage": {
-      "single": "Single",
-      "stripOfThree": "Strip of 3",
-      "rowOfThree": "Row of 3",
-      "grid": "Grid"
+      "styles": {
+        "single": "Single",
+        "column": "Strip of 3",
+        "row": "Row of 3",
+        "square": "Grid"
+      }
     },
     "colorButton": {
       "textColor": "Text Color",
@@ -1034,7 +1016,6 @@
       "maxReachedTitle": "Maximum Photos Reached",
       "maxReachedMessage_one": "You can only upload up to {{count}} photo.",
       "maxReachedMessage_other": "You can only upload up to {{count}} photos.",
-      "photoTitle": "Photo {{number}}",
       "limitedTitle": "Photos Limited",
       "limitedMessage_one": "Only {{count}} photo was added to stay within the limit.",
       "limitedMessage_other": "Only {{count}} photos were added to stay within the limit.",
@@ -1056,7 +1037,8 @@
     "responseStatus": {
       "accept": "accept",
       "maybe": "maybe",
-      "decline": "decline"
+      "decline": "decline",
+      "pending": "maybe"
     },
     "home": {
       "youAreInvitedTo": "You Are Invited To",

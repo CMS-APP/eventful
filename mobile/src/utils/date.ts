@@ -1,8 +1,6 @@
 import i18n, { getFormattingLocale } from "@/locale/i18n";
 import { Event } from "@/types/Event";
 
-const REFERENCE_MONDAY = new Date(2024, 0, 1);
-
 export function parseDatabaseDate(date: any) {
   if (!date) return null;
 
@@ -55,14 +53,7 @@ export function getMonthName(month: number, style: "short" | "long") {
 
 export function getWeekdayNamesFromMonday(style: "short" | "long") {
   return Array.from({ length: 7 }, (_, index) =>
-    formatWeekday(
-      new Date(
-        REFERENCE_MONDAY.getFullYear(),
-        REFERENCE_MONDAY.getMonth(),
-        REFERENCE_MONDAY.getDate() + index
-      ),
-      style
-    )
+    formatWeekday(new Date(2024, 0, 1 + index), style)
   );
 }
 

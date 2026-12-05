@@ -4,17 +4,14 @@ import { messages } from "./messages";
 export type TranslationValues = Record<string, string | number>;
 export type Translate = (key: string, values?: TranslationValues) => string;
 
+type MessageTree = { [key: string]: string | MessageTree };
+
 function lookup(language: Language, key: string): string | undefined {
-  const value = key
-    .split(".")
-    .reduce<unknown>(
-      (node, part) =>
-        node && typeof node === "object"
-          ? (node as Record<string, unknown>)[part]
-          : undefined,
-      messages[language]
-    );
-  return typeof value === "string" ? value : undefined;
+  let node: string | MessageTree | undefined = messages[language];
+  for (const part of key.split(".")) {
+    node = typeof node === "object" ? node[part] : undefined;
+  }
+  return typeof node === "string" ? node : undefined;
 }
 
 function resolve(language: Language, key: string, count: unknown) {

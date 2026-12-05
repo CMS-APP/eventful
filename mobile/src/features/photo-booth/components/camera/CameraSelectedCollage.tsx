@@ -9,13 +9,6 @@ import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/P
 import { CameraCollageDiagram } from "./CameraCollageDiagram";
 import { CustomiseCollageModal } from "./CustomiseCollageModal";
 
-const COLLAGE_STYLE_LABEL_KEYS: Record<string, string> = {
-  single: "photoBooth.selectedCollage.singleStyle",
-  column: "photoBooth.selectedCollage.columnStyle",
-  row: "photoBooth.selectedCollage.rowStyle",
-  square: "photoBooth.selectedCollage.squareStyle"
-};
-
 export function CameraSelectedCollage({
   show,
   setShow
@@ -40,9 +33,9 @@ export function CameraSelectedCollage({
       style={[styles.textContainer, isColumnStyle && styles.textContainerRow]}
     >
       <Text type="subHeader" color={colors.white}>
-        {COLLAGE_STYLE_LABEL_KEYS[collageStyle]
-          ? t(COLLAGE_STYLE_LABEL_KEYS[collageStyle])
-          : collageStyle}
+        {t(`photoBooth.selectedCollage.styles.${collageStyle}`, {
+          defaultValue: collageStyle
+        })}
       </Text>
       <Text type="body" color={colors.lightGray}>
         {t("photoBooth.selectedCollage.photosTotal", { count: photoCount })}

@@ -19,10 +19,9 @@ def handle_send_verification_email_request(req, mjApiKey, mjSecret):
 
     req = format_request(req)
     email = req.get("email", "")
-    language = req.get("language")
 
     try:
-        send_email_verification(mjApiKey, mjSecret, email, language)
+        send_email_verification(mjApiKey, mjSecret, email, req.get("language"))
     except UserNotFound:
         return response("User not found", 400)
     except EmailAlreadyVerified:

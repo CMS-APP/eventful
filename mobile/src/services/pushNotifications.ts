@@ -5,9 +5,7 @@ import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
 
 import { textFormatter } from "@/design-system/tokens/fonts";
-import i18n, { type SupportedLanguage } from "@/locale/i18n";
-import { API_COLLECTIONS } from "@/services/api/constants";
-import { getDocument } from "@/services/api/get";
+import i18n from "@/locale/i18n";
 import {
   NotificationKind,
   NotificationParams,
@@ -129,28 +127,16 @@ async function schedulePushNotification(
   }
 }
 
-async function getRecipientLanguage(user: User): Promise<SupportedLanguage> {
-  const knownLanguage = getUserLanguage(user);
-  if (knownLanguage) {
-    return knownLanguage;
-  }
-  try {
-    const storedUser = (await getDocument(API_COLLECTIONS.USER, user.uid)) as
-      User | undefined;
-    return getUserLanguage(storedUser) ?? "en";
-  } catch {
-    return "en";
-  }
-}
-
 async function sendUserNotification(
   user: User,
   kind: NotificationKind,
   params: NotificationParams,
   data: any
 ) {
-  const language = await getRecipientLanguage(user);
-  const { title, body } = buildPushMessage(kind, params, language);
+  if (!user.pushTokens?.length) {
+    return;
+  }
+  const { title, body } = buildPushMessage(kind, params, getUserLanguage(user));
   await schedulePushNotification(user, title, body, data);
 }
 

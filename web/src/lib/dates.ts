@@ -1,17 +1,19 @@
-export const EVENT_DATE_LOCALES: Record<string, string> = {
+import { DEFAULT_LANGUAGE, type Language } from "@/lib/i18n/config";
+
+const LOCALES: Record<Language, string> = {
   en: "en-GB",
   fr: "fr-FR",
   de: "de-DE"
 };
 
-export function localeFor(language: string) {
-  return EVENT_DATE_LOCALES[language] ?? language;
+export function localeFor(language: Language) {
+  return LOCALES[language];
 }
 
 export function formatUtcDate(
   dateStr: string,
   options: Intl.DateTimeFormatOptions,
-  language = "en"
+  language: Language = DEFAULT_LANGUAGE
 ): string {
   const date = new Date(`${dateStr}T00:00:00Z`);
   return date.toLocaleDateString(localeFor(language), {
@@ -20,11 +22,17 @@ export function formatUtcDate(
   });
 }
 
-export function formatShortUtcDate(dateStr: string, language = "en"): string {
+export function formatShortUtcDate(
+  dateStr: string,
+  language: Language = DEFAULT_LANGUAGE
+): string {
   return formatUtcDate(dateStr, { month: "short", day: "numeric" }, language);
 }
 
-export function formatMediumUtcDate(dateStr: string, language = "en"): string {
+export function formatMediumUtcDate(
+  dateStr: string,
+  language: Language = DEFAULT_LANGUAGE
+): string {
   return formatUtcDate(
     dateStr,
     { month: "short", day: "numeric", year: "numeric" },
@@ -32,7 +40,10 @@ export function formatMediumUtcDate(dateStr: string, language = "en"): string {
   );
 }
 
-export function formatDateTime(iso: string, language = "en"): string {
+export function formatDateTime(
+  iso: string,
+  language: Language = DEFAULT_LANGUAGE
+): string {
   try {
     const date = new Date(iso);
     return date.toLocaleString(localeFor(language), {
@@ -46,7 +57,7 @@ export function formatDateTime(iso: string, language = "en"): string {
 
 export function formatEventDateTime(
   dateTime: { seconds: number },
-  language = "en"
+  language: Language = DEFAULT_LANGUAGE
 ) {
   const date = new Date(dateTime.seconds * 1000);
   const locale = localeFor(language);
@@ -66,10 +77,13 @@ export function formatEventDateTime(
   return { dateLabel, timeLabel };
 }
 
-export function formatGalleryDate(date: string | null, language = "en") {
+export function formatGalleryDate(
+  date: string | null,
+  language: Language = DEFAULT_LANGUAGE
+) {
   if (!date) return null;
   return new Date(date)
-    .toLocaleDateString(EVENT_DATE_LOCALES[language] ?? "en-GB", {
+    .toLocaleDateString(localeFor(language), {
       weekday: "short",
       day: "numeric",
       month: "short",

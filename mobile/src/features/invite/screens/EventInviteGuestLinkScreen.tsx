@@ -18,7 +18,7 @@ import { EventInviteUserItem } from "@/features/events/components/guest-list/Eve
 import { LinkInviteDisclaimerModal } from "@/features/invite/components/LinkInviteDisclaimerModal";
 import {
   RSVP_RESPONSES,
-  getResponseLabelKey
+  responseLabel
 } from "@/features/invite/responseLabels";
 import {
   trackInviteLinkCopied,
@@ -210,9 +210,7 @@ export function EventInviteGuestLinkScreen({
 
           <SegmentedControl
             selections={RSVP_RESPONSES}
-            labels={RSVP_RESPONSES.map((value) =>
-              t(getResponseLabelKey(value)!)
-            )}
+            labels={RSVP_RESPONSES.map((value) => responseLabel(t, value))}
             selectionValues={[
               acceptNum.toString(),
               maybeNum.toString(),

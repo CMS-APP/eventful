@@ -1,7 +1,7 @@
-from src.templates.email_copy import COMMON_COPY, FORGOT_PASSWORD_COPY
+from src.templates.messages import COMMON_COPY, FORGOT_PASSWORD_COPY
 
 
-def forgot_password_template(forgot_password_link: str, language: str = "en") -> str:
+def forgot_password_template(forgot_password_link: str, language: str) -> str:
     copy = FORGOT_PASSWORD_COPY[language]
     common = COMMON_COPY[language]
     return f"""

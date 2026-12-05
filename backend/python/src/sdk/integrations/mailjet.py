@@ -5,13 +5,13 @@ import requests
 from mailjet_rest import Client
 
 from src.sdk.firebase.users import get_user_info
-from src.templates.email_copy import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.feedback import feedback_email_template
 from src.templates.feedback_confirmation import (
     feedback_confirmation_email_subject,
     feedback_confirmation_email_template,
 )
 from src.templates.forgot_password import forgot_password_template
+from src.templates.messages import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.verify_email import verify_email_template
 from src.utils.language import resolve_language
 
@@ -24,7 +24,7 @@ def _client(mj_api_key, mj_secret) -> Client:
     return Client(auth=(mj_api_key.value, mj_secret.value), version="v3")
 
 
-def send_verification_email(mj_api_key, mj_secret, to, verification_link, language="en") -> None:
+def send_verification_email(mj_api_key, mj_secret, to, verification_link, language) -> None:
     client = _client(mj_api_key, mj_secret)
     payload = {
         "FromEmail": FROM_EMAIL,
@@ -48,7 +48,7 @@ def send_verification_email(mj_api_key, mj_secret, to, verification_link, langua
 
 
 def send_forgot_password_email(
-    mj_api_key, mj_secret, to: str, forgot_password_link: str, language: str = "en"
+    mj_api_key, mj_secret, to: str, forgot_password_link: str, language: str
 ) -> None:
     client = _client(mj_api_key, mj_secret)
     client.send.create(
@@ -88,7 +88,7 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
     name = feedback_data.get("name")
     username = feedback_data.get("username")
     type_ = feedback_data.get("type")
-    language = feedback_data.get("language") or "en"
+    language = feedback_data["language"]
     recipient_name = name or username or email
 
     client = _client(mj_api_key, mj_secret)
@@ -107,11 +107,8 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data: dict)
 def _build_feedback_data(raw_data: dict) -> dict:
     timestamp = raw_data.get("timestamp") or datetime.now(timezone.utc)
 
-    name = ""
-    user = None
-    if userId := raw_data.get("userId"):
-        user = get_user_info(userId)
-        name = (user or {}).get("name") or ""
+    user = get_user_info(uid) if (uid := raw_data.get("userId")) else None
+    name = (user or {}).get("name") or ""
 
     return {
         "message": raw_data.get("message") or "",

@@ -18,26 +18,29 @@ export function getDeviceCurrencyCode(): string {
   return REGION_CURRENCIES[region] ?? "USD";
 }
 
-function currencyFormatter() {
-  return new Intl.NumberFormat(getFormattingLocale(), {
-    style: "currency",
-    currency: getDeviceCurrencyCode()
-  });
-}
+const currencyFormatter = new Intl.NumberFormat(getFormattingLocale(), {
+  style: "currency",
+  currency: getDeviceCurrencyCode()
+});
+
+const inputFormatter = new Intl.NumberFormat(getFormattingLocale(), {
+  useGrouping: false,
+  maximumFractionDigits: 2
+});
+
+const decimalSeparator = new Intl.NumberFormat(getFormattingLocale())
+  .format(1.5)
+  .charAt(1);
 
 export function formatCurrency(value: number) {
-  return currencyFormatter().format(value || 0);
+  return currencyFormatter.format(value || 0);
 }
 
 export function getCurrencySymbolForDevice() {
-  return currencyFormatter()
+  return currencyFormatter
     .format(0)
     .replace(/[\d.,\s\u00a0\u202f-]/g, "")
     .trim();
-}
-
-function getDecimalSeparator() {
-  return new Intl.NumberFormat(getFormattingLocale()).format(1.5).charAt(1);
 }
 
 export function parseAmount(text: string): number | null {
@@ -59,7 +62,7 @@ export function parseAmount(text: string): number | null {
   const integerPart = cleaned.slice(0, separatorIndex).replace(/[.,]/g, "");
   const fractionPart = cleaned.slice(separatorIndex + 1);
   const isGrouping =
-    separator !== getDecimalSeparator() && /^\d{3}$/.test(fractionPart);
+    separator !== decimalSeparator && /^\d{3}$/.test(fractionPart);
 
   const parsed = Number(
     isGrouping ? integerPart + fractionPart : `${integerPart}.${fractionPart}`
@@ -68,8 +71,5 @@ export function parseAmount(text: string): number | null {
 }
 
 export function formatAmountForInput(value: number) {
-  return new Intl.NumberFormat(getFormattingLocale(), {
-    useGrouping: false,
-    maximumFractionDigits: 2
-  }).format(value);
+  return inputFormatter.format(value);
 }

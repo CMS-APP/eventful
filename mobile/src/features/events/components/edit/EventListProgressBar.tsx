@@ -6,6 +6,7 @@ import { Animated, StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { formatPercent } from "@/utils/number";
 
 interface EventListProgressBarProps {
   doneCount: number;
@@ -16,7 +17,7 @@ export function EventListProgressBar({
   doneCount,
   total
 }: EventListProgressBarProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const percentage = total > 0 ? Math.round((doneCount / total) * 100) : 0;
   const [animatedWidth] = useState(() => new Animated.Value(percentage));
 
@@ -35,10 +36,7 @@ export function EventListProgressBar({
           {t("events.toDoShopping.progress", { done: doneCount, total })}
         </Text>
         <Text type="caption" color={colors.white}>
-          {new Intl.NumberFormat(i18n.language, {
-            style: "percent",
-            maximumFractionDigits: 0
-          }).format(percentage / 100)}
+          {formatPercent(percentage / 100)}
         </Text>
       </View>
 

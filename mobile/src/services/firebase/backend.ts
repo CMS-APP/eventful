@@ -3,7 +3,7 @@ import { FirebaseAuthTypes } from "@react-native-firebase/auth";
 import Constants from "expo-constants";
 
 import { getAppCheckToken } from "@/app/init/firebase";
-import i18n from "@/locale/i18n";
+import { appLanguage } from "@/locale/i18n";
 
 const DEV_HOST = Constants.expoConfig?.hostUri?.split(":")[0] ?? "localhost";
 
@@ -82,7 +82,7 @@ async function get(
 export async function sendVerificationEmail(user: FirebaseAuthTypes.User) {
   return await post(
     ENDPOINTS.sendVerificationEmail,
-    { email: user.email, language: i18n.language },
+    { email: user.email, language: appLanguage },
     { throwOnError: false }
   );
 }
@@ -90,7 +90,7 @@ export async function sendVerificationEmail(user: FirebaseAuthTypes.User) {
 export async function forgotPassword(email: string) {
   return await post(
     ENDPOINTS.forgotPassword,
-    { email, language: i18n.language },
+    { email, language: appLanguage },
     { throwOnError: false }
   );
 }
