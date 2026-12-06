@@ -3,21 +3,19 @@ import { StyleSheet, View } from "react-native";
 import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
+import { CollageBackground } from "./CollageBackground";
 import { PhotoBoothText } from "./PhotoBoothText";
 import { ResultImage } from "./ResultImage";
 import { COLLAGE_BASE_WIDTH } from "./collageScale";
-import { previewPlaceholderPhoto } from "./previewPlaceholderPhoto";
 
 type PhotoBoothSingleCollageProps = {
   filter: string;
   onPhotoPress?: (index: number) => void;
-  preview?: boolean;
 };
 
 export function PhotoBoothSingleCollage({
   filter,
-  onPhotoPress = () => {},
-  preview = false
+  onPhotoPress = () => {}
 }: PhotoBoothSingleCollageProps) {
   const width = COLLAGE_BASE_WIDTH;
   const padding = 12;
@@ -29,7 +27,7 @@ export function PhotoBoothSingleCollage({
   const { photos } = usePhotoBoothCamera();
   const { frameColor, flipPhotosHorizontally } = usePhotoBoothSettings();
 
-  const photo = preview ? previewPlaceholderPhoto(0) : photos[0];
+  const photo = photos[0];
 
   return (
     <View style={styles.container}>
@@ -39,12 +37,12 @@ export function PhotoBoothSingleCollage({
           { backgroundColor: frameColor, padding, width: totalWidth }
         ]}
       >
+        <CollageBackground />
         {photo && (
           <ResultImage
             filter={filter}
             key={`slot-0-${photo.uri}`}
             photo={photo}
-            preview={preview}
             flipped={flipPhotosHorizontally}
             width={imageWidth}
             height={imageHeight}

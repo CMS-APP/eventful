@@ -8,6 +8,18 @@ export const COLLAGE_OUTPUT_SCALE = 3;
 
 export type CollageSize = { width: number; height: number };
 
+export function getCollageOutputSize(size: CollageSize): CollageSize {
+  return {
+    width: Math.round(size.width * COLLAGE_OUTPUT_SCALE),
+    height: Math.round(size.height * COLLAGE_OUTPUT_SCALE)
+  };
+}
+
+export function formatCollageSize(size: CollageSize) {
+  const { width, height } = getCollageOutputSize(size);
+  return `${width} × ${height} px`;
+}
+
 export function getCollageCaptureOptions(
   size: CollageSize | null
 ): CaptureOptions {
@@ -16,10 +28,11 @@ export function getCollageCaptureOptions(
   if (!size) return options;
 
   const devicePixelRatio = Platform.OS === "ios" ? PixelRatio.get() : 1;
+  const { width, height } = getCollageOutputSize(size);
 
   return {
     ...options,
-    width: Math.round(size.width * COLLAGE_OUTPUT_SCALE) / devicePixelRatio,
-    height: Math.round(size.height * COLLAGE_OUTPUT_SCALE) / devicePixelRatio
+    width: width / devicePixelRatio,
+    height: height / devicePixelRatio
   };
 }

@@ -14,6 +14,7 @@ export const colors = {
   white: "#FAF9F6",
   black: "#000000",
   blackTransparent: "#00000080",
+  whiteTransparent: "#FAF9F680",
   transparent: "transparent",
   red: "#FF0000",
   amber: "#FFA500",

@@ -9,7 +9,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
 
+import { Image } from "expo-image";
+
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
+import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 import { PhotoBoothText } from "../result/PhotoBoothText";
@@ -35,6 +38,7 @@ export function AnimatedPreviewCollage({
   const { screenWidth } = useAppDimensions();
   const { collageStyle, filter, frameColor, flipPhotosHorizontally } =
     usePhotoBoothSettings();
+  const { activeBackgroundUri, setCollageSize } = usePhotoBoothBackground();
 
   const boxWidth = screenWidth - horizontalPadding;
   const geometry = useMemo(
@@ -84,6 +88,11 @@ export function AnimatedPreviewCollage({
     textTopValue
   ]);
 
+  useEffect(() => {
+    if (measuredTextHeight === undefined) return;
+    setCollageSize({ width: geometry.frameWidth, height: frameHeight });
+  }, [geometry.frameWidth, frameHeight, measuredTextHeight, setCollageSize]);
+
   const backgroundStyle = useAnimatedStyle(() => {
     const currentScale = scaleValue.value;
     const width = frameWidthValue.value * currentScale;
@@ -95,6 +104,18 @@ export function AnimatedPreviewCollage({
         { scaleX: width / BACKGROUND_SIZE },
         { scaleY: height / BACKGROUND_SIZE }
       ]
+    };
+  });
+
+  const backgroundImageStyle = useAnimatedStyle(() => {
+    const currentScale = scaleValue.value;
+    const width = frameWidthValue.value * currentScale;
+    const height = frameHeightValue.value * currentScale;
+    return {
+      height,
+      left: (boxWidth - width) / 2,
+      top: (maxHeight - height) / 2,
+      width
     };
   });
 
@@ -135,6 +156,16 @@ export function AnimatedPreviewCollage({
         ]}
       />
 
+      {activeBackgroundUri && (
+        <Animated.View style={[styles.backgroundImage, backgroundImageStyle]}>
+          <Image
+            source={{ uri: activeBackgroundUri }}
+            contentFit="cover"
+            style={StyleSheet.absoluteFill}
+          />
+        </Animated.View>
+      )}
+
       {geometry.slots.map((rect, slot) => (
         <AnimatedSlot
           key={slot}
@@ -174,6 +205,10 @@ const styles = StyleSheet.create({
     top: 0,
     transformOrigin: "top left",
     width: BACKGROUND_SIZE
+  },
+  backgroundImage: {
+    overflow: "hidden",
+    position: "absolute"
   },
   hidden: {
     opacity: 0

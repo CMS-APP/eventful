@@ -14,11 +14,13 @@ import { CurvyHeaderProps } from "./props";
 
 type CurvyHeaderV2Props = {
   curvyHeaderProps?: CurvyHeaderProps;
+  hasNonScrollChildren?: boolean;
   children?: React.ReactNode;
 };
 
 export function CurvyHeaderV2({
   curvyHeaderProps,
+  hasNonScrollChildren,
   children
 }: CurvyHeaderV2Props) {
   const navigation = useNavigation();
@@ -55,11 +57,17 @@ export function CurvyHeaderV2({
 
       <ArcCutout
         color={curvyHeaderProps?.arcCutoutColor}
-        position={{ top: isAndroid ? 63.6 : 62, right: 0 }}
+        position={{
+          top: (isAndroid ? 67.6 : 66) + (hasNonScrollChildren ? 0 : -54),
+          right: 0
+        }}
       />
       <ArcCutout
         color={curvyHeaderProps?.backgroundColor}
-        position={{ top: isAndroid ? 103.8 : 102, left: 0 }}
+        position={{
+          top: (isAndroid ? 107.8 : 106) + (hasNonScrollChildren ? 0 : -54),
+          left: 0
+        }}
         rotation={-90}
       />
     </View>
@@ -75,7 +83,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginHorizontal: 24,
-    marginTop: 12
+    marginVertical: 12
   },
   spacer: {
     width: 24

@@ -3,8 +3,10 @@ import { useCallback } from "react";
 import { Image, StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { colors } from "@/design-system/tokens/colors";
 import { getCustomFontStyle } from "@/design-system/tokens/fonts";
 import { textStyles } from "@/design-system/tokens/text";
+import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 export function PhotoBoothText({
@@ -23,6 +25,8 @@ export function PhotoBoothText({
     customSubTitleFont,
     customSubTitleFontSize
   } = usePhotoBoothSettings();
+  const { activeBackgroundUri } = usePhotoBoothBackground();
+  const onPhoto = activeBackgroundUri !== null;
 
   const hexToRgb = useCallback((hex: string) => {
     const [r, g, b] = hex
@@ -82,6 +86,16 @@ export function PhotoBoothText({
     };
   }, [collage]);
 
+  const getWatermarkPillStyle = useCallback(() => {
+    const column = collage === "column";
+    return {
+      borderRadius: column ? 3 : 8,
+      paddingHorizontal: column ? 1.6 : 4,
+      paddingVertical: column ? 0.8 : 2,
+      shadowRadius: column ? 1.5 : 4
+    };
+  }, [collage]);
+
   const getWatermarkTextStyle = useCallback(() => {
     return {
       fontSize:
@@ -132,7 +146,13 @@ export function PhotoBoothText({
         )}
       </View>
       {!removeWatermark && (
-        <View style={[styles.watermarkContainer, getWatermarkContainerStyle()]}>
+        <View
+          style={[
+            styles.watermarkContainer,
+            getWatermarkContainerStyle(),
+            onPhoto && [styles.watermarkPill, getWatermarkPillStyle()]
+          ]}
+        >
           <Image
             source={require("@/assets/logos/eventful-logo.png")}
             style={[styles.watermarkImage, getWatermarkStyle()]}
@@ -143,7 +163,7 @@ export function PhotoBoothText({
             style={[
               styles.watermarkText,
               getWatermarkTextStyle(),
-              { color: getTextColor(frameColor) }
+              { color: onPhoto ? colors.darkGray : getTextColor(frameColor) }
             ]}
           >
             Eventful App
@@ -192,6 +212,14 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     height: 24,
     width: 24
+  },
+  watermarkPill: {
+    alignSelf: "flex-start",
+    backgroundColor: colors.whiteTransparent,
+    elevation: 1,
+    shadowColor: colors.black,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08
   },
   watermarkText: {
     fontSize: 10,

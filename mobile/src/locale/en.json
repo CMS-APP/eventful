@@ -870,10 +870,40 @@
       "font": "Font",
       "size": "Size"
     },
+    "template": {
+      "photo": "Photo {{number}}",
+      "yourText": "Your text",
+      "sizeLabel": "{{size}} · Eventful template",
+      "shareTitle": "Share background template",
+      "shareMessage": "Design a background over this template, then upload it in Eventful's photo booth.",
+      "filename": "Eventful Background Template",
+      "error": "Couldn't create the template"
+    },
+    "customiseBackground": {
+      "plain": "Plain",
+      "yourPhoto": "Your photo",
+      "uploadFromLibrary": "Upload from library",
+      "change": "Change"
+    },
+    "backgrounds": {
+      "title": "Backgrounds",
+      "uploadAt": "Upload images at",
+      "saved": "Saved · {{count}} of {{max}}",
+      "addPhoto": "Add photo",
+      "lowRes": "Low res",
+      "useBackground": "Use background",
+      "limitReached": "You can save up to {{max}} backgrounds. Hold one down to delete it.",
+      "addError": "Couldn't add that image",
+      "deleteTitle": "Delete background?",
+      "deleteMessage": "It will be removed from your saved backgrounds.",
+      "deleteError": "Couldn't delete that background"
+    },
     "layoutTab": {
       "layout": "Layout",
+      "background": "Background",
       "filters": "Filters",
-      "colors": "Colors"
+      "colors": "Colors",
+      "template": "Template"
     },
     "textColorsTab": {
       "text": "Text",

@@ -3,11 +3,13 @@ import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { trackPhotoBoothCustomised } from "@/services/analytics/events";
 
 import { filters } from "../../../filters";
 import { ColorButton } from "../ColorButton";
+import { CustomiseBackground } from "../CustomiseBackground";
 import { CustomiseCollage } from "../CustomiseCollage";
 import { FilterButton } from "../FilterButton";
 import { LivePreview } from "../LivePreview";
@@ -15,6 +17,7 @@ import { LivePreview } from "../LivePreview";
 export function LayoutTab() {
   const { t } = useTranslation();
   const { filter, setFilter, frameColor, textColor } = usePhotoBoothSettings();
+  const { activeBackgroundUri } = usePhotoBoothBackground();
 
   function handleFilterChange(nextFilter: string) {
     setFilter(nextFilter);
@@ -27,6 +30,9 @@ export function LayoutTab() {
 
       <Text type="subHeader">{t("photoBooth.layoutTab.layout")}</Text>
       <CustomiseCollage />
+
+      <Text type="subHeader">{t("photoBooth.layoutTab.background")}</Text>
+      <CustomiseBackground />
 
       <Text type="subHeader">{t("photoBooth.layoutTab.filters")}</Text>
 
@@ -48,7 +54,11 @@ export function LayoutTab() {
 
       <Text type="subHeader">{t("photoBooth.layoutTab.colors")}</Text>
       <View style={styles.colorsRow}>
-        <ColorButton color={frameColor} type="frame" />
+        <ColorButton
+          color={frameColor}
+          type="frame"
+          disabled={activeBackgroundUri !== null}
+        />
         <ColorButton color={textColor} type="text" />
       </View>
     </View>

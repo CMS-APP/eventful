@@ -147,6 +147,7 @@ export type PhotoBoothStackParamList = {
   PhotoBoothRedoPhoto: { index: number };
   PhotoBoothCustomise: undefined;
   PhotoBoothColorPicker: { type: string; color: string };
+  PhotoBoothBackgrounds: undefined;
   PhotoBoothGallery: undefined;
   PhotoBoothEventGallery: {
     event: GalleryEvent;

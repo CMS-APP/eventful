@@ -7,7 +7,6 @@ import { SegmentedIconControl } from "@/design-system/components/buttons/Segment
 import { colors } from "@/design-system/tokens/colors";
 
 import { LayoutTab } from "../components/customise/tabs/LayoutTab";
-import { PreviewTab } from "../components/customise/tabs/PreviewTab";
 import { SettingsTab } from "../components/customise/tabs/SettingsTab";
 import { TextColorsTab } from "../components/customise/tabs/TextColorsTab";
 
@@ -32,17 +31,16 @@ export function PhotoBoothCustomise() {
       }}
       nonScrollChildren={
         <SegmentedIconControl
-          icons={["images", "font", "sliders-h", "eye"]}
+          icons={["images", "font", "sliders-h"]}
           selectedIcon={selectedIcon}
           setSelectedIcon={setSelectedIcon}
         />
       }
-      nonScrollConfig={{ paddingTop: 20 }}
+      nonScrollConfig={{ paddingTop: 12 }}
     >
       {selectedIcon === "images" && <LayoutTab />}
       {selectedIcon === "font" && <TextColorsTab />}
       {selectedIcon === "sliders-h" && <SettingsTab />}
-      {selectedIcon === "eye" && <PreviewTab />}
     </Screen>
   );
 }

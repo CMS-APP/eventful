@@ -241,21 +241,28 @@ async function resolveUriForShare(uri: string): Promise<string> {
   return copyImageToShareCache(trimmed);
 }
 
-export async function sharePhoto(uri: string): Promise<void> {
+type ShareContent = { title: string; message: string; filename: string };
+
+export async function sharePhoto(
+  uri: string,
+  content?: ShareContent
+): Promise<boolean> {
   try {
     const shareUrl = await resolveUriForShare(uri);
     await Share.open({
-      title: i18n.t("services.sharePhoto.title"),
+      title: content?.title ?? i18n.t("services.sharePhoto.title"),
       url: shareUrl,
       type: "image/png",
-      message: i18n.t("services.sharePhoto.message"),
-      filename: i18n.t("services.sharePhoto.filename")
+      message: content?.message ?? i18n.t("services.sharePhoto.message"),
+      filename: content?.filename ?? i18n.t("services.sharePhoto.filename")
     });
+    return true;
   } catch (error) {
     const message = (error as Error)?.message ?? "";
     if (message !== "User did not share") {
       log(`Error sharing photo: ${error}`, "error");
       showErrorToast(i18n.t("services.sharePhoto.error"));
     }
+    return false;
   }
 }

@@ -3,21 +3,19 @@ import { StyleSheet, View } from "react-native";
 import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
+import { CollageBackground } from "./CollageBackground";
 import { PhotoBoothText } from "./PhotoBoothText";
 import { ResultImage } from "./ResultImage";
 import { COLLAGE_BASE_WIDTH } from "./collageScale";
-import { previewPlaceholderPhoto } from "./previewPlaceholderPhoto";
 
 type PhotoBoothColumnCollageProps = {
   filter: string;
   onPhotoPress?: (index: number) => void;
-  preview?: boolean;
 };
 
 export function PhotoBoothColumnCollage({
   filter,
-  onPhotoPress = () => {},
-  preview = false
+  onPhotoPress = () => {}
 }: PhotoBoothColumnCollageProps) {
   const width = COLLAGE_BASE_WIDTH;
 
@@ -29,9 +27,7 @@ export function PhotoBoothColumnCollage({
   const { photos } = usePhotoBoothCamera();
   const { frameColor, flipPhotosHorizontally } = usePhotoBoothSettings();
 
-  const columnPhotos = preview
-    ? [0, 1, 2].map((slot) => previewPlaceholderPhoto(slot))
-    : photos.slice(0, 3);
+  const columnPhotos = photos.slice(0, 3);
 
   return (
     <View style={styles.container}>
@@ -42,12 +38,12 @@ export function PhotoBoothColumnCollage({
           { backgroundColor: frameColor, width: totalWidth }
         ]}
       >
+        <CollageBackground />
         {columnPhotos.map((photo, slot) => (
           <ResultImage
             filter={filter}
             key={`slot-${slot}-${photo.uri}`}
             photo={photo}
-            preview={preview}
             flipped={flipPhotosHorizontally}
             width={imageWidth / 4}
             height={imageHeight / 4}

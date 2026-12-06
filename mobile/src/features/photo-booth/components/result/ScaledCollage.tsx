@@ -10,16 +10,12 @@ import { COLLAGE_BASE_WIDTH, type CollageSize } from "./collageScale";
 type ScaledCollageProps = {
   children: ReactNode;
   captureRef?: RefObject<View | null>;
-  horizontalPadding?: number;
-  maxHeight?: number;
   onSizeChange?: (size: CollageSize) => void;
 };
 
 export function ScaledCollage({
   children,
   captureRef,
-  horizontalPadding = 48,
-  maxHeight,
   onSizeChange
 }: ScaledCollageProps) {
   const { screenWidth } = useAppDimensions();
@@ -35,12 +31,10 @@ export function ScaledCollage({
     [size, onSizeChange]
   );
 
-  const availableWidth = screenWidth - horizontalPadding;
   const scale = size
     ? Math.min(
         screenWidth / COLLAGE_BASE_WIDTH,
-        availableWidth / size.width,
-        maxHeight ? maxHeight / size.height : Infinity
+        (screenWidth - 48) / size.width
       )
     : 1;
 

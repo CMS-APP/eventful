@@ -116,7 +116,7 @@ export function Screen({
         )}
 
         {headerConfig?.type === "curvy-v2" && (
-          <CurvyHeaderV2 curvyHeaderProps={headerConfig?.curvyHeaderProps}>
+          <CurvyHeaderV2 curvyHeaderProps={headerConfig?.curvyHeaderProps} hasNonScrollChildren={!!nonScrollChildren}>
             <View style={nonScrollChildrenContainerStyle}>
               {nonScrollChildren}
             </View>
