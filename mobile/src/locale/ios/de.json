@@ -1,6 +1,8 @@
 {
-  "NSCameraUsageDescription": "Eventful verwendet deine Kamera, damit du Fotos für deine Event-Seiten oder dein Profil aufnehmen kannst.",
-  "NSPhotoLibraryUsageDescription": "Eventful benötigt Zugriff auf deine Fotomediathek, um Fotos in dein Konto und deine Events hochzuladen.",
-  "NSPhotoLibraryAddUsageDescription": "Eventful benötigt Zugriff auf deine Fotomediathek, um Fotos von deinen Events zu speichern.",
-  "NSMicrophoneUsageDescription": "Eventful den Zugriff auf dein Mikrofon erlauben"
+  "ios": {
+    "NSCameraUsageDescription": "Eventful verwendet deine Kamera, damit du Fotos für deine Event-Seiten oder dein Profil aufnehmen kannst.",
+    "NSPhotoLibraryUsageDescription": "Eventful benötigt Zugriff auf deine Fotomediathek, um Fotos in dein Konto und deine Events hochzuladen.",
+    "NSPhotoLibraryAddUsageDescription": "Eventful benötigt Zugriff auf deine Fotomediathek, um Fotos von deinen Events zu speichern.",
+    "NSMicrophoneUsageDescription": "Eventful den Zugriff auf dein Mikrofon erlauben"
+  }
 }
