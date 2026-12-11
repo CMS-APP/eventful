@@ -9,11 +9,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
 
+import { Image } from "expo-image";
+
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
+import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 import { PhotoBoothText } from "../result/PhotoBoothText";
-import { COLLAGE_BASE_WIDTH } from "../result/collageScale";
+import {
+  COLLAGE_BASE_WIDTH,
+  CollageUnitContext,
+  getCollageUnit
+} from "../result/collageScale";
 import { AnimatedSlot } from "./AnimatedSlot";
 import {
   PREVIEW_TIMING,
@@ -35,11 +42,13 @@ export function AnimatedPreviewCollage({
   const { screenWidth } = useAppDimensions();
   const { collageStyle, filter, frameColor, flipPhotosHorizontally } =
     usePhotoBoothSettings();
+  const { activeBackgroundUri, setCollageSize } = usePhotoBoothBackground();
 
   const boxWidth = screenWidth - horizontalPadding;
+  const unit = getCollageUnit(screenWidth);
   const geometry = useMemo(
-    () => getCollageGeometry(collageStyle),
-    [collageStyle]
+    () => getCollageGeometry(collageStyle, unit),
+    [collageStyle, unit]
   );
   const [textHeights, setTextHeights] = useState<
     Partial<Record<TextCollage, number>>
@@ -51,7 +60,7 @@ export function AnimatedPreviewCollage({
   const frameHeight =
     geometry.textTop + (measuredTextHeight ?? 0) + geometry.padding;
   const scale = Math.min(
-    screenWidth / COLLAGE_BASE_WIDTH,
+    screenWidth / (COLLAGE_BASE_WIDTH * unit),
     boxWidth / geometry.frameWidth,
     maxHeight / frameHeight
   );
@@ -84,6 +93,20 @@ export function AnimatedPreviewCollage({
     textTopValue
   ]);
 
+  useEffect(() => {
+    if (measuredTextHeight === undefined) return;
+    setCollageSize({
+      width: geometry.frameWidth / unit,
+      height: frameHeight / unit
+    });
+  }, [
+    geometry.frameWidth,
+    frameHeight,
+    unit,
+    measuredTextHeight,
+    setCollageSize
+  ]);
+
   const backgroundStyle = useAnimatedStyle(() => {
     const currentScale = scaleValue.value;
     const width = frameWidthValue.value * currentScale;
@@ -95,6 +118,18 @@ export function AnimatedPreviewCollage({
         { scaleX: width / BACKGROUND_SIZE },
         { scaleY: height / BACKGROUND_SIZE }
       ]
+    };
+  });
+
+  const backgroundImageStyle = useAnimatedStyle(() => {
+    const currentScale = scaleValue.value;
+    const width = frameWidthValue.value * currentScale;
+    const height = frameHeightValue.value * currentScale;
+    return {
+      height,
+      left: (boxWidth - width) / 2,
+      top: (maxHeight - height) / 2,
+      width
     };
   });
 
@@ -135,6 +170,16 @@ export function AnimatedPreviewCollage({
         ]}
       />
 
+      {activeBackgroundUri && (
+        <Animated.View style={[styles.backgroundImage, backgroundImageStyle]}>
+          <Image
+            source={{ uri: activeBackgroundUri }}
+            contentFit="cover"
+            style={StyleSheet.absoluteFill}
+          />
+        </Animated.View>
+      )}
+
       {geometry.slots.map((rect, slot) => (
         <AnimatedSlot
           key={slot}
@@ -159,7 +204,9 @@ export function AnimatedPreviewCollage({
           onLayout={handleTextLayout}
           style={{ width: geometry.frameWidth - geometry.padding * 2 }}
         >
-          <PhotoBoothText collage={geometry.textCollage} />
+          <CollageUnitContext.Provider value={unit}>
+            <PhotoBoothText collage={geometry.textCollage} />
+          </CollageUnitContext.Provider>
         </Animated.View>
       </Animated.View>
     </View>
@@ -174,6 +221,10 @@ const styles = StyleSheet.create({
     top: 0,
     transformOrigin: "top left",
     width: BACKGROUND_SIZE
+  },
+  backgroundImage: {
+    overflow: "hidden",
+    position: "absolute"
   },
   hidden: {
     opacity: 0

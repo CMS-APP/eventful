@@ -8,7 +8,9 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { shadows } from "@/design-system/tokens/shadows";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
+import { CheckBadge } from "./CheckBadge";
 import { CollageDiagram, type CollageOption } from "./CollageDiagram";
+import { SelectedBorder } from "./SelectedBorder";
 
 const COLLAGE_OPTIONS: CollageOption[] = [
   {
@@ -42,13 +44,12 @@ export function CustomiseCollage() {
       {COLLAGE_OPTIONS.map((option) => (
         <TouchableOpacity
           key={option.style}
-          style={[
-            styles.item,
-            collageStyle === option.style && styles.selectedItem
-          ]}
+          style={styles.item}
           onPress={() => setCollageStyle(option.style)}
           hitSlop={getHitSlop("medium")}
         >
+          {collageStyle === option.style && <SelectedBorder />}
+          {collageStyle === option.style && <CheckBadge />}
           <CollageDiagram {...option} />
           <Text type="body" color={colors.black} style={styles.label}>
             {t(`photoBooth.customiseCollage.styles.${option.style}`)}
@@ -81,9 +82,5 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textAlign: "center",
     textTransform: "uppercase"
-  },
-  selectedItem: {
-    borderColor: colors.secondary,
-    borderWidth: 3
   }
 });

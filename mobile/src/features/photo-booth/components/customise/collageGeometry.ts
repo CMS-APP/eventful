@@ -44,7 +44,26 @@ function buildGeometry(
   };
 }
 
-export function getCollageGeometry(collageStyle: string): CollageGeometry {
+export function getCollageGeometry(
+  collageStyle: string,
+  unit = 1
+): CollageGeometry {
+  const geometry = getBaseCollageGeometry(collageStyle);
+  return {
+    ...geometry,
+    frameWidth: geometry.frameWidth * unit,
+    padding: geometry.padding * unit,
+    slots: geometry.slots.map((rect) => ({
+      x: rect.x * unit,
+      y: rect.y * unit,
+      width: rect.width * unit,
+      height: rect.height * unit
+    })),
+    textTop: geometry.textTop * unit
+  };
+}
+
+function getBaseCollageGeometry(collageStyle: string): CollageGeometry {
   const base = COLLAGE_BASE_WIDTH;
 
   if (collageStyle === "row") {

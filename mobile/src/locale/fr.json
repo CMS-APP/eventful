@@ -883,10 +883,40 @@
       "font": "Police",
       "size": "Taille"
     },
+    "template": {
+      "photo": "Photo {{number}}",
+      "yourText": "Votre texte",
+      "sizeLabel": "{{size}} · Modèle Eventful",
+      "shareTitle": "Partager le modèle d'arrière-plan",
+      "shareMessage": "Créez un arrière-plan sur ce modèle, puis importez-le dans le photobooth Eventful.",
+      "filename": "Modèle d'arrière-plan Eventful",
+      "error": "Impossible de créer le modèle"
+    },
+    "customiseBackground": {
+      "plain": "Uni",
+      "yourPhoto": "Votre photo",
+      "uploadFromLibrary": "Importer depuis la galerie",
+      "change": "Modifier"
+    },
+    "backgrounds": {
+      "title": "Arrière-plans",
+      "uploadAt": "Importez des images en",
+      "saved": "Enregistrés · {{count}} sur {{max}}",
+      "addPhoto": "Ajouter",
+      "lowRes": "Basse rés.",
+      "useBackground": "Utiliser l'arrière-plan",
+      "limitReached": "Vous pouvez enregistrer jusqu'à {{max}} arrière-plans. Appuyez longuement sur l'un d'eux pour le supprimer.",
+      "addError": "Impossible d'ajouter cette image",
+      "deleteTitle": "Supprimer l'arrière-plan ?",
+      "deleteMessage": "Il sera retiré de vos arrière-plans enregistrés.",
+      "deleteError": "Impossible de supprimer cet arrière-plan"
+    },
     "layoutTab": {
       "layout": "Mise en page",
+      "background": "Arrière-plan",
       "filters": "Filtres",
-      "colors": "Couleurs"
+      "colors": "Couleurs",
+      "template": "Modèle"
     },
     "textColorsTab": {
       "text": "Texte",

@@ -1,17 +1,30 @@
-import { useCallback } from "react";
-
 import { Image, StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { colors } from "@/design-system/tokens/colors";
 import { getCustomFontStyle } from "@/design-system/tokens/fonts";
 import { textStyles } from "@/design-system/tokens/text";
+import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
-export function PhotoBoothText({
-  collage
-}: {
-  collage?: "column" | "grid" | "row" | "single";
-}) {
+import type { TextCollage } from "../customise/collageGeometry";
+import { useCollageUnit } from "./collageScale";
+
+const FONT_DIVISOR: Record<TextCollage, number> = {
+  column: 4,
+  grid: 1.5,
+  row: 1,
+  single: 1.5
+};
+
+function getContrastColor(hex: string) {
+  const [r, g, b] = hex.match(/\w\w/g)?.map((x) => parseInt(x, 16)) ?? [
+    0, 0, 0
+  ];
+  return (r * 299 + g * 587 + b * 114) / 1000 > 128 ? "black" : "white";
+}
+
+export function PhotoBoothText({ collage = "row" }: { collage?: TextCollage }) {
   const {
     title,
     subTitle,
@@ -23,92 +36,31 @@ export function PhotoBoothText({
     customSubTitleFont,
     customSubTitleFontSize
   } = usePhotoBoothSettings();
+  const { activeBackgroundUri } = usePhotoBoothBackground();
+  const unit = useCollageUnit();
+  const onPhoto = activeBackgroundUri !== null;
+  const column = collage === "column";
+  const size = (columnValue: number, defaultValue: number) =>
+    (column ? columnValue : defaultValue) * unit;
+  const pillRadius = size(3, 8);
 
-  const hexToRgb = useCallback((hex: string) => {
-    const [r, g, b] = hex
-      .match(/\w\w/g)
-      ?.map((x: string) => parseInt(x, 16)) || [0, 0, 0];
-    return { r, g, b };
-  }, []);
-
-  const getTextColor = useCallback(
-    (backgroundColor: string) => {
-      const rgb = hexToRgb(backgroundColor);
-      const brightness = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
-      return brightness > 128 ? "black" : "white";
-    },
-    [hexToRgb]
-  );
-
-  const getFontStyle = useCallback(
-    (font: string, fontSizeString: string) => {
-      let fontSize = parseInt(fontSizeString);
-      if (collage === "column") {
-        fontSize /= 4;
-      }
-
-      if (collage === "grid" || collage === "single") {
-        fontSize /= 1.5;
-      }
-
-      return getCustomFontStyle(font, fontSize);
-    },
-    [collage]
-  );
-
-  const getTextStyle = useCallback(
-    (font: string, fontSizeString: string) => {
-      return {
-        ...getFontStyle(font, fontSizeString),
-        marginVertical: collage === "column" ? 1.6 : 6,
-        color: textColor
-      };
-    },
-    [collage, textColor, getFontStyle]
-  );
-
-  const getWatermarkContainerStyle = useCallback(() => {
-    return {
-      marginTop: collage === "column" ? 3.3 : 10,
-      gap: collage === "column" ? 1.6 : 6
-    };
-  }, [collage]);
-
-  const getWatermarkStyle = useCallback(() => {
-    return {
-      height: collage === "column" ? 6.6 : 15,
-      width: collage === "column" ? 6.6 : 15,
-      borderRadius: collage === "column" ? 1.6 : 3
-    };
-  }, [collage]);
-
-  const getWatermarkTextStyle = useCallback(() => {
-    return {
-      fontSize:
-        collage === "column"
-          ? textStyles.body.fontSize / 3
-          : textStyles.body.fontSize / 1.5,
-      letterSpacing: collage === "column" ? 0.5 : 1.5
-    };
-  }, [collage]);
+  const fontStyle = (font: string, fontSize: number) => ({
+    ...getCustomFontStyle(
+      font,
+      (Math.trunc(fontSize) / FONT_DIVISOR[collage]) * unit
+    ),
+    letterSpacing: unit
+  });
 
   return (
-    <View
-      style={
-        collage === "column" || collage === "grid" || collage === "single"
-          ? styles.columnContainer
-          : undefined
-      }
-    >
+    <View style={styles.container}>
       <View style={styles.textContainer}>
         {title && (
           <Text
             style={[
-              getFontStyle(customTitleFont, customTitleFontSize.toString()),
-              styles.title,
-              collage === "column"
-                ? styles.titleMarginColumn
-                : styles.titleMarginDefault
+              fontStyle(customTitleFont, customTitleFontSize),
+              styles.centered,
+              { marginTop: size(1.6, 15) }
             ]}
             color={textColor}
             adjustsFontSizeToFit
@@ -119,12 +71,11 @@ export function PhotoBoothText({
         {subTitle && (
           <Text
             style={[
-              getTextStyle(
-                customSubTitleFont,
-                customSubTitleFontSize.toString()
-              ),
-              styles.subtitle
+              fontStyle(customSubTitleFont, customSubTitleFontSize),
+              styles.centered,
+              { marginVertical: size(1.6, 6) }
             ]}
+            color={textColor}
             adjustsFontSizeToFit
           >
             {subTitle}
@@ -132,22 +83,48 @@ export function PhotoBoothText({
         )}
       </View>
       {!removeWatermark && (
-        <View style={[styles.watermarkContainer, getWatermarkContainerStyle()]}>
-          <Image
-            source={require("@/assets/logos/eventful-logo.png")}
-            style={[styles.watermarkImage, getWatermarkStyle()]}
-          />
-
-          <Text
-            type="body"
+        <View
+          style={[
+            { marginTop: size(3.3, 10) },
+            onPhoto && [
+              styles.watermarkPill,
+              {
+                borderRadius: pillRadius,
+                shadowOffset: { width: 0, height: unit },
+                shadowRadius: size(1.5, 4)
+              }
+            ]
+          ]}
+        >
+          <View
             style={[
-              styles.watermarkText,
-              getWatermarkTextStyle(),
-              { color: getTextColor(frameColor) }
+              styles.watermarkContainer,
+              { gap: size(1.6, 6) },
+              onPhoto && { borderRadius: pillRadius }
             ]}
           >
-            Eventful App
-          </Text>
+            <Image
+              source={require("@/assets/logos/eventful-logo.png")}
+              style={{
+                borderRadius: size(1.6, 3),
+                height: size(6.6, 15),
+                width: size(6.6, 15)
+              }}
+            />
+            <Text
+              type="body"
+              color={onPhoto ? colors.darkGray : getContrastColor(frameColor)}
+              style={{
+                fontSize: size(
+                  textStyles.body.fontSize / 3,
+                  textStyles.body.fontSize / 1.5
+                ),
+                letterSpacing: size(0.5, 1.5)
+              }}
+            >
+              Eventful App
+            </Text>
+          </View>
         </View>
       )}
     </View>
@@ -155,46 +132,30 @@ export function PhotoBoothText({
 }
 
 const styles = StyleSheet.create({
-  columnContainer: {
-    alignSelf: "stretch",
-    width: "100%"
-  },
-  subtitle: {
-    flexWrap: "wrap",
-    textAlign: "center",
-    textTransform: "none",
-    width: "100%"
-  },
-  textContainer: {
-    alignItems: "center"
-  },
-  title: {
+  centered: {
     alignSelf: "center",
     flexWrap: "wrap",
     textAlign: "center",
     textTransform: "none",
     width: "100%"
   },
-  titleMarginColumn: {
-    marginTop: 1.6
+  container: {
+    alignSelf: "stretch",
+    width: "100%"
   },
-  titleMarginDefault: {
-    marginTop: 15
+  textContainer: {
+    alignItems: "center"
   },
   watermarkContainer: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 6,
-    justifyContent: "flex-start",
-    marginTop: 12
+    overflow: "hidden"
   },
-  watermarkImage: {
-    borderRadius: 6,
-    height: 24,
-    width: 24
-  },
-  watermarkText: {
-    fontSize: 10,
-    textAlign: "left"
+  watermarkPill: {
+    alignSelf: "flex-start",
+    backgroundColor: colors.whiteTransparent,
+    elevation: 1,
+    shadowColor: colors.black,
+    shadowOpacity: 0.08
   }
 });

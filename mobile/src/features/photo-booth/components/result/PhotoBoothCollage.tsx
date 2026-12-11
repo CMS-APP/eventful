@@ -1,62 +1,71 @@
+import { useMemo } from "react";
+
+import { StyleSheet, View } from "react-native";
+
+import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
-import { PhotoBoothColumnCollage } from "./PhotoBoothColumnCollage";
-import { PhotoBoothGridCollage } from "./PhotoBoothGridCollage";
-import { PhotoBoothRowCollage } from "./PhotoBoothRowCollage";
-import { PhotoBoothSingleCollage } from "./PhotoBoothSingleCollage";
+import { getCollageGeometry } from "../customise/collageGeometry";
+import { CollageBackground } from "./CollageBackground";
+import { PhotoBoothText } from "./PhotoBoothText";
+import { ResultImage } from "./ResultImage";
+import { useCollageUnit } from "./collageScale";
 
 type PhotoBoothCollageProps = {
   filter: string;
   onPhotoPress?: (index: number) => void;
-  preview?: boolean;
 };
 
 export function PhotoBoothCollage({
   filter,
-  onPhotoPress,
-  preview = false
+  onPhotoPress = () => {}
 }: PhotoBoothCollageProps) {
-  const { collageStyle } = usePhotoBoothSettings();
+  const unit = useCollageUnit();
+  const { photos } = usePhotoBoothCamera();
+  const { collageStyle, frameColor, flipPhotosHorizontally } =
+    usePhotoBoothSettings();
 
-  if (collageStyle === "single") {
-    return (
-      <PhotoBoothSingleCollage
-        filter={filter}
-        onPhotoPress={onPhotoPress}
-        preview={preview}
-      />
-    );
-  }
+  const { frameWidth, padding, slots, visibleSlots, textTop, textCollage } =
+    useMemo(() => getCollageGeometry(collageStyle, unit), [collageStyle, unit]);
 
-  if (collageStyle === "row") {
-    return (
-      <PhotoBoothRowCollage
-        filter={filter}
-        onPhotoPress={onPhotoPress}
-        preview={preview}
-      />
-    );
-  }
-
-  if (collageStyle === "column") {
-    return (
-      <PhotoBoothColumnCollage
-        filter={filter}
-        onPhotoPress={onPhotoPress}
-        preview={preview}
-      />
-    );
-  }
-
-  if (collageStyle === "square") {
-    return (
-      <PhotoBoothGridCollage
-        filter={filter}
-        onPhotoPress={onPhotoPress}
-        preview={preview}
-      />
-    );
-  }
-
-  return null;
+  return (
+    <View
+      style={{
+        backgroundColor: frameColor,
+        paddingBottom: padding,
+        paddingHorizontal: padding,
+        paddingTop: textTop,
+        width: frameWidth
+      }}
+    >
+      <CollageBackground />
+      {slots.slice(0, visibleSlots).map((rect, slot) => {
+        const photo = photos[slot];
+        if (!photo) return null;
+        return (
+          <View
+            key={`slot-${slot}-${photo.uri}`}
+            style={[styles.slot, { left: rect.x, top: rect.y }]}
+          >
+            <ResultImage
+              filter={filter}
+              photo={photo}
+              flipped={flipPhotosHorizontally}
+              width={rect.width}
+              height={rect.height}
+              onPhotoPress={onPhotoPress}
+              index={slot}
+            />
+          </View>
+        );
+      })}
+      <PhotoBoothText collage={textCollage} />
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  slot: {
+    position: "absolute"
+  }
+});

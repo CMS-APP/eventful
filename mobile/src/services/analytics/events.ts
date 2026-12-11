@@ -121,6 +121,10 @@ export function trackPhotoBoothLocked() {
   track("photo_booth_locked");
 }
 
+export function trackPhotoBoothTemplateShared(collageStyle: string) {
+  track("photo_booth_template_shared", { collage_style: collageStyle });
+}
+
 export function trackPhotoBoothCustomised(type: "collage" | "filter") {
   track("photo_booth_customised", { type });
 }

@@ -5,10 +5,16 @@ import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { shadows } from "@/design-system/tokens/shadows";
 import { FilterWrapper } from "@/features/photo-booth/components/customise/FilterWrapper";
 import { FILTER_LABEL_KEYS } from "@/features/photo-booth/filters";
 
-const SIZE = 84;
+import { CheckBadge } from "./CheckBadge";
+import { SelectedBorder } from "./SelectedBorder";
+
+const THUMBNAIL_WIDTH = 60;
+const THUMBNAIL_HEIGHT = 76;
+const CARD_WIDTH = 88;
 
 interface FilterButtonProps {
   filter: string;
@@ -29,24 +35,25 @@ export function FilterButton({
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={styles.button}
+      style={styles.item}
       hitSlop={getHitSlop("small")}
     >
-      <View style={styles.tile}>
+      {isSelected && <SelectedBorder />}
+      <View style={styles.thumbnail}>
         <FilterWrapper
           filter={filter}
-          width={SIZE}
-          height={SIZE}
+          width={THUMBNAIL_WIDTH}
+          height={THUMBNAIL_HEIGHT}
           showGrain={needsGrain}
         >
           <Image source={imageSource} style={styles.image} />
         </FilterWrapper>
-        {isSelected && <View style={styles.selectedBorder} />}
       </View>
+      {isSelected && <CheckBadge />}
 
       <Text
-        type={isSelected ? "subHeader" : "body"}
-        color={isSelected ? colors.primary : colors.darkGray}
+        type="body"
+        color={colors.black}
         style={styles.label}
         numberOfLines={2}
       >
@@ -57,33 +64,35 @@ export function FilterButton({
 }
 
 const styles = StyleSheet.create({
-  button: {
-    alignItems: "center",
-    gap: 6,
-    width: SIZE
-  },
   image: {
-    height: SIZE,
-    width: SIZE
+    height: THUMBNAIL_HEIGHT,
+    width: THUMBNAIL_WIDTH
+  },
+  item: {
+    ...shadows.lightShadow,
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderColor: colors.lightGray,
+    borderRadius: 16,
+    borderWidth: 0.5,
+    gap: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 12,
+    width: CARD_WIDTH
   },
   label: {
     fontSize: 9,
     letterSpacing: 1,
     lineHeight: 12,
     textAlign: "center",
-    textTransform: "uppercase",
-    width: SIZE
+    textTransform: "uppercase"
   },
-  selectedBorder: {
-    ...StyleSheet.absoluteFill,
-    borderColor: colors.secondary,
-    borderRadius: 16,
-    borderWidth: 3
-  },
-  tile: {
-    borderRadius: 16,
-    height: SIZE,
+  thumbnail: {
+    borderColor: colors.lightGray,
+    borderRadius: 4,
+    borderWidth: 1,
+    height: THUMBNAIL_HEIGHT,
     overflow: "hidden",
-    width: SIZE
+    width: THUMBNAIL_WIDTH
   }
 });

@@ -127,10 +127,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24
   },
   selectedColorBox: {
-    borderColor: colors.black,
+    ...card.small,
+    borderColor: colors.lightGray,
     borderRadius: 12,
     borderWidth: 2,
-    height: 50
+    height: 40,
+    width: "100%"
   },
   selectedColorContainer: {
     gap: 12,

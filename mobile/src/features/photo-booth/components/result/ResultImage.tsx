@@ -14,7 +14,6 @@ interface ResultImageProps {
   width: number;
   height: number;
   flipped: boolean;
-  preview: boolean;
   onPhotoPress: (index: number) => void;
   index: number;
 }
@@ -27,7 +26,6 @@ function ResultImageInner({
   width,
   height,
   flipped,
-  preview,
   onPhotoPress,
   index
 }: ResultImageProps) {
@@ -37,15 +35,11 @@ function ResultImageInner({
   const imageEl = useMemo(
     () => (
       <Image
-        source={
-          preview
-            ? require("@/assets/backgrounds/welcome-background.png")
-            : { uri: photo.uri }
-        }
+        source={{ uri: photo.uri }}
         style={[styles.image, { width, height }]}
       />
     ),
-    [preview, photo.uri, width, height]
+    [photo.uri, width, height]
   );
 
   const inner = flipped ? (

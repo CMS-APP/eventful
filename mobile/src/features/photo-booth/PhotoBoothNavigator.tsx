@@ -7,6 +7,7 @@ import { useDisableBackButton } from "@/app/hooks/useDisableBackButton";
 import type { PhotoBoothStackParamList } from "@/app/navigation";
 import { usePhotoBoothSession } from "@/features/photo-booth/context/session/PhotoBoothSessionContext";
 
+import { PhotoBoothBackgrounds } from "./screens/PhotoBoothBackgrounds";
 import { PhotoBoothCamera } from "./screens/PhotoBoothCamera";
 import { PhotoBoothColorPicker } from "./screens/PhotoBoothColorPicker";
 import { PhotoBoothCustomise } from "./screens/PhotoBoothCustomise";
@@ -58,6 +59,10 @@ export function PhotoBoothNavigator() {
         name="PhotoBoothColorPicker"
         component={PhotoBoothColorPicker}
         options={{ gestureEnabled: false }}
+      />
+      <Stack.Screen
+        name="PhotoBoothBackgrounds"
+        component={PhotoBoothBackgrounds}
       />
       <Stack.Screen name="PhotoBoothGallery" component={PhotoBoothGallery} />
       <Stack.Screen

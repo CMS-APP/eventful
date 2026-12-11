@@ -870,10 +870,40 @@
       "font": "Schrift",
       "size": "Größe"
     },
+    "template": {
+      "photo": "Foto {{number}}",
+      "yourText": "Dein Text",
+      "sizeLabel": "{{size}} · Eventful-Vorlage",
+      "shareTitle": "Hintergrundvorlage teilen",
+      "shareMessage": "Gestalte auf dieser Vorlage einen Hintergrund und lade ihn dann in der Eventful-Fotobox hoch.",
+      "filename": "Eventful-Hintergrundvorlage",
+      "error": "Vorlage konnte nicht erstellt werden"
+    },
+    "customiseBackground": {
+      "plain": "Schlicht",
+      "yourPhoto": "Dein Foto",
+      "uploadFromLibrary": "Aus der Mediathek laden",
+      "change": "Ändern"
+    },
+    "backgrounds": {
+      "title": "Hintergründe",
+      "uploadAt": "Bilder hochladen in",
+      "saved": "Gespeichert · {{count}} von {{max}}",
+      "addPhoto": "Foto hinzufügen",
+      "lowRes": "Niedrige Aufl.",
+      "useBackground": "Hintergrund verwenden",
+      "limitReached": "Du kannst bis zu {{max}} Hintergründe speichern. Halte einen gedrückt, um ihn zu löschen.",
+      "addError": "Bild konnte nicht hinzugefügt werden",
+      "deleteTitle": "Hintergrund löschen?",
+      "deleteMessage": "Er wird aus deinen gespeicherten Hintergründen entfernt.",
+      "deleteError": "Hintergrund konnte nicht gelöscht werden"
+    },
     "layoutTab": {
       "layout": "Layout",
+      "background": "Hintergrund",
       "filters": "Filter",
-      "colors": "Farben"
+      "colors": "Farben",
+      "template": "Vorlage"
     },
     "textColorsTab": {
       "text": "Text",

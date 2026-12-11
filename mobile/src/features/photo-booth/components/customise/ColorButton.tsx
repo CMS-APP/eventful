@@ -15,9 +15,14 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 interface ColorButtonProps {
   color: string;
   type: string;
+  disabled?: boolean;
 }
 
-export function ColorButton({ color, type }: ColorButtonProps) {
+export function ColorButton({
+  color,
+  type,
+  disabled = false
+}: ColorButtonProps) {
   const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
   const handlePress = useCallback(() => {
@@ -30,7 +35,8 @@ export function ColorButton({ color, type }: ColorButtonProps) {
   return (
     <TouchableOpacity
       onPress={handlePress}
-      style={styles.flexContainer}
+      disabled={disabled}
+      style={[styles.flexContainer, disabled && styles.disabled]}
       hitSlop={getHitSlop("small")}
     >
       <View style={styles.container}>
@@ -59,6 +65,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "column",
     gap: 6
+  },
+  disabled: {
+    opacity: 0.4
   },
   flexContainer: {
     flex: 1
