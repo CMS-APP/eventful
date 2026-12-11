@@ -8,6 +8,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { shadows } from "@/design-system/tokens/shadows";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
+import { CheckBadge } from "./CheckBadge";
 import { CollageDiagram, type CollageOption } from "./CollageDiagram";
 import { SelectedBorder } from "./SelectedBorder";
 
@@ -48,6 +49,7 @@ export function CustomiseCollage() {
           hitSlop={getHitSlop("medium")}
         >
           {collageStyle === option.style && <SelectedBorder />}
+          {collageStyle === option.style && <CheckBadge />}
           <CollageDiagram {...option} />
           <Text type="body" color={colors.black} style={styles.label}>
             {t(`photoBooth.customiseCollage.styles.${option.style}`)}

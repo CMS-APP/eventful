@@ -12,6 +12,7 @@ import {
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { useAppDimensions } from "@/app/hooks/useAppDimensions";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -22,7 +23,10 @@ import { sharePhoto } from "@/services/photo-booth/localPhotos";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
-import { getCollageCaptureOptions } from "../result/collageScale";
+import {
+  getCollageCaptureOptions,
+  getCollageUnit
+} from "../result/collageScale";
 import { BackgroundTemplate } from "./BackgroundTemplate";
 import { getCollageGeometry } from "./collageGeometry";
 
@@ -30,12 +34,14 @@ export function TemplateButton() {
   const { t } = useTranslation();
   const { collageStyle } = usePhotoBoothSettings();
   const { collageSize: size } = usePhotoBoothBackground();
+  const { screenWidth } = useAppDimensions();
+  const unit = getCollageUnit(screenWidth);
   const [sharing, setSharing] = useState(false);
   const templateRef = useRef<View>(null);
 
   const geometry = useMemo(
-    () => getCollageGeometry(collageStyle),
-    [collageStyle]
+    () => getCollageGeometry(collageStyle, unit),
+    [collageStyle, unit]
   );
 
   async function handlePress() {
@@ -85,6 +91,7 @@ export function TemplateButton() {
             ref={templateRef}
             geometry={geometry}
             size={size}
+            unit={unit}
           />
         </View>
       )}

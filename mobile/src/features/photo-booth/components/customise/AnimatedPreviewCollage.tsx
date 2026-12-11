@@ -16,7 +16,11 @@ import { usePhotoBoothBackground } from "@/features/photo-booth/context/backgrou
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 import { PhotoBoothText } from "../result/PhotoBoothText";
-import { COLLAGE_BASE_WIDTH } from "../result/collageScale";
+import {
+  COLLAGE_BASE_WIDTH,
+  CollageUnitContext,
+  getCollageUnit
+} from "../result/collageScale";
 import { AnimatedSlot } from "./AnimatedSlot";
 import {
   PREVIEW_TIMING,
@@ -41,9 +45,10 @@ export function AnimatedPreviewCollage({
   const { activeBackgroundUri, setCollageSize } = usePhotoBoothBackground();
 
   const boxWidth = screenWidth - horizontalPadding;
+  const unit = getCollageUnit(screenWidth);
   const geometry = useMemo(
-    () => getCollageGeometry(collageStyle),
-    [collageStyle]
+    () => getCollageGeometry(collageStyle, unit),
+    [collageStyle, unit]
   );
   const [textHeights, setTextHeights] = useState<
     Partial<Record<TextCollage, number>>
@@ -55,7 +60,7 @@ export function AnimatedPreviewCollage({
   const frameHeight =
     geometry.textTop + (measuredTextHeight ?? 0) + geometry.padding;
   const scale = Math.min(
-    screenWidth / COLLAGE_BASE_WIDTH,
+    screenWidth / (COLLAGE_BASE_WIDTH * unit),
     boxWidth / geometry.frameWidth,
     maxHeight / frameHeight
   );
@@ -90,8 +95,17 @@ export function AnimatedPreviewCollage({
 
   useEffect(() => {
     if (measuredTextHeight === undefined) return;
-    setCollageSize({ width: geometry.frameWidth, height: frameHeight });
-  }, [geometry.frameWidth, frameHeight, measuredTextHeight, setCollageSize]);
+    setCollageSize({
+      width: geometry.frameWidth / unit,
+      height: frameHeight / unit
+    });
+  }, [
+    geometry.frameWidth,
+    frameHeight,
+    unit,
+    measuredTextHeight,
+    setCollageSize
+  ]);
 
   const backgroundStyle = useAnimatedStyle(() => {
     const currentScale = scaleValue.value;
@@ -190,7 +204,9 @@ export function AnimatedPreviewCollage({
           onLayout={handleTextLayout}
           style={{ width: geometry.frameWidth - geometry.padding * 2 }}
         >
-          <PhotoBoothText collage={geometry.textCollage} />
+          <CollageUnitContext.Provider value={unit}>
+            <PhotoBoothText collage={geometry.textCollage} />
+          </CollageUnitContext.Provider>
         </Animated.View>
       </Animated.View>
     </View>

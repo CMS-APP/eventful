@@ -1,5 +1,7 @@
 import type { CaptureOptions } from "react-native-view-shot";
 
+import { createContext, useContext } from "react";
+
 import { PixelRatio, Platform } from "react-native";
 
 export const COLLAGE_BASE_WIDTH = 393;
@@ -7,6 +9,19 @@ export const COLLAGE_BASE_WIDTH = 393;
 export const COLLAGE_OUTPUT_SCALE = 3;
 
 export type CollageSize = { width: number; height: number };
+
+export const CollageUnitContext = createContext(1);
+
+export function useCollageUnit() {
+  return useContext(CollageUnitContext);
+}
+
+export function getCollageUnit(screenWidth: number) {
+  return Math.max(
+    screenWidth / COLLAGE_BASE_WIDTH,
+    COLLAGE_OUTPUT_SCALE / PixelRatio.get()
+  );
+}
 
 export function getCollageOutputSize(size: CollageSize): CollageSize {
   return {

@@ -37,6 +37,8 @@ import {
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
+import { CheckBadge } from "../components/customise/CheckBadge";
+import { SelectedBorder } from "../components/customise/SelectedBorder";
 import { TemplateButton } from "../components/customise/TemplateButton";
 import {
   type CollageSize,
@@ -172,7 +174,7 @@ export function PhotoBoothBackgrounds() {
   return (
     <View style={styles.root}>
       <Screen
-        contentConfig={{ tabBarPresent: true, paddingBottom: 120 }}
+        contentConfig={{ tabBarPresent: true, paddingBottom: 150 }}
         headerConfig={{
           type: "curvy-v2",
           curvyHeaderProps: {
@@ -242,22 +244,15 @@ export function PhotoBoothBackgrounds() {
                     onPress={() => setPickedId(background.id)}
                     onLongPress={() => handleDeleteAlert(background)}
                     hitSlop={getHitSlop("xSmall")}
-                    style={[styles.tileButton, selected && styles.selectedTile]}
+                    style={styles.tileButton}
                   >
                     <Image
                       source={{ uri: getBackgroundUri(background) }}
                       contentFit="cover"
-                      style={[styles.image, selected && styles.selectedImage]}
+                      style={styles.image}
                     />
-                    {selected && (
-                      <View style={styles.checkBadge}>
-                        <FontAwesome5
-                          name="check"
-                          size={11}
-                          color={colors.primaryDark}
-                        />
-                      </View>
-                    )}
+                    {selected && <SelectedBorder />}
+                    {selected && <CheckBadge />}
                     {fit === "lowRes" && (
                       <View style={styles.lowResBadge}>
                         <Text
@@ -294,7 +289,7 @@ export function PhotoBoothBackgrounds() {
       </Screen>
 
       <View
-        style={[styles.footer, { bottom: TAB_BAR_HEIGHT + insets.bottom + 16 }]}
+        style={[styles.footer, { bottom: TAB_BAR_HEIGHT + insets.bottom + 28 }]}
         pointerEvents="box-none"
       >
         <Button
@@ -302,7 +297,6 @@ export function PhotoBoothBackgrounds() {
           onPress={handleUseBackground}
           color={colors.primary}
           textColor={colors.white}
-          size="small"
           disabled={!selectedId}
           fullWidth
         />
@@ -334,17 +328,6 @@ const styles = StyleSheet.create({
     gap: 10,
     height: TILE_HEIGHT,
     justifyContent: "center"
-  },
-  checkBadge: {
-    alignItems: "center",
-    backgroundColor: colors.secondary,
-    borderRadius: 12,
-    height: 24,
-    justifyContent: "center",
-    position: "absolute",
-    right: 8,
-    top: 8,
-    width: 24
   },
   container: {
     gap: 14,
@@ -395,14 +378,6 @@ const styles = StyleSheet.create({
   },
   root: {
     flex: 1
-  },
-  selectedImage: {
-    borderRadius: 11
-  },
-  selectedTile: {
-    borderColor: colors.secondary,
-    borderWidth: 3,
-    padding: 3
   },
   sizeRow: {
     alignItems: "center",

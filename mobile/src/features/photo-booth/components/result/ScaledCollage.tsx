@@ -5,36 +5,48 @@ import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
 import { colors } from "@/design-system/tokens/colors";
 
-import { COLLAGE_BASE_WIDTH, type CollageSize } from "./collageScale";
+import {
+  COLLAGE_BASE_WIDTH,
+  type CollageSize,
+  CollageUnitContext,
+  getCollageUnit
+} from "./collageScale";
 
 type ScaledCollageProps = {
   children: ReactNode;
   captureRef?: RefObject<View | null>;
+  horizontalPadding?: number;
+  maxHeight?: number;
   onSizeChange?: (size: CollageSize) => void;
 };
 
 export function ScaledCollage({
   children,
   captureRef,
+  horizontalPadding = 48,
+  maxHeight,
   onSizeChange
 }: ScaledCollageProps) {
   const { screenWidth } = useAppDimensions();
   const [size, setSize] = useState<CollageSize | null>(null);
+  const unit = getCollageUnit(screenWidth);
 
   const handleLayout = useCallback(
     (event: LayoutChangeEvent) => {
       const { width, height } = event.nativeEvent.layout;
       if (size && size.width === width && size.height === height) return;
       setSize({ width, height });
-      onSizeChange?.({ width, height });
+      onSizeChange?.({ width: width / unit, height: height / unit });
     },
-    [size, onSizeChange]
+    [size, unit, onSizeChange]
   );
 
+  const availableWidth = screenWidth - horizontalPadding;
   const scale = size
     ? Math.min(
-        screenWidth / COLLAGE_BASE_WIDTH,
-        (screenWidth - 48) / size.width
+        screenWidth / (COLLAGE_BASE_WIDTH * unit),
+        availableWidth / size.width,
+        maxHeight ? maxHeight / size.height : Infinity
       )
     : 1;
 
@@ -52,7 +64,9 @@ export function ScaledCollage({
         onLayout={handleLayout}
         style={[styles.collage, { transform: [{ scale }] }]}
       >
-        {children}
+        <CollageUnitContext.Provider value={unit}>
+          {children}
+        </CollageUnitContext.Provider>
       </View>
     </View>
   );

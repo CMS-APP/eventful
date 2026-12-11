@@ -10,31 +10,40 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 
 import { PhotoBoothText } from "../result/PhotoBoothText";
-import { type CollageSize, formatCollageSize } from "../result/collageScale";
+import {
+  type CollageSize,
+  CollageUnitContext,
+  formatCollageSize
+} from "../result/collageScale";
 import type { CollageGeometry } from "./collageGeometry";
 
 type BackgroundTemplateProps = {
   ref?: Ref<View>;
   geometry: CollageGeometry;
   size: CollageSize;
+  unit: number;
 };
 
 export function BackgroundTemplate({
   ref,
   geometry,
-  size
+  size,
+  unit
 }: BackgroundTemplateProps) {
   const { t } = useTranslation();
   const { padding, slots, visibleSlots, textTop, textCollage } = geometry;
-  const textWidth = size.width - padding * 2;
-  const textHeight = size.height - textTop - padding;
-  const footnoteSize = Math.max(padding * 0.4, 2.5);
+  const width = size.width * unit;
+  const height = size.height * unit;
+  const textWidth = width - padding * 2;
+  const textHeight = height - textTop - padding;
+  const footnoteSize = Math.max(padding * 0.4, 2.5 * unit);
+  const borderWidth = unit;
 
   return (
     <View
       ref={ref}
       collapsable={false}
-      style={[styles.frame, { height: size.height, width: size.width }]}
+      style={[styles.frame, { height, width }]}
     >
       {slots.slice(0, visibleSlots).map((rect, slot) => {
         const labelSize = Math.min(rect.width, rect.height) / 14;
@@ -44,6 +53,7 @@ export function BackgroundTemplate({
             style={[
               styles.slot,
               {
+                borderWidth,
                 gap: labelSize / 2,
                 height: rect.height,
                 left: rect.x,
@@ -72,6 +82,7 @@ export function BackgroundTemplate({
         style={[
           styles.textArea,
           {
+            borderWidth,
             height: textHeight,
             left: padding,
             top: textTop,
@@ -79,7 +90,9 @@ export function BackgroundTemplate({
           }
         ]}
       >
-        <PhotoBoothText collage={textCollage} />
+        <CollageUnitContext.Provider value={unit}>
+          <PhotoBoothText collage={textCollage} />
+        </CollageUnitContext.Provider>
       </View>
 
       <Text
@@ -130,14 +143,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderColor: colors.primaryTint2,
     borderStyle: "dashed",
-    borderWidth: 1,
     justifyContent: "center",
     position: "absolute"
   },
   textArea: {
     borderColor: colors.secondaryDark,
     borderStyle: "dashed",
-    borderWidth: 1,
     position: "absolute"
   },
   textTag: {

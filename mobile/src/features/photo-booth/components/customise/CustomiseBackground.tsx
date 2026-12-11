@@ -17,6 +17,7 @@ import { usePhotoBoothBackground } from "@/features/photo-booth/context/backgrou
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { getBackgroundUri } from "@/services/photo-booth/backgrounds";
 
+import { CheckBadge } from "./CheckBadge";
 import { SelectedBorder } from "./SelectedBorder";
 
 export function CustomiseBackground() {
@@ -52,6 +53,7 @@ export function CustomiseBackground() {
         onPress={selectPlainBackground}
       >
         {!isPhoto && <SelectedBorder />}
+        {!isPhoto && <CheckBadge />}
         <View style={[styles.thumbnail, { backgroundColor: frameColor }]} />
         <View style={styles.labels}>
           <Text type="body" style={styles.label}>
@@ -70,6 +72,7 @@ export function CustomiseBackground() {
           onPress={handlePhotoPress}
         >
           {isPhoto && <SelectedBorder />}
+          {isPhoto && <CheckBadge />}
           <Image
             source={{ uri: getBackgroundUri(selectedBackground) }}
             contentFit="cover"
