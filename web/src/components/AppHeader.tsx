@@ -92,7 +92,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
           aria-label={t("common.home")}
         >
           <Image
-            src="/icon.png"
+            src="/logo-white.png"
             alt=""
             width={28}
             height={28}

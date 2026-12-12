@@ -32,7 +32,7 @@ export function AuthShell({
       <div className="auth-shell">
         <div className="auth-info-panel">
           <Image
-            src="/icon.png"
+            src="/logo-white.png"
             alt=""
             width={320}
             height={320}
