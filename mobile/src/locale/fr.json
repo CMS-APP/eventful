@@ -171,6 +171,11 @@
       "sendLink": "Envoyer le lien",
       "errorLoggingIn": "Erreur de connexion"
     },
+    "verifyLink": {
+      "verified": "E-mail vérifié",
+      "verifiedSignIn": "E-mail vérifié. Connectez-vous pour continuer.",
+      "failed": "Ce lien de vérification a expiré ou a déjà été utilisé. Connectez-vous pour en recevoir un nouveau."
+    },
     "signInErrors": {
       "userNotFound": "Aucun compte associé à cet e-mail",
       "wrongPassword": "Mot de passe incorrect",

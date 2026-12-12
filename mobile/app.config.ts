@@ -34,6 +34,20 @@ export default ({ config }: ConfigContext) => {
       icon: "./src/assets/logos/eventful-logo-android.png",
       versionCode: 394,
       softwareKeyboardLayoutMode: "pan",
+      intentFilters: [
+        {
+          action: "VIEW",
+          autoVerify: true,
+          data: [
+            {
+              scheme: "https",
+              host: "app.eventfulapp.com",
+              pathPrefix: "/verify-email"
+            }
+          ],
+          category: ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       permissions: [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
@@ -51,6 +65,7 @@ export default ({ config }: ConfigContext) => {
       buildNumber: "394",
       supportsTablet: true,
       appleTeamId: "4LMZHG2P3T",
+      associatedDomains: ["applinks:app.eventfulapp.com"],
       infoPlist: {
         NSPhotoLibraryUsageDescription:
           "This app needs access to your photo library to upload photos to your account and events.",

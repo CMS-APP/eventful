@@ -36,6 +36,7 @@ def send_verification_email(mj_api_key, mj_secret, to, verification_link, langua
         "Recipients": [{"Email": to, "Name": to}],
         "Subject": VERIFY_EMAIL_COPY[language]["subject"],
         "Html-part": verify_email_template(verification_link, language),
+        "Mj-trackclick": 1,
     }
 
     try:
