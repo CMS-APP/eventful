@@ -65,10 +65,10 @@ FUNNELS = {
     "onboarding": [
         {"id": "downloads", "label": "Downloads", "event": "first_open"},
         {
-            "id": "welcome_viewed",
-            "label": "Welcome screen viewed",
+            "id": "sign_in_viewed",
+            "label": "Sign in screen viewed",
             "event": "screen_view",
-            "screen_name": "Welcome",
+            "screen_name": "SignIn",
         },
         {"id": "signup", "label": "Signup", "event": "auth_sign_up"},
         {
