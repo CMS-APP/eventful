@@ -203,52 +203,58 @@ export const en = {
     },
     overview: {
       title: "App Statistics",
-      subtitle: "Revenue, Usage, and Funnel Growth",
-      appFeedback: "App Feedback",
-      viewAll: "View all",
-      totalUsers: "Total Users",
-      onlineNow: "{{number}} online in the last 30 mins",
-      revenue: "Revenue",
-      mrr: "MRR (proceeds)",
-      activeSubscriptions_one: "{{number}} active subscription",
-      activeSubscriptions_other: "{{number}} active subscriptions",
+      subtitle: "Retention, growth, money and features",
+      newHosts: "New hosts",
+      newHostsHint:
+        "Users who created their first event · last 30 days vs 30 before",
+      activeHosts: "Monthly active hosts",
+      activeHostsHint: "Hosts who created an event · last 30 days vs 30 before",
+      repeatHostRate: "Repeat-host rate",
+      repeatHostRateHint:
+        "2nd event within 90 days · first events 3–6 months ago vs 3 months before",
+      payingSubscribers: "Paying subscribers",
+      payingSubscribersHint: "Active subscriptions · vs 30 days ago",
+      mrr: "MRR",
+      mrrHint: "Monthly recurring revenue (proceeds) · vs 30 days ago",
+      points: "{{value}} pts",
+      retention: "Retention",
+      retentionSubtitle: "Are people coming back to plan another event?",
+      cohortTable: "Cohort table",
+      noRetentionData: "No retention stats saved yet.",
+      growth: "Growth",
+      growthSubtitle:
+        "Which markets are growing, and is language holding anyone back?",
+      signupsByCountry: "Signups by country",
+      noCountryData: "No country stats saved yet.",
+      unsupportedLanguages: "Unsupported languages",
+      noLanguageData: "No language stats saved yet.",
+      money: "Money",
+      mrrTrend: "MRR · last 90 days",
+      paywallFunnel: "Paywall funnel · last 30 days",
       noSubscriptionData:
         "No subscription data yet from RevenueCat for this range.",
       subscribers: "Subscribers",
-      proceedsPerDay: "Proceeds per day",
-      growth: "Growth",
-      updatesDaily: "Updates daily at 12:00 UTC",
-      dataLastUpdated: "Data last updated {{date}}",
-      usersGained: "Users gained",
-      timeFrame: "Time frame",
-      interval: "Interval",
-      notEnoughGain:
-        "Not enough user history yet to show gains for this time frame.",
-      dau: "Daily active users",
-      activityEmpty:
-        "No activity history yet — daily tracking started today. Check back tomorrow to see the trend build up.",
-      acquisitionFunnel: "Acquisition funnel",
-      acquisitionSteps: "Downloads → Signup → Onboarding",
-      paywallFunnel: "Paywall conversion funnel",
-      paywallSteps: "Viewed → Purchased",
-      popularScreens: "Most popular screens",
-      popularScreensSubtitle: "Screen views in the app · last 30 days",
-      featureUsage: "Feature usage",
-      featureUsageSubtitle: "Most-used actions by feature area · last 30 days",
-      topFeatures: "Top features"
+      conversionToPaying: "Install → paid within 7 days",
+      payingCustomers: "Paying customers",
+      churnRate: "Monthly churn",
+      churnedSubscriptions: "Churned subscriptions",
+      features: "Features",
+      featuresSubtitle:
+        "Which features do hosts come back to, and which keep them around?",
+      featureUsage: "Feature usage"
     },
-    ranges: {
-      lastMonth: "Last month",
-      last3Months: "Last 3 months",
-      last6Months: "Last 6 months",
-      last12Months: "Last 12 months",
+    tables: {
+      signupMonth: "Signup month",
+      signups: "Signups",
+      country: "Country",
+      language: "Language",
+      feature: "Feature",
+      last30Days: "Last 30 days",
+      change: "Change",
+      allUsers: "All users",
+      everHosted: "Ever hosted",
+      users30Days: "Users (30 days)",
       allTime: "All time"
-    },
-    intervals: {
-      day: "Daily",
-      week: "Weekly",
-      month: "Monthly",
-      quarter: "Quarterly"
     },
     charts: {
       noFunnelData:
@@ -256,15 +262,7 @@ export const en = {
       ofPreviousStep: "{{percent}} of previous step",
       noFeatureData:
         "No feature usage data yet from Firebase Analytics for this range.",
-      noScreenData:
-        "No screen view data yet from Firebase Analytics for this range.",
-      screenTooltip: "{{views}} views · {{users}} users",
-      featureTooltip: "{{uses}} uses · {{users}} users",
-      noSignInData: "No sign-in data yet.",
-      loadingMap: "Loading map...",
-      mapUsers_one: "{{number}} user",
-      mapUsers_other: "{{number}} users",
-      noUsers: "No users"
+      noSignInData: "No sign-in data yet."
     },
     deviceTypes: {
       phone: "Phone",

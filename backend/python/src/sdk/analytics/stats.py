@@ -2,7 +2,7 @@ import re
 
 from src.sdk.analytics.ga4 import run_funnel_report, run_realtime_report, run_report
 from src.sdk.analytics.map import FEATURE_DOMAINS, FUNNELS
-from src.sdk.analytics.utils import get_reports
+from src.sdk.analytics.utils import GA4_EARLIEST_DATE, get_reports
 
 
 def _humanize_event_name(event: str) -> str:
@@ -86,37 +86,45 @@ def screen_view_stats(property_id: str, days: int, limit: int = 10) -> list[dict
     return screens
 
 
+def _event_stats(property_id: str, start_date: str, end_date: str, events: list[str]) -> dict:
+    data = run_report(property_id, get_reports(start_date, end_date, events))
+    statsByEvent = {}
+    for row in data.get("rows", []):
+        dimensionValues = row.get("dimensionValues", [])
+        if not (event := dimensionValues[0].get("value") if dimensionValues else None):
+            continue
+        metricValues = row.get("metricValues", [])
+        statsByEvent[event] = {
+            "count": int(metricValues[0].get("value", 0)) if len(metricValues) > 0 else 0,
+            "users": int(metricValues[1].get("value", 0)) if len(metricValues) > 1 else 0,
+        }
+    return statsByEvent
+
+
 def feature_usage_stats(property_id: str, days: int) -> list[dict]:
+    events = [event for domain in FEATURE_DOMAINS for event in domain["events"]]
+    current = _event_stats(property_id, f"{days}daysAgo", "today", events)
+    previous = _event_stats(property_id, f"{2 * days + 1}daysAgo", f"{days + 1}daysAgo", events)
+    allTime = _event_stats(property_id, GA4_EARLIEST_DATE, "today", events)
+
     domains = []
     for domain in FEATURE_DOMAINS:
-        data = run_report(property_id, get_reports(days, domain))
-
-        statsByEvent = {}
-        for row in data.get("rows", []):
-            dimensionValues = row.get("dimensionValues", [])
-            event = dimensionValues[0].get("value") if dimensionValues else None
-            if not event:
-                continue
-
-            metricValues = row.get("metricValues", [])
-            count = int(metricValues[0].get("value", 0)) if len(metricValues) > 0 else 0
-            users = int(metricValues[1].get("value", 0)) if len(metricValues) > 1 else 0
-            statsByEvent[event] = {"count": count, "users": users}
-
         features = sorted(
             (
                 {
                     "event": event,
                     "label": _humanize_event_name(event),
-                    "count": statsByEvent.get(event, {}).get("count", 0),
-                    "users": statsByEvent.get(event, {}).get("users", 0),
+                    "count": current.get(event, {}).get("count", 0),
+                    "users": current.get(event, {}).get("users", 0),
+                    "previousCount": previous.get(event, {}).get("count", 0),
+                    "allTimeCount": allTime.get(event, {}).get("count", 0),
+                    "allTimeUsers": allTime.get(event, {}).get("users", 0),
                 }
                 for event in domain["events"]
             ),
             key=lambda feature: feature["count"],
             reverse=True,
         )
-
         domains.append({"id": domain["id"], "label": domain["label"], "features": features})
     return domains
 

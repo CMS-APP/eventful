@@ -6,6 +6,9 @@ from src.sdk.integrations.http_client import get
 
 REVENUECAT_API_BASE = "https://api.revenuecat.com/v2"
 PRIMARY_MEASURE_INDEX = 0
+MONTHLY_RESOLUTION = "2"
+MONTHLY_HISTORY_DAYS = 365
+CONVERSION_TIMEFRAME = "7_days"
 
 
 def _extract_points(raw) -> list[dict]:
@@ -52,6 +55,96 @@ def fetch_chart(
     return _extract_points(response.json())
 
 
+def fetch_monthly_measures(
+    chart_name: str,
+    project_id: str,
+    api_key: str,
+    start_date: str,
+    end_date: str,
+    selectors: dict | None = None,
+) -> list[dict]:
+    params = {
+        "start_date": start_date,
+        "end_date": end_date,
+        "resolution": MONTHLY_RESOLUTION,
+    }
+    if selectors:
+        params["selectors"] = json.dumps(selectors)
+
+    response = get(
+        f"{REVENUECAT_API_BASE}/projects/{project_id}/charts/{chart_name}",
+        headers={"Authorization": f"Bearer {api_key}"},
+        params=params,
+    )
+    if not response.ok:
+        raise Exception(
+            f"RevenueCat {chart_name} chart failed: {response.status_code} {response.text}"
+        )
+
+    raw = response.json()
+    measureNames = [measure.get("display_name") for measure in raw.get("measures", [])]
+    byCohort: dict[int, dict] = {}
+    for entry in raw.get("values", []):
+        if not isinstance(entry, dict) or not isinstance(entry.get("measure"), int):
+            continue
+        if entry["measure"] >= len(measureNames):
+            continue
+        point = byCohort.setdefault(entry.get("cohort", 0), {"measures": {}, "incomplete": False})
+        point["measures"][measureNames[entry["measure"]]] = entry.get("value", 0)
+        point["incomplete"] = point["incomplete"] or bool(entry.get("incomplete"))
+
+    return [
+        {
+            "date": datetime.fromtimestamp(cohort, tz=timezone.utc).strftime("%Y-%m-%d"),
+            "incomplete": point["incomplete"],
+            "measures": point["measures"],
+        }
+        for cohort, point in sorted(byCohort.items())
+    ]
+
+
+def _measure(measures: dict, prefix: str) -> float:
+    for name, value in measures.items():
+        if name == prefix or name.startswith(f"{prefix} ("):
+            return value if isinstance(value, (int, float)) else 0
+    return 0
+
+
+def fetch_churn(project_id: str, api_key: str, start_date: str, end_date: str) -> list[dict]:
+    return [
+        {
+            "date": point["date"],
+            "incomplete": point["incomplete"],
+            "actives": _measure(point["measures"], "Actives"),
+            "churned": _measure(point["measures"], "Churned Actives"),
+            "churnRate": _measure(point["measures"], "Churn Rate"),
+        }
+        for point in fetch_monthly_measures("churn", project_id, api_key, start_date, end_date)
+    ]
+
+
+def fetch_conversion_to_paying(
+    project_id: str, api_key: str, start_date: str, end_date: str
+) -> list[dict]:
+    return [
+        {
+            "date": point["date"],
+            "incomplete": point["incomplete"],
+            "newCustomers": _measure(point["measures"], "New Customers"),
+            "payingCustomers": _measure(point["measures"], "Paying Customers"),
+            "conversionRate": _measure(point["measures"], "Conversion Rate"),
+        }
+        for point in fetch_monthly_measures(
+            "conversion_to_paying",
+            project_id,
+            api_key,
+            start_date,
+            end_date,
+            selectors={"conversion_timeframe": CONVERSION_TIMEFRAME},
+        )
+    ]
+
+
 def fetch_active_subscriptions(project_id: str, api_key: str):
     response = get(
         f"{REVENUECAT_API_BASE}/projects/{project_id}/metrics/overview",
@@ -77,7 +170,9 @@ def subscription_stats(project_id: str, api_key: str, days: int) -> dict:
     start_date = start.strftime("%Y-%m-%d")
     end_date = end.strftime("%Y-%m-%d")
 
-    with ThreadPoolExecutor(max_workers=4) as executor:
+    monthlyStart = (end - timedelta(days=MONTHLY_HISTORY_DAYS)).strftime("%Y-%m-%d")
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
         mrr_future = executor.submit(
             fetch_chart,
             "mrr",
@@ -100,10 +195,16 @@ def subscription_stats(project_id: str, api_key: str, days: int) -> dict:
             fetch_chart, "actives", project_id, api_key, start_date, end_date
         )
         active_subs_future = executor.submit(fetch_active_subscriptions, project_id, api_key)
+        churn_future = executor.submit(fetch_churn, project_id, api_key, monthlyStart, end_date)
+        conversion_future = executor.submit(
+            fetch_conversion_to_paying, project_id, api_key, monthlyStart, end_date
+        )
         mrr = mrr_future.result()
         proceeds = proceeds_future.result()
         actives = actives_future.result()
         active_subscriptions = active_subs_future.result()
+        churn = churn_future.result()
+        conversion = conversion_future.result()
 
     proceeds_by_date = {point["date"]: point["value"] for point in proceeds}
     actives_by_date = {point["date"]: point["value"] for point in actives}
@@ -117,4 +218,9 @@ def subscription_stats(project_id: str, api_key: str, days: int) -> dict:
         for point in mrr
     ]
 
-    return {"history": history, "activeSubscriptions": active_subscriptions}
+    return {
+        "history": history,
+        "activeSubscriptions": active_subscriptions,
+        "churn": churn,
+        "conversionToPaying": conversion,
+    }

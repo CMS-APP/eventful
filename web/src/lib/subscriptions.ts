@@ -8,16 +8,34 @@ export interface RevenueCatDailyStat {
   activeSubs: number;
 }
 
+export interface ChurnMonth {
+  date: string;
+  incomplete: boolean;
+  actives: number;
+  churned: number;
+  churnRate: number;
+}
+
+export interface ConversionMonth {
+  date: string;
+  incomplete: boolean;
+  newCustomers: number;
+  payingCustomers: number;
+  conversionRate: number;
+}
+
 export interface RevenueCatStats {
   history: RevenueCatDailyStat[];
   activeSubscriptions: number | null;
+  churn: ChurnMonth[];
+  conversionToPaying: ConversionMonth[];
 }
 
 export async function getRevenueCatStats(
   idToken: string,
   days = 30
 ): Promise<RevenueCatStats> {
-  const cacheKey = `subscriptions:revenueCatStats:${days}`;
+  const cacheKey = `subscriptions:revenueCatStats:monthly:${days}`;
   const cached = readLocalCache<RevenueCatStats>(cacheKey, HOUR_MS);
   if (cached) return cached;
 
@@ -35,7 +53,11 @@ export async function getRevenueCatStats(
     activeSubscriptions:
       typeof data.activeSubscriptions === "number"
         ? data.activeSubscriptions
-        : null
+        : null,
+    churn: Array.isArray(data.churn) ? data.churn : [],
+    conversionToPaying: Array.isArray(data.conversionToPaying)
+      ? data.conversionToPaying
+      : []
   };
   writeLocalCache(cacheKey, result);
   return result;

@@ -210,53 +210,60 @@ export const de: Messages = {
     },
     overview: {
       title: "App-Statistiken",
-      subtitle: "Umsatz, Nutzung und Funnels",
-      appFeedback: "App-Feedback",
-      viewAll: "Alle anzeigen",
-      totalUsers: "Nutzer gesamt",
-      onlineNow: "{{number}} online in den letzten 30 Min.",
-      revenue: "Umsatz",
-      mrr: "MRR (Erlöse)",
-      activeSubscriptions_one: "{{number}} aktives Abo",
-      activeSubscriptions_other: "{{number}} aktive Abos",
-      noSubscriptionData:
-        "Noch keine Abo-Daten von RevenueCat für diesen Zeitraum.",
-      subscribers: "Abonnenten",
-      proceedsPerDay: "Erlöse pro Tag",
+      subtitle: "Bindung, Wachstum, Umsatz und Funktionen",
+      newHosts: "Neue Gastgeber",
+      newHostsHint:
+        "Nutzer, die ihr erstes Event erstellt haben · letzte 30 Tage vs. die 30 davor",
+      activeHosts: "Monatlich aktive Gastgeber",
+      activeHostsHint:
+        "Gastgeber, die ein Event erstellt haben · letzte 30 Tage vs. die 30 davor",
+      repeatHostRate: "Wiederkehrende Gastgeber",
+      repeatHostRateHint:
+        "2. Event innerhalb von 90 Tagen · erste Events vor 3–6 Monaten vs. die 3 Monate davor",
+      payingSubscribers: "Zahlende Abonnenten",
+      payingSubscribersHint: "Aktive Abonnements · vs. vor 30 Tagen",
+      mrr: "MRR",
+      mrrHint: "Monatlich wiederkehrender Umsatz (Erlöse) · vs. vor 30 Tagen",
+      points: "{{value}} Pkt.",
+      retention: "Bindung",
+      retentionSubtitle:
+        "Kommen Nutzer zurück, um ein weiteres Event zu planen?",
+      cohortTable: "Kohortentabelle",
+      noRetentionData: "Noch keine Bindungsstatistiken gespeichert.",
       growth: "Wachstum",
-      updatesDaily: "Tägliches Update um 12:00 UTC",
-      dataLastUpdated: "Daten zuletzt aktualisiert am {{date}}",
-      usersGained: "Gewonnene Nutzer",
-      timeFrame: "Zeitraum",
-      interval: "Intervall",
-      notEnoughGain:
-        "Noch nicht genug Verlauf, um das Wachstum für diesen Zeitraum zu zeigen.",
-      dau: "Täglich aktive Nutzer",
-      activityEmpty:
-        "Noch kein Aktivitätsverlauf – das tägliche Tracking hat heute begonnen. Schau morgen wieder vorbei.",
-      acquisitionFunnel: "Akquise-Funnel",
-      acquisitionSteps: "Downloads → Registrierung → Onboarding",
-      paywallFunnel: "Paywall-Conversion-Funnel",
-      paywallSteps: "Angesehen → Gekauft",
-      popularScreens: "Beliebteste Bildschirme",
-      popularScreensSubtitle: "Bildschirmaufrufe in der App · letzte 30 Tage",
-      featureUsage: "Funktionsnutzung",
-      featureUsageSubtitle:
-        "Meistgenutzte Aktionen nach Bereich · letzte 30 Tage",
-      topFeatures: "Top-Funktionen"
+      growthSubtitle:
+        "Welche Märkte wachsen, und hält die Sprache jemanden zurück?",
+      signupsByCountry: "Anmeldungen nach Land",
+      noCountryData: "Noch keine Länderstatistiken gespeichert.",
+      unsupportedLanguages: "Nicht unterstützte Sprachen",
+      noLanguageData: "Noch keine Sprachstatistiken gespeichert.",
+      money: "Umsatz",
+      mrrTrend: "MRR · letzte 90 Tage",
+      paywallFunnel: "Paywall-Trichter · letzte 30 Tage",
+      noSubscriptionData:
+        "Noch keine Abodaten von RevenueCat für diesen Zeitraum.",
+      subscribers: "Abonnenten",
+      conversionToPaying: "Installation → zahlend in 7 Tagen",
+      payingCustomers: "Zahlende Kunden",
+      churnRate: "Monatliche Abwanderung",
+      churnedSubscriptions: "Gekündigte Abonnements",
+      features: "Funktionen",
+      featuresSubtitle:
+        "Zu welchen Funktionen kehren Gastgeber zurück, und welche halten sie?",
+      featureUsage: "Funktionsnutzung"
     },
-    ranges: {
-      lastMonth: "Letzter Monat",
-      last3Months: "Letzte 3 Monate",
-      last6Months: "Letzte 6 Monate",
-      last12Months: "Letzte 12 Monate",
-      allTime: "Gesamter Zeitraum"
-    },
-    intervals: {
-      day: "Täglich",
-      week: "Wöchentlich",
-      month: "Monatlich",
-      quarter: "Quartalsweise"
+    tables: {
+      signupMonth: "Anmeldemonat",
+      signups: "Anmeldungen",
+      country: "Land",
+      language: "Sprache",
+      feature: "Funktion",
+      last30Days: "Letzte 30 Tage",
+      change: "Veränderung",
+      allUsers: "Alle Nutzer",
+      everHosted: "Je Gastgeber",
+      users30Days: "Nutzer (30 Tage)",
+      allTime: "Gesamt"
     },
     charts: {
       noFunnelData:
@@ -264,15 +271,7 @@ export const de: Messages = {
       ofPreviousStep: "{{percent}} des vorherigen Schritts",
       noFeatureData:
         "Noch keine Nutzungsdaten von Firebase Analytics für diesen Zeitraum.",
-      noScreenData:
-        "Noch keine Bildschirmaufrufe von Firebase Analytics für diesen Zeitraum.",
-      screenTooltip: "{{views}} Aufrufe · {{users}} Nutzer",
-      featureTooltip: "{{uses}} Nutzungen · {{users}} Nutzer",
-      noSignInData: "Noch keine Anmeldedaten.",
-      loadingMap: "Karte wird geladen...",
-      mapUsers_one: "{{number}} Nutzer",
-      mapUsers_other: "{{number}} Nutzer",
-      noUsers: "Keine Nutzer"
+      noSignInData: "Noch keine Anmeldedaten."
     },
     deviceTypes: {
       phone: "Smartphone",

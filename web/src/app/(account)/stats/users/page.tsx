@@ -16,7 +16,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Loading } from "@/components/Loading";
 import { AuthProviderChart } from "@/features/stats/components/AuthProviderChart";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
-import { WorldMap } from "@/features/stats/components/WorldMap";
 import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
 import {
   type CountryUserStats,
@@ -98,13 +97,13 @@ export default function UserStatsPage() {
     };
   }, [rows]);
 
-  const countryMapData = useMemo(() => {
-    const known = countryStats.byRegion.filter((r) => r.region !== "unknown");
-    return {
-      known: known.map((r) => ({ value: r.region, count: r.count })),
-      knownTotal: known.reduce((sum, r) => sum + r.count, 0)
-    };
-  }, [countryStats]);
+  const knownCountryTotal = useMemo(
+    () =>
+      countryStats.byRegion
+        .filter((r) => r.region !== "unknown")
+        .reduce((sum, r) => sum + r.count, 0),
+    [countryStats]
+  );
 
   if (loading || checkingAdmin) {
     return <Loading />;
@@ -227,11 +226,6 @@ export default function UserStatsPage() {
                   })}
                 </p>
               )}
-              <WorldMap
-                data={countryMapData.known}
-                total={countryMapData.knownTotal}
-                loading={loadingCountryStats}
-              />
               <ul className="user-stats-list user-stats-map-list">
                 {countryStats.byRegion
                   .filter(({ region }) => region !== "unknown")
@@ -250,10 +244,10 @@ export default function UserStatsPage() {
                         <span className="user-stats-count">
                           {formatNumber(count, language)}
                         </span>
-                        {countryMapData.knownTotal > 0 && (
+                        {knownCountryTotal > 0 && (
                           <span className="user-stats-map-percentage">
                             {formatPercent(
-                              (count / countryMapData.knownTotal) * 100,
+                              (count / knownCountryTotal) * 100,
                               language
                             )}
                           </span>

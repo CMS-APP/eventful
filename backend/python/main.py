@@ -18,6 +18,7 @@ from src.functions.http_handlers import (
     galleryInfo,
     locationSearch,
     respondToEvent,
+    retentionStats,
     searchUsers,
     sendVerificationEmail,
     subscriptionStats,
@@ -25,6 +26,7 @@ from src.functions.http_handlers import (
 from src.functions.scheduled_handlers import (
     deleteMailjetContacts,
     snapshotActiveUsers,
+    snapshotRetentionStats,
     snapshotTotalUsers,
     snapshotUsersByCountry,
 )

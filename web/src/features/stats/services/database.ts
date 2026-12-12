@@ -163,17 +163,6 @@ export async function getUsersByCountryStats(): Promise<CountryUserStats> {
   }
 }
 
-export async function getTotalUser() {
-  try {
-    const usersRef = collection(FIRESTORE_DB, "user");
-    const snapshot = await getCountFromServer(usersRef);
-    return snapshot.data().count;
-  } catch (error) {
-    console.error("Error getting total user count:", error);
-    return 0;
-  }
-}
-
 export async function getTotalEvent() {
   try {
     const eventsRef = collection(FIRESTORE_DB, "event");
@@ -204,75 +193,5 @@ export async function getTotalPhotoBoothConfigs() {
   } catch (error) {
     console.error("Error getting total photo booth config count:", error);
     return 0;
-  }
-}
-
-export interface ActiveUserStatsPoint {
-  date: string;
-  dau: number;
-  wau: number;
-  mau: number;
-}
-
-export interface TotalUserStatsPoint {
-  date: string;
-  totalUsers: number;
-}
-
-export async function getTotalUserStatsHistory(): Promise<
-  TotalUserStatsPoint[]
-> {
-  const cacheKey = "stats:totalUserStatsHistory";
-  const cached = readLocalCache<TotalUserStatsPoint[]>(cacheKey, HOUR_MS);
-  if (cached) return cached;
-
-  try {
-    const ref = collection(FIRESTORE_DB, "totalUserStats");
-    const q = query(ref, orderBy("date", "desc"));
-    const snapshot = await getDocs(q);
-    const result = snapshot.docs
-      .map((d) => {
-        const data = d.data();
-        return {
-          date: typeof data.date === "string" ? data.date : d.id,
-          totalUsers: typeof data.totalUsers === "number" ? data.totalUsers : 0
-        };
-      })
-      .sort((a, b) => a.date.localeCompare(b.date));
-    writeLocalCache(cacheKey, result);
-    return result;
-  } catch (error) {
-    console.error("Error fetching total user stats history:", error);
-    return [];
-  }
-}
-
-export async function getActiveUserStatsHistory(
-  maxDays = 90
-): Promise<ActiveUserStatsPoint[]> {
-  const cacheKey = `stats:activeUserStatsHistory:${maxDays}`;
-  const cached = readLocalCache<ActiveUserStatsPoint[]>(cacheKey, HOUR_MS);
-  if (cached) return cached;
-
-  try {
-    const ref = collection(FIRESTORE_DB, "activeUserStats");
-    const q = query(ref, orderBy("date", "desc"), limit(maxDays));
-    const snapshot = await getDocs(q);
-    const result = snapshot.docs
-      .map((d) => {
-        const data = d.data();
-        return {
-          date: typeof data.date === "string" ? data.date : d.id,
-          dau: typeof data.dau === "number" ? data.dau : 0,
-          wau: typeof data.wau === "number" ? data.wau : 0,
-          mau: typeof data.mau === "number" ? data.mau : 0
-        };
-      })
-      .sort((a, b) => a.date.localeCompare(b.date));
-    writeLocalCache(cacheKey, result);
-    return result;
-  } catch (error) {
-    console.error("Error fetching active user stats history:", error);
-    return [];
   }
 }

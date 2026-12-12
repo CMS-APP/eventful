@@ -33,24 +33,14 @@ export async function getFunnelStats(
   return result;
 }
 
-export async function getRealtimeActiveUsers(idToken: string): Promise<number> {
-  const res = await fetch(`${BACKEND_URL}/analytics/realtime-users`, {
-    headers: { Authorization: `Bearer ${idToken}` }
-  });
-
-  if (!res.ok) {
-    throw new Error(`Failed to load realtime users (${res.status})`);
-  }
-
-  const data = await res.json();
-  return typeof data.activeUsers === "number" ? data.activeUsers : 0;
-}
-
 export interface FeatureUsageStat {
   event: string;
   label: string;
   count: number;
   users: number;
+  previousCount?: number;
+  allTimeCount?: number;
+  allTimeUsers?: number;
 }
 
 export interface FeatureUsageDomain {
@@ -80,38 +70,6 @@ export async function getFeatureUsageStats(
 
   const data = await res.json();
   const result = Array.isArray(data.domains) ? data.domains : [];
-  writeLocalCache(cacheKey, result);
-  return result;
-}
-
-export interface ScreenViewStat {
-  screen: string;
-  label: string;
-  views: number;
-  users: number;
-}
-
-export async function getScreenViewStats(
-  idToken: string,
-  days = 30
-): Promise<ScreenViewStat[]> {
-  const cacheKey = `analytics:screenViews:${days}`;
-  const cached = readLocalCache<ScreenViewStat[]>(cacheKey, HOUR_MS);
-  if (cached) return cached;
-
-  const res = await fetch(
-    `${BACKEND_URL}/analytics/screen-views?days=${days}`,
-    {
-      headers: { Authorization: `Bearer ${idToken}` }
-    }
-  );
-
-  if (!res.ok) {
-    throw new Error(`Failed to load screen view stats (${res.status})`);
-  }
-
-  const data = await res.json();
-  const result = Array.isArray(data.screens) ? data.screens : [];
   writeLocalCache(cacheKey, result);
   return result;
 }

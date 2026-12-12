@@ -83,6 +83,13 @@
         }
       },
       {
+        "source": "/stats/retention",
+        "function": {
+          "functionId": "retentionStats",
+          "region": "europe-west2"
+        }
+      },
+      {
         "source": "/analytics/screen-views",
         "function": {
           "functionId": "analyticsScreenViews",

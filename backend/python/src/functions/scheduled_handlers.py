@@ -1,6 +1,7 @@
 from firebase_functions import scheduler_fn
 
 from src.config import MJ_API_KEY, MJ_SECRET
+from src.sdk.firebase.retention import snapshot_retention_stats
 from src.sdk.firebase.users import (
     snapshot_active_users,
     snapshot_total_users,
@@ -22,6 +23,11 @@ def snapshotTotalUsers(_event):
 @scheduler_fn.on_schedule(schedule="0 0 * * *", timezone=scheduler_fn.Timezone("UTC"))
 def snapshotUsersByCountry(_event):
     snapshot_users_by_country()
+
+
+@scheduler_fn.on_schedule(schedule="0 0 * * *", timezone=scheduler_fn.Timezone("UTC"))
+def snapshotRetentionStats(_event):
+    snapshot_retention_stats()
 
 
 @scheduler_fn.on_schedule(
