@@ -106,14 +106,12 @@ def _cohorts(signups, eventsByHost, now: datetime) -> list[dict]:
     return cohorts
 
 
-def _countries(signups, regions, eventsByHost, now: datetime) -> dict:
+def _countries(signups, regions, now: datetime) -> dict:
     window = timedelta(days=WINDOW_DAYS)
-    byRegion = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0, "hosts": 0})
+    byRegion = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0})
     for uid, date in signups.items():
         stats = byRegion[regions[uid]]
         stats["users"] += 1
-        if uid in eventsByHost:
-            stats["hosts"] += 1
         if now - window <= date < now:
             stats["current"] += 1
         elif now - 2 * window <= date < now - window:
@@ -131,7 +129,6 @@ def _countries(signups, regions, eventsByHost, now: datetime) -> dict:
                 "region": region,
                 "signups": {"current": stats["current"], "previous": stats["previous"]},
                 "users": stats["users"],
-                "hostRate": stats["hosts"] / stats["users"] if stats["users"] else None,
             }
             for region, stats in top
         ],
@@ -139,21 +136,18 @@ def _countries(signups, regions, eventsByHost, now: datetime) -> dict:
     }
 
 
-def _languages(signups, languages, eventsByHost, now: datetime) -> dict:
+def _languages(signups, languages, now: datetime) -> dict:
     window = timedelta(days=WINDOW_DAYS)
-    byLanguage = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0, "hosts": 0})
+    byLanguage = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0})
     for uid, date in signups.items():
         stats = byLanguage[languages[uid]]
         stats["users"] += 1
-        if uid in eventsByHost:
-            stats["hosts"] += 1
         if now - window <= date < now:
             stats["current"] += 1
         elif now - 2 * window <= date < now - window:
             stats["previous"] += 1
 
     unknown = byLanguage.pop(UNKNOWN, {"current": 0, "users": 0})
-    supported = {lang: stats for lang, stats in byLanguage.items() if lang in SUPPORTED_LANGUAGES}
     unsupported = {
         lang: stats for lang, stats in byLanguage.items() if lang not in SUPPORTED_LANGUAGES
     }
@@ -166,10 +160,6 @@ def _languages(signups, languages, eventsByHost, now: datetime) -> dict:
         count = total(unsupported, key)
         return {"unsupported": count, "known": known, "rate": count / known if known else None}
 
-    def host_rate(group: dict) -> float | None:
-        users = total(group, "users")
-        return total(group, "hosts") / users if users else None
-
     top = sorted(
         unsupported.items(),
         key=lambda item: (item[1]["current"], item[1]["users"]),
@@ -177,13 +167,11 @@ def _languages(signups, languages, eventsByHost, now: datetime) -> dict:
     )[:TOP_UNSUPPORTED_LANGUAGES]
     return {
         "unsupportedShare": {"current": share("current"), "previous": share("previous")},
-        "hostRate": {"supported": host_rate(supported), "unsupported": host_rate(unsupported)},
         "topUnsupported": [
             {
                 "language": lang,
                 "signups": {"current": stats["current"], "previous": stats["previous"]},
                 "users": stats["users"],
-                "hostRate": stats["hosts"] / stats["users"] if stats["users"] else None,
             }
             for lang, stats in top
         ],
@@ -230,8 +218,8 @@ def compute_retention_stats(now: datetime | None = None) -> dict:
             "events": sum(len(dates) for dates in eventsByHost.values()),
         },
         "cohorts": _cohorts(signups, eventsByHost, now),
-        "countries": _countries(signups, regions, eventsByHost, now),
-        "languages": _languages(signups, languages, eventsByHost, now),
+        "countries": _countries(signups, regions, now),
+        "languages": _languages(signups, languages, now),
     }
 
 

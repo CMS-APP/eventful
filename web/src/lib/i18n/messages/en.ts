@@ -252,7 +252,6 @@ export const en = {
       last30Days: "Last 30 days",
       change: "Change",
       allUsers: "All users",
-      everHosted: "Ever hosted",
       users30Days: "Users (30 days)",
       allTime: "All time"
     },

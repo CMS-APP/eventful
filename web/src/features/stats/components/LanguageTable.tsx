@@ -1,6 +1,6 @@
 "use client";
 
-import { formatNumber, formatPercent } from "@/lib/currency";
+import { formatNumber } from "@/lib/currency";
 import { useT } from "@/lib/i18n/I18nProvider";
 import type { RetentionStats } from "@/lib/retention";
 
@@ -20,8 +20,6 @@ export function LanguageTable({
   languages: NonNullable<RetentionStats["languages"]>;
 }) {
   const { t, language } = useT();
-  const percent = (rate: number | null) =>
-    rate === null ? "—" : formatPercent(rate * 100, language, 0);
 
   return (
     <>
@@ -32,7 +30,6 @@ export function LanguageTable({
               <th>{t("stats.tables.language")}</th>
               <th>{t("stats.tables.last30Days")}</th>
               <th>{t("stats.tables.allUsers")}</th>
-              <th>{t("stats.tables.everHosted")}</th>
             </tr>
           </thead>
           <tbody>
@@ -45,7 +42,6 @@ export function LanguageTable({
                 <td className="country-table-muted">
                   {formatNumber(stat.users, language)}
                 </td>
-                <td>{percent(stat.hostRate)}</td>
               </tr>
             ))}
           </tbody>

@@ -261,7 +261,6 @@ export const de: Messages = {
       last30Days: "Letzte 30 Tage",
       change: "Veränderung",
       allUsers: "Alle Nutzer",
-      everHosted: "Je Gastgeber",
       users30Days: "Nutzer (30 Tage)",
       allTime: "Gesamt"
     },

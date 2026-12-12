@@ -21,7 +21,6 @@ export interface CountryStat {
   region: string;
   signups: PeriodCount;
   users: number;
-  hostRate: number | null;
 }
 
 export interface LanguageShare {
@@ -34,7 +33,6 @@ export interface LanguageStat {
   language: string;
   signups: PeriodCount;
   users: number;
-  hostRate: number | null;
 }
 
 export interface RetentionStats {
@@ -54,7 +52,6 @@ export interface RetentionStats {
   };
   languages?: {
     unsupportedShare: { current: LanguageShare; previous: LanguageShare };
-    hostRate: { supported: number | null; unsupported: number | null };
     topUnsupported: LanguageStat[];
     unknown: { signups: number; users: number };
   };

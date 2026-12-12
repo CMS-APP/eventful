@@ -17,7 +17,6 @@ export function CountryTable({ countries }: { countries: CountryStat[] }) {
             <th>{t("stats.tables.last30Days")}</th>
             <th>{t("stats.tables.change")}</th>
             <th>{t("stats.tables.allUsers")}</th>
-            <th>{t("stats.tables.everHosted")}</th>
           </tr>
         </thead>
         <tbody>
@@ -47,11 +46,6 @@ export function CountryTable({ countries }: { countries: CountryStat[] }) {
                 </td>
                 <td className="country-table-muted">
                   {formatNumber(country.users, language)}
-                </td>
-                <td>
-                  {country.hostRate === null
-                    ? "—"
-                    : formatPercent(country.hostRate * 100, language, 0)}
                 </td>
               </tr>
             );
