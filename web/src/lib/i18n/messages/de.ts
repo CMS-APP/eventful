@@ -179,6 +179,10 @@ export const de: Messages = {
     invalidCredentials: "E-Mail-Adresse oder Passwort ist falsch",
     googleFailed: "Anmeldung mit Google nicht möglich",
     appleFailed: "Anmeldung mit Apple nicht möglich",
+    googleNoAccount:
+      "Für dieses Google-Konto gibt es kein Eventful-Konto. Lade zuerst die App herunter, um dich zu registrieren.",
+    appleNoAccount:
+      "Für dieses Apple-Konto gibt es kein Eventful-Konto. Lade zuerst die App herunter, um dich zu registrieren.",
     eyebrow: "Der ultimative Event-Planer",
     titleLine1: "Einfach planen,",
     titleLine2: "mit Freude verbinden.",

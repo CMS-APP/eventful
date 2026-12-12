@@ -181,6 +181,10 @@ export const fr: Messages = {
     invalidCredentials: "Adresse e-mail ou mot de passe incorrect",
     googleFailed: "Impossible de se connecter avec Google",
     appleFailed: "Impossible de se connecter avec Apple",
+    googleNoAccount:
+      "Aucun compte Eventful n'est associé à ce compte Google. Téléchargez l'app pour vous inscrire d'abord.",
+    appleNoAccount:
+      "Aucun compte Eventful n'est associé à ce compte Apple. Téléchargez l'app pour vous inscrire d'abord.",
     eyebrow: "L'organisateur d'événements ultime",
     titleLine1: "Organisez facilement,",
     titleLine2: "partagez avec joie.",

@@ -172,6 +172,10 @@ export const en = {
     invalidCredentials: "Invalid email or password",
     googleFailed: "Unable to sign in with Google",
     appleFailed: "Unable to sign in with Apple",
+    googleNoAccount:
+      "There's no Eventful account for this Google account. Download the app to sign up first.",
+    appleNoAccount:
+      "There's no Eventful account for this Apple account. Download the app to sign up first.",
     eyebrow: "The Ultimate Event Planner",
     titleLine1: "Plan with Ease,",
     titleLine2: "Connect with Joy.",
