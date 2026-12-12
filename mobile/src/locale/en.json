@@ -168,6 +168,11 @@
       "sendLink": "Send Link",
       "errorLoggingIn": "Error Logging In"
     },
+    "verifyLink": {
+      "verified": "Email verified",
+      "verifiedSignIn": "Email verified. Sign in to continue.",
+      "failed": "This verification link has expired or was already used. Sign in to get a new one."
+    },
     "signInErrors": {
       "userNotFound": "No account found with this email",
       "wrongPassword": "Wrong password",

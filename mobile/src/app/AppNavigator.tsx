@@ -11,6 +11,7 @@ import {
 import { ErrorFallback } from "@/app/context/error/ErrorFallback";
 import { useBackButtonHandler } from "@/app/hooks/useBackButtonHandler";
 import { useDevBackendCheck } from "@/app/hooks/useDevBackendCheck";
+import { useEmailVerificationLink } from "@/app/hooks/useEmailVerificationLink";
 import { useReturnToMainWhenOffline } from "@/app/hooks/useReturnToMainWhenOffline";
 import { useSyncEventWidget } from "@/app/hooks/useSyncEventWidget";
 import { useDataInit } from "@/app/init/data";
@@ -49,6 +50,7 @@ export function AppNavigator() {
 
   useBackButtonHandler();
   useDevBackendCheck();
+  useEmailVerificationLink();
   useReturnToMainWhenOffline();
   useSyncEventWidget(userId);
 

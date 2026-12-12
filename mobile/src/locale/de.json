@@ -168,6 +168,11 @@
       "sendLink": "Link senden",
       "errorLoggingIn": "Fehler bei der Anmeldung"
     },
+    "verifyLink": {
+      "verified": "E-Mail bestätigt",
+      "verifiedSignIn": "E-Mail bestätigt. Melde dich an, um fortzufahren.",
+      "failed": "Dieser Bestätigungslink ist abgelaufen oder wurde bereits verwendet. Melde dich an, um einen neuen zu erhalten."
+    },
     "signInErrors": {
       "userNotFound": "Kein Konto mit dieser E-Mail-Adresse gefunden",
       "wrongPassword": "Falsches Passwort",
