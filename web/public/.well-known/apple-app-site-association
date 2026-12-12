@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4LMZHG2P3T.com.hostinghappily.app",
+          "4LMZHG2P3T.com.hostinghappily.app.dev"
+        ],
+        "components": [{ "/": "/verify-email" }]
+      }
+    ]
+  }
+}
