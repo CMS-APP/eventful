@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  faBullseye,
   faChartLine,
   faCoins,
   faCommentDots,
@@ -17,9 +16,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Loading } from "@/components/Loading";
 import { FeatureUsageChart } from "@/features/stats/components/FeatureUsageChart";
 import { FunnelChart } from "@/features/stats/components/FunnelChart";
+import { ScreenViewsChart } from "@/features/stats/components/ScreenViewsChart";
 import { TrendChart } from "@/features/stats/components/TrendChart";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
-import { CHART_COLOR, GOALS_ACCESS_EMAIL } from "@/features/stats/constants";
+import { CHART_COLOR } from "@/features/stats/constants";
 import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
 import {
   type ActiveUserStatsPoint,
@@ -34,15 +34,16 @@ import {
   type GainInterval,
   type GainRange,
   isIntervalAvailable,
-  periodGain,
-  withProjection
+  periodGain
 } from "@/features/stats/utils/periodGain";
 import {
   type FeatureUsageDomain,
   type FunnelStep,
+  type ScreenViewStat,
   getFeatureUsageStats,
   getFunnelStats,
-  getRealtimeActiveUsers
+  getRealtimeActiveUsers,
+  getScreenViewStats
 } from "@/lib/analytics";
 import { formatCurrency, formatNumber } from "@/lib/currency";
 import { formatMediumUtcDate } from "@/lib/dates";
@@ -53,14 +54,6 @@ import {
 } from "@/lib/subscriptions";
 
 import "./page.css";
-
-const ROLLING_MONTH_WINDOW_DAYS = 30;
-const ROLLING_MONTH_CHART_SPAN_DAYS = 90;
-
-const ACTIVE_USER_METRICS = [
-  { key: "dau", labelKey: "stats.overview.dau" },
-  { key: "mau", labelKey: "stats.overview.mau" }
-] as const;
 
 export default function Stats() {
   const { user, loading, isAdmin, checkingAdmin } = useAdminGuard();
@@ -91,9 +84,11 @@ export default function Stats() {
   const [loadingFunnel, setLoadingFunnel] = useState(true);
   const [loadingPaywallFunnel, setLoadingPaywallFunnel] = useState(true);
   const [loadingFeatureUsage, setLoadingFeatureUsage] = useState(true);
+  const [screenViews, setScreenViews] = useState<ScreenViewStat[]>([]);
+  const [loadingScreenViews, setLoadingScreenViews] = useState(true);
 
-  const [gainRange, setGainRange] = useState<GainRange>(GAIN_RANGES[3]);
-  const [gainInterval, setGainInterval] = useState<GainInterval>("month");
+  const [gainRange, setGainRange] = useState<GainRange>(GAIN_RANGES[1]);
+  const [gainInterval, setGainInterval] = useState<GainInterval>("day");
 
   const userGainHistory = useMemo(() => {
     const totals = totalUserHistory.map((point) => ({
@@ -106,11 +101,7 @@ export default function Stats() {
         total: totalUser
       });
     }
-    return withProjection(
-      periodGain(totals, gainRange, gainInterval),
-      gainInterval,
-      new Date()
-    );
+    return periodGain(totals, gainRange, gainInterval);
   }, [totalUserHistory, totalUser, gainRange, gainInterval]);
 
   function handleGainRangeChange(id: string) {
@@ -123,27 +114,6 @@ export default function Stats() {
       setGainInterval(fallback.value);
     }
   }
-
-  const newUserHistory = useMemo(() => {
-    const diffs = totalUserHistory.slice(1).map((point, index) => ({
-      date: point.date,
-      newUsers: point.totalUsers - totalUserHistory[index].totalUsers
-    }));
-    return diffs.slice(-30);
-  }, [totalUserHistory]);
-
-  const newUserRollingMonthlyHistory = useMemo(() => {
-    const result: { date: string; newUsersRollingMonth: number }[] = [];
-    for (let i = ROLLING_MONTH_WINDOW_DAYS; i < totalUserHistory.length; i++) {
-      result.push({
-        date: totalUserHistory[i].date,
-        newUsersRollingMonth:
-          totalUserHistory[i].totalUsers -
-          totalUserHistory[i - ROLLING_MONTH_WINDOW_DAYS].totalUsers
-      });
-    }
-    return result.slice(-ROLLING_MONTH_CHART_SPAN_DAYS);
-  }, [totalUserHistory]);
 
   const growthLastUpdated = useMemo(() => {
     const dates = [
@@ -244,12 +214,24 @@ export default function Stats() {
       }
     }
 
+    async function getScreenViewData() {
+      try {
+        const idToken = await user!.getIdToken();
+        setScreenViews(await getScreenViewStats(idToken, 30));
+      } catch (error) {
+        console.error("Error fetching screen view stats:", error);
+      } finally {
+        setLoadingScreenViews(false);
+      }
+    }
+
     getUserStats();
     getSubscriptionStats();
     getFunnelData();
     getPaywallFunnelData();
     getRealtimeUsers();
     getFeatureUsageData();
+    getScreenViewData();
 
     const realtimeInterval = setInterval(getRealtimeUsers, 60_000);
     return () => clearInterval(realtimeInterval);
@@ -317,17 +299,9 @@ export default function Stats() {
         </div>
 
         <div className="charts-section">
-          <div className="charts-section-header">
-            <h2 className="charts-section-title">
-              {t("stats.overview.revenue")}
-            </h2>
-            {user?.email === GOALS_ACCESS_EMAIL && (
-              <Link href="/stats/goals" className="charts-section-goals-link">
-                <FontAwesomeIcon icon={faBullseye} />
-                {t("stats.overview.goals")}
-              </Link>
-            )}
-          </div>
+          <h2 className="charts-section-title">
+            {t("stats.overview.revenue")}
+          </h2>
           <div className="charts-grid">
             <section className="chart-card">
               <h2 className="chart-card-title">
@@ -383,103 +357,73 @@ export default function Stats() {
                 })}`
               : ""}
           </p>
-          <section className="chart-card chart-card-full">
-            <div className="chart-card-header">
-              <h2 className="chart-card-title">
-                <FontAwesomeIcon icon={faUsers} />
-                {t("stats.overview.usersGained")}
-              </h2>
-              <div className="chart-card-controls">
-                <select
-                  className="chart-card-select"
-                  aria-label={t("stats.overview.timeFrame")}
-                  value={gainRange.id}
-                  onChange={(e) => handleGainRangeChange(e.target.value)}
-                >
-                  {GAIN_RANGES.map((range) => (
-                    <option key={range.id} value={range.id}>
-                      {t(`stats.ranges.${range.id}`)}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  className="chart-card-select"
-                  aria-label={t("stats.overview.interval")}
-                  value={gainInterval}
-                  onChange={(e) =>
-                    setGainInterval(e.target.value as GainInterval)
-                  }
-                >
-                  {GAIN_INTERVALS.map((interval) => (
-                    <option
-                      key={interval.value}
-                      value={interval.value}
-                      disabled={!isIntervalAvailable(gainRange, interval.value)}
-                    >
-                      {t(`stats.intervals.${interval.value}`)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <TrendChart
-              history={userGainHistory}
-              metric="gained"
-              color={CHART_COLOR}
-              startAtZero
-              projectedMetric="projected"
-              formatValue={number}
-              emptyMessage={t("stats.overview.notEnoughGain")}
-              loading={loadingUsers}
-            />
-          </section>
           <div className="charts-grid">
             <section className="chart-card">
-              <h2 className="chart-card-title">
-                <FontAwesomeIcon icon={faUsers} />
-                {t("stats.overview.newUsersPerDay")}
-              </h2>
+              <div className="chart-card-header">
+                <h2 className="chart-card-title">
+                  <FontAwesomeIcon icon={faUsers} />
+                  {t("stats.overview.usersGained")}
+                </h2>
+                <div className="chart-card-controls">
+                  <select
+                    className="chart-card-select"
+                    aria-label={t("stats.overview.timeFrame")}
+                    value={gainRange.id}
+                    onChange={(e) => handleGainRangeChange(e.target.value)}
+                  >
+                    {GAIN_RANGES.map((range) => (
+                      <option key={range.id} value={range.id}>
+                        {t(`stats.ranges.${range.id}`)}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="chart-card-select"
+                    aria-label={t("stats.overview.interval")}
+                    value={gainInterval}
+                    onChange={(e) =>
+                      setGainInterval(e.target.value as GainInterval)
+                    }
+                  >
+                    {GAIN_INTERVALS.map((interval) => (
+                      <option
+                        key={interval.value}
+                        value={interval.value}
+                        disabled={
+                          !isIntervalAvailable(gainRange, interval.value)
+                        }
+                      >
+                        {t(`stats.intervals.${interval.value}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
               <TrendChart
-                history={newUserHistory}
-                metric="newUsers"
+                history={userGainHistory}
+                metric="gained"
                 color={CHART_COLOR}
+                startAtZero
                 formatValue={number}
-                emptyMessage={t("stats.overview.newUsersEmpty")}
+                emptyMessage={t("stats.overview.notEnoughGain")}
                 loading={loadingUsers}
               />
             </section>
 
             <section className="chart-card">
               <h2 className="chart-card-title">
-                <FontAwesomeIcon icon={faUsers} />
-                {t("stats.overview.newUsersRolling")}
+                <FontAwesomeIcon icon={faChartLine} />
+                {t("stats.overview.dau")}
               </h2>
               <TrendChart
-                history={newUserRollingMonthlyHistory}
-                metric="newUsersRollingMonth"
+                history={activeUserHistory}
+                metric="dau"
                 color={CHART_COLOR}
                 formatValue={number}
-                emptyMessage={t("stats.overview.rollingEmpty")}
+                emptyMessage={t("stats.overview.activityEmpty")}
                 loading={loadingUsers}
               />
             </section>
-
-            {ACTIVE_USER_METRICS.map(({ key, labelKey }) => (
-              <section className="chart-card" key={key}>
-                <h2 className="chart-card-title">
-                  <FontAwesomeIcon icon={faChartLine} />
-                  {t(labelKey)}
-                </h2>
-                <TrendChart
-                  history={activeUserHistory}
-                  metric={key}
-                  color={CHART_COLOR}
-                  formatValue={number}
-                  emptyMessage={t("stats.overview.activityEmpty")}
-                  loading={loadingUsers}
-                />
-              </section>
-            ))}
           </div>
         </div>
 
@@ -508,6 +452,21 @@ export default function Stats() {
             <FunnelChart
               steps={paywallFunnelSteps}
               loading={loadingPaywallFunnel}
+            />
+          </section>
+        </div>
+
+        <div className="charts-section">
+          <h2 className="charts-section-title">
+            {t("stats.overview.popularScreens")}
+          </h2>
+          <p className="charts-section-subtitle">
+            {t("stats.overview.popularScreensSubtitle")}
+          </p>
+          <section className="chart-card chart-card-full">
+            <ScreenViewsChart
+              screens={screenViews}
+              loading={loadingScreenViews}
             />
           </section>
         </div>

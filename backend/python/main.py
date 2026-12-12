@@ -12,6 +12,7 @@ from src.functions.http_handlers import (
     analyticsFeatureUsage,
     analyticsFunnel,
     analyticsRealtimeUsers,
+    analyticsScreenViews,
     eventGuestList,
     forgotPassword,
     galleryInfo,

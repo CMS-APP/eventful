@@ -209,7 +209,6 @@ export const en = {
       totalUsers: "Total Users",
       onlineNow: "{{number}} online in the last 30 mins",
       revenue: "Revenue",
-      goals: "Goals",
       mrr: "MRR (proceeds)",
       activeSubscriptions_one: "{{number}} active subscription",
       activeSubscriptions_other: "{{number}} active subscriptions",
@@ -225,20 +224,15 @@ export const en = {
       interval: "Interval",
       notEnoughGain:
         "Not enough user history yet to show gains for this time frame.",
-      newUsersPerDay: "New users per day",
-      newUsersEmpty:
-        "No new-user history yet — daily tracking started today. Check back tomorrow to see the trend build up.",
-      newUsersRolling: "New users per month (rolling)",
-      rollingEmpty:
-        "Needs 30 days of history to compute a rolling monthly trend. Check back once tracking has run for a month.",
       dau: "Daily active users",
-      mau: "Monthly active users",
       activityEmpty:
         "No activity history yet — daily tracking started today. Check back tomorrow to see the trend build up.",
       acquisitionFunnel: "Acquisition funnel",
       acquisitionSteps: "Downloads → Signup → Onboarding",
       paywallFunnel: "Paywall conversion funnel",
       paywallSteps: "Viewed → Purchased",
+      popularScreens: "Most popular screens",
+      popularScreensSubtitle: "Screen views in the app · last 30 days",
       featureUsage: "Feature usage",
       featureUsageSubtitle: "Most-used actions by feature area · last 30 days",
       topFeatures: "Top features"
@@ -262,9 +256,10 @@ export const en = {
       ofPreviousStep: "{{percent}} of previous step",
       noFeatureData:
         "No feature usage data yet from Firebase Analytics for this range.",
+      noScreenData:
+        "No screen view data yet from Firebase Analytics for this range.",
+      screenTooltip: "{{views}} views · {{users}} users",
       featureTooltip: "{{uses}} uses · {{users}} users",
-      projectedTooltip: "Projected: ~{{value}}",
-      projectedSummary: "~{{value}} projected",
       noSignInData: "No sign-in data yet.",
       loadingMap: "Loading map...",
       mapUsers_one: "{{number}} user",
@@ -282,31 +277,6 @@ export const en = {
       email: "Email",
       apple: "Apple",
       google: "Google"
-    },
-    goals: {
-      title: "Revenue Goals",
-      subtitle:
-        "Linear projections for reaching {{target}}/mo in MRR (proceeds), based on the trend over each horizon below.",
-      crunching: "Crunching the numbers...",
-      currentMrr: "Current MRR",
-      target: "Target",
-      remaining: "Remaining",
-      notEnoughHistory: "Not enough RevenueCat history yet to project a trend.",
-      horizon: "Horizon",
-      growthPerMonth: "Growth / month",
-      timeRemaining: "Time remaining",
-      projectedDate: "Projected date",
-      notOnTrack: "Not on track",
-      targetReached: "Target reached",
-      months: "{{value}} months",
-      notEnoughData: "Not enough data for this horizon"
-    },
-    horizons: {
-      allTime: "All time",
-      months12: "12 months",
-      months6: "6 months",
-      months3: "3 months",
-      month1: "1 month"
     },
     users: {
       title: "User stats",

@@ -24,6 +24,7 @@ from src.services.stats import (
     handle_feature_usage_request,
     handle_funnel_request,
     handle_realtime_users_request,
+    handle_screen_views_request,
 )
 from src.services.subscriptions import handle_subscriptions_request
 from src.services.user_search import handle_search_users_request
@@ -52,6 +53,11 @@ def analyticsFunnel(req):
 @https_fn.on_request(cors=CORS, secrets=[GA4_ID])
 def analyticsRealtimeUsers(req):
     return handle_realtime_users_request(req, GA4_ID.value)
+
+
+@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
+def analyticsScreenViews(req):
+    return handle_screen_views_request(req, GA4_ID.value)
 
 
 @https_fn.on_request(cors=CORS, secrets=[RCS_API, RCP_ID])

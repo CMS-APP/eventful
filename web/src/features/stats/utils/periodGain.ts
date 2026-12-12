@@ -8,7 +8,6 @@ export interface GainRange {
 export interface GainPoint {
   date: string;
   gained: number;
-  projected?: number;
 }
 
 export const GAIN_RANGES: GainRange[] = [
@@ -52,55 +51,6 @@ function periodStart(date: string, interval: GainInterval): string {
       return `${d.getUTCFullYear()}-${String(month).padStart(2, "0")}-01`;
     }
   }
-}
-
-const MS_PER_DAY = 86_400_000;
-
-function periodEnd(start: string, interval: GainInterval): Date {
-  const d = new Date(`${start}T00:00:00Z`);
-  switch (interval) {
-    case "day":
-      d.setUTCDate(d.getUTCDate() + 1);
-      break;
-    case "week":
-      d.setUTCDate(d.getUTCDate() + 7);
-      break;
-    case "month":
-      d.setUTCMonth(d.getUTCMonth() + 1);
-      break;
-    case "quarter":
-      d.setUTCMonth(d.getUTCMonth() + 3);
-      break;
-  }
-  return d;
-}
-
-export function withProjection(
-  points: GainPoint[],
-  interval: GainInterval,
-  now: Date
-): GainPoint[] {
-  if (interval === "day" || points.length < 2) return points;
-
-  const current = points[points.length - 1];
-  if (current.date !== periodStart(now.toISOString().slice(0, 10), interval)) {
-    return points;
-  }
-
-  const start = new Date(`${current.date}T00:00:00Z`).getTime();
-  const end = periodEnd(current.date, interval).getTime();
-  const elapsed = now.getTime() - start;
-  if (elapsed < MS_PER_DAY) return points;
-
-  const previous = points[points.length - 2];
-  return [
-    ...points.slice(0, -2),
-    { ...previous, projected: previous.gained },
-    {
-      ...current,
-      projected: Math.round((current.gained * (end - start)) / elapsed)
-    }
-  ];
 }
 
 export function periodGain(

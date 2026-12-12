@@ -1,3 +1,5 @@
+import re
+
 from src.sdk.analytics.ga4 import run_funnel_report, run_realtime_report, run_report
 from src.sdk.analytics.map import FEATURE_DOMAINS, FUNNELS
 from src.sdk.analytics.utils import get_reports
@@ -34,6 +36,54 @@ def _funnel_step_filter(step: dict) -> dict:
         }
 
     return {"funnelEventFilter": {"eventName": step["event"]}}
+
+
+def _humanize_screen_name(screen: str) -> str:
+    words = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", screen.removesuffix("Screen"))
+    if not words:
+        return screen
+    return " ".join(
+        word
+        if word.isupper() and len(word) > 1
+        else word.capitalize()
+        if index == 0
+        else word.lower()
+        for index, word in enumerate(words)
+    )
+
+
+def screen_view_stats(property_id: str, days: int, limit: int = 10) -> list[dict]:
+    body = {
+        "dateRanges": [{"startDate": f"{days}daysAgo", "endDate": "today"}],
+        "dimensions": [{"name": "unifiedScreenName"}],
+        "metrics": [{"name": "screenPageViews"}, {"name": "activeUsers"}],
+        "dimensionFilter": {
+            "notExpression": {
+                "filter": {
+                    "fieldName": "unifiedScreenName",
+                    "inListFilter": {"values": ["(not set)"]},
+                }
+            }
+        },
+        "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}],
+        "limit": limit,
+    }
+    data = run_report(property_id, body)
+
+    screens = []
+    for row in data.get("rows", []):
+        if not (screen := (row.get("dimensionValues") or [{}])[0].get("value")):
+            continue
+        metricValues = row.get("metricValues", [])
+        screens.append(
+            {
+                "screen": screen,
+                "label": _humanize_screen_name(screen),
+                "views": int(metricValues[0].get("value", 0)) if len(metricValues) > 0 else 0,
+                "users": int(metricValues[1].get("value", 0)) if len(metricValues) > 1 else 0,
+            }
+        )
+    return screens
 
 
 def feature_usage_stats(property_id: str, days: int) -> list[dict]:

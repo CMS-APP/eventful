@@ -1,21 +1,14 @@
 FEATURE_DOMAINS = [
     {
-        "id": "auth",
-        "label": "Auth",
-        "events": ["auth_sign_in", "auth_sign_out", "auth_account_deleted"],
-    },
-    {
         "id": "events",
         "label": "Events",
         "events": [
             "event_created",
-            "event_updated",
             "event_list_item_added",
             "event_budget_item_added",
             "event_location_searched",
             "event_location_selected",
             "event_timeline_item_toggled",
-            "event_amazon_link_opened",
         ],
     },
     {
@@ -36,28 +29,7 @@ FEATURE_DOMAINS = [
             "photo_booth_photo_shared",
             "photo_booth_photo_saved",
             "photo_booth_photos_uploaded",
-            "photo_booth_locked",
-            "photo_booth_customised",
         ],
-    },
-    {
-        "id": "inspiration",
-        "label": "Inspiration",
-        "events": ["post_liked", "poll_voted"],
-    },
-    {
-        "id": "settings_account",
-        "label": "Settings & Account",
-        "events": [
-            "settings_name_changed",
-            "settings_notifications_toggled",
-            "account_picture_updated",
-        ],
-    },
-    {
-        "id": "spotify",
-        "label": "Spotify",
-        "events": ["spotify_connected", "spotify_playlist_added"],
     },
 ]
 

@@ -83,3 +83,35 @@ export async function getFeatureUsageStats(
   writeLocalCache(cacheKey, result);
   return result;
 }
+
+export interface ScreenViewStat {
+  screen: string;
+  label: string;
+  views: number;
+  users: number;
+}
+
+export async function getScreenViewStats(
+  idToken: string,
+  days = 30
+): Promise<ScreenViewStat[]> {
+  const cacheKey = `analytics:screenViews:${days}`;
+  const cached = readLocalCache<ScreenViewStat[]>(cacheKey, HOUR_MS);
+  if (cached) return cached;
+
+  const res = await fetch(
+    `${BACKEND_URL}/analytics/screen-views?days=${days}`,
+    {
+      headers: { Authorization: `Bearer ${idToken}` }
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(`Failed to load screen view stats (${res.status})`);
+  }
+
+  const data = await res.json();
+  const result = Array.isArray(data.screens) ? data.screens : [];
+  writeLocalCache(cacheKey, result);
+  return result;
+}

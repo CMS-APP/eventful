@@ -218,7 +218,6 @@ export const fr: Messages = {
       totalUsers: "Utilisateurs",
       onlineNow: "{{number}} en ligne ces 30 dernières min",
       revenue: "Revenus",
-      goals: "Objectifs",
       mrr: "MRR (recettes)",
       activeSubscriptions_one: "{{number}} abonnement actif",
       activeSubscriptions_other: "{{number}} abonnements actifs",
@@ -234,20 +233,15 @@ export const fr: Messages = {
       interval: "Intervalle",
       notEnoughGain:
         "Pas encore assez d'historique pour afficher la croissance sur cette période.",
-      newUsersPerDay: "Nouveaux utilisateurs par jour",
-      newUsersEmpty:
-        "Pas encore d'historique des nouveaux utilisateurs — le suivi quotidien a commencé aujourd'hui. Revenez demain pour voir la tendance.",
-      newUsersRolling: "Nouveaux utilisateurs par mois (glissant)",
-      rollingEmpty:
-        "Il faut 30 jours d'historique pour calculer une tendance mensuelle glissante. Revenez dans un mois.",
       dau: "Utilisateurs actifs par jour",
-      mau: "Utilisateurs actifs par mois",
       activityEmpty:
         "Pas encore d'historique d'activité — le suivi quotidien a commencé aujourd'hui. Revenez demain pour voir la tendance.",
       acquisitionFunnel: "Entonnoir d'acquisition",
       acquisitionSteps: "Téléchargements → Inscription → Onboarding",
       paywallFunnel: "Entonnoir de conversion paywall",
       paywallSteps: "Vu → Acheté",
+      popularScreens: "Écrans les plus consultés",
+      popularScreensSubtitle: "Vues d'écran dans l'app · 30 derniers jours",
       featureUsage: "Utilisation des fonctionnalités",
       featureUsageSubtitle:
         "Actions les plus utilisées par domaine · 30 derniers jours",
@@ -272,9 +266,10 @@ export const fr: Messages = {
       ofPreviousStep: "{{percent}} de l'étape précédente",
       noFeatureData:
         "Aucune donnée d'utilisation Firebase Analytics pour cette période.",
+      noScreenData:
+        "Aucune donnée de vues d'écran de Firebase Analytics pour cette période.",
+      screenTooltip: "{{views}} vues · {{users}} utilisateurs",
       featureTooltip: "{{uses}} utilisations · {{users}} utilisateurs",
-      projectedTooltip: "Prévision : ~{{value}}",
-      projectedSummary: "~{{value}} prévus",
       noSignInData: "Aucune donnée de connexion pour l'instant.",
       loadingMap: "Chargement de la carte...",
       mapUsers_one: "{{number}} utilisateur",
@@ -292,32 +287,6 @@ export const fr: Messages = {
       email: "E-mail",
       apple: "Apple",
       google: "Google"
-    },
-    goals: {
-      title: "Objectifs de revenus",
-      subtitle:
-        "Projections linéaires pour atteindre {{target}}/mois de MRR (recettes), selon la tendance de chaque horizon ci-dessous.",
-      crunching: "Calcul en cours...",
-      currentMrr: "MRR actuel",
-      target: "Objectif",
-      remaining: "Restant",
-      notEnoughHistory:
-        "Pas encore assez d'historique RevenueCat pour projeter une tendance.",
-      horizon: "Horizon",
-      growthPerMonth: "Croissance / mois",
-      timeRemaining: "Temps restant",
-      projectedDate: "Date prévue",
-      notOnTrack: "Pas en bonne voie",
-      targetReached: "Objectif atteint",
-      months: "{{value}} mois",
-      notEnoughData: "Pas assez de données pour cet horizon"
-    },
-    horizons: {
-      allTime: "Depuis le début",
-      months12: "12 mois",
-      months6: "6 mois",
-      months3: "3 mois",
-      month1: "1 mois"
     },
     users: {
       title: "Statistiques utilisateurs",

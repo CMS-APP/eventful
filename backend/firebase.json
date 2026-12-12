@@ -83,6 +83,13 @@
         }
       },
       {
+        "source": "/analytics/screen-views",
+        "function": {
+          "functionId": "analyticsScreenViews",
+          "region": "europe-west2"
+        }
+      },
+      {
         "source": "/analytics/realtime-users",
         "function": {
           "functionId": "analyticsRealtimeUsers",
