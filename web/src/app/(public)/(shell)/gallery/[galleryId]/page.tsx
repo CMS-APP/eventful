@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { fetchGalleryInfo, parseGalleryId } from "@/features/gallery/api";
 import { getServerT } from "@/lib/i18n/server";
+import { NO_INDEX } from "@/lib/seo";
 
 import { GalleryClient } from "./GalleryClient";
 
@@ -31,7 +32,8 @@ export async function generateMetadata({
     title,
     description,
     openGraph: { title, description, images },
-    twitter: { card: "summary_large_image", title, description, images }
+    twitter: { card: "summary_large_image", title, description, images },
+    robots: NO_INDEX
   };
 }
 

@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
+
 import { RequestLanguageProvider } from "@/lib/i18n/RequestLanguageProvider";
+import { NO_INDEX } from "@/lib/seo";
+
+export const metadata: Metadata = { robots: NO_INDEX };
 
 export default function TranslatedPageLayout({
   children
