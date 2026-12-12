@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hostinghappily.app",
+      "sha256_cert_fingerprints": [
+        "F5:1B:C0:6F:D1:EF:D1:5B:E9:76:BF:0C:80:1A:BA:EE:96:70:7F:16:3E:60:F3:78:D4:23:CF:39:BC:27:D2:FB"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hostinghappily.app.dev",
+      "sha256_cert_fingerprints": [
+        "14:4E:B9:35:AF:8B:A9:61:D7:E9:E6:A4:D4:63:1E:C6:5B:DF:7E:83:F1:53:4A:BC:F8:0C:2E:F6:95:D9:26:0A"
+      ]
+    }
+  }
+]
