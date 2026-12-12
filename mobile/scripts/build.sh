@@ -176,6 +176,7 @@ upload_android() {
     --json_key "$GOOGLE_PLAY_API_KEY_PATH" \
     --package_name "com.hostinghappily.app" \
     --aab "build/$NEW_VERSION/$ANDROID_FILENAME" \
+    --skip_upload_apk true \
     --track "internal" \
     --skip_upload_metadata true \
     --skip_upload_images true \
