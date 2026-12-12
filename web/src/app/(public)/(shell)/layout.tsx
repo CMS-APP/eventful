@@ -1,7 +1,7 @@
 import { PublicShell } from "@/components/PublicShell";
 
 export default function PublicShellLayout({
-  children,
+  children
 }: {
   children: React.ReactNode;
 }) {
