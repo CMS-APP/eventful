@@ -46,7 +46,7 @@ export function PhotoBoothResult() {
 
   function handleBackAction() {
     setPhotos([]);
-    navigation.goBack();
+    navigation.popTo("PhotoBoothHome");
   }
 
   useBackButtonAction(handleBackAction);

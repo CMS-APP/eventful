@@ -14,6 +14,7 @@ interface PhotoBoothResultsButtonProps {
   color: string;
   textColor: string;
   loading?: boolean;
+  disabled?: boolean;
 }
 
 export function PhotoBoothResultsButton({
@@ -22,24 +23,25 @@ export function PhotoBoothResultsButton({
   title,
   color,
   textColor,
-  loading = false
+  loading = false,
+  disabled = false
 }: PhotoBoothResultsButtonProps) {
   return (
     <TouchableOpacity
       onPress={onPress}
-      disabled={loading}
-      style={styles.buttonContainer}
+      disabled={loading || disabled}
+      style={[styles.buttonContainer, disabled && styles.disabled]}
       hitSlop={getHitSlop("small")}
     >
       <View style={[styles.buttonView, { backgroundColor: color }]}>
-        <Text type="body" style={{ color: textColor }}>
-          {title}
-        </Text>
         {loading ? (
           <ActivityIndicator size={20} color={textColor} />
         ) : (
           <FontAwesome5 name={icon} size={20} color={textColor} />
         )}
+        <Text type="body" style={{ color: textColor }}>
+          {title}
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -58,5 +60,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 0,
     paddingVertical: 10
+  },
+  disabled: {
+    opacity: 0.4
   }
 });

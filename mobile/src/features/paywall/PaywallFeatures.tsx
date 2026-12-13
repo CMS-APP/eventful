@@ -41,6 +41,10 @@ export function PaywallFeatures({ plan }: PaywallFeaturesProps) {
             description={t("paywall.paywallFeatures.premiumAllPhotoBooth")}
           />
           <PaywallFeature
+            icon="cloud"
+            description={t("paywall.paywallFeatures.premiumShareGallery")}
+          />
+          <PaywallFeature
             icon="list-ul"
             description={t("paywall.paywallFeatures.premiumFoodDrinkLists")}
           />

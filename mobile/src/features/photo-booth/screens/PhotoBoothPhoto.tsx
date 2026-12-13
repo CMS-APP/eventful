@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { Alert, StyleSheet, View } from "react-native";
 
@@ -16,8 +17,8 @@ import {
   PhotoBoothStackParamList
 } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
-import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
+import { TAB_BAR_HEIGHT } from "@/features/main/components/TabBar";
 import { trackPhotoBoothPhotoShared } from "@/services/analytics/events";
 import {
   deletePhotoCloud,
@@ -34,12 +35,34 @@ import { log } from "@/utils/logging";
 import { showErrorToast, showWarningToast } from "@/utils/toast";
 
 import { GalleryPhotoItem } from "../components/gallery/GalleryPhotoItem";
+import { PhotoBoothResultsButton } from "../components/result/PhotoBoothResultsButton";
+
+const FOOTER_OFFSET = 28;
+const PHOTO_GAP = 16;
+const CONTAINER_PADDING_TOP = 52;
 
 export function PhotoBoothPhoto() {
   const { t } = useTranslation();
-  const { photo: initialPhoto } =
+  const { photo: initialPhoto, shareOnly = false } =
     useRoute<RouteProp<PhotoBoothStackParamList, "PhotoBoothPhoto">>().params;
   const navigation = useNavigation<PhotoBoothStackNavigation>();
+  const insets = useSafeAreaInsets();
+  const containerRef = useRef<View>(null);
+  const footerRef = useRef<View>(null);
+  const [footerHeight, setFooterHeight] = useState(0);
+  const [photoMaxHeight, setPhotoMaxHeight] = useState<number | undefined>();
+
+  const measureAvailableHeight = useCallback(() => {
+    containerRef.current?.measureInWindow((_x, containerY) => {
+      footerRef.current?.measureInWindow((_fx, footerY) => {
+        if (footerY > containerY) {
+          setPhotoMaxHeight(
+            footerY - containerY - CONTAINER_PADDING_TOP - PHOTO_GAP
+          );
+        }
+      });
+    });
+  }, []);
   const appNavigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const userId = useSelector((state: UserState) => state.uid);
@@ -112,25 +135,6 @@ export function PhotoBoothPhoto() {
     );
   }, [handleDelete, t]);
 
-  const handlePhotoPress = useCallback(() => {
-    showOptionsAlert(
-      t("photoBooth.photo.title"),
-      t("photoBooth.photo.chooseAction"),
-      [
-        {
-          text: t("common.share"),
-          onPress: handleShare
-        },
-        {
-          text: t("common.delete"),
-          style: "destructive",
-          onPress: deletePhotoAlert
-        },
-        { text: t("common.cancel"), style: "cancel" }
-      ]
-    );
-  }, [handleShare, deletePhotoAlert, t]);
-
   const handleUpload = useCallback(async () => {
     if (!isOnline) return;
 
@@ -178,37 +182,59 @@ export function PhotoBoothPhoto() {
   }, [photo, userId, isOnline, t]);
 
   return (
-    <Screen
-      contentConfig={{ tabBarPresent: true }}
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("photoBooth.photo.title"),
-          subTitle: subTitle,
-          icon: "image",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
-    >
-      <View style={styles.container}>
-        <GalleryPhotoItem photo={photo} onPhotoPress={handlePhotoPress} />
+    <View style={styles.root}>
+      <Screen
+        contentConfig={{
+          tabBarPresent: true,
+          paddingBottom: footerHeight + FOOTER_OFFSET + PHOTO_GAP
+        }}
+        headerConfig={{
+          type: "curvy",
+          curvyHeaderProps: {
+            title: t("photoBooth.photo.title"),
+            subTitle: subTitle,
+            icon: "image",
+            color: colors.white,
+            accountButton: false,
+            backgroundColor: colors.primary,
+            backAction: true
+          }
+        }}
+      >
+        <View
+          ref={containerRef}
+          style={styles.container}
+          onLayout={measureAvailableHeight}
+        >
+          <GalleryPhotoItem photo={photo} maxHeight={photoMaxHeight} />
+        </View>
+      </Screen>
 
-        {photo.type === "local" && (
-          <Button
-            text={
-              !isOnline
-                ? t("photoBooth.photo.connectToUpload")
-                : premium
-                  ? isUploadingGlobal && !uploading
-                    ? t("photoBooth.photo.waitingForOtherUpload")
-                    : t("photoBooth.photo.upload")
-                  : t("photoBooth.photo.upgradeToUpload")
-            }
-            leadingIcon="upload"
+      <View
+        ref={footerRef}
+        style={[
+          styles.footer,
+          { bottom: TAB_BAR_HEIGHT + insets.bottom + FOOTER_OFFSET }
+        ]}
+        pointerEvents="box-none"
+        onLayout={(event) => {
+          setFooterHeight(event.nativeEvent.layout.height);
+          measureAvailableHeight();
+        }}
+      >
+        <PhotoBoothResultsButton
+          onPress={handleShare}
+          icon="share-alt"
+          title={t("common.share")}
+          color={colors.primary}
+          textColor={colors.white}
+        />
+
+        {!shareOnly && photo.type === "local" && (
+          <PhotoBoothResultsButton
             onPress={handleUpload}
+            icon="cloud-upload-alt"
+            title={t("photoBooth.photo.upload")}
             color={colors.primary}
             textColor={colors.white}
             loading={uploading}
@@ -216,23 +242,29 @@ export function PhotoBoothPhoto() {
           />
         )}
 
-        {photo.type === "cloud" && (
-          <Button
-            text={t(
-              isOnline
-                ? "photoBooth.photo.download"
-                : "photoBooth.photo.connectToDownload"
-            )}
-            leadingIcon="download"
+        {!shareOnly && photo.type === "cloud" && (
+          <PhotoBoothResultsButton
             onPress={handleDownload}
+            icon="cloud-download-alt"
+            title={t("photoBooth.photo.download")}
             color={colors.primary}
             textColor={colors.white}
             loading={downloading}
             disabled={!isOnline}
           />
         )}
+
+        {!shareOnly && (
+          <PhotoBoothResultsButton
+            onPress={deletePhotoAlert}
+            icon="trash"
+            title={t("common.delete")}
+            color={colors.tertiary}
+            textColor={colors.white}
+          />
+        )}
       </View>
-    </Screen>
+    </View>
   );
 }
 
@@ -241,6 +273,16 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 16,
     marginHorizontal: 24,
-    paddingTop: 52
+    paddingTop: CONTAINER_PADDING_TOP
+  },
+  footer: {
+    flexDirection: "row",
+    gap: 12,
+    left: 24,
+    position: "absolute",
+    right: 24
+  },
+  root: {
+    flex: 1
   }
 });

@@ -8,7 +8,6 @@ import { BlurView } from "expo-blur";
 
 import { PhotoBoothUploadRing } from "@/app/context/photoBoothUpload/PhotoBoothUploadRing";
 import { Button } from "@/design-system/components/buttons/Button";
-import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -27,8 +26,6 @@ interface SyncActionRowProps {
   disabled: boolean;
   premium: boolean;
   onPaywallPress: () => void;
-  secondaryIcon?: keyof typeof FontAwesome5.glyphMap;
-  onSecondaryPress?: () => void;
 }
 
 export function SyncActionRow({
@@ -43,9 +40,7 @@ export function SyncActionRow({
   loading,
   disabled,
   premium,
-  onPaywallPress,
-  secondaryIcon,
-  onSecondaryPress
+  onPaywallPress
 }: SyncActionRowProps) {
   const [expanded, setExpanded] = useState(true);
 
@@ -94,18 +89,6 @@ export function SyncActionRow({
               disabled={premium && disabled}
               flex={1}
             />
-
-            {secondaryIcon && (
-              <IconButton
-                iconName={secondaryIcon}
-                onPress={
-                  premium ? (onSecondaryPress ?? (() => {})) : onPaywallPress
-                }
-                size="medium"
-                marginTop={0}
-                marginBottom={0}
-              />
-            )}
 
             {!premium && (
               <>

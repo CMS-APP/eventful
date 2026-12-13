@@ -21,7 +21,7 @@ export function PhotoBoothCollage({
   onPhotoPress = () => {}
 }: PhotoBoothCollageProps) {
   const unit = useCollageUnit();
-  const { photos } = usePhotoBoothCamera();
+  const { photos, facing } = usePhotoBoothCamera();
   const { collageStyle, frameColor, flipPhotosHorizontally } =
     usePhotoBoothSettings();
 
@@ -50,7 +50,7 @@ export function PhotoBoothCollage({
             <ResultImage
               filter={filter}
               photo={photo}
-              flipped={flipPhotosHorizontally}
+              flipped={flipPhotosHorizontally && facing === "front"}
               width={rect.width}
               height={rect.height}
               onPhotoPress={onPhotoPress}

@@ -154,6 +154,7 @@ export type PhotoBoothStackParamList = {
   };
   PhotoBoothPhoto: {
     photo: GalleryPhoto;
+    shareOnly?: boolean;
   };
   PhotoBoothInspiration: undefined;
   PhotoBoothGuidedAccessInfo: undefined;

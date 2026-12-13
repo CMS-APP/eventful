@@ -253,6 +253,7 @@
       "photoBoothCreateMemories": "Créez des photos inoubliables avec vos invités grâce à notre photobooth",
       "photoBoothSaveShare": "Enregistrez et partagez vos photos avec vos proches",
       "premiumAllPhotoBooth": "Toutes les fonctionnalités de l'abonnement Photo Booth",
+      "premiumShareGallery": "Partagez vos photos avec vos invités grâce à une galerie en ligne",
       "premiumFoodDrinkLists": "Créez des listes de plats et de boissons sur mesure pour vos événements",
       "premiumRemoveWatermark": "Retirez le filigrane Eventful de vos photos",
       "premiumBudget": "Maîtrisez le budget de votre événement grâce à nos outils financiers"
@@ -709,22 +710,19 @@
       "subscriptionRequired": "Le photomaton nécessite un abonnement",
       "subscribe": "S’abonner",
       "openPhotoBooth": "Ouvrir le photomaton",
-      "lastSession": "Dernière session {{timeAgo}}",
       "noSessionsYet": "Aucune session pour l’instant",
-      "overview": "Aperçu",
-      "manage": "Gérer",
       "customise": "Personnaliser",
       "gallery": "Galerie",
-      "lock": "Verrouiller",
-      "unlock": "Déverrouiller",
       "access": "Accès"
     },
-    "statsRow": {
-      "photosTaken": "Photos prises",
-      "uploaded": "Envoyées",
-      "events_one": "Événement",
-      "events_many": "Événements",
-      "events_other": "Événements"
+    "latestShots": {
+      "title": "Dernières photos"
+    },
+    "livePreview": {
+      "live": "En direct",
+      "ready": "Prêt",
+      "locked": "Verrouillé · invités uniquement",
+      "enableCamera": "Activer l'appareil photo"
     },
     "paywallFeatures": {
       "unlimitedPhotos": "Photos illimitées",
@@ -789,14 +787,9 @@
       "errorDeletingPhoto": "Erreur lors de la suppression de la photo",
       "deletePhotoTitle": "Supprimer la photo",
       "deletePhotoMessage": "Voulez-vous vraiment supprimer cette photo ?",
-      "chooseAction": "Choisissez une action",
       "errorDownloadingPhoto": "Erreur lors du téléchargement de la photo",
-      "connectToUpload": "Connectez-vous pour envoyer",
-      "waitingForOtherUpload": "En attente d’un autre envoi...",
       "upload": "Envoyer",
-      "upgradeToUpload": "Passez Premium pour envoyer",
-      "download": "Télécharger",
-      "connectToDownload": "Connectez-vous pour télécharger"
+      "download": "Télécharger"
     },
     "resultsButtons": {
       "nothingToSave": "Rien à enregistrer",
@@ -805,9 +798,7 @@
       "outOfStorage": "Votre appareil n’a plus d’espace de stockage. Libérez de l’espace et réessayez d’enregistrer.",
       "failedToSavePhoto": "Échec de l’enregistrement de la photo",
       "nothingToShare": "Rien à partager",
-      "failedToSharePhoto": "Échec du partage de la photo",
-      "retake": "Reprendre",
-      "flip": "Retourner"
+      "failedToSharePhoto": "Échec du partage de la photo"
     },
     "cameraHeader": {
       "subtitle": "Immortalisez ce moment"
@@ -843,20 +834,20 @@
       "phoneCount": "{{number}} téléphone"
     },
     "uploadProgress": {
+      "shareWithGuests": "Partager avec les invités",
       "errorDownloadingPhotos": "Erreur lors du téléchargement des photos",
       "linkCopied": "Lien de la galerie copié dans le presse-papiers",
       "errorCopyingLink": "Erreur lors de la copie du lien",
       "noPhotosYet": "Aucune photo pour cet événement pour l’instant.",
-      "allSynced": "Toutes les photos sont synchronisées entre votre appareil et le cloud.",
-      "syncProgress": "Synchroniser {{pending}} sur {{total}}",
+      "allSynced": "Toutes les photos sont dans votre galerie en ligne. Copiez le lien ci-dessous pour la partager avec vos invités.",
+      "syncProgress": "{{pending}} photos sur {{total}} pas encore envoyées",
       "uploading": "Envoi...",
       "connectToSync": "Connectez-vous à Internet pour synchroniser",
       "waitingForOtherUpload": "En attente de la fin d’un autre envoi...",
-      "tapToSync": "Touchez pour synchroniser",
-      "syncPhotos_one": "Synchroniser {{count}} photo",
+      "syncPhotos_one": "Envoyer {{count}} photo",
       "syncPhotos_many": "Synchroniser {{count}} photos",
-      "syncPhotos_other": "Synchroniser {{count}} photos",
-      "syncCaption": "Sauvegarde vos photos dans le cloud",
+      "syncPhotos_other": "Envoyer {{count}} photos",
+      "syncCaption": "Vos invités peuvent voir et télécharger toutes les photos depuis un seul lien",
       "downloadProgress": "Télécharger {{pending}} sur {{total}}",
       "downloading": "Téléchargement...",
       "connectToDownload": "Connectez-vous à Internet pour télécharger",
@@ -865,7 +856,7 @@
       "downloadPhotos_many": "Télécharger {{count}} photos",
       "downloadPhotos_other": "Télécharger {{count}} photos",
       "downloadCaption": "Enregistre les photos du cloud sur cet appareil",
-      "copyGalleryLink": "Copier le lien de la galerie"
+      "copyGalleryLink": "Copier le lien pour les invités"
     },
     "customiseCollage": {
       "styles": {
@@ -935,7 +926,7 @@
       "saveIndividualPhotos": "Enregistrer chaque photo",
       "saveIndividualPhotosSubtitle": "Enregistre aussi chaque photo séparément",
       "flipPhotos": "Retourner les photos horizontalement",
-      "flipPhotosSubtitle": "Inverse les photos comme un selfie",
+      "flipPhotosSubtitle": "Inverse les photos de la caméra avant comme un selfie",
       "flash": "Flash",
       "flashSubtitle": "Utilise le flash pour chaque photo",
       "photoPrompts": "Idées de pose",
