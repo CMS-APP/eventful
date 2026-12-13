@@ -91,8 +91,17 @@ dev_pipeline() {
 ios_dev_pipeline() { dev_pipeline ios "$1"; }
 android_dev_pipeline() { dev_pipeline android "$1"; }
 
+sync_package_version() {
+  local app_version
+  app_version=$(grep -o 'version: "[^"]*"' app.config.ts | head -1 | grep -o '[0-9.]*')
+  [ "$(node -p "require('./package.json').version")" = "$app_version" ] && return
+  npm version "$app_version" --no-git-tag-version --allow-same-version > /dev/null
+  echo "✅ Synced package.json version to $app_version"
+}
+
 run_dev() {
   resolve_platforms true
+  sync_package_version
   check_expo_doctor
   mkdir -p build/dev build/logs
 
@@ -116,6 +125,7 @@ prebuild_sim() {
 run_sim() {
   resolve_platforms false
   SIM_PLATFORM=$PLATFORM
+  sync_package_version
   check_expo_doctor
   mkdir -p build/logs
 
@@ -254,6 +264,7 @@ run_deploy() {
   sed -i '' "s/version: \"$current_version_escaped\"/version: \"$NEW_VERSION\"/" app.config.ts
   sed -i '' "s/runtimeVersion: \"$current_version_escaped\"/runtimeVersion: \"$NEW_VERSION\"/" app.config.ts
   echo "✅ Updated version to $NEW_VERSION"
+  sync_package_version
 
   mkdir -p "build/$NEW_VERSION" build/logs
 
