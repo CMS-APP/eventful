@@ -75,12 +75,6 @@ export function PhotoBoothLivePreview({
         />
       )}
 
-      <Image
-        source={require("@/assets/textures/grain.png")}
-        contentFit="cover"
-        style={[StyleSheet.absoluteFill, styles.grain]}
-      />
-      <View style={[StyleSheet.absoluteFill, styles.gradient]} />
       <View style={[styles.corner, styles.topLeft]} />
       <View style={[styles.corner, styles.topRight]} />
       <View style={[styles.corner, styles.bottomLeft]} />
@@ -164,14 +158,6 @@ const styles = StyleSheet.create({
     height: CORNER_SIZE,
     position: "absolute",
     width: CORNER_SIZE
-  },
-  gradient: {
-    experimental_backgroundImage:
-      "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)"
-  },
-  grain: {
-    mixBlendMode: "overlay",
-    opacity: 0.5
   },
   hidden: {
     opacity: 0
