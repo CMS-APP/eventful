@@ -113,15 +113,7 @@ export function HomeButtons({ scrollY }: HomeButtonsProps) {
         </View>
       </View>
 
-      <View
-        style={[
-          styles.animatedBackground,
-          {
-            top: -scrollY - 140,
-            height: scrollY + 100
-          }
-        ]}
-      />
+      <View style={styles.background} />
 
       <View
         style={[
@@ -144,13 +136,13 @@ const styles = StyleSheet.create({
     right: 40,
     width: 10
   },
-  animatedBackground: {
+  background: {
     backgroundColor: colors.white,
-    bottom: 0,
+    height: 100,
     left: 0,
     position: "absolute",
     right: 0,
-    width: "100%"
+    top: -140
   },
   buttonsContainer: {
     backgroundColor: colors.white,

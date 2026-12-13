@@ -17,21 +17,13 @@ import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { getInitials } from "@/utils/validation";
 
-interface AccountButtonProps {
-  textColor?: string;
-}
-
-export function AccountButton({
-  textColor = colors.secondary
-}: AccountButtonProps) {
+export function AccountButton() {
   const { t } = useTranslation();
   const navigation = useNavigation();
 
   const name = useSelector((state: UserState) => state.name);
   const firstName = useSelector((state: UserState) => state.firstName);
   const lastName = useSelector((state: UserState) => state.lastName);
-  const photoBooth = useSelector((state: UserState) => state.photoBooth);
-  const premium = useSelector((state: UserState) => state.premium);
   const { image, loading } = useAccountProfilePicture();
 
   function handlePress() {
@@ -39,69 +31,41 @@ export function AccountButton({
     haptics.soft();
   }
 
-  const accountBadge = photoBooth
-    ? t("paywall.plans.boothBadge")
-    : premium
-      ? t("paywall.plans.premium")
-      : null;
-
-  const getPulseColor = () => {
-    if (photoBooth) {
-      return textColor === colors.white ? colors.primary : colors.white;
-    } else if (premium) {
-      return textColor === colors.white ? colors.primary : colors.secondary;
-    }
-    return "transparent";
-  };
-
-  const pulseColor = getPulseColor();
-
   return (
-    <View style={styles.container}>
-      <TouchableOpacity onPress={handlePress} hitSlop={getHitSlop("medium")}>
-        <View style={styles.buttonContainer}>
-          <View style={styles.button}>
-            {loading ? (
-              <ActivityIndicator size="small" color={colors.secondary} />
-            ) : (
-              <>
-                {image && !loading ? (
-                  <Image
-                    source={{ uri: image }}
-                    style={styles.image}
-                    onError={() => {
-                      log("Error Loading Photo", "error");
-                      showErrorToast(
-                        t("account.accountPicture.errorLoadingPhoto")
-                      );
-                    }}
-                  />
-                ) : (
-                  <View style={styles.textBackground}>
-                    <Text type="subHeader" color={colors.primary}>
-                      {getInitials(firstName, lastName, name)}
-                    </Text>
-                  </View>
-                )}
-              </>
-            )}
-          </View>
+    <TouchableOpacity onPress={handlePress} hitSlop={getHitSlop("medium")}>
+      <View style={styles.buttonContainer}>
+        <View style={styles.button}>
+          {loading ? (
+            <ActivityIndicator size="small" color={colors.secondary} />
+          ) : (
+            <>
+              {image && !loading ? (
+                <Image
+                  source={{ uri: image }}
+                  style={styles.image}
+                  onError={() => {
+                    log("Error Loading Photo", "error");
+                    showErrorToast(
+                      t("account.accountPicture.errorLoadingPhoto")
+                    );
+                  }}
+                />
+              ) : (
+                <View style={styles.textBackground}>
+                  <Text type="subHeader" color={colors.primary}>
+                    {getInitials(firstName, lastName, name)}
+                  </Text>
+                </View>
+              )}
+            </>
+          )}
         </View>
-      </TouchableOpacity>
-      {accountBadge && (
-        <Text type="caption" color={pulseColor} style={styles.accountTypeText}>
-          {accountBadge}
-        </Text>
-      )}
-    </View>
+      </View>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  accountTypeText: {
-    marginTop: 4,
-    textAlign: "center"
-  },
   button: {
     ...card.small,
     alignItems: "center",
@@ -116,12 +80,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 12,
     justifyContent: "center"
-  },
-  container: {
-    position: "absolute",
-    right: 20,
-    top: 12,
-    zIndex: 1
   },
   image: {
     alignItems: "center",

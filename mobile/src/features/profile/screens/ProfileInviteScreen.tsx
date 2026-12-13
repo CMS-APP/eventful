@@ -9,9 +9,9 @@ import { RouteProp, useFocusEffect } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, ProfileStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
-import { colors } from "@/design-system/tokens/colors";
 import { InviteEventCard } from "@/features/invite/components/InviteEventCard";
 import { getFutureEventsFromDatabase } from "@/services/firebase/event";
 import { UserState } from "@/store/UserSlice";
@@ -47,21 +47,15 @@ export function ProfileInviteScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("profile.profileTop.inviteToEvent"),
-          subTitle: user.name,
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "inbox",
-          backAction: true
-        },
-        backgroundColor: colors.primary
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader
+          title={t("profile.profileTop.inviteToEvent")}
+          subTitle={user.name}
+          icon="inbox"
+          accountButton={true}
+          back={true}
+        />
+      }
     >
       <View style={styles.container}>
         {events.length === 0 && (
@@ -84,7 +78,6 @@ export function ProfileInviteScreen({
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    marginTop: 52,
     paddingHorizontal: 16
   }
 });

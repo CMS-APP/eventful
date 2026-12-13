@@ -6,19 +6,16 @@ import { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
-import { AppStackParamList, PhotoBoothStackNavigation } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
-import { Button } from "@/design-system/components/buttons/Button";
-import { Text } from "@/design-system/components/text/Text";
+import { PhotoBoothStackNavigation } from "@/app/navigation";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
+import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
 import { colors } from "@/design-system/tokens/colors";
+import { PhotoBoothHomeBlur } from "@/features/photo-booth/components/home/PhotoBoothHomeBlur";
 import { PhotoBoothLatestShots } from "@/features/photo-booth/components/home/PhotoBoothLatestShots";
 import { PhotoBoothLivePreview } from "@/features/photo-booth/components/home/PhotoBoothLivePreview";
 import { PhotoBoothManageTiles } from "@/features/photo-booth/components/home/PhotoBoothManageTiles";
-import { PhotoBoothPaywallFeatures } from "@/features/photo-booth/components/home/PhotoBoothPaywallFeatures";
 import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothPermissions } from "@/features/photo-booth/context/permissions/PhotoBoothPermissionsContext";
 import { usePhotoBoothSession } from "@/features/photo-booth/context/session/PhotoBoothSessionContext";
@@ -30,8 +27,6 @@ import { UserState } from "@/store/UserSlice";
 export function PhotoBoothHome() {
   const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
-  const paywallNavigation =
-    useNavigation<StackNavigationProp<AppStackParamList>>();
   const { setPhotos } = usePhotoBoothCamera();
   const { locked, setLocked, lockPin, setLockPin } = usePhotoBoothSession();
   const { ensurePermissions } = usePhotoBoothPermissions();
@@ -55,6 +50,14 @@ export function PhotoBoothHome() {
     navigation.navigate("PhotoBoothGallery");
   }
 
+  function handleLockPress() {
+    if (locked) {
+      setPresentUnlockModal(true);
+    } else {
+      setPresentLockModal(true);
+    }
+  }
+
   useFocusEffect(
     useCallback(() => {
       return () => {
@@ -64,7 +67,7 @@ export function PhotoBoothHome() {
   );
 
   return (
-    <>
+    <View style={styles.root}>
       <PhotoBoothLockModal
         setLocked={setLocked}
         presentModal={presentLockModal}
@@ -81,57 +84,21 @@ export function PhotoBoothHome() {
       />
 
       <Screen
-        headerConfig={{
-          type: "curvy",
-          curvyHeaderProps: {
-            title: t("photoBooth.shared.photoBooth"),
-            subTitle: t("photoBooth.home.subtitle"),
-            icon: "camera",
-            color: colors.white,
-            accountButton: false,
-            backgroundColor: colors.primary,
-            iconRight: locked ? "lock" : "unlock",
-            iconRightAction: () => {
-              if (locked) {
-                setPresentUnlockModal(true);
-              } else {
-                setPresentLockModal(true);
-              }
-            }
-          }
-        }}
-        contentConfig={{
-          tabBarPresent: !locked
-        }}
-        blurOverlay={{
-          visible: !hasAccess,
-          children: (
-            <>
-              <View style={styles.lockedIconCircle}>
-                <FontAwesome5 name="crown" size={26} color={colors.white} />
-              </View>
-
-              <Text type="subHeader" color={colors.black} center>
-                {t("photoBooth.home.subscriptionRequired")}
-              </Text>
-
-              <PhotoBoothPaywallFeatures />
-
-              <Button
-                fullWidth
-                text={t("photoBooth.home.subscribe")}
-                leadingIcon="credit-card"
-                onPress={() => {
-                  paywallNavigation.navigate("Paywall", {
-                    type: "photoBooth"
-                  });
-                }}
-                color={colors.secondary}
-                textColor={colors.white}
+        header={
+          <RootHeader
+            title={t("photoBooth.shared.photoBooth")}
+            subTitle={t("photoBooth.home.subtitle")}
+            icon="camera"
+            rightButton={
+              <IconButtonV2
+                icon={locked ? "lock" : "unlock"}
+                color={colors.white}
+                size="large"
+                onPress={handleLockPress}
               />
-            </>
-          )
-        }}
+            }
+          />
+        }
       >
         <View
           style={styles.container}
@@ -151,26 +118,18 @@ export function PhotoBoothHome() {
           <PhotoBoothManageTiles disabled={locked} />
         </View>
       </Screen>
-    </>
+
+      {!hasAccess && <PhotoBoothHomeBlur />}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     gap: 22,
-    marginTop: 52,
     paddingHorizontal: 24
   },
-  lockedIconCircle: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 32,
-    height: 64,
-    justifyContent: "center",
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    width: 64
+  root: {
+    flex: 1
   }
 });

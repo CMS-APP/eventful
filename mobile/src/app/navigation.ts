@@ -62,7 +62,10 @@ export type AccountStackParamList = {
   AccountPictureCamera: undefined;
   Profile:
     | { user: User }
-    | { screen: string; params: { type: string; user: { uid: string } } };
+    | {
+        screen: string;
+        params: { type: string; user: { uid: string; name: string } };
+      };
   Settings: undefined;
 };
 

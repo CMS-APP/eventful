@@ -1,12 +1,10 @@
 import { useTranslation } from "react-i18next";
 
-import { StyleSheet, View } from "react-native";
-
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, ContactsStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
-import { colors } from "@/design-system/tokens/colors";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { haptics } from "@/utils/haptics";
 
 import { ContactsInviteInfo } from "../components/ContactsInviteInfo";
@@ -31,28 +29,17 @@ export function ContactsScreen({ navigation }: ContactsScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("contacts.shared.title"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "users"
-        }
-      }}
+      header={
+        <RootHeader
+          title={t("contacts.shared.title")}
+          accountButton={true}
+          icon="users"
+        />
+      }
     >
-      <View style={styles.searchContainer}>
-        <ContactsSearch buttonAction={openSearch} showSeparator={true} />
-      </View>
+      <ContactsSearch buttonAction={openSearch} showSeparator={true} />
       <SuggestedFollows />
       <ContactsInviteInfo />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  searchContainer: {
-    paddingHorizontal: 0,
-    paddingTop: 52
-  }
-});

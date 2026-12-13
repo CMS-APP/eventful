@@ -64,7 +64,7 @@ export function AccountScreen() {
       screen: "ProfileFollowers",
       params: {
         type: section,
-        user: { uid: userId }
+        user: { uid: userId, name }
       }
     });
   }

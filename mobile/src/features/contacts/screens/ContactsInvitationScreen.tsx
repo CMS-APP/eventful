@@ -2,12 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 
-import { StyleSheet, View } from "react-native";
-
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { colors } from "@/design-system/tokens/colors";
 import { InvitesView } from "@/features/events/components/invite/InvitesView";
@@ -34,35 +33,23 @@ export function ContactsInvitationScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("contacts.shared.title"),
-          subTitle: t("contacts.shared.invites"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "inbox",
-          backAction: true
-        }
-      }}
-      nonScrollConfig={{
-        paddingTop: 48
-      }}
-      nonScrollChildren={
-        <View style={styles.segmentedControlContainer}>
-          <SegmentedControl
-            selections={INVITATION_TABS}
-            labels={INVITATION_TABS.map((tab) =>
-              t(INVITATION_TAB_LABEL_KEYS[tab])
-            )}
-            selectedButton={selectedButton}
-            setSelectedButton={setSelectedButton}
-            nonPressColor={colors.gray}
-            pressColor={colors.primary}
-          />
-        </View>
+      header={
+        <RootHeader
+          title={t("contacts.shared.title")}
+          subTitle={t("contacts.shared.invites")}
+          icon="inbox"
+          back={true}
+        />
       }
     >
+      <SegmentedControl
+        selections={INVITATION_TABS}
+        labels={INVITATION_TABS.map((tab) => t(INVITATION_TAB_LABEL_KEYS[tab]))}
+        selectedButton={selectedButton}
+        setSelectedButton={setSelectedButton}
+        nonPressColor={colors.gray}
+        pressColor={colors.primary}
+      />
       <InvitesView
         upcomingEvents={upcomingEvents}
         pastEvents={pastEvents}
@@ -71,9 +58,3 @@ export function ContactsInvitationScreen({
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  segmentedControlContainer: {
-    marginTop: 12
-  }
-});

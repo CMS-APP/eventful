@@ -8,7 +8,8 @@ import { StyleSheet, View } from "react-native";
 import { RouteProp, useFocusEffect } from "@react-navigation/native";
 
 import { ProfileStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { colors } from "@/design-system/tokens/colors";
 import {
@@ -60,27 +61,20 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title:
+      header={
+        <RootHeader
+          title={
             type === "Followers"
               ? t("profile.shared.followers")
               : type === "Following"
                 ? t("profile.shared.following")
-                : "",
-          subTitle: user.name,
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "user",
-          backAction: true,
-          accountButton: false
-        },
-        backgroundColor: colors.primary
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+                : ""
+          }
+          subTitle={user.name}
+          icon="user"
+          back={true}
+        />
+      }
     >
       <View style={styles.usersContainer}>
         {loading ? (
@@ -110,7 +104,6 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
 const styles = StyleSheet.create({
   usersContainer: {
     gap: 12,
-    marginTop: 52,
     paddingHorizontal: 16
   }
 });

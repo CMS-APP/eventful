@@ -9,7 +9,8 @@ import { StyleSheet, TextInput, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
 
 import { ContactsStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -79,29 +80,21 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("contacts.shared.title"),
-          subTitle: t("common.search"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "search",
-          backAction: true
-        },
-        backgroundColor: colors.primary
-      }}
-      nonScrollConfig={{
-        paddingTop: 52
-      }}
-      nonScrollChildren={
-        <ContactsSearch
-          search={search}
-          setSearch={setSearch}
-          textInputRef={textInputRef}
+      header={
+        <RootHeader
+          title={t("contacts.shared.title")}
+          subTitle={t("common.search")}
+          icon="search"
+          accountButton={true}
+          back={true}
         />
       }
     >
+      <ContactsSearch
+        search={search}
+        setSearch={setSearch}
+        textInputRef={textInputRef}
+      />
       <View style={styles.usersContainer}>
         {loading ? (
           <View style={styles.loadingContainer}>

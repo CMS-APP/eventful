@@ -8,9 +8,9 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, HomeStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
-import { colors } from "@/design-system/tokens/colors";
 import { readUpdateNotification } from "@/services/firebase/user";
 import { InAppNotification } from "@/types/InAppNotification";
 
@@ -43,19 +43,14 @@ export function HomeUpdatesScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("home.shared.updates"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "bell",
-          backAction: true
-        }
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader
+          title={t("home.shared.updates")}
+          icon="bell"
+          accountButton={true}
+          back={true}
+        />
+      }
     >
       <View style={styles.container}>
         {updates && updates.length !== 0 ? (
@@ -77,7 +72,6 @@ export function HomeUpdatesScreen({
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    marginTop: 52,
     paddingHorizontal: 16
   }
 });

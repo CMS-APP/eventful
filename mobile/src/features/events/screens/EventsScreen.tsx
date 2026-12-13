@@ -8,7 +8,8 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { colors } from "@/design-system/tokens/colors";
@@ -44,44 +45,39 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("events.eventsScreen.title"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "book"
-        }
-      }}
-      nonScrollChildren={
-        <>
-          <View style={styles.viewSwitcherContainer}>
-            <View style={styles.flexSpacer} />
-            <IconButton
-              iconName="plus"
-              onPress={newEventAction}
-              size="small"
-              color={colors.primary}
-              marginTop={0}
-              marginBottom={0}
-            />
-          </View>
-
-          <SegmentedControl
-            selections={["Upcoming", "Past", "Declined"]}
-            labels={[
-              t("events.eventsScreen.upcomingTab"),
-              t("events.eventsScreen.pastTab"),
-              t("events.eventsScreen.declinedTab")
-            ]}
-            selectedButton={selectedButton}
-            setSelectedButton={setSelectedButton}
-            pressColor={colors.primary}
-            nonPressColor={colors.gray}
-          />
-        </>
+      header={
+        <RootHeader
+          title={t("events.eventsScreen.title")}
+          icon="book"
+          accountButton={true}
+        />
       }
     >
+      <View style={styles.viewSwitcherContainer}>
+        <View style={styles.flexSpacer} />
+        <IconButton
+          iconName="plus"
+          onPress={newEventAction}
+          size="small"
+          color={colors.primary}
+          marginTop={0}
+          marginBottom={0}
+        />
+      </View>
+
+      <SegmentedControl
+        selections={["Upcoming", "Past", "Declined"]}
+        labels={[
+          t("events.eventsScreen.upcomingTab"),
+          t("events.eventsScreen.pastTab"),
+          t("events.eventsScreen.declinedTab")
+        ]}
+        selectedButton={selectedButton}
+        setSelectedButton={setSelectedButton}
+        pressColor={colors.primary}
+        nonPressColor={colors.gray}
+      />
+
       <CreateEventModal showModal={showModal} setShowModal={setShowModal} />
 
       <EventsList
@@ -103,7 +99,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     marginBottom: 12,
-    marginHorizontal: 24,
-    marginTop: 16
+    marginHorizontal: 24
   }
 });

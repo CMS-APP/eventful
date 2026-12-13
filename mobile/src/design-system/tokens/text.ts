@@ -15,7 +15,7 @@ const defaultText: Record<TextType, TextStyle> = {
   title: {
     fontFamily: "playfairRegular",
     fontSize: 36,
-    lineHeight: 48,
+    lineHeight: 40,
     textAlign: "center"
   },
   header: {

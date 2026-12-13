@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 
 import { StyleSheet, View } from "react-native";
 
-import { Screen } from "@/components/screen/Screen";
-import { colors } from "@/design-system/tokens/colors";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 
 import { AccountSettings } from "../components/AccountSettings";
 import { DataSettings } from "../components/DataSettings";
@@ -12,20 +12,9 @@ export function SettingsScreen() {
   const { t } = useTranslation();
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("common.settings"),
-          icon: "cog",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader title={t("common.settings")} icon="cog" back={true} />
+      }
     >
       <View style={styles.container}>
         <AccountSettings />
@@ -39,7 +28,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     gap: 12,
-    marginTop: 52,
     paddingHorizontal: 16
   }
 });

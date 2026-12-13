@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { useCallback, useState } from "react";
 
 import {
-  Animated,
   Dimensions,
   LayoutChangeEvent,
   StyleSheet,
@@ -88,15 +87,10 @@ export function TabBar({ state, navigation }: TabBarProps) {
     return modalScreenNames.includes(currentRoute.name);
   });
 
-  const [scaleValues] = useState(() =>
-    state.routes.map(() => new Animated.Value(1))
-  );
-
   const onPress = useCallback(
     (
       route: BottomTabBarProps["state"]["routes"][number],
-      isFocused: boolean,
-      scale: Animated.Value
+      isFocused: boolean
     ) => {
       haptics.soft();
 
@@ -122,19 +116,6 @@ export function TabBar({ state, navigation }: TabBarProps) {
           navigation.navigate(routeName);
         }
       }
-
-      Animated.sequence([
-        Animated.timing(scale, {
-          toValue: 1.1,
-          duration: 50,
-          useNativeDriver: true
-        }),
-        Animated.timing(scale, {
-          toValue: 1,
-          duration: 200,
-          useNativeDriver: true
-        })
-      ]).start();
     },
     [navigation]
   );
@@ -154,32 +135,29 @@ export function TabBar({ state, navigation }: TabBarProps) {
 
       {state.routes.map((route, index: number) => {
         const isFocused = state.index === index;
-        const scale = scaleValues[index];
         const isRaised = route.name === RAISED_TAB_ROUTE_NAME;
 
         return (
           <TouchableOpacity
             key={route.name}
             style={styles.mainItemContainer}
-            onPress={() => onPress(route, isFocused, scale)}
+            activeOpacity={1}
+            onPress={() => onPress(route, isFocused)}
             hitSlop={getHitSlop("medium")}
           >
             {isRaised ? (
               <TabBarCamera
-                scale={scale}
                 hasAccess={hasPhotoBoothAccess}
                 isFocused={isFocused}
               />
             ) : (
-              <Animated.View style={{ transform: [{ scale }] }}>
-                <TabBarIcon
-                  route={route.name}
-                  isFocused={isFocused}
-                  notifications={
-                    notifications[route.name as keyof typeof notifications] || 0
-                  }
-                />
-              </Animated.View>
+              <TabBarIcon
+                route={route.name}
+                isFocused={isFocused}
+                notifications={
+                  notifications[route.name as keyof typeof notifications] || 0
+                }
+              />
             )}
           </TouchableOpacity>
         );

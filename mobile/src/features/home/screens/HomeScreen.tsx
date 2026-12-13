@@ -14,8 +14,8 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { useNetwork } from "@/app/context/network/NetworkContext";
 import { AllStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
-import { colors } from "@/design-system/tokens/colors";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { PollView } from "@/features/inspiration/components/PollView";
 import { PostsView } from "@/features/inspiration/posts/PostsView";
 import { isUserAdmin } from "@/services/firebase/user";
@@ -64,19 +64,13 @@ export function HomeScreen(_: HomeScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("home.home.title"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "home"
-        }
-      }}
-      contentConfig={{
-        backgroundColor: colors.lightGray,
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader
+          title={t("home.home.title")}
+          accountButton={true}
+          icon="home"
+        />
+      }
       handleScroll={handleScroll}
     >
       <View style={styles.container}>
@@ -94,12 +88,7 @@ export function HomeScreen(_: HomeScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.white,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40,
-    paddingTop: 52
-  },
+  container: {},
   feedContainer: {
     gap: 12,
     marginHorizontal: 24,

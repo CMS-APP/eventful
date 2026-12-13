@@ -8,9 +8,9 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, HomeStackParamList } from "@/app/navigation";
-import { Screen } from "@/components/screen/Screen";
+import { RootHeader } from "@/components/new/RootHeader";
+import { Screen } from "@/components/new/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
-import { colors } from "@/design-system/tokens/colors";
 import { readFollowNotification } from "@/services/firebase/user";
 import { InAppNotification } from "@/types/InAppNotification";
 
@@ -43,19 +43,14 @@ export function HomeFollowsScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("home.shared.follows"),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "user-plus",
-          backAction: true
-        }
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader
+          title={t("home.shared.follows")}
+          icon="user-plus"
+          accountButton={true}
+          back={true}
+        />
+      }
     >
       <View style={styles.container}>
         {follows.length !== 0 ? (
@@ -77,7 +72,6 @@ export function HomeFollowsScreen({
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    marginTop: 52,
     paddingHorizontal: 16
   }
 });
