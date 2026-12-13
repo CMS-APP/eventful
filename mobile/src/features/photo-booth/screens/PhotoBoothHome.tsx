@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
 
-import { Platform, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -15,13 +15,14 @@ import { Screen } from "@/components/screen/Screen";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { PhotoBoothOpenCard } from "@/features/photo-booth/components/home/PhotoBoothOpenCard";
+import { PhotoBoothLatestShots } from "@/features/photo-booth/components/home/PhotoBoothLatestShots";
+import { PhotoBoothLivePreview } from "@/features/photo-booth/components/home/PhotoBoothLivePreview";
+import { PhotoBoothManageTiles } from "@/features/photo-booth/components/home/PhotoBoothManageTiles";
 import { PhotoBoothPaywallFeatures } from "@/features/photo-booth/components/home/PhotoBoothPaywallFeatures";
-import { PhotoBoothStatsRow } from "@/features/photo-booth/components/home/PhotoBoothStatsRow";
 import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothPermissions } from "@/features/photo-booth/context/permissions/PhotoBoothPermissionsContext";
 import { usePhotoBoothSession } from "@/features/photo-booth/context/session/PhotoBoothSessionContext";
-import { usePhotoBoothStats } from "@/features/photo-booth/hooks/usePhotoBoothStats";
+import { useLatestPhotoBoothShots } from "@/features/photo-booth/hooks/useLatestPhotoBoothShots";
 import { PhotoBoothLockModal } from "@/features/photo-booth/modals/PhotoBoothLockModal";
 import { PhotoBoothUnlockModal } from "@/features/photo-booth/modals/PhotoBoothUnlockModal";
 import { UserState } from "@/store/UserSlice";
@@ -39,10 +40,20 @@ export function PhotoBoothHome() {
   const premium = useSelector((state: UserState) => state.premium);
   const photoBooth = useSelector((state: UserState) => state.photoBooth);
   const hasAccess = premium || photoBooth;
-  const stats = usePhotoBoothStats(userId);
+  const shots = useLatestPhotoBoothShots(userId);
 
   const [presentLockModal, setPresentLockModal] = useState(false);
   const [presentUnlockModal, setPresentUnlockModal] = useState(false);
+
+  async function handleOpen() {
+    if (!(await ensurePermissions())) return;
+    navigation.navigate("PhotoBoothCamera");
+  }
+
+  async function handleGalleryPress() {
+    if (!(await ensurePermissions())) return;
+    navigation.navigate("PhotoBoothGallery");
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -122,120 +133,22 @@ export function PhotoBoothHome() {
           )
         }}
       >
-        <View style={styles.container}>
-          <View
-            style={styles.content}
-            pointerEvents={hasAccess ? "auto" : "none"}
-          >
-            <PhotoBoothOpenCard
-              title={t("photoBooth.home.openPhotoBooth")}
-              subtitle={
-                stats.lastSessionLabel
-                  ? t("photoBooth.home.lastSession", {
-                      timeAgo: stats.lastSessionLabel
-                    })
-                  : t("photoBooth.home.noSessionsYet")
-              }
-              icon="camera"
-              onPress={async () => {
-                const hasPermissions = await ensurePermissions();
-                if (!hasPermissions) {
-                  return;
-                }
-                navigation.navigate("PhotoBoothCamera");
-              }}
-              color={!hasAccess ? colors.gray : colors.primary}
-              accentColor={!hasAccess ? colors.lightGray : colors.secondary}
-              disabled={!hasAccess}
-            />
+        <View
+          style={styles.container}
+          pointerEvents={hasAccess ? "auto" : "none"}
+        >
+          <PhotoBoothLivePreview enabled={hasAccess} onOpen={handleOpen} />
 
-            <View style={styles.section}>
-              <Text type="body" color={colors.gray}>
-                {t("photoBooth.home.overview")}
-              </Text>
-              <PhotoBoothStatsRow
-                photosTaken={stats.photosTaken}
-                inTheCloud={stats.inTheCloud}
-                events={stats.events}
-              />
-            </View>
+          <PhotoBoothLatestShots
+            shots={shots}
+            locked={locked}
+            onGalleryPress={handleGalleryPress}
+            onShotPress={(photo) =>
+              navigation.navigate("PhotoBoothPhoto", { photo, shareOnly: true })
+            }
+          />
 
-            <View style={styles.section}>
-              <Text type="body" color={colors.gray}>
-                {t("photoBooth.home.manage")}
-              </Text>
-
-              <View style={styles.grid}>
-                <View style={styles.gridRow}>
-                  <Button
-                    leadingIcon="cog"
-                    text={t("photoBooth.home.customise")}
-                    color={colors.white}
-                    textColor={colors.primary}
-                    onPress={() => {
-                      navigation.navigate("PhotoBoothCustomise");
-                    }}
-                    disabled={locked}
-                    flex={1}
-                    align="left"
-                  />
-
-                  <Button
-                    leadingIcon="cloud"
-                    text={t("photoBooth.home.gallery")}
-                    color={colors.white}
-                    textColor={colors.primary}
-                    onPress={async () => {
-                      const hasPermissions = await ensurePermissions();
-                      if (!hasPermissions) {
-                        return;
-                      }
-                      navigation.navigate("PhotoBoothGallery");
-                    }}
-                    disabled={locked}
-                    flex={1}
-                    align="left"
-                  />
-                </View>
-
-                <View style={styles.gridRow}>
-                  <Button
-                    leadingIcon={locked ? "lock" : "unlock"}
-                    text={t(
-                      locked ? "photoBooth.home.unlock" : "photoBooth.home.lock"
-                    )}
-                    color={colors.white}
-                    textColor={colors.primary}
-                    disabled={!hasAccess}
-                    onPress={() => {
-                      if (locked) {
-                        setPresentUnlockModal(true);
-                      } else {
-                        setPresentLockModal(true);
-                      }
-                    }}
-                    flex={1}
-                    align="left"
-                  />
-
-                  {Platform.OS === "ios" && (
-                    <Button
-                      leadingIcon="apple"
-                      text={t("photoBooth.home.access")}
-                      color={colors.white}
-                      textColor={colors.primary}
-                      onPress={() => {
-                        navigation.navigate("PhotoBoothGuidedAccessInfo");
-                      }}
-                      disabled={locked}
-                      flex={1}
-                      align="left"
-                    />
-                  )}
-                </View>
-              </View>
-            </View>
-          </View>
+          <PhotoBoothManageTiles disabled={locked} />
         </View>
       </Screen>
     </>
@@ -244,20 +157,9 @@ export function PhotoBoothHome() {
 
 const styles = StyleSheet.create({
   container: {
+    gap: 22,
     marginTop: 52,
-    paddingHorizontal: 24,
-    position: "relative"
-  },
-  content: {
-    gap: 16
-  },
-  grid: {
-    gap: 8
-  },
-  gridRow: {
-    flex: 1,
-    flexDirection: "row",
-    gap: 8
+    paddingHorizontal: 24
   },
   lockedIconCircle: {
     alignItems: "center",
@@ -270,8 +172,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 10,
     width: 64
-  },
-  section: {
-    gap: 12
   }
 });

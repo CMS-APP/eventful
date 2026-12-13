@@ -5,13 +5,10 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 
 import { Alert, StyleSheet, View } from "react-native";
 
-import { NavigationProp, useNavigation } from "@react-navigation/native";
-
 import { PhotoResult } from "expo-camera";
 import * as FileSystem from "expo-file-system/legacy";
 import * as MediaLibrary from "expo-media-library/legacy";
 
-import type { PhotoBoothStackParamList } from "@/app/navigation";
 import { colors } from "@/design-system/tokens/colors";
 import { usePhotoBoothCamera } from "@/features/photo-booth/context/camera/PhotoBoothCameraContext";
 import { usePhotoBoothSession } from "@/features/photo-booth/context/session/PhotoBoothSessionContext";
@@ -42,29 +39,17 @@ export function PhotoBoothResultsButtons({
   captureSize: CollageSize | null;
 }) {
   const { t } = useTranslation();
-  const navigation = useNavigation<NavigationProp<PhotoBoothStackParamList>>();
 
-  const { photos, setPhotos } = usePhotoBoothCamera();
+  const { photos } = usePhotoBoothCamera();
   const { linkedEventId } = usePhotoBoothSession();
-  const {
-    title,
-    subTitle,
-    flipPhotosHorizontally,
-    setFlipPhotosHorizontally,
-    saveIndividualPhotos,
-    autoSave
-  } = usePhotoBoothSettings();
+  const { title, subTitle, saveIndividualPhotos, autoSave } =
+    usePhotoBoothSettings();
   const [loading, setLoading] = useState(false);
   const captureSizeRef = useRef(captureSize);
 
   useEffect(() => {
     captureSizeRef.current = captureSize;
   }, [captureSize]);
-
-  const handleRetake = () => {
-    setPhotos([]);
-    navigation.goBack();
-  };
 
   const handleSave = async () => {
     try {
@@ -161,14 +146,6 @@ export function PhotoBoothResultsButtons({
     <>
       <View style={styles.buttonRow}>
         <PhotoBoothResultsButton
-          onPress={handleRetake}
-          icon="arrow-left"
-          title={t("photoBooth.resultsButtons.retake")}
-          color={colors.primary}
-          textColor={colors.white}
-        />
-
-        <PhotoBoothResultsButton
           onPress={handleSave}
           icon="save"
           title={t("common.save")}
@@ -181,14 +158,6 @@ export function PhotoBoothResultsButtons({
           onPress={handleShare}
           icon="share-alt"
           title={t("common.share")}
-          color={colors.primary}
-          textColor={colors.white}
-        />
-
-        <PhotoBoothResultsButton
-          onPress={() => setFlipPhotosHorizontally(!flipPhotosHorizontally)}
-          icon="retweet"
-          title={t("photoBooth.resultsButtons.flip")}
           color={colors.primary}
           textColor={colors.white}
         />

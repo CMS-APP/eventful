@@ -250,6 +250,7 @@
       "photoBoothCreateMemories": "Halte mit unserer Fotobox unvergessliche Momente mit deinen Gästen fest",
       "photoBoothSaveShare": "Speichere deine Fotos und teile sie mit Freunden und Familie",
       "premiumAllPhotoBooth": "Alle Funktionen des Photo Booth-Abos",
+      "premiumShareGallery": "Teile Fotos mit deinen Gästen über eine Online-Galerie",
       "premiumFoodDrinkLists": "Erstelle individuelle Essens- und Getränkelisten für deine Events",
       "premiumRemoveWatermark": "Entferne das Eventful-Wasserzeichen von deinen Fotos",
       "premiumBudget": "Behalte das Budget deines Events mit unseren Finanztools im Griff"
@@ -701,21 +702,19 @@
       "subscriptionRequired": "Die Fotobox erfordert ein Abo",
       "subscribe": "Abonnieren",
       "openPhotoBooth": "Fotobox öffnen",
-      "lastSession": "Letzte Session {{timeAgo}}",
       "noSessionsYet": "Noch keine Sessions",
-      "overview": "Übersicht",
-      "manage": "Verwalten",
       "customise": "Anpassen",
       "gallery": "Galerie",
-      "lock": "Sperren",
-      "unlock": "Entsperren",
       "access": "Zugriff"
     },
-    "statsRow": {
-      "photosTaken": "Fotos gemacht",
-      "uploaded": "Hochgeladen",
-      "events_one": "Event",
-      "events_other": "Events"
+    "latestShots": {
+      "title": "Neueste Fotos"
+    },
+    "livePreview": {
+      "live": "Live",
+      "ready": "Bereit",
+      "locked": "Gesperrt · nur Gäste",
+      "enableCamera": "Kamera aktivieren"
     },
     "paywallFeatures": {
       "unlimitedPhotos": "Unbegrenzte Fotos",
@@ -780,14 +779,9 @@
       "errorDeletingPhoto": "Fehler beim Löschen des Fotos",
       "deletePhotoTitle": "Foto löschen",
       "deletePhotoMessage": "Möchtest du dieses Foto wirklich löschen?",
-      "chooseAction": "Wähle eine Aktion",
       "errorDownloadingPhoto": "Fehler beim Herunterladen des Fotos",
-      "connectToUpload": "Zum Hochladen verbinden",
-      "waitingForOtherUpload": "Warte auf anderen Upload...",
       "upload": "Hochladen",
-      "upgradeToUpload": "Upgrade zum Hochladen",
-      "download": "Herunterladen",
-      "connectToDownload": "Zum Herunterladen verbinden"
+      "download": "Herunterladen"
     },
     "resultsButtons": {
       "nothingToSave": "Nichts zu speichern",
@@ -796,9 +790,7 @@
       "outOfStorage": "Dein Gerät hat keinen Speicherplatz mehr. Gib etwas Speicher frei und versuche es erneut.",
       "failedToSavePhoto": "Foto konnte nicht gespeichert werden",
       "nothingToShare": "Nichts zu teilen",
-      "failedToSharePhoto": "Foto konnte nicht geteilt werden",
-      "retake": "Nochmal",
-      "flip": "Spiegeln"
+      "failedToSharePhoto": "Foto konnte nicht geteilt werden"
     },
     "cameraHeader": {
       "subtitle": "Halte diesen Moment fest"
@@ -832,19 +824,19 @@
       "phoneCount": "{{number}} Handy"
     },
     "uploadProgress": {
+      "shareWithGuests": "Mit Gästen teilen",
       "errorDownloadingPhotos": "Fehler beim Herunterladen der Fotos",
       "linkCopied": "Galerie-Link in die Zwischenablage kopiert",
       "errorCopyingLink": "Fehler beim Kopieren des Links",
       "noPhotosYet": "Noch keine Fotos für dieses Event.",
-      "allSynced": "Alle Fotos sind zwischen deinem Gerät und der Cloud synchronisiert.",
-      "syncProgress": "{{pending}} von {{total}} synchronisieren",
+      "allSynced": "Alle Fotos sind in deiner Online-Galerie. Kopiere den Link unten, um sie mit deinen Gästen zu teilen.",
+      "syncProgress": "{{pending}} von {{total}} Fotos noch nicht hochgeladen",
       "uploading": "Wird hochgeladen...",
       "connectToSync": "Verbinde dich mit dem Internet, um zu synchronisieren",
       "waitingForOtherUpload": "Warte, bis ein anderer Upload fertig ist...",
-      "tapToSync": "Tippen zum Synchronisieren",
-      "syncPhotos_one": "{{count}} Foto synchronisieren",
-      "syncPhotos_other": "{{count}} Fotos synchronisieren",
-      "syncCaption": "Sichert deine Fotos in der Cloud",
+      "syncPhotos_one": "{{count}} Foto hochladen",
+      "syncPhotos_other": "{{count}} Fotos hochladen",
+      "syncCaption": "Gäste können alle Fotos über einen Link ansehen und herunterladen",
       "downloadProgress": "{{pending}} von {{total}} herunterladen",
       "downloading": "Wird heruntergeladen...",
       "connectToDownload": "Verbinde dich mit dem Internet, um herunterzuladen",
@@ -852,7 +844,7 @@
       "downloadPhotos_one": "{{count}} Foto herunterladen",
       "downloadPhotos_other": "{{count}} Fotos herunterladen",
       "downloadCaption": "Speichert die Cloud-Fotos auf diesem Gerät",
-      "copyGalleryLink": "Galerie-Link kopieren"
+      "copyGalleryLink": "Link für Gäste kopieren"
     },
     "customiseCollage": {
       "styles": {
@@ -922,7 +914,7 @@
       "saveIndividualPhotos": "Einzelfotos speichern",
       "saveIndividualPhotosSubtitle": "Speichert auch jedes Foto einzeln",
       "flipPhotos": "Fotos horizontal spiegeln",
-      "flipPhotosSubtitle": "Spiegelt Fotos wie ein Selfie",
+      "flipPhotosSubtitle": "Spiegelt Fotos der Frontkamera wie ein Selfie",
       "flash": "Blitz",
       "flashSubtitle": "Nutzt den Kamerablitz für jedes Foto",
       "photoPrompts": "Pose-Ideen",

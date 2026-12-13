@@ -126,12 +126,6 @@ export function UploadProgress({
     }
   }, [canCopyWebGalleryLink, event.eventTitle, isSyncing, userId, t]);
 
-  const attachLinkToSync = showSyncRow && canCopyWebGalleryLink;
-  const attachLinkToDownload =
-    !showSyncRow && showDownloadRow && canCopyWebGalleryLink;
-  const showStandaloneLink =
-    !showSyncRow && !showDownloadRow && canCopyWebGalleryLink;
-
   return (
     <View style={styles.container}>
       {noPhotos && (
@@ -154,10 +148,7 @@ export function UploadProgress({
               ? ((totalPhotos - photoState.local.length) / totalPhotos) * 100
               : 0
           }
-          title={t("photoBooth.uploadProgress.syncProgress", {
-            pending: photoState.local.length,
-            total: totalPhotos
-          })}
+          title={t("photoBooth.uploadProgress.shareWithGuests")}
           subtitle={t(
             uploading
               ? "photoBooth.uploadProgress.uploading"
@@ -165,7 +156,8 @@ export function UploadProgress({
                 ? "photoBooth.uploadProgress.connectToSync"
                 : isUploadingGlobal
                   ? "photoBooth.uploadProgress.waitingForOtherUpload"
-                  : "photoBooth.uploadProgress.tapToSync"
+                  : "photoBooth.uploadProgress.syncProgress",
+            { pending: photoState.local.length, total: totalPhotos }
           )}
           actionLabel={t("photoBooth.uploadProgress.syncPhotos", {
             count: photoState.local.length
@@ -177,8 +169,6 @@ export function UploadProgress({
           disabled={!isOnline || downloading || isUploadingGlobal}
           premium={premium}
           onPaywallPress={handlePaywallPress}
-          secondaryIcon={attachLinkToSync ? "link" : undefined}
-          onSecondaryPress={attachLinkToSync ? copyWebGalleryLink : undefined}
         />
       )}
 
@@ -211,14 +201,10 @@ export function UploadProgress({
           disabled={!isOnline || uploading}
           premium={premium}
           onPaywallPress={handlePaywallPress}
-          secondaryIcon={attachLinkToDownload ? "link" : undefined}
-          onSecondaryPress={
-            attachLinkToDownload ? copyWebGalleryLink : undefined
-          }
         />
       )}
 
-      {showStandaloneLink && (
+      {canCopyWebGalleryLink && (
         <Button
           text={t("photoBooth.uploadProgress.copyGalleryLink")}
           onPress={premium ? copyWebGalleryLink : handlePaywallPress}

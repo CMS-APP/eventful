@@ -16,13 +16,16 @@ const DEFAULT_ASPECT_RATIO = 3 / 4;
 
 export function GalleryPhotoItem({
   photo,
-  onPhotoPress
+  onPhotoPress,
+  maxHeight: maxHeightOverride
 }: {
   photo: GalleryPhoto;
-  onPhotoPress: (photo: GalleryPhoto) => void;
+  onPhotoPress?: (photo: GalleryPhoto) => void;
+  maxHeight?: number;
 }) {
   const maxWidth = useAppDimensions().screenWidth - 100;
-  const maxHeight = useAppDimensions().screenHeight - 200;
+  const defaultMaxHeight = useAppDimensions().screenHeight - 200;
+  const maxHeight = maxHeightOverride ?? defaultMaxHeight;
 
   const imageUri = photo.url ?? photo.uri;
   const { photoId } = photo;
@@ -46,8 +49,8 @@ export function GalleryPhotoItem({
   return (
     <TouchableOpacity
       style={styles.touchable}
-      disabled={loading}
-      onPress={() => onPhotoPress(photo)}
+      disabled={loading || !onPhotoPress}
+      onPress={() => onPhotoPress?.(photo)}
       hitSlop={getHitSlop("medium")}
     >
       <View style={styles.container}>
