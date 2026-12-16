@@ -7,7 +7,7 @@ import { getStorage } from "@react-native-firebase/storage";
 export const FIREBASE_APP = getApp();
 export const FIREBASE_AUTH = getAuth(FIREBASE_APP);
 
-const DEBUG_APP_CHECK_TOKEN = "5230693B-A78D-4BD8-AC3C-79A10F20408B";
+const DEBUG_APP_CHECK_TOKEN = process.env.EXPO_PUBLIC_APP_CHECK_DEBUG_TOKEN;
 
 const appCheckInstance = appCheck(FIREBASE_APP);
 const appCheckProvider =
