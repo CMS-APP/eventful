@@ -13,7 +13,7 @@ def send_push_messages(messages):
         print(f"Error sending Expo notifications: {exc}")
 
 
-def send_expo_notifications(userId, title="", body="", badge=None):
+def send_expo_notifications(userId, title="", body="", badge=None, data=None):
     db = firestore.client()
     user_doc = db.collection("user").document(userId).get()
 
@@ -39,6 +39,8 @@ def send_expo_notifications(userId, title="", body="", badge=None):
             message["sound"] = "default"
         if badge is not None:
             message["badge"] = badge
+        if data is not None:
+            message["data"] = data
         messages.append(message)
 
     send_push_messages(messages)

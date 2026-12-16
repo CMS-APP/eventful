@@ -4,6 +4,9 @@ from firebase_admin import firestore
 
 from src.sdk.firebase.firestore import query
 from src.sdk.firebase.users import get_user_info
+from src.sdk.integrations.expo_push import send_expo_notifications
+from src.templates.messages import push_message
+from src.utils.language import resolve_language
 
 FOLLOW_NOTIFICATION_COOLDOWN_SECONDS = 10 * 60
 
@@ -65,6 +68,12 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
         }
         db.collection("notifications").add(notification)
         print("Notification sent.")
+
+        if data.get("push") is True:
+            language = resolve_language(user=get_user_info(user_b))
+            title, body = push_message("follow", language, name or "", username or "")
+            pushData = {"screen": "ContactView", "params": {"user": user_a, "type": "contact"}}
+            send_expo_notifications(user_b, title=title, body=body, data=pushData)
 
     if shouldDeleteNotification:
         matches = query("notifications", type="follow", userId=user_b, senderId=user_a)

@@ -6,15 +6,7 @@ import * as Notifications from "expo-notifications";
 
 import { textFormatter } from "@/design-system/tokens/fonts";
 import i18n from "@/locale/i18n";
-import {
-  NotificationKind,
-  NotificationParams,
-  buildPushMessage,
-  getUserLanguage
-} from "@/services/notificationMessages";
 import { Event } from "@/types/Event";
-import { EventInvite } from "@/types/EventInvite";
-import { User } from "@/types/User";
 import { parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
 
@@ -100,95 +92,6 @@ async function scheduleLocalNotification(
     trigger,
     identifier
   });
-}
-
-async function schedulePushNotification(
-  user: User,
-  title: string,
-  body: string,
-  data: any
-) {
-  const tokens = user.pushTokens;
-  if (tokens) {
-    const messages = tokens.map((token) => ({
-      to: token,
-      title,
-      body,
-      data
-    }));
-
-    await fetch("https://exp.host/--/api/v2/push/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(messages)
-    });
-  }
-}
-
-async function sendUserNotification(
-  user: User,
-  kind: NotificationKind,
-  params: NotificationParams,
-  data: any
-) {
-  if (!user.pushTokens?.length) {
-    return;
-  }
-  const { title, body } = buildPushMessage(kind, params, getUserLanguage(user));
-  await schedulePushNotification(user, title, body, data);
-}
-
-export async function sendFollowNotification(user: User, sender: User) {
-  const data = {
-    screen: "ContactView",
-    params: { user: sender.uid, type: "contact" }
-  };
-
-  await sendUserNotification(
-    user,
-    "follow",
-    { name: sender.name, username: sender.username },
-    data
-  );
-}
-
-export async function sendInviteNotification(
-  user: User,
-  host: User,
-  event: Event,
-  invite: EventInvite
-) {
-  await sendUserNotification(
-    user,
-    "invite",
-    { name: host.name, username: host.username, eventName: event.name },
-    {
-      screen: "EventInvite",
-      params: { event, invite, host: host.uid }
-    }
-  );
-}
-
-export async function updateResponseNotification(
-  user: User,
-  name: string,
-  username: string,
-  event: Event,
-  response: string
-) {
-  const data = {
-    screen: "EventEdit",
-    params: { event }
-  };
-
-  await sendUserNotification(
-    user,
-    "response",
-    { name, username, eventName: event.name, response },
-    data
-  );
 }
 
 export async function clearNotifications() {

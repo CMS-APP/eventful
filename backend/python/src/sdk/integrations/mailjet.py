@@ -11,8 +11,8 @@ from src.templates.feedback_confirmation import (
     feedback_confirmation_email_template,
 )
 from src.templates.forgot_password import forgot_password_template
-from src.templates.messages import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.verify_email import verify_email_template
+from src.translations import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.utils.language import resolve_language
 
 FROM_EMAIL = "no-reply@eventfulapp.com"

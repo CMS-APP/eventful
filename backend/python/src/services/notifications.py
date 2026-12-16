@@ -1,4 +1,4 @@
-from src.sdk.notifications import recompute_and_notify
+from src.sdk.notifications import recompute_and_notify, send_notification_push
 from src.utils.firestore_events import event_before_after
 
 
@@ -16,6 +16,7 @@ def _handle_badge_trigger(event, field: str, context: str) -> None:
 
 def handle_notification_written(event):
     _handle_badge_trigger(event, "userId", "notification")
+    send_notification_push(*event_before_after(event))
 
 
 def handle_invite_written(event):

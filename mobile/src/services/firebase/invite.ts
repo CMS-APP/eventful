@@ -9,7 +9,6 @@ import { API_COLLECTIONS } from "@/services/api/constants";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
-import { sendInviteNotification } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Guest } from "@/types/Guest";
@@ -73,19 +72,6 @@ export async function sendInvite(
     eventName: event.name
   });
 
-  await sendInviteNotification(
-    recipient,
-    {
-      uid: userId,
-      name,
-      username,
-      email: "",
-      emailVerified: false,
-      pushTokens: []
-    },
-    event,
-    { invite, event }
-  );
   return { inviteId, refresh: true };
 }
 

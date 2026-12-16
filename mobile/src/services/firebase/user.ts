@@ -21,10 +21,7 @@ import {
 } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
 import { removeData } from "@/services/local/async";
-import {
-  getExpoToken,
-  sendFollowNotification
-} from "@/services/pushNotifications";
+import { getExpoToken } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Follower } from "@/types/Follower";
@@ -350,20 +347,12 @@ export async function followUser(
   }
 
   await setDocument(
-    { status: "active", followedAt: Timestamp.now() },
+    { status: "active", followedAt: Timestamp.now(), push: notification },
     API_COLLECTIONS.FOLLOWING,
     userId,
     API_FOLLOWING_COLLECTIONS.FOLLOWING,
     followUserId
   );
-
-  if (notification) {
-    const sender = await getUserInfo(userId);
-    const recipient = await getUserInfo(followUserId);
-    if (recipient && sender) {
-      await sendFollowNotification(recipient, sender);
-    }
-  }
 }
 
 export async function isFollowingUser(userId: string, followUserId: string) {

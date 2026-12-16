@@ -118,7 +118,8 @@ export async function createUpdateNotification(
     type: "update",
     subType: subType,
     timestamp: new Date(),
-    read: false
+    read: false,
+    push: true
   };
 
   const existingNotification = await getExistingNotification(

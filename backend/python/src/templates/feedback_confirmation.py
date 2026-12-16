@@ -1,6 +1,6 @@
 from html import escape
 
-from src.templates.messages import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
+from src.translations import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
 
 
 def _get_first_name(name: str | None, username: str | None) -> str | None:
