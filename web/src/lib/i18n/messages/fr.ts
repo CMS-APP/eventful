@@ -247,6 +247,12 @@ export const fr: Messages = {
         "Aucune statistique de langue enregistrée pour l'instant.",
       money: "Revenus",
       mrrTrend: "MRR · 90 derniers jours",
+      newUsersPerDay: "Nouveaux utilisateurs par jour · 90 derniers jours",
+      retentionChart: "Rétention",
+      dailyActiveUsers:
+        "Utilisateurs actifs par jour · 90 derniers jours",
+      noDailyUserData:
+        "Aucune donnée quotidienne utilisateur de Firebase Analytics.",
       paywallFunnel: "Entonnoir du paywall · 30 derniers jours",
       noSubscriptionData:
         "Aucune donnée d'abonnement de RevenueCat pour cette période.",

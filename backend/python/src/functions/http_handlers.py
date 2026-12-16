@@ -4,7 +4,6 @@ from src.config import (
     ALG_API_KEY,
     ALG_APP_ID,
     CORS,
-    GA4_ID,
     GOOG_PLA_API,
     MJ_API_KEY,
     MJ_SECRET,
@@ -23,11 +22,8 @@ from src.services.gallery import handle_gallery_info_request
 from src.services.invites import handle_respond_to_invite_request, handle_send_invite_request
 from src.services.location import handle_location_search_request
 from src.services.stats import (
-    handle_feature_usage_request,
-    handle_funnel_request,
-    handle_realtime_users_request,
+    handle_daily_users_request,
     handle_retention_stats_request,
-    handle_screen_views_request,
 )
 from src.services.subscriptions import handle_subscriptions_request
 from src.services.user_search import handle_search_users_request
@@ -43,24 +39,9 @@ def galleryInfo(req):
     return handle_gallery_info_request(req)
 
 
-@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
-def analyticsFeatureUsage(req):
-    return handle_feature_usage_request(req, GA4_ID.value)
-
-
-@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
-def analyticsFunnel(req):
-    return handle_funnel_request(req, GA4_ID.value)
-
-
-@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
-def analyticsRealtimeUsers(req):
-    return handle_realtime_users_request(req, GA4_ID.value)
-
-
-@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
-def analyticsScreenViews(req):
-    return handle_screen_views_request(req, GA4_ID.value)
+@https_fn.on_request(cors=CORS)
+def dailyUserStats(req):
+    return handle_daily_users_request(req)
 
 
 @https_fn.on_request(cors=CORS)

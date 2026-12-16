@@ -234,6 +234,10 @@ export const en = {
       noLanguageData: "No language stats saved yet.",
       money: "Money",
       mrrTrend: "MRR · last 90 days",
+      newUsersPerDay: "New users per day · last 90 days",
+      retentionChart: "Retention",
+      dailyActiveUsers: "Daily active users · last 90 days",
+      noDailyUserData: "No daily user data yet from Firebase Analytics.",
       paywallFunnel: "Paywall funnel · last 30 days",
       noSubscriptionData:
         "No subscription data yet from RevenueCat for this range.",

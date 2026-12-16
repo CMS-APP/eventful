@@ -243,6 +243,12 @@ export const de: Messages = {
       noLanguageData: "Noch keine Sprachstatistiken gespeichert.",
       money: "Umsatz",
       mrrTrend: "MRR · letzte 90 Tage",
+      newUsersPerDay: "Neue Nutzer pro Tag · letzte 90 Tage",
+      retentionChart: "Bindung",
+      dailyActiveUsers:
+        "Täglich aktive Nutzer · letzte 90 Tage",
+      noDailyUserData:
+        "Noch keine täglichen Nutzerdaten von Firebase Analytics.",
       paywallFunnel: "Paywall-Trichter · letzte 30 Tage",
       noSubscriptionData:
         "Noch keine Abodaten von RevenueCat für diesen Zeitraum.",

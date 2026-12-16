@@ -9,10 +9,7 @@ from src.functions.firestore_handlers import (
     syncFollowing,
 )
 from src.functions.http_handlers import (
-    analyticsFeatureUsage,
-    analyticsFunnel,
-    analyticsRealtimeUsers,
-    analyticsScreenViews,
+    dailyUserStats,
     eventGuestList,
     forgotPassword,
     galleryInfo,

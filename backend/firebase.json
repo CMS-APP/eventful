@@ -69,16 +69,9 @@
         "function": { "functionId": "galleryInfo", "region": "europe-west2" }
       },
       {
-        "source": "/analytics/feature-usage",
+        "source": "/stats/daily-users",
         "function": {
-          "functionId": "analyticsFeatureUsage",
-          "region": "europe-west2"
-        }
-      },
-      {
-        "source": "/analytics/funnel",
-        "function": {
-          "functionId": "analyticsFunnel",
+          "functionId": "dailyUserStats",
           "region": "europe-west2"
         }
       },
@@ -86,20 +79,6 @@
         "source": "/stats/retention",
         "function": {
           "functionId": "retentionStats",
-          "region": "europe-west2"
-        }
-      },
-      {
-        "source": "/analytics/screen-views",
-        "function": {
-          "functionId": "analyticsScreenViews",
-          "region": "europe-west2"
-        }
-      },
-      {
-        "source": "/analytics/realtime-users",
-        "function": {
-          "functionId": "analyticsRealtimeUsers",
           "region": "europe-west2"
         }
       },

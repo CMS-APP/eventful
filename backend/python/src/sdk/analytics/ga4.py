@@ -3,7 +3,6 @@ import google.auth.transport.requests
 import requests
 
 GA4_BASE_URL = "https://analyticsdata.googleapis.com/v1beta"
-GA4_ALPHA_BASE_URL = "https://analyticsdata.googleapis.com/v1alpha"
 _SCOPES = ["https://www.googleapis.com/auth/analytics.readonly"]
 
 _cachedCredentials = None
@@ -38,9 +37,3 @@ def run_report(propertyId: str, body: dict) -> dict:
     return ga4_post(GA4_BASE_URL, propertyId, body, "runReport")
 
 
-def run_funnel_report(propertyId: str, body: dict) -> dict:
-    return ga4_post(GA4_ALPHA_BASE_URL, propertyId, body, "runFunnelReport")
-
-
-def run_realtime_report(propertyId: str, body: dict) -> dict:
-    return ga4_post(GA4_BASE_URL, propertyId, body, "runRealtimeReport")

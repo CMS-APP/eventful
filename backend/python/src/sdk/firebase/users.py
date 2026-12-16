@@ -102,6 +102,45 @@ def snapshot_users_by_country(as_of: datetime | None = None) -> None:
     )
 
 
+def daily_user_stats(days: int = 90) -> list[dict]:
+    db = firestore.client()
+
+    total_snapshots = []
+    for doc in db.collection(TOTAL_USER_STATS_COLLECTION).stream():
+        snapshot = doc.to_dict() or {}
+        if isinstance(snapshot.get("date"), str) and isinstance(
+            snapshot.get("totalUsers"), int
+        ):
+            total_snapshots.append(snapshot)
+    total_snapshots.sort(key=lambda snapshot: snapshot["date"], reverse=True)
+    total_snapshots = total_snapshots[:days]
+    total_snapshots.sort(key=lambda snapshot: snapshot["date"])
+
+    dau_by_date = {}
+    for doc in db.collection("activeUserStats").stream():
+        snapshot = doc.to_dict() or {}
+        date = snapshot.get("date")
+        dau = snapshot.get("dau")
+        if isinstance(date, str) and isinstance(dau, int):
+            dau_by_date[date] = dau
+
+    history = []
+    previous_total = None
+    for snapshot in total_snapshots:
+        date = snapshot["date"]
+        total = snapshot["totalUsers"]
+        new_users = 0 if previous_total is None else max(0, total - previous_total)
+        history.append(
+            {
+                "date": date,
+                "newUsers": new_users,
+                "activeUsers": dau_by_date.get(date, 0),
+            }
+        )
+        previous_total = total
+    return history
+
+
 def verify_token(token):
     result = auth.verify_id_token(token)
     return result.get("uid")
