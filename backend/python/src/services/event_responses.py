@@ -10,6 +10,10 @@ from src.sdk.event_responses import (
 from src.sdk.integrations.recaptcha import verify_recaptcha
 from src.utils.https import require_method, response
 
+VALID_RESPONSES = ("accept", "maybe", "decline")
+MAX_NAME_LENGTH = 100
+MAX_EMAIL_LENGTH = 254
+
 
 def handle_respond_to_event_request(req: https_fn.Request, recaptcha_secret) -> https_fn.Response:
     if err := require_method(req, "POST"):
@@ -25,6 +29,13 @@ def handle_respond_to_event_request(req: https_fn.Request, recaptcha_secret) -> 
 
     if not eventId or not userResponse or not name or not recaptchaToken or not deviceId:
         return response("Missing required fields", 400)
+    if userResponse not in VALID_RESPONSES:
+        return response("Invalid response", 400)
+    if not isinstance(name, str) or not (name := name.strip()) or len(name) > MAX_NAME_LENGTH:
+        return response("Invalid name", 400)
+    email = email or ""
+    if not isinstance(email, str) or len(email := email.strip()) > MAX_EMAIL_LENGTH:
+        return response("Invalid email", 400)
 
     try:
         if not verify_recaptcha(recaptcha_secret, recaptchaToken):
