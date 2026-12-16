@@ -1,16 +1,16 @@
 import {
   FieldValue,
   Timestamp,
-  doc,
-  updateDoc,
+  arrayRemove,
   where
 } from "@react-native-firebase/firestore";
 
-import { FIRESTORE_DB } from "@/app/init/firebase";
 import {
   API_COLLECTIONS,
   API_FOLLOWERS_COLLECTIONS,
-  API_FOLLOWING_COLLECTIONS
+  API_FOLLOWING_COLLECTIONS,
+  API_USER_COLLECTIONS,
+  API_USER_DOCUMENTS
 } from "@/services/api/constants";
 import { createDocument } from "@/services/api/create";
 import { deleteDocument } from "@/services/api/delete";
@@ -19,12 +19,13 @@ import {
   getDocuments,
   getDocumentsByQuery
 } from "@/services/api/get";
-import { setDocument, updateDocument } from "@/services/api/update";
-import { removeData } from "@/services/local/async";
 import {
-  getExpoToken,
-  sendFollowNotification
-} from "@/services/pushNotifications";
+  setDocument,
+  setDocumentMerge,
+  updateDocument
+} from "@/services/api/update";
+import { removeData } from "@/services/local/async";
+import { getExpoToken } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Follower } from "@/types/Follower";
@@ -63,17 +64,55 @@ export async function getUserInfo(userId: string): Promise<User | null> {
   }
 }
 
-export async function createUserInfo(userId: string, data: User) {
-  await setDocument(data, API_COLLECTIONS.USER, userId);
+type PublicUserField =
+  | "uid"
+  | "name"
+  | "firstName"
+  | "lastName"
+  | "searchName"
+  | "username"
+  | "profilePictureHash";
+
+type UserFields<K extends keyof User> = { [P in K]?: User[P] | FieldValue };
+
+export type PublicUserData = UserFields<PublicUserField>;
+export type PrivateUserData = UserFields<Exclude<keyof User, PublicUserField>>;
+
+function privateUserPath(userId: string) {
+  return [
+    API_COLLECTIONS.USER,
+    userId,
+    API_USER_COLLECTIONS.PRIVATE,
+    API_USER_DOCUMENTS.PRIVATE_DATA
+  ];
 }
 
-export type UserUpdateData = {
-  [K in keyof User]?: User[K] | FieldValue;
-};
+export async function getOwnUserInfo(userId: string): Promise<User | null> {
+  const [publicData, privateData] = await Promise.all([
+    getDocument(API_COLLECTIONS.USER, userId),
+    getDocument(...privateUserPath(userId))
+  ]);
+  if (!publicData && !privateData) {
+    return null;
+  }
 
-export async function updateUserInfo(userId: string, data: UserUpdateData) {
-  const docRef = doc(FIRESTORE_DB, "user", userId);
-  await updateDoc(docRef, data);
+  const privateFields = { ...privateData };
+  delete privateFields.id;
+  return convertTimestampsToMillis({
+    ...publicData,
+    ...privateFields
+  } as User);
+}
+
+export async function savePublicUserData(userId: string, data: PublicUserData) {
+  await setDocumentMerge(data, API_COLLECTIONS.USER, userId);
+}
+
+export async function savePrivateUserData(
+  userId: string,
+  data: PrivateUserData
+) {
+  await setDocumentMerge(data, ...privateUserPath(userId));
 }
 
 async function deleteUserEvents(userId: string) {
@@ -280,6 +319,7 @@ export async function deleteUserData(userId: string): Promise<void> {
     ]);
 
     await removeData("spotifyData");
+    await deleteDocument(...privateUserPath(userId));
     await deleteDocument(API_COLLECTIONS.USER, userId);
   } catch (error) {
     log(`Error deleting user data: ${error}`, "error");
@@ -350,20 +390,12 @@ export async function followUser(
   }
 
   await setDocument(
-    { status: "active", followedAt: Timestamp.now() },
+    { status: "active", followedAt: Timestamp.now(), push: notification },
     API_COLLECTIONS.FOLLOWING,
     userId,
     API_FOLLOWING_COLLECTIONS.FOLLOWING,
     followUserId
   );
-
-  if (notification) {
-    const sender = await getUserInfo(userId);
-    const recipient = await getUserInfo(followUserId);
-    if (recipient && sender) {
-      await sendFollowNotification(recipient, sender);
-    }
-  }
 }
 
 export async function isFollowingUser(userId: string, followUserId: string) {
@@ -682,19 +714,12 @@ export async function getUsersFromFollowing(
   return users.filter((user: User | null) => user !== null);
 }
 
-export async function isUserAdmin(userId: string) {
-  const adminData = await getDocument(API_COLLECTIONS.ADMIN, "admin");
-  return adminData?.uids?.includes(userId);
-}
-
 export async function removeExpoToken(userId: string) {
   log("Removing expo token from user", "debug");
-  const user = await getUserInfo(userId);
-  const pushTokens = user?.pushTokens;
   const expoToken = await getExpoToken();
-
-  if (expoToken && pushTokens) {
-    const newPushTokens = pushTokens.filter((token) => token !== expoToken);
-    await updateUserInfo(userId, { pushTokens: newPushTokens });
+  if (!expoToken) {
+    return;
   }
+
+  await savePrivateUserData(userId, { pushTokens: arrayRemove(expoToken) });
 }

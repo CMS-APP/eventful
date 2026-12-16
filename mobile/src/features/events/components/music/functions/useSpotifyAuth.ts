@@ -6,7 +6,7 @@ import * as AuthSession from "expo-auth-session";
 
 import i18n from "@/locale/i18n";
 import { trackSpotifyConnected } from "@/services/analytics/events";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import { setSpotifyData } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -56,7 +56,7 @@ export function useSpotifyAuth({ userId, onSuccess }: UseSpotifyAuthOptions) {
             spotifyExpirationDate: tokenData.expirationDate
           };
 
-          await updateUserInfo(userId, {
+          await savePrivateUserData(userId, {
             spotifyData: data
           });
 

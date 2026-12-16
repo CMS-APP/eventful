@@ -2,7 +2,7 @@ import { FirebaseAuthTypes } from "@react-native-firebase/auth";
 
 import Constants from "expo-constants";
 
-import { getAppCheckToken } from "@/app/init/firebase";
+import { FIREBASE_AUTH, getAppCheckToken } from "@/app/init/firebase";
 import { appLanguage } from "@/locale/i18n";
 
 const DEV_HOST = Constants.expoConfig?.hostUri?.split(":")[0] ?? "localhost";
@@ -29,20 +29,31 @@ const ENDPOINTS = {
   forgotPassword: `${BASE_URL}/forgotPassword`,
   userSearch: `${BASE_URL}/searchUsers`,
   locationSearch: `${BASE_URL}/locationSearch`,
-  eventGuestList: `${BASE_URL}/eventGuestList`
+  eventGuestList: `${BASE_URL}/eventGuestList`,
+  isAdmin: `${BASE_URL}/isAdmin`,
+  sendInvite: `${BASE_URL}/sendInvite`,
+  respondToInvite: `${BASE_URL}/respondToInvite`
 };
 
 async function post(
   endpoint: string,
   body?: Record<string, unknown>,
-  { throwOnError = true }: { throwOnError?: boolean } = {}
+  {
+    throwOnError = true,
+    authenticated = false
+  }: { throwOnError?: boolean; authenticated?: boolean } = {}
 ) {
-  const appCheckToken = await getAppCheckToken();
+  const [appCheckToken, idToken] = await Promise.all([
+    getAppCheckToken(),
+    authenticated ? FIREBASE_AUTH.currentUser?.getIdToken() : undefined
+  ]);
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Firebase-AppCheck": appCheckToken
+      "X-Firebase-AppCheck": appCheckToken,
+      ...(idToken && { Authorization: `Bearer ${idToken}` })
     },
     body: body ? JSON.stringify(body) : undefined
   });
@@ -54,14 +65,10 @@ async function post(
   return response;
 }
 
-async function get(
-  endpoint: string,
-  params: Record<string, string>,
-  user: FirebaseAuthTypes.User
-) {
+async function get(endpoint: string, params: Record<string, string> = {}) {
   const [appCheckToken, idToken] = await Promise.all([
     getAppCheckToken(),
-    user.getIdToken()
+    FIREBASE_AUTH.currentUser?.getIdToken()
   ]);
   const query = new URLSearchParams(params).toString();
   const response = await fetch(`${endpoint}?${query}`, {
@@ -157,10 +164,33 @@ export async function getPlaceDetails(
 }
 
 export async function getEventGuestList(
-  eventId: string,
-  user: FirebaseAuthTypes.User
+  eventId: string
 ): Promise<EventGuest[]> {
-  const response = await get(ENDPOINTS.eventGuestList, { eventId }, user);
+  const response = await get(ENDPOINTS.eventGuestList, { eventId });
   const { guests } = await response.json();
   return guests;
+}
+
+export async function sendInviteRequest(body: {
+  eventId: string;
+  recipientId: string;
+}): Promise<{ inviteId: string; created: boolean }> {
+  const response = await post(ENDPOINTS.sendInvite, body, {
+    authenticated: true
+  });
+  return await response.json();
+}
+
+export async function respondToInviteRequest(body: {
+  inviteId: string;
+  response?: string;
+  dietary?: string;
+}) {
+  return await post(ENDPOINTS.respondToInvite, body, { authenticated: true });
+}
+
+export async function isUserAdmin(): Promise<boolean> {
+  const response = await get(ENDPOINTS.isAdmin);
+  const { isAdmin } = await response.json();
+  return isAdmin;
 }

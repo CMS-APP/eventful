@@ -8,14 +8,8 @@ import {
 
 import { FIRESTORE_DB } from "@/app/init/firebase";
 import { API_COLLECTIONS } from "@/services/api/constants";
-import { createDocument } from "@/services/api/create";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocumentsByQuery } from "@/services/api/get";
-import { updateDocument } from "@/services/api/update";
-import {
-  NotificationParams,
-  buildUpdateMessage
-} from "@/services/notificationMessages";
 import { InAppNotification } from "@/types/InAppNotification";
 
 export function listenToFollowNotifications(
@@ -78,65 +72,6 @@ export function listenToUpdateNotifications(
       callback(notifications ?? []);
     }
   );
-}
-
-async function getExistingNotification(
-  senderId: string,
-  userId: string,
-  subType: string,
-  eventId: string
-): Promise<InAppNotification | null> {
-  const notifications = await getDocumentsByQuery(
-    [
-      where("senderId", "==", senderId),
-      where("userId", "==", userId),
-      where("subType", "==", subType),
-      where("eventId", "==", eventId)
-    ],
-    API_COLLECTIONS.NOTIFICATIONS
-  );
-  return notifications.length > 0
-    ? (notifications[0] as InAppNotification)
-    : null;
-}
-
-export async function createUpdateNotification(
-  senderId: string,
-  userId: string,
-  eventId: string,
-  subType: "invite" | "response",
-  params: NotificationParams
-): Promise<void> {
-  const englishMessage = buildUpdateMessage(subType, params, "en");
-  const data = {
-    senderId: senderId,
-    eventId: eventId,
-    userId: userId,
-    title: englishMessage.title,
-    body: englishMessage.body,
-    params,
-    type: "update",
-    subType: subType,
-    timestamp: new Date(),
-    read: false
-  };
-
-  const existingNotification = await getExistingNotification(
-    senderId,
-    userId,
-    subType,
-    eventId
-  );
-
-  if (existingNotification) {
-    await updateDocument(
-      data,
-      API_COLLECTIONS.NOTIFICATIONS,
-      existingNotification.id
-    );
-  } else {
-    await createDocument(data, API_COLLECTIONS.NOTIFICATIONS);
-  }
 }
 
 export async function deleteUpdateNotification(

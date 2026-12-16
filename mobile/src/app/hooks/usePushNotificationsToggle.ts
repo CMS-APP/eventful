@@ -5,7 +5,7 @@ import { useCallback } from "react";
 
 import i18n from "@/locale/i18n";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
-import { removeExpoToken, updateUserInfo } from "@/services/firebase/user";
+import { removeExpoToken, savePrivateUserData } from "@/services/firebase/user";
 import { registerForPushNotificationsAsync } from "@/services/pushNotifications";
 import { UserState, setPushNotifications } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
@@ -23,7 +23,7 @@ export function usePushNotificationsToggle() {
       if (pushNotifications) {
         await Promise.all([
           removeExpoToken(userId),
-          updateUserInfo(userId, { pushNotifications: false })
+          savePrivateUserData(userId, { pushNotifications: false })
         ]);
         dispatch(setPushNotifications(false));
         trackSettingsNotificationsToggled("push", false);
@@ -35,7 +35,7 @@ export function usePushNotificationsToggle() {
         return;
       }
 
-      await updateUserInfo(userId, {
+      await savePrivateUserData(userId, {
         pushTokens: arrayUnion(token) as any,
         pushNotifications: true
       });

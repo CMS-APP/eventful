@@ -19,7 +19,8 @@ import { trackSettingsNameChanged } from "@/services/analytics/events";
 import {
   changeHostname,
   checkUsernameExists,
-  updateUserInfo
+  savePrivateUserData,
+  savePublicUserData
 } from "@/services/firebase/user";
 import {
   UserState,
@@ -140,8 +141,8 @@ export function ChangeNameModal({
       lastName?: string;
       searchName?: string;
       username?: string;
-      usernameUpdateDate?: Timestamp;
     } = {};
+    let newUsernameUpdateDate: Timestamp | null = null;
     try {
       if (type === "name") {
         const firstName = checkValueUtil(newName, "first name");
@@ -218,15 +219,18 @@ export function ChangeNameModal({
         }
 
         const updateDate = Timestamp.fromDate(new Date());
-        data = {
-          username: normalizedUsername,
-          usernameUpdateDate: updateDate
-        };
+        data = { username: normalizedUsername };
+        newUsernameUpdateDate = updateDate;
         dispatch(setUsernameUpdateDate(updateDate.toMillis()));
         dispatch(setUsername(normalizedUsername));
       }
 
-      await updateUserInfo(userId, data);
+      await savePublicUserData(userId, data);
+      if (newUsernameUpdateDate) {
+        await savePrivateUserData(userId, {
+          usernameUpdateDate: newUsernameUpdateDate
+        });
+      }
       if (type === "name") {
         trackSettingsNameChanged();
       }

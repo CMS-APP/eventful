@@ -11,7 +11,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import { SpotifyPlaylist } from "@/types/SpotifyPlaylist";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { haptics } from "@/utils/haptics";
@@ -45,7 +45,7 @@ export function SpotifySignInButton({
   const signOutOfSpotify = useCallback(() => {
     haptics.error();
     resetProcessedResponse();
-    updateUserInfo(userId, {
+    savePrivateUserData(userId, {
       spotifyData: deleteField() as any
     });
     setSignedIn(false);

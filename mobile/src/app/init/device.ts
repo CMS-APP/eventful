@@ -6,13 +6,13 @@ import * as Application from "expo-application";
 import * as Device from "expo-device";
 
 import { appLanguage } from "@/locale/i18n";
-import type { UserUpdateData } from "@/services/firebase/user";
+import type { PrivateUserData } from "@/services/firebase/user";
 import { log } from "@/utils/logging";
 
 import { getCurrentVersion } from "./version";
 
-export function getDeviceInfo(): UserUpdateData {
-  const payload: UserUpdateData = {};
+export function getDeviceInfo(): PrivateUserData {
+  const payload: PrivateUserData = {};
 
   try {
     payload.appVersion = getCurrentVersion();

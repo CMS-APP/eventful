@@ -1,5 +1,5 @@
 import { FIREBASE_AUTH } from "@/app/init/firebase";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import { User } from "@/types/User";
 
 function resolveAuthProvider(
@@ -20,5 +20,5 @@ export async function backfillAuthProvider(userId: string) {
   }
 
   const authProvider = resolveAuthProvider(currentUser.providerData);
-  await updateUserInfo(userId, { authProvider });
+  await savePrivateUserData(userId, { authProvider });
 }

@@ -11,13 +11,30 @@ from src.utils.https import get_bearer_token, response
 TOTAL_USER_STATS_COLLECTION = "totalUserStats"
 
 
+def merge_private(public: dict, private: dict) -> dict:
+    tokens = [*(private.get("pushTokens") or []), *(public.get("pushTokens") or [])]
+    pushTokens = list(dict.fromkeys(tokens))
+    return {**public, **private, "pushTokens": pushTokens}
+
+
 def get_user_info(userId: str) -> dict | None:
     try:
-        doc_snap = firestore.client().collection("user").document(userId).get()
-        return doc_snap.to_dict() if doc_snap.exists else None
+        if not (publicSnap := get("user", userId)).exists:
+            return None
+        privateSnap = get("user", userId, "private", "data")
+        return merge_private(publicSnap.to_dict() or {}, privateSnap.to_dict() or {})
     except Exception as exc:
         print(f"Error getting user details: {exc}")
         return None
+
+
+def get_verified_email(userId: str) -> str | None:
+    try:
+        user = auth.get_user(userId)
+    except Exception as exc:
+        print(f"Error getting auth user: {exc}")
+        return None
+    return user.email if user.email and user.email_verified and not user.disabled else None
 
 
 def snapshot_total_users(as_of: datetime | None = None) -> None:
@@ -48,8 +65,7 @@ def snapshot_active_users(as_of: datetime | None = None) -> None:
     mau = 0
 
     for doc in db.collection("user").stream():
-        last_launched_at = (doc.to_dict() or {}).get("lastLaunchedAt")
-        if last_launched_at is None:
+        if (last_launched_at := (doc.to_dict() or {}).get("lastLaunchedAt")) is None:
             continue
 
         age = now - last_launched_at
@@ -91,23 +107,23 @@ def verify_token(token):
     return result.get("uid")
 
 
+def get_request_uid(req) -> str | None:
+    if not (token := get_bearer_token(req)):
+        return None
+    try:
+        return verify_token(token)
+    except Exception as exc:
+        print(f"Token verification failed: {exc}")
+        return None
+
+
 def admin_auth_error():
     return response("Unauthorized", 401)
 
 
+def is_admin_uid(uid: str) -> bool:
+    return uid in (get("admin", "admin").to_dict() or {}).get("uids", [])
+
+
 def is_admin(req):
-    if not (token := get_bearer_token(req)):
-        return False
-
-    try:
-        uid = verify_token(token)
-        admin_doc = get("admin", "admin")
-        uids = (admin_doc.to_dict() or {}).get("uids", []) if admin_doc.exists else []
-        if uid not in uids:
-            return False
-
-    except Exception as exc:
-        print(f"Admin verification failed: {exc}")
-        return False
-
-    return True
+    return bool(uid := get_request_uid(req)) and is_admin_uid(uid)

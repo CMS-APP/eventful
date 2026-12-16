@@ -14,7 +14,7 @@ import { SwitchButtonGroup } from "@/design-system/components/buttons/SwitchButt
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { trackOnboardingCompleted } from "@/services/analytics/events";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import { UserState, setEmailNotifications } from "@/store/UserSlice";
 
 import { OnboardingLayout } from "../components/OnboardingLayout";
@@ -37,7 +37,7 @@ export function OnboardingNotificationsScreen({
   useDisableBackButton();
 
   async function finishNotificationsStep() {
-    await updateUserInfo(userId, { emailNotifications });
+    await savePrivateUserData(userId, { emailNotifications });
     dispatch(setEmailNotifications(emailNotifications));
     trackOnboardingCompleted();
     navigation.navigate("Main" as never);

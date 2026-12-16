@@ -28,10 +28,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
   useEffect(() => {
     if (invite.dietary !== dietary) {
       try {
-        updateResponseInDatabase(invite, {
-          response: invite.response,
-          dietary
-        });
+        updateResponseInDatabase(invite, { dietary });
       } catch (error) {
         log(`Error Updating Requirements: ${error}`, "error");
         showErrorToast(i18n.t("invite.foodDrink.updateError"));
@@ -66,6 +63,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
           onChangeText={setDietary}
           value={dietary}
           backgroundColor={colors.white}
+          textColor={colors.black}
         />
       </View>
     </Screen>

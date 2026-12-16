@@ -18,12 +18,11 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AuthInput } from "@/features/auth/components/AuthInput";
-import { API_COLLECTIONS } from "@/services/api/constants";
-import { createDocument } from "@/services/api/create";
 import {
   checkUsernameExists,
   convertTimestampsToMillis,
-  createUserInfo
+  savePrivateUserData,
+  savePublicUserData
 } from "@/services/firebase/user";
 import { UserState, setUserData } from "@/store/UserSlice";
 import { User } from "@/types/User";
@@ -86,20 +85,26 @@ export function OnboardingNameInputScreen({
       await getIdToken(currentUser, true);
 
       const date = Timestamp.fromDate(new Date());
-      const data = {
+      const publicData = {
         uid: userId,
         firstName: capitalize(first),
         lastName: capitalize(last),
         name: capitalize(first) + " " + capitalize(last),
         searchName: (first + " " + last).toLowerCase(),
-        username: user.toLowerCase(),
+        username: user.toLowerCase()
+      };
+      const privateData = {
         email: email,
         usernameCreateDate: date,
         usernameUpdateDate: date
       };
 
-      await createUserInfo(userId, data as User);
-      const dataWithMillis = convertTimestampsToMillis(data as User);
+      await savePublicUserData(userId, publicData);
+      await savePrivateUserData(userId, privateData);
+      const dataWithMillis = convertTimestampsToMillis({
+        ...publicData,
+        ...privateData
+      } as User);
       dispatch(setUserData(dataWithMillis));
       navigation.navigate("OnboardingNotifications");
     } catch (error) {
@@ -132,26 +137,15 @@ export function OnboardingNameInputScreen({
           setHelperText(t("onboarding.nameInput.usernameAvailable"));
         }
       } catch (error) {
-        const errorMessage = "Username validation failed";
-        Sentry.captureMessage(errorMessage, "error");
-        await createDocument(
-          {
-            type: "username-validation-failed",
-            message: errorMessage,
-            context: "OnboardingNameInputScreen",
-            uid: userId ?? null,
-            email: email ?? null,
-            username: username.trim().toLowerCase(),
-            error: error instanceof Error ? error.message : String(error),
-            timestamp: new Date()
-          },
-          API_COLLECTIONS.FEEDBACK
+        log(
+          `Username validation failed: ${error instanceof Error ? error.message : String(error)}`,
+          "warn"
         );
         setUsernameValid(false);
         setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }
     })();
-  }, [username, email, userId, t]);
+  }, [username, t]);
 
   useEffect(() => {
     (async () => {
@@ -160,7 +154,7 @@ export function OnboardingNameInputScreen({
         if (loginNames.type === "apple") {
           setEditable(false);
         }
-        setFirstName(loginNames?.firstName);
+        setFirstName(loginNames?.firstName || "");
         setLastName(loginNames?.lastName || "");
       }
     })();

@@ -4,15 +4,15 @@ from datetime import datetime, timezone
 import requests
 from mailjet_rest import Client
 
-from src.sdk.firebase.users import get_user_info
+from src.sdk.firebase.users import get_user_info, get_verified_email
 from src.templates.feedback import feedback_email_template
 from src.templates.feedback_confirmation import (
     feedback_confirmation_email_subject,
     feedback_confirmation_email_template,
 )
 from src.templates.forgot_password import forgot_password_template
-from src.templates.messages import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.templates.verify_email import verify_email_template
+from src.translations import FORGOT_PASSWORD_COPY, VERIFY_EMAIL_COPY
 from src.utils.language import resolve_language
 
 FROM_EMAIL = "no-reply@eventfulapp.com"
@@ -83,8 +83,7 @@ def send_feedback_email(mj_api_key, mj_secret, feedback_data) -> None:
 
 
 def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data) -> None:
-    email = feedback_data.get("email")
-    if not email:
+    if not (email := feedback_data.get("verifiedEmail")):
         return
 
     name = feedback_data.get("name")
@@ -109,15 +108,17 @@ def send_feedback_confirmation_email(mj_api_key, mj_secret, feedback_data) -> No
 def _build_feedback_data(raw_data):
     timestamp = raw_data.get("timestamp") or datetime.now(timezone.utc)
 
-    user = get_user_info(uid) if (uid := raw_data.get("userId")) else None
-    name = (user or {}).get("name") or ""
+    uid = raw_data.get("userId")
+    user = (get_user_info(uid) if uid else None) or {}
+    verifiedEmail = get_verified_email(uid) if uid else None
 
     return {
         "message": raw_data.get("message") or "",
-        "email": raw_data.get("email") or "",
-        "name": name,
+        "email": verifiedEmail or "",
+        "verifiedEmail": verifiedEmail,
+        "name": user.get("name") or "",
         "type": raw_data.get("type") or "general",
-        "username": raw_data.get("username") or "Anonymous",
+        "username": user.get("username") or "Anonymous",
         "timestamp": timestamp.isoformat(),
         "language": resolve_language(raw_data.get("language"), user),
     }

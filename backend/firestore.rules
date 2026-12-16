@@ -2,85 +2,100 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-  	function isValidUser() {
-    	return request.auth != null && request.auth.token.email_verified == true;
+    function isValidUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
     }
-  
+
     function isAdmin() {
       return isValidUser() && exists(/databases/$(database)/documents/admin/admin) &&
              request.auth.uid in get(/databases/$(database)/documents/admin/admin).data.uids;
     }
-  
-    match /event/{eventId} {
-  		allow read: if isValidUser() && (request.auth.uid == resource.data.userId || (resource.data.invited != null && resource.data.invited.hasAny([request.auth.uid])) || isAdmin());
-      allow create: if isValidUser();
-      allow write, delete, update: if isValidUser() && request.auth.uid == resource.data.userId;
-    }
-    
-    match /eventLinks/{eventLinkId} {
-      allow read: if isValidUser() && request.auth.uid == resource.data.userId || (
-        resource.data.enabled == true &&
-        resource.data.dateTime > request.time
-      );
 
-      allow create: if isValidUser() && request.auth.uid == request.resource.data.userId;
-			allow update: if isValidUser() && resource.data != null && request.auth.uid == resource.data.userId;
-      allow delete: if isValidUser() && request.auth.uid == resource.data.userId;
+    function isUser(userId) {
+      return isValidUser() && request.auth.uid == userId;
+    }
+
+    function owns(field) {
+      return isUser(resource.data[field]);
+    }
+
+    function willOwn(field) {
+      return isUser(request.resource.data[field]);
+    }
+
+    function isInvited() {
+      return isValidUser() && resource.data.invited != null && resource.data.invited.hasAny([request.auth.uid]);
+    }
+
+    match /event/{eventId} {
+      allow read: if owns("userId") || isInvited() || isAdmin();
+      allow create: if willOwn("userId");
+      allow update, delete: if owns("userId");
+    }
+
+    match /eventLinks/{eventLinkId} {
+      allow read: if owns("userId") || (resource.data.enabled == true && resource.data.dateTime > request.time);
+      allow create: if willOwn("userId");
+      allow update, delete: if owns("userId");
     }
 
     match /eventResponses/{eventResponseId} {
-      allow read, update, delete: if isValidUser() && (request.auth.uid == resource.data.hostId || isAdmin());
+      allow read, update, delete: if owns("hostId") || isAdmin();
     }
 
     match /stats/{statId} {
       allow read: if true;
       allow write: if false;
     }
-    
-		match /user/{userId} {
+
+    match /user/{userId} {
       allow read: if isValidUser();
-      allow create: if isValidUser();
-      allow update, delete: if isValidUser() && request.auth.uid == userId;
+      allow create, update, delete: if isUser(userId);
+
+      match /private/{docId} {
+        allow read, write: if isUser(userId) && docId == "data";
+      }
     }
-    
+
     match /invite/{inviteId} {
-    	allow read, create: if isValidUser();
-      allow delete, write, update: if isValidUser() && (resource.data.sender == request.auth.uid || resource.data.recipient == request.auth.uid);
+      allow read, create: if isValidUser();
+      allow update, delete: if owns("sender") || owns("recipient");
     }
-    
+
     match /feedback/{feedbackId} {
-    	allow create: if isValidUser();
+      allow create: if willOwn("userId");
       allow read, delete: if isAdmin();
     }
-    
+
     match /admin/{adminId} {
-    	allow read: if isValidUser();
+      allow read: if isValidUser();
     }
-    
+
     match /subscriptions/{subscriptionId} {
-    	allow read: if isAdmin();
+      allow read: if isAdmin();
     }
-    
+
     match /subscriptionLog/{subscriptionLogId} {
-    	allow read: if isAdmin();
+      allow read: if isAdmin();
     }
-    
+
     match /poll/{pollId} {
-    	allow read: if isValidUser();
-      allow create, update, delete, write: if isAdmin();
+      allow read: if isValidUser();
+      allow write: if isAdmin();
     }
-    
+
     match /pollVote/{voteId} {
-      allow read, create: if isValidUser();
-      allow update, delete: if isValidUser() && (request.auth.uid == resource.data.userID || request.auth.uid == resource.data.userId);
+      allow read: if isValidUser();
+      allow create: if willOwn("userId");
+      allow update, delete: if owns("userID") || owns("userId");
     }
-    
+
     match /following/{userId=**} {
       allow read: if isValidUser();
     }
 
-    match /following/{userId}/{followUserId=**} {
-      allow write: if isValidUser() && request.auth.uid == userId;
+    match /following/{userId}/following/{followUserId} {
+      allow write: if isUser(userId);
     }
 
     match /followers/{userId=**} {
@@ -88,33 +103,31 @@ service cloud.firestore {
     }
 
     match /followers/{userId}/followers/{followerId} {
-      allow delete: if isValidUser() && (request.auth.uid == followerId || request.auth.uid == userId);
       allow read: if isValidUser();
-      allow write: if false;
+      allow delete: if isUser(followerId) || isUser(userId);
     }
-    
+
     match /notifications/{notificationId} {
-      allow read: if isValidUser() && (request.auth.uid == resource.data.senderId || request.auth.uid == resource.data.userId);
-      allow create: if isValidUser() && request.auth.uid == request.resource.data.senderId;
-      allow update, delete: if isValidUser() && (request.auth.uid == resource.data.senderId || request.auth.uid == resource.data.userId);
+      allow read, update, delete: if owns("senderId") || owns("userId");
+      allow create: if willOwn("senderId");
     }
-    
+
     match /photoBoothConfig/{userId} {
-      allow read: if isValidUser() && (request.auth.uid == userId || isAdmin());
-      allow write: if isValidUser() && request.auth.uid == userId;
+      allow read: if isUser(userId) || isAdmin();
+      allow write: if isUser(userId);
     }
-    
+
     match /photoBoothPhotos/{photoId} {
-    	allow create: if isValidUser();
-      allow write: if isValidUser() && request.auth.uid == resource.data.userId;
-      allow read: if isValidUser();
+      allow read, delete: if owns("userId");
+      allow create: if willOwn("userId");
+      allow update: if owns("userId") && willOwn("userId");
     }
-    
+
     match /posts/{postId} {
-    	allow write: if isAdmin();
       allow read: if isValidUser();
+      allow write: if isAdmin();
     }
-    
+
     match /postLikes/{likeId} {
       allow read: if isValidUser();
       allow create, update, delete: if isValidUser() && likeId.matches('.*_' + request.auth.uid);

@@ -36,10 +36,11 @@ export interface User {
     spotifyExpirationDate: string;
   };
   appleOnboardingName?: {
-    firstName: string;
-    lastName: string;
+    firstName?: string | null;
+    lastName?: string | null;
   };
   googleOnboardingName?: {
-    firstName: string;
+    firstName?: string;
+    lastName?: string;
   };
 }

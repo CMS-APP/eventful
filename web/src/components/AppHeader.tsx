@@ -28,7 +28,7 @@ type AppHeaderProps = {
 export function AppHeader({ authenticated = false }: AppHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { userData, isAdmin } = useUser();
+  const { user, userData, isAdmin } = useUser();
   const { t } = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navMenuOpen, setNavMenuOpen] = useState(false);
@@ -40,7 +40,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
     authenticated &&
     (pathname === "/account" || pathname.startsWith("/account/"));
   const statsActive = pathname.startsWith("/stats");
-  const initials = getUserInitials(userData?.name, userData?.email);
+  const initials = getUserInitials(userData?.name, user?.email ?? undefined);
   const label = userData?.name || userData?.username || t("header.account");
 
   useEffect(() => {

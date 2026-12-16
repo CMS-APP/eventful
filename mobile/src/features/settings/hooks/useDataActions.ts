@@ -7,7 +7,7 @@ import { Alert } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 
 import i18n from "@/locale/i18n";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import {
   clearCache as clearImageCache,
   getCacheSize
@@ -66,7 +66,7 @@ export function useDataActions() {
   const resetSpotifyData = useCallback(async () => {
     try {
       setResettingSpotify(true);
-      await updateUserInfo(userId, {
+      await savePrivateUserData(userId, {
         spotifyData: {
           spotifyAccessToken: "",
           spotifyExpirationDate: ""
