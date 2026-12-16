@@ -6,11 +6,10 @@ import {
   where
 } from "@react-native-firebase/firestore";
 
-import { FIREBASE_AUTH, FIRESTORE_DB } from "@/app/init/firebase";
+import { FIRESTORE_DB } from "@/app/init/firebase";
 import { API_COLLECTIONS } from "@/services/api/constants";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocumentsByQuery } from "@/services/api/get";
-import { createNotification } from "@/services/firebase/backend";
 import { InAppNotification } from "@/types/InAppNotification";
 
 export function listenToFollowNotifications(
@@ -73,18 +72,6 @@ export function listenToUpdateNotifications(
       callback(notifications ?? []);
     }
   );
-}
-
-export async function createUpdateNotification(
-  userId: string,
-  eventId: string,
-  subType: "invite" | "response"
-): Promise<void> {
-  const user = FIREBASE_AUTH.currentUser;
-  if (!user) {
-    return;
-  }
-  await createNotification(user, { userId, eventId, subType });
 }
 
 export async function deleteUpdateNotification(

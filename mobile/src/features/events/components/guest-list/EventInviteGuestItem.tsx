@@ -96,13 +96,13 @@ export function EventInviteGuestItem({
     setProcessing(true);
     setInvited(true);
     try {
-      const { inviteId } = await sendInvite(userId, user, event);
+      const { inviteId } = await sendInvite(user, event);
       setInviteId(inviteId);
       refreshInvites();
     } finally {
       setProcessing(false);
     }
-  }, [invited, userId, user, event, removeUserAlert, refreshInvites]);
+  }, [invited, user, event, removeUserAlert, refreshInvites]);
 
   const handlePress = useCallback(() => {
     navigation.navigate("Profile", {

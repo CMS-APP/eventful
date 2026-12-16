@@ -42,12 +42,11 @@ def host_and_guest(senderId, userId, subType):
 
 
 def find_event_invite(eventId, hostId, guestId):
-    eventSnap = get("event", eventId)
-    event = eventSnap.to_dict() if eventSnap.exists else None
+    event = get("event", eventId).to_dict()
     if not event or event.get("userId") != hostId or guestId not in (event.get("invited") or []):
         return None
-    invites = query("invite", eventId=eventId, recipient=guestId).limit(1).stream()
-    if not (invite := next(iter(invites), None)):
+    invites = query("invite", eventId=eventId, recipient=guestId).limit(1)
+    if not (invite := next(iter(invites.stream()), None)):
         return None
     return event, invite
 

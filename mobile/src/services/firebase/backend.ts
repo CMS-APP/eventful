@@ -2,7 +2,7 @@ import { FirebaseAuthTypes } from "@react-native-firebase/auth";
 
 import Constants from "expo-constants";
 
-import { getAppCheckToken } from "@/app/init/firebase";
+import { FIREBASE_AUTH, getAppCheckToken } from "@/app/init/firebase";
 import { appLanguage } from "@/locale/i18n";
 
 const DEV_HOST = Constants.expoConfig?.hostUri?.split(":")[0] ?? "localhost";
@@ -30,7 +30,8 @@ const ENDPOINTS = {
   userSearch: `${BASE_URL}/searchUsers`,
   locationSearch: `${BASE_URL}/locationSearch`,
   eventGuestList: `${BASE_URL}/eventGuestList`,
-  createNotification: `${BASE_URL}/createNotification`
+  sendInvite: `${BASE_URL}/sendInvite`,
+  respondToInvite: `${BASE_URL}/respondToInvite`
 };
 
 async function post(
@@ -38,12 +39,12 @@ async function post(
   body?: Record<string, unknown>,
   {
     throwOnError = true,
-    user
-  }: { throwOnError?: boolean; user?: FirebaseAuthTypes.User } = {}
+    authenticated = false
+  }: { throwOnError?: boolean; authenticated?: boolean } = {}
 ) {
   const [appCheckToken, idToken] = await Promise.all([
     getAppCheckToken(),
-    user?.getIdToken()
+    authenticated ? FIREBASE_AUTH.currentUser?.getIdToken() : undefined
   ]);
 
   const response = await fetch(endpoint, {
@@ -174,9 +175,20 @@ export async function getEventGuestList(
   return guests;
 }
 
-export async function createNotification(
-  user: FirebaseAuthTypes.User,
-  body: { userId: string; eventId: string; subType: "invite" | "response" }
-) {
-  return await post(ENDPOINTS.createNotification, body, { user });
+export async function sendInviteRequest(body: {
+  eventId: string;
+  recipientId: string;
+}): Promise<{ inviteId: string; created: boolean }> {
+  const response = await post(ENDPOINTS.sendInvite, body, {
+    authenticated: true
+  });
+  return await response.json();
+}
+
+export async function respondToInviteRequest(body: {
+  inviteId: string;
+  response?: string;
+  dietary?: string;
+}) {
+  return await post(ENDPOINTS.respondToInvite, body, { authenticated: true });
 }

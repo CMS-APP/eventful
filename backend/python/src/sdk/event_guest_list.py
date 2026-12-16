@@ -35,9 +35,7 @@ def _build_guest_list(event_id: str, event: dict) -> list[dict]:
         invite = inviteDoc.to_dict() or {}
         if not (recipient := invite.get("recipient")):
             continue
-        userSnap = get("user", recipient)
-        name = (userSnap.to_dict() or {}).get("name") if userSnap.exists else None
-        if not name:
+        if not (name := (get("user", recipient).to_dict() or {}).get("name")):
             continue
         guests.append({"name": name, "response": _normalize_response(invite.get("response"))})
 
@@ -52,22 +50,19 @@ def _build_guest_list(event_id: str, event: dict) -> list[dict]:
 
 
 def get_event_guest_list(event_id: str, viewer_uid: str) -> list[dict]:
-    eventSnap = get("event", event_id)
-    if not eventSnap.exists:
+    if not (eventSnap := get("event", event_id)).exists:
         raise GuestListError("Event not found", 404)
 
     event = eventSnap.to_dict() or {}
     invited = event.get("invited") or []
-    isHost = event.get("userId") == viewer_uid
-    if not isHost and viewer_uid not in invited:
+    if event.get("userId") != viewer_uid and viewer_uid not in invited:
         raise GuestListError("Forbidden", 403)
 
     return _build_guest_list(event_id, event)
 
 
 def get_public_event_guest_list(event_id: str) -> list[dict]:
-    linkSnap = get("eventLinks", event_id)
-    if not linkSnap.exists:
+    if not (linkSnap := get("eventLinks", event_id)).exists:
         raise GuestListError("Event not found", 404)
 
     if not is_event_link_open(linkSnap.to_dict() or {}):

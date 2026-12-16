@@ -34,14 +34,10 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
         shouldSendNotification = False
         shouldDeleteNotification = True
 
-    existingDoc = followerDoc.get()
-    if existingDoc.exists:
-        previousFollowedAt = (existingDoc.to_dict() or {}).get("followedAt")
-        if previousFollowedAt:
-            seconds = (now - previousFollowedAt).total_seconds()
-            if seconds < FOLLOW_NOTIFICATION_COOLDOWN_SECONDS:
-                shouldSendNotification = False
-                print("Not sending notification: followed recently")
+    if previousFollowedAt := (followerDoc.get().to_dict() or {}).get("followedAt"):
+        if (now - previousFollowedAt).total_seconds() < FOLLOW_NOTIFICATION_COOLDOWN_SECONDS:
+            shouldSendNotification = False
+            print("Not sending notification: followed recently")
 
     followerDoc.set(
         {

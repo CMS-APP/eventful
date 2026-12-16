@@ -61,9 +61,13 @@
         }
       },
       {
-        "source": "/createNotification",
+        "source": "/sendInvite",
+        "function": { "functionId": "sendInvite", "region": "europe-west2" }
+      },
+      {
+        "source": "/respondToInvite",
         "function": {
-          "functionId": "createNotification",
+          "functionId": "respondToInvite",
           "region": "europe-west2"
         }
       },

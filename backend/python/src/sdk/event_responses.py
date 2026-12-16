@@ -62,8 +62,7 @@ def record_event_response(
         lastResponseTime = max(t for t in (eRespTime, dRespTime) if t is not None)
 
         now = datetime.now(timezone.utc)
-        seconds = (now - lastResponseTime).total_seconds()
-        if seconds < COOLDOWN_SECONDS:
+        if (seconds := (now - lastResponseTime).total_seconds()) < COOLDOWN_SECONDS:
             raise CooldownActive(int(COOLDOWN_SECONDS - seconds))
 
         responseRef = emailSnap[0].reference if emailSnap else deviceSnap[0].reference

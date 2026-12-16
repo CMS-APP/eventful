@@ -81,11 +81,7 @@ export function InviteEventCard({
 
   const handleInvite = useCallback(async () => {
     try {
-      const { refresh } = await sendInvite(
-        host?.uid || "",
-        user as User,
-        event as Event
-      );
+      const { refresh } = await sendInvite(user as User, event as Event);
       if (refresh) {
         setRefreshKey((prev: number) => prev + 1);
       }
@@ -93,7 +89,7 @@ export function InviteEventCard({
       log(`Error Inviting User: ${error}`, "error");
       showErrorToast(t("invite.eventCard.inviteError"));
     }
-  }, [host, user, event, t]);
+  }, [user, event, t]);
 
   const inviteToEventAlert = useCallback(() => {
     showOptionsAlert(

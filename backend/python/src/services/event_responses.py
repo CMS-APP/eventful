@@ -1,5 +1,3 @@
-from firebase_functions import https_fn
-
 from src.sdk.event_responses import (
     CooldownActive,
     delete_event_link_and_responses,
@@ -8,27 +6,23 @@ from src.sdk.event_responses import (
     record_event_response,
 )
 from src.sdk.integrations.recaptcha import verify_recaptcha
-from src.utils.https import require_method, response
+from src.utils.endpoints import endpoint
+from src.utils.https import response
 
 VALID_RESPONSES = ("accept", "maybe", "decline")
 MAX_NAME_LENGTH = 100
 MAX_EMAIL_LENGTH = 254
 
 
-def handle_respond_to_event_request(req: https_fn.Request, recaptcha_secret) -> https_fn.Response:
-    if err := require_method(req, "POST"):
-        return err
-
-    body = req.get_json(silent=True) or {}
-    eventId = body.get("eventId")
-    userResponse = body.get("response")
-    name = body.get("name")
+@endpoint("POST")
+def handle_respond_to_event_request(body, recaptcha_secret):
+    eventId = body["eventId"]
+    userResponse = body["response"]
+    name = body["name"]
     email = body.get("email")
-    recaptchaToken = body.get("recaptchaToken")
-    deviceId = body.get("deviceId")
+    recaptchaToken = body["recaptchaToken"]
+    deviceId = body["deviceId"]
 
-    if not eventId or not userResponse or not name or not recaptchaToken or not deviceId:
-        return response("Missing required fields", 400)
     if userResponse not in VALID_RESPONSES:
         return response("Invalid response", 400)
     if not isinstance(name, str) or not (name := name.strip()) or len(name) > MAX_NAME_LENGTH:

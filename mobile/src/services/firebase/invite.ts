@@ -9,6 +9,10 @@ import { API_COLLECTIONS } from "@/services/api/constants";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
+import {
+  respondToInviteRequest,
+  sendInviteRequest
+} from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Guest } from "@/types/Guest";
@@ -20,9 +24,6 @@ import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
-import { createDocument } from "../api/create";
-import { updateEventInDatabase } from "./event";
-import { createUpdateNotification } from "./notifications";
 import { getUserInfo } from "./user";
 
 export async function getInviteInfo(invite: Invite): Promise<Invite | null> {
@@ -30,42 +31,26 @@ export async function getInviteInfo(invite: Invite): Promise<Invite | null> {
   return (inviteData as Invite) || null;
 }
 
-export async function sendInvite(
-  userId: string,
-  recipient: User,
-  event: Event
-) {
-  const invite = {
-    id: "id",
+export async function sendInvite(recipient: User, event: Event) {
+  const { inviteId, created } = await sendInviteRequest({
     eventId: event.id,
-    sender: userId,
-    recipient: recipient.uid,
-    response: "maybe"
-  };
+    recipientId: recipient.uid
+  });
 
   event.invited = event.invited || [];
-
   if (!event.invited.includes(recipient.uid)) {
     event.invited.push(recipient.uid);
   }
 
-  await updateEventInDatabase(event);
-  const existingInvite = await getInviteFromDatabase(event, recipient.uid);
-  if (existingInvite) {
+  if (!created) {
     Alert.alert(
       i18n.t("services.invite.alreadyExistsTitle"),
       i18n.t("services.invite.alreadyExistsMessage")
     );
-    return { inviteId: existingInvite.id, refresh: false };
+    return { inviteId, refresh: false };
   }
 
-  const createdInvite = await createDocument(invite, API_COLLECTIONS.INVITE);
-  const inviteId = createdInvite;
-  invite.id = inviteId;
   trackInviteSent("app");
-
-  await createUpdateNotification(recipient.uid, event.id, "invite");
-
   return { inviteId, refresh: true };
 }
 
@@ -140,18 +125,10 @@ export async function getInviteFromDatabase(
 
 export async function updateResponseInDatabase(
   invite: Invite,
-  data: { response: string; dietary?: string }
+  data: { response?: string; dietary?: string }
 ) {
   try {
-    await updateDocument(data, API_COLLECTIONS.INVITE, invite.id);
-
-    if (
-      data.response === "accept" ||
-      data.response === "decline" ||
-      data.response === "maybe"
-    ) {
-      await createUpdateNotification(invite.sender, invite.eventId, "response");
-    }
+    await respondToInviteRequest({ inviteId: invite.id, ...data });
   } catch (error) {
     log(`Error updating invite response: ${error}`, "error");
   }

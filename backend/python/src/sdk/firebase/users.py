@@ -65,8 +65,7 @@ def snapshot_active_users(as_of: datetime | None = None) -> None:
     mau = 0
 
     for doc in db.collection("user").stream():
-        last_launched_at = (doc.to_dict() or {}).get("lastLaunchedAt")
-        if last_launched_at is None:
+        if (last_launched_at := (doc.to_dict() or {}).get("lastLaunchedAt")) is None:
             continue
 
         age = now - last_launched_at
