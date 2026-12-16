@@ -11,7 +11,7 @@ import { convertPollVotesToDatabasePollVotes } from "./migrations/1.5.0";
 import { convertDateToTimestamp } from "./migrations/1.6.0";
 import { convertPhotoDataToGalleryPhotoData } from "./migrations/1.7.0";
 import { backfillAuthProvider } from "./migrations/1.8.0";
-import { copyUserDataToPrivate } from "./migrations/1.9.0";
+import { moveUserDataToPrivate } from "./migrations/1.9.0";
 
 type ConversionFn = (userId: string) => Promise<void>;
 
@@ -65,7 +65,7 @@ const UPDATE_STEPS: UpdateStep[] = [
   {
     fromVersions: ["1.8.0"],
     toVersion: "1.9.0",
-    conversions: [{ fn: copyUserDataToPrivate }]
+    conversions: [{ fn: moveUserDataToPrivate }]
   }
 ];
 

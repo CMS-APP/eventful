@@ -16,18 +16,25 @@ const PUBLIC_USER_FIELDS = [
   "profilePictureHash"
 ];
 
-export async function copyUserDataToPrivate(userId: string) {
+export async function moveUserDataToPrivate(userId: string) {
   const user = await getDocument(API_COLLECTIONS.USER, userId);
   if (!user) {
     return;
   }
 
-  const privateData = Object.fromEntries(
-    Object.entries(user).filter(([key]) => !PUBLIC_USER_FIELDS.includes(key))
+  const privateKeys = Object.keys(user).filter(
+    (key) => !PUBLIC_USER_FIELDS.includes(key)
   );
-  await savePrivateUserData(userId, privateData);
+  if (privateKeys.length === 0) {
+    return;
+  }
+
+  await savePrivateUserData(
+    userId,
+    Object.fromEntries(privateKeys.map((key) => [key, user[key]]))
+  );
   await updateDocument(
-    { pushTokens: deleteField() },
+    Object.fromEntries(privateKeys.map((key) => [key, deleteField()])),
     API_COLLECTIONS.USER,
     userId
   );
