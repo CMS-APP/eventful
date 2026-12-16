@@ -39,10 +39,6 @@
         "function": { "functionId": "eventGuestList", "region": "europe-west2" }
       },
       {
-        "source": "/appCheckToken",
-        "function": { "functionId": "appCheckToken", "region": "europe-west2" }
-      },
-      {
         "source": "/sendVerificationEmail",
         "function": {
           "functionId": "sendVerificationEmail",
