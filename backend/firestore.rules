@@ -13,7 +13,7 @@ service cloud.firestore {
   
     match /event/{eventId} {
   		allow read: if isValidUser() && (request.auth.uid == resource.data.userId || (resource.data.invited != null && resource.data.invited.hasAny([request.auth.uid])) || isAdmin());
-      allow create: if isValidUser();
+      allow create: if isValidUser() && request.resource.data.userId == request.auth.uid;
       allow write, delete, update: if isValidUser() && request.auth.uid == resource.data.userId;
     }
     
@@ -39,7 +39,7 @@ service cloud.firestore {
     
 		match /user/{userId} {
       allow read: if isValidUser();
-      allow create: if isValidUser();
+      allow create: if isValidUser() && request.auth.uid == userId;
       allow update, delete: if isValidUser() && request.auth.uid == userId;
     }
     
