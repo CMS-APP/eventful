@@ -7,27 +7,26 @@ service firebase.storage {
     }
 
     function isAdmin() {
-      return isAuthUser() && exists(/databases/(default)/documents/admin/admin) &&
-            request.auth.uid in get(/databases/(default)/documents/admin/admin).data.uids;
+      return isAuthUser() && firestore.exists(/databases/(default)/documents/admin/admin) &&
+            request.auth.uid in firestore.get(/databases/(default)/documents/admin/admin).data.uids;
     }
-    
-    match /{userId}/{allPaths=**} {
-      allow read: if isAuthUser();
-      allow write, delete: if isAuthUser() && request.auth.uid == userId;
+
+    match /gallery/{userId}/{eventHash}/{fileName} {
+      allow get, list: if true;
     }
-    
+
     match /gallery/{userId}/{allPaths=**} {
-    	allow read: if true;
+      allow list: if isAuthUser() && request.auth.uid == userId;
       allow write, delete: if isAuthUser() && request.auth.uid == userId;
     }
-    
+
     match /posts/{postId}/{allPaths=**} {
-    	allow read: if true;
+    	allow get: if true;
       allow write: if isAdmin();
     }
 
     match /profilePhotos/{userId}/{allPaths=**} {
-      allow read: if true;
+      allow get: if true;
       allow write, delete: if isAuthUser() && request.auth.uid == userId;
     }
   }
