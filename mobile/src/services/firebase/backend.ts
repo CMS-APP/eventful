@@ -29,20 +29,29 @@ const ENDPOINTS = {
   forgotPassword: `${BASE_URL}/forgotPassword`,
   userSearch: `${BASE_URL}/searchUsers`,
   locationSearch: `${BASE_URL}/locationSearch`,
-  eventGuestList: `${BASE_URL}/eventGuestList`
+  eventGuestList: `${BASE_URL}/eventGuestList`,
+  createNotification: `${BASE_URL}/createNotification`
 };
 
 async function post(
   endpoint: string,
   body?: Record<string, unknown>,
-  { throwOnError = true }: { throwOnError?: boolean } = {}
+  {
+    throwOnError = true,
+    user
+  }: { throwOnError?: boolean; user?: FirebaseAuthTypes.User } = {}
 ) {
-  const appCheckToken = await getAppCheckToken();
+  const [appCheckToken, idToken] = await Promise.all([
+    getAppCheckToken(),
+    user?.getIdToken()
+  ]);
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Firebase-AppCheck": appCheckToken
+      "X-Firebase-AppCheck": appCheckToken,
+      ...(idToken && { Authorization: `Bearer ${idToken}` })
     },
     body: body ? JSON.stringify(body) : undefined
   });
@@ -163,4 +172,11 @@ export async function getEventGuestList(
   const response = await get(ENDPOINTS.eventGuestList, { eventId }, user);
   const { guests } = await response.json();
   return guests;
+}
+
+export async function createNotification(
+  user: FirebaseAuthTypes.User,
+  body: { userId: string; eventId: string; subType: "invite" | "response" }
+) {
+  return await post(ENDPOINTS.createNotification, body, { user });
 }

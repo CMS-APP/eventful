@@ -108,23 +108,24 @@ def verify_token(token):
     return result.get("uid")
 
 
+def get_request_uid(req) -> str | None:
+    if not (token := get_bearer_token(req)):
+        return None
+    try:
+        return verify_token(token)
+    except Exception as exc:
+        print(f"Token verification failed: {exc}")
+        return None
+
+
 def admin_auth_error():
     return response("Unauthorized", 401)
 
 
 def is_admin(req):
-    if not (token := get_bearer_token(req)):
+    if not (uid := get_request_uid(req)):
         return False
 
-    try:
-        uid = verify_token(token)
-        admin_doc = get("admin", "admin")
-        uids = (admin_doc.to_dict() or {}).get("uids", []) if admin_doc.exists else []
-        if uid not in uids:
-            return False
-
-    except Exception as exc:
-        print(f"Admin verification failed: {exc}")
-        return False
-
-    return True
+    admin_doc = get("admin", "admin")
+    uids = (admin_doc.to_dict() or {}).get("uids", []) if admin_doc.exists else []
+    return uid in uids

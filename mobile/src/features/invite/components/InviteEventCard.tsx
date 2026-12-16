@@ -83,8 +83,6 @@ export function InviteEventCard({
     try {
       const { refresh } = await sendInvite(
         host?.uid || "",
-        host?.name || "",
-        host?.username || "",
         user as User,
         event as Event
       );

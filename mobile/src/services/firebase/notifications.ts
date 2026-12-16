@@ -6,16 +6,11 @@ import {
   where
 } from "@react-native-firebase/firestore";
 
-import { FIRESTORE_DB } from "@/app/init/firebase";
+import { FIREBASE_AUTH, FIRESTORE_DB } from "@/app/init/firebase";
 import { API_COLLECTIONS } from "@/services/api/constants";
-import { createDocument } from "@/services/api/create";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocumentsByQuery } from "@/services/api/get";
-import { updateDocument } from "@/services/api/update";
-import {
-  NotificationParams,
-  buildUpdateMessage
-} from "@/services/notificationMessages";
+import { createNotification } from "@/services/firebase/backend";
 import { InAppNotification } from "@/types/InAppNotification";
 
 export function listenToFollowNotifications(
@@ -80,64 +75,16 @@ export function listenToUpdateNotifications(
   );
 }
 
-async function getExistingNotification(
-  senderId: string,
-  userId: string,
-  subType: string,
-  eventId: string
-): Promise<InAppNotification | null> {
-  const notifications = await getDocumentsByQuery(
-    [
-      where("senderId", "==", senderId),
-      where("userId", "==", userId),
-      where("subType", "==", subType),
-      where("eventId", "==", eventId)
-    ],
-    API_COLLECTIONS.NOTIFICATIONS
-  );
-  return notifications.length > 0
-    ? (notifications[0] as InAppNotification)
-    : null;
-}
-
 export async function createUpdateNotification(
-  senderId: string,
   userId: string,
   eventId: string,
-  subType: "invite" | "response",
-  params: NotificationParams
+  subType: "invite" | "response"
 ): Promise<void> {
-  const englishMessage = buildUpdateMessage(subType, params, "en");
-  const data = {
-    senderId: senderId,
-    eventId: eventId,
-    userId: userId,
-    title: englishMessage.title,
-    body: englishMessage.body,
-    params,
-    type: "update",
-    subType: subType,
-    timestamp: new Date(),
-    read: false,
-    push: true
-  };
-
-  const existingNotification = await getExistingNotification(
-    senderId,
-    userId,
-    subType,
-    eventId
-  );
-
-  if (existingNotification) {
-    await updateDocument(
-      data,
-      API_COLLECTIONS.NOTIFICATIONS,
-      existingNotification.id
-    );
-  } else {
-    await createDocument(data, API_COLLECTIONS.NOTIFICATIONS);
+  const user = FIREBASE_AUTH.currentUser;
+  if (!user) {
+    return;
   }
+  await createNotification(user, { userId, eventId, subType });
 }
 
 export async function deleteUpdateNotification(

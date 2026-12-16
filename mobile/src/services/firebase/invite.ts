@@ -21,7 +21,7 @@ import { log } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
 import { createDocument } from "../api/create";
-import { getEventInfo, updateEventInDatabase } from "./event";
+import { updateEventInDatabase } from "./event";
 import { createUpdateNotification } from "./notifications";
 import { getUserInfo } from "./user";
 
@@ -32,8 +32,6 @@ export async function getInviteInfo(invite: Invite): Promise<Invite | null> {
 
 export async function sendInvite(
   userId: string,
-  name: string,
-  username: string,
   recipient: User,
   event: Event
 ) {
@@ -66,11 +64,7 @@ export async function sendInvite(
   invite.id = inviteId;
   trackInviteSent("app");
 
-  await createUpdateNotification(userId, recipient.uid, event.id, "invite", {
-    name,
-    username,
-    eventName: event.name
-  });
+  await createUpdateNotification(recipient.uid, event.id, "invite");
 
   return { inviteId, refresh: true };
 }
@@ -156,26 +150,7 @@ export async function updateResponseInDatabase(
       data.response === "decline" ||
       data.response === "maybe"
     ) {
-      const userDetails = await getUserInfo(invite.recipient);
-      const eventDetails = await getEventInfo({ id: invite.eventId } as Event);
-
-      if (!userDetails || !eventDetails) {
-        log("User or event details not found", "warn");
-        return;
-      }
-
-      await createUpdateNotification(
-        invite.recipient,
-        invite.sender,
-        invite.eventId,
-        "response",
-        {
-          name: userDetails.name,
-          username: userDetails.username,
-          eventName: eventDetails.name,
-          response: data.response
-        }
-      );
+      await createUpdateNotification(invite.sender, invite.eventId, "response");
     }
   } catch (error) {
     log(`Error updating invite response: ${error}`, "error");

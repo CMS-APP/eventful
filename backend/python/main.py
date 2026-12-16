@@ -13,6 +13,7 @@ from src.functions.http_handlers import (
     analyticsFunnel,
     analyticsRealtimeUsers,
     analyticsScreenViews,
+    createNotification,
     eventGuestList,
     forgotPassword,
     galleryInfo,

@@ -20,6 +20,7 @@ from src.services.event_guest_list import handle_event_guest_list_request
 from src.services.event_responses import handle_respond_to_event_request
 from src.services.gallery import handle_gallery_info_request
 from src.services.location import handle_location_search_request
+from src.services.notifications import handle_create_notification_request
 from src.services.stats import (
     handle_feature_usage_request,
     handle_funnel_request,
@@ -94,3 +95,8 @@ def forgotPassword(req):
 @https_fn.on_request(cors=CORS, secrets=[ALG_APP_ID, ALG_API_KEY], min_instances=1)
 def searchUsers(req):
     return handle_search_users_request(req, ALG_APP_ID, ALG_API_KEY)
+
+
+@https_fn.on_request(cors=CORS)
+def createNotification(req):
+    return handle_create_notification_request(req)

@@ -1,11 +1,15 @@
 from firebase_admin import firestore
 
 
-def query(collection: str, **queries):
-    collection_ref = firestore.client().collection(collection)
+def collection(name: str):
+    return firestore.client().collection(name)
+
+
+def query(name: str, **queries):
+    ref = collection(name)
     for field, value in queries.items():
-        collection_ref = collection_ref.where(field, "==", value)
-    return collection_ref
+        ref = ref.where(field, "==", value)
+    return ref
 
 
 def doc(*path: str):

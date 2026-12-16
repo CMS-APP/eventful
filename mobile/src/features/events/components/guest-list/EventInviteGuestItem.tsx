@@ -43,8 +43,6 @@ export function EventInviteGuestItem({
   const { user } = guest;
   const guestId = user.uid;
   const userId = useSelector((state: UserState) => state.uid);
-  const name = useSelector((state: UserState) => state.name);
-  const username = useSelector((state: UserState) => state.username);
   const navigation =
     useNavigation() as StackNavigationProp<AccountStackParamList>;
   const [invited, setInvited] = useState(guest.invited);
@@ -98,28 +96,13 @@ export function EventInviteGuestItem({
     setProcessing(true);
     setInvited(true);
     try {
-      const { inviteId } = await sendInvite(
-        userId,
-        name,
-        username,
-        user,
-        event
-      );
+      const { inviteId } = await sendInvite(userId, user, event);
       setInviteId(inviteId);
       refreshInvites();
     } finally {
       setProcessing(false);
     }
-  }, [
-    invited,
-    userId,
-    name,
-    username,
-    user,
-    event,
-    removeUserAlert,
-    refreshInvites
-  ]);
+  }, [invited, userId, user, event, removeUserAlert, refreshInvites]);
 
   const handlePress = useCallback(() => {
     navigation.navigate("Profile", {

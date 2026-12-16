@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from src.sdk.firebase.firestore import doc, get, query
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
@@ -32,30 +34,45 @@ def should_push(before, after) -> bool:
     return not before or before.get("timestamp") != after.get("timestamp")
 
 
+EVENT_NOTIFICATION_TYPES = ("invite", "response")
+
+
+def host_and_guest(senderId, userId, subType):
+    return (senderId, userId) if subType == "invite" else (userId, senderId)
+
+
+def find_event_invite(eventId, hostId, guestId):
+    eventSnap = get("event", eventId)
+    event = eventSnap.to_dict() if eventSnap.exists else None
+    if not event or event.get("userId") != hostId or guestId not in (event.get("invited") or []):
+        return None
+    invites = query("invite", eventId=eventId, recipient=guestId).limit(1).stream()
+    if not (invite := next(iter(invites), None)):
+        return None
+    return event, invite
+
+
 def send_notification_push(before, after) -> None:
     if not should_push(before, after) or after.get("type") != "update":
         return
     senderId = after.get("senderId")
     userId = after.get("userId")
-    if not senderId or not userId or not (eventId := after.get("eventId")):
-        return
-    if not (eventSnap := get("event", eventId)).exists:
+    eventId = after.get("eventId")
+    subType = after.get("subType")
+    if subType not in EVENT_NOTIFICATION_TYPES or not senderId or not userId or not eventId:
         return
 
-    event = eventSnap.to_dict() or {}
-    invited = event.get("invited") or []
-    subType = after.get("subType")
-    if subType == "invite" and event.get("userId") == senderId and userId in invited:
-        invites = query("invite", eventId=eventId, recipient=userId).limit(1).stream()
-        if not (invite := next(iter(invites), None)):
-            return
-        inviteParams = {"invite": {"id": invite.id}}
-        params = {"event": {"id": eventId}, "invite": inviteParams, "host": senderId}
-        data = {"screen": "EventInvite", "params": params}
-    elif subType == "response" and event.get("userId") == userId and senderId in invited:
-        data = {"screen": "EventEdit", "params": {"event": {"id": eventId}}}
-    else:
+    hostId, guestId = host_and_guest(senderId, userId, subType)
+    if not (found := find_event_invite(eventId, hostId, guestId)):
         return
+    event, invite = found
+
+    if subType == "invite":
+        screen = "EventInvite"
+        params = {"event": {"id": eventId}, "invite": {"invite": {"id": invite.id}}, "host": hostId}
+    else:
+        screen = "EventEdit"
+        params = {"event": {"id": eventId}}
 
     sender = get_user_info(senderId) or {}
     title, body = push_message(
@@ -66,4 +83,40 @@ def send_notification_push(before, after) -> None:
         event.get("name"),
         (after.get("params") or {}).get("response"),
     )
-    send_expo_notifications(userId, title=title, body=body, data=data)
+    send_expo_notifications(
+        userId, title=title, body=body, data={"screen": screen, "params": params}
+    )
+
+
+def create_event_notification(senderId, userId, eventId, subType) -> bool:
+    if subType not in EVENT_NOTIFICATION_TYPES or senderId == userId:
+        return False
+
+    hostId, guestId = host_and_guest(senderId, userId, subType)
+    if not (found := find_event_invite(eventId, hostId, guestId)):
+        return False
+    event, invite = found
+
+    sender = get_user_info(senderId) or {}
+    params = {
+        "name": sender.get("name") or "",
+        "username": sender.get("username") or "",
+        "eventName": event.get("name") or "",
+    }
+    if subType == "response":
+        params["response"] = (invite.to_dict() or {}).get("response")
+
+    doc("notifications", f"{senderId}_{userId}_{subType}_{eventId}").set(
+        {
+            "senderId": senderId,
+            "userId": userId,
+            "eventId": eventId,
+            "params": params,
+            "type": "update",
+            "subType": subType,
+            "timestamp": datetime.now(timezone.utc),
+            "read": False,
+            "push": True,
+        }
+    )
+    return True
