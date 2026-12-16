@@ -85,7 +85,8 @@ service cloud.firestore {
     }
 
     match /pollVote/{voteId} {
-      allow read, create: if isValidUser();
+      allow read: if isValidUser();
+      allow create: if willOwn("userId");
       allow update, delete: if owns("userID") || owns("userId");
     }
 
@@ -93,7 +94,7 @@ service cloud.firestore {
       allow read: if isValidUser();
     }
 
-    match /following/{userId}/{followUserId=**} {
+    match /following/{userId}/following/{followUserId} {
       allow write: if isUser(userId);
     }
 

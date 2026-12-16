@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from firebase_admin import firestore
 
-from src.sdk.firebase.firestore import query
+from src.sdk.firebase.firestore import doc, query
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
 from src.templates.messages import push_message
@@ -12,17 +12,13 @@ FOLLOW_NOTIFICATION_COOLDOWN_SECONDS = 10 * 60
 
 
 def remove_following(user_id: str, follower_id: str) -> None:
-    db = firestore.client()
-    followerDoc = db.collection("following").document(follower_id)
-    followerDoc.collection("following").document(user_id).delete()
+    doc("following", follower_id, "following", user_id).delete()
 
 
 def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
     db = firestore.client()
     now = datetime.now(timezone.utc)
-    followerDoc = (
-        db.collection("following").document(user_b).collection("followers").document(user_a)
-    )
+    followerDoc = doc("followers", user_b, "followers", user_a)
 
     if not data:
         followerDoc.delete()
@@ -73,6 +69,6 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
 
     if shouldDeleteNotification:
         matches = query("notifications", type="follow", userId=user_b, senderId=user_a)
-        for doc in matches.stream():
-            doc.reference.delete()
+        for snap in matches.stream():
+            snap.reference.delete()
             print("Successfully deleted follow notification")
