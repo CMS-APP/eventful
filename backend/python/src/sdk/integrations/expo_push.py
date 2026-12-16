@@ -1,5 +1,4 @@
-from firebase_admin import firestore
-
+from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.http_client import post
 
 EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send"
@@ -14,14 +13,11 @@ def send_push_messages(messages):
 
 
 def send_expo_notifications(userId, title="", body="", badge=None, data=None):
-    db = firestore.client()
-    user_doc = db.collection("user").document(userId).get()
-
-    if not user_doc.exists:
+    if not (user := get_user_info(userId)):
         print(f"User not found: {userId}")
         return
 
-    push_tokens = (user_doc.to_dict() or {}).get("pushTokens", [])
+    push_tokens = user.get("pushTokens", [])
     valid_tokens = [
         token
         for token in push_tokens

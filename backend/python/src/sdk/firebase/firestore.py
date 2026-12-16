@@ -8,5 +8,9 @@ def query(collection: str, **queries):
     return collection_ref
 
 
+def doc(*path: str):
+    return firestore.client().document(*path)
+
+
 def get(*path: str):
-    return firestore.client().document(*path).get()
+    return doc(*path).get()

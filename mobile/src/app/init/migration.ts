@@ -1,4 +1,4 @@
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import { User } from "@/types/User";
 
 import {
@@ -11,6 +11,7 @@ import { convertPollVotesToDatabasePollVotes } from "./migrations/1.5.0";
 import { convertDateToTimestamp } from "./migrations/1.6.0";
 import { convertPhotoDataToGalleryPhotoData } from "./migrations/1.7.0";
 import { backfillAuthProvider } from "./migrations/1.8.0";
+import { copyUserDataToPrivate } from "./migrations/1.9.0";
 
 type ConversionFn = (userId: string) => Promise<void>;
 
@@ -60,6 +61,11 @@ const UPDATE_STEPS: UpdateStep[] = [
     fromVersions: ["1.7.0"],
     toVersion: "1.8.0",
     conversions: [{ fn: backfillAuthProvider }]
+  },
+  {
+    fromVersions: ["1.8.0"],
+    toVersion: "1.9.0",
+    conversions: [{ fn: copyUserDataToPrivate }]
   }
 ];
 
@@ -78,7 +84,9 @@ export async function appDatabaseUpdate(finalData: User) {
       await conversion.fn(finalData.uid);
     }
 
-    await updateUserInfo(finalData.uid, finalData);
+    await savePrivateUserData(finalData.uid, {
+      databaseUpdate: step.toVersion
+    });
     currentVersion = step.toVersion;
   }
 

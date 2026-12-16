@@ -41,8 +41,12 @@ service cloud.firestore {
       allow read: if isValidUser();
       allow create: if isValidUser() && request.auth.uid == userId;
       allow update, delete: if isValidUser() && request.auth.uid == userId;
+
+      match /private/{docId} {
+        allow read, write: if isValidUser() && request.auth.uid == userId && docId == "data";
+      }
     }
-    
+
     match /invite/{inviteId} {
     	allow read, create: if isValidUser();
       allow delete, write, update: if isValidUser() && (resource.data.sender == request.auth.uid || resource.data.recipient == request.auth.uid);

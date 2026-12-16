@@ -1,6 +1,4 @@
-from firebase_admin import firestore
-
-from src.sdk.firebase.firestore import get, query
+from src.sdk.firebase.firestore import doc, get, query
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
 from src.templates.messages import push_message
@@ -19,8 +17,7 @@ def count_pending_invites(userId):
 
 def recompute_unread_badge(userId):
     badge = count_unread_notifications(userId) + count_pending_invites(userId)
-    userRef = firestore.client().collection("user").document(userId)
-    userRef.set({"unreadNotificationCount": badge}, merge=True)
+    doc("user", userId, "private", "data").set({"unreadNotificationCount": badge}, merge=True)
     return badge
 
 

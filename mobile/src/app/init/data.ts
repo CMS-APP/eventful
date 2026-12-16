@@ -21,8 +21,8 @@ import {
 } from "@/services/analytics/analytics";
 import {
   cleanupOrphanedData,
-  getUserInfo,
-  updateUserInfo
+  getOwnUserInfo,
+  savePrivateUserData
 } from "@/services/firebase/user";
 import { checkIsOnline } from "@/services/network";
 import { setUserData, setUserInSentry } from "@/store/UserSlice";
@@ -101,7 +101,7 @@ async function runDataInit(
   }
   nextStep?.();
 
-  const userDetails = await getUserInfo(user.uid);
+  const userDetails = await getOwnUserInfo(user.uid);
   if (!userDetails || !userDetails?.firstName || !userDetails?.lastName) {
     dispatch(
       setUserData({
@@ -123,7 +123,7 @@ async function runDataInit(
 
   nextStep?.();
   const deviceInfo = getDeviceInfo();
-  updateUserInfo(user.uid, {
+  savePrivateUserData(user.uid, {
     ...deviceInfo,
     lastLaunchedAt: serverTimestamp()
   }).catch((error) => log(`Error saving device info: ${error}`, "error"));

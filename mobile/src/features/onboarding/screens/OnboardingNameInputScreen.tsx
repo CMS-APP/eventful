@@ -21,7 +21,8 @@ import { AuthInput } from "@/features/auth/components/AuthInput";
 import {
   checkUsernameExists,
   convertTimestampsToMillis,
-  createUserInfo
+  savePrivateUserData,
+  savePublicUserData
 } from "@/services/firebase/user";
 import { UserState, setUserData } from "@/store/UserSlice";
 import { User } from "@/types/User";
@@ -84,20 +85,26 @@ export function OnboardingNameInputScreen({
       await getIdToken(currentUser, true);
 
       const date = Timestamp.fromDate(new Date());
-      const data = {
+      const publicData = {
         uid: userId,
         firstName: capitalize(first),
         lastName: capitalize(last),
         name: capitalize(first) + " " + capitalize(last),
         searchName: (first + " " + last).toLowerCase(),
-        username: user.toLowerCase(),
+        username: user.toLowerCase()
+      };
+      const privateData = {
         email: email,
         usernameCreateDate: date,
         usernameUpdateDate: date
       };
 
-      await createUserInfo(userId, data as User);
-      const dataWithMillis = convertTimestampsToMillis(data as User);
+      await savePublicUserData(userId, publicData);
+      await savePrivateUserData(userId, privateData);
+      const dataWithMillis = convertTimestampsToMillis({
+        ...publicData,
+        ...privateData
+      } as User);
       dispatch(setUserData(dataWithMillis));
       navigation.navigate("OnboardingNotifications");
     } catch (error) {
@@ -147,7 +154,7 @@ export function OnboardingNameInputScreen({
         if (loginNames.type === "apple") {
           setEditable(false);
         }
-        setFirstName(loginNames?.firstName);
+        setFirstName(loginNames?.firstName || "");
         setLastName(loginNames?.lastName || "");
       }
     })();
