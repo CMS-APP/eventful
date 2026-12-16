@@ -8,9 +8,9 @@ Eventful is an events-planning / photo-booth app, split into three independently
 
 - `mobile/` — React Native (Expo) app for iOS/Android. The primary product.
 - `web/` — Next.js 15 (App Router) site: marketing account pages, admin stats dashboard, subscription API routes.
-- `backend/` — Firebase Cloud Functions (two codebases) plus Firebase Hosting acting as an API gateway.
+- `backend/` — Firebase Cloud Functions (Python) plus Firebase Hosting acting as an API gateway.
 
-There is no shared root `package.json`; each of the three projects has its own dependencies and must be worked on from within its own directory (`cd mobile`, `cd web`, `cd backend/node`, etc).
+There is no shared root `package.json`; each of the three projects has its own dependencies and must be worked on from within its own directory (`cd mobile`, `cd web`, `cd backend/python`, etc).
 
 ## Commands
 
@@ -55,44 +55,37 @@ No test runner is configured for `web/`.
 
 ### Backend (`backend/`)
 
-Two Cloud Functions codebases deployed to the same Firebase project, plus a Hosting rewrite layer that fronts them:
+One Python Cloud Functions codebase (`backend/python/`), plus a Hosting rewrite layer that fronts it:
 
 ```bash
 cd backend
-npm run deploy            # functions:node + functions:python + hosting
-npm run deploy:node
+npm run deploy            # functions:python + hosting + firestore:rules
 npm run deploy:python
 npm run deploy:hosting
+npm run deploy:rules
+firebase deploy --only storage   # Storage rules (not part of npm run deploy)
 ./dev.sh                  # local IPython shell against PRODUCTION Firebase — real writes, be careful
 ```
 
-Node functions (`backend/node/`):
+Python functions (`backend/python/`) use `firebase_functions`, runtime `python314`. `main.py` re-exports handlers from `src/functions/{http,firestore,scheduled}_handlers.py`, which delegate to plain functions in `src/services/<domain>.py`, with Firestore/integration logic in `src/sdk/`. Lint with `venv/bin/ruff check src` from `backend/python`. One-off maintenance scripts live in `backend/python/scripts/` (excluded from deploys).
 
-```bash
-cd backend/node
-npm run lint        # runs automatically as a predeploy hook too
-npm run serve        # firebase emulators:start --only functions
-npm run shell         # firebase functions:shell
-npm run logs
-```
-
-Python functions (`backend/python/`) use `firebase_functions`, runtime `python314`. **All new backend functions go in Python, not Node** — the backend is migrating to Python, and `backend/node/` should only be touched to fix existing Node endpoints. Most HTTP, Firestore-triggered and scheduled functions already live here: `main.py` re-exports handlers from `src/functions/{http,firestore,scheduled}_handlers.py`, which delegate to plain functions in `src/services/<domain>.py`.
-
-There is no local Firebase emulator flow wired up for day-to-day iteration on Node functions beyond `npm run serve`; `./dev.sh` connects to **production** Firebase for interactive debugging.
+`./dev.sh` connects to **production** Firebase for interactive debugging.
 
 ## Architecture
 
 ### API gateway / migration pattern (important — read before touching backend routes)
 
-Public clients call `api.eventfulapp.com/<path>`, never Cloud Functions URLs directly. `backend/firebase.json` `hosting.rewrites` maps each path to a specific function (`functionId` + `region`). Rewrites don't care which codebase a function lives in, so a route moves from Node to Python just by changing the rewrite's `functionId`, with no client/app release required. When adding a new HTTP endpoint, write it in Python and add both the function export in `main.py` and a corresponding hosting rewrite. When migrating a handler, call `verify_app_check(req)` on the raw request before any `req = format_request(req)`-style reshaping, and verify the endpoint end-to-end afterwards, because lint won't catch runtime errors.
+Public clients call `api.eventfulapp.com/<path>`, never Cloud Functions URLs directly. `backend/firebase.json` `hosting.rewrites` maps each path to a specific function (`functionId` + `region`). When adding a new HTTP endpoint, add the handler, export it in `main.py`, and add a corresponding hosting rewrite, then verify the endpoint end-to-end afterwards, because lint won't catch runtime errors.
 
-Node HTTP handlers are written as factories that take dependencies (admin, db, secrets) and return an Express-style handler, then are wired up in `backend/node/index.js`:
+HTTP handlers use the `@endpoint` decorator (`src/utils/endpoints.py`), which checks the request method and optionally App Check (`app_check=True`), sign-in (`auth=True`, or `auth="optional"`) and admin (`admin=True`), then passes the parsed body (and the caller's uid when `auth` is set) to the handler:
 
-```js
-exports.signUp = onRequest({ secrets: [...], cors: [...] }, createSignUpHandler({ admin, MJ_API_KEY, MJ_SECRET }));
+```python
+@endpoint("POST", app_check=True, auth=True)
+def handle_send_invite_request(body, hostId):
+    ...
 ```
 
-Handler implementations live under `backend/node/src/functions/` (`httpHandlers.js`, `firestoreHandlers.js`, `scheduledHandlers.js`), with cross-cutting logic in `backend/node/src/services/` (email, notifications, photos, Algolia user search, user helpers) and `backend/node/src/utils/`. Firestore-triggered functions (e.g. `syncFollowers`, `sendFeedbackEmail`) and the `deleteOldPhotos` scheduled function follow the same factory pattern. Secrets are declared via `defineSecret` and passed explicitly into handler factories rather than read globally.
+Firestore access goes through the helpers in `src/sdk/firebase/firestore.py` (`get(*path)`, `doc(*path)`, `query(collection, **filters)`, `collection(name)`). Secrets are declared as `SecretParam`s in `src/config.py` and passed explicitly into handlers.
 
 ### Mobile app structure
 
