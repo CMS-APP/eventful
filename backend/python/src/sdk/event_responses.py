@@ -47,7 +47,7 @@ def _notify_host(host_id, responder_label, event_name) -> None:
 
 
 def record_event_response(
-    *, event_id, event_name, host_id, user_response, name, email, device_id, ip
+    *, event_id, event_name, host_id, user_response, name, email, device_id
 ) -> str:
     responderLabel = f"{name} ({email})" if email else name
     db = firestore.client()
@@ -70,7 +70,6 @@ def record_event_response(
         responseRef.update(
             {
                 "response": user_response,
-                "responseIp": ip,
                 "responseTimestamp": now,
                 "name": name,
                 "email": email,
@@ -91,7 +90,6 @@ def record_event_response(
             "email": email,
             "deviceId": device_id,
             "response": user_response,
-            "responseIp": ip,
             "responseTimestamp": now,
             "name": name,
         }
@@ -103,10 +101,16 @@ def record_event_response(
     return "created"
 
 
-def get_event_host_id(event_id: str) -> str | None:
+def is_event_link_open(link: dict) -> bool:
+    dateTime = link.get("dateTime")
+    isExpired = dateTime is not None and dateTime <= datetime.now(timezone.utc)
+    return bool(link.get("enabled")) and not isExpired
+
+
+def get_event_link(event_id: str) -> dict | None:
     if not (link := firestore.client().collection("eventLinks").document(event_id).get()).exists:
         return None
-    return (link.to_dict() or {}).get("userId")
+    return link.to_dict() or {}
 
 
 def delete_event_link_and_responses(event_id: str) -> int:

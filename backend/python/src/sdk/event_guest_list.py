@@ -1,5 +1,4 @@
-from datetime import datetime, timezone
-
+from src.sdk.event_responses import is_event_link_open
 from src.sdk.firebase.firestore import get, query
 
 RESPONSE_ORDER = {"accept": 0, "maybe": 1, "decline": 2}
@@ -71,10 +70,7 @@ def get_public_event_guest_list(event_id: str) -> list[dict]:
     if not linkSnap.exists:
         raise GuestListError("Event not found", 404)
 
-    link = linkSnap.to_dict() or {}
-    dateTime = link.get("dateTime")
-    isExpired = dateTime is not None and dateTime <= datetime.now(timezone.utc)
-    if not link.get("enabled") or isExpired:
+    if not is_event_link_open(linkSnap.to_dict() or {}):
         raise GuestListError("Event not found", 404)
 
     guests = _link_response_guests(event_id)

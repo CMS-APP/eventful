@@ -3,7 +3,8 @@ from firebase_functions import https_fn
 from src.sdk.event_responses import (
     CooldownActive,
     delete_event_link_and_responses,
-    get_event_host_id,
+    get_event_link,
+    is_event_link_open,
     record_event_response,
 )
 from src.sdk.integrations.recaptcha import verify_recaptcha
@@ -16,13 +17,11 @@ def handle_respond_to_event_request(req: https_fn.Request, recaptcha_secret) -> 
 
     body = req.get_json(silent=True) or {}
     eventId = body.get("eventId")
-    eventName = body.get("eventName")
     userResponse = body.get("response")
     name = body.get("name")
     email = body.get("email")
     recaptchaToken = body.get("recaptchaToken")
     deviceId = body.get("deviceId")
-    ip = req.headers.get("X-Forwarded-For", "unknown-ip")
 
     if not eventId or not userResponse or not name or not recaptchaToken or not deviceId:
         return response("Missing required fields", 400)
@@ -31,18 +30,18 @@ def handle_respond_to_event_request(req: https_fn.Request, recaptcha_secret) -> 
         if not verify_recaptcha(recaptcha_secret, recaptchaToken):
             return response("reCAPTCHA validation failed", 403)
 
-        if not (hostId := get_event_host_id(eventId)):
+        link = get_event_link(eventId)
+        if not link or not is_event_link_open(link) or not (hostId := link.get("userId")):
             return response("Event not found", 404)
 
         result = record_event_response(
             event_id=eventId,
-            event_name=eventName,
+            event_name=link.get("eventName"),
             host_id=hostId,
             user_response=userResponse,
             name=name,
             email=email,
             device_id=deviceId,
-            ip=ip,
         )
     except CooldownActive as cooldown:
         msg = f"Too many responses. Please wait: {cooldown.remaining_seconds} seconds."
