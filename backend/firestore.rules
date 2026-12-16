@@ -49,7 +49,7 @@ service cloud.firestore {
     }
     
     match /feedback/{feedbackId} {
-    	allow create: if isValidUser();
+    	allow create: if isValidUser() && request.resource.data.userId == request.auth.uid;
       allow read, delete: if isAdmin();
     }
     

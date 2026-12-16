@@ -109,16 +109,16 @@ def _build_feedback_data(raw_data):
     timestamp = raw_data.get("timestamp") or datetime.now(timezone.utc)
 
     uid = raw_data.get("userId")
-    user = get_user_info(uid) if uid else None
-    name = (user or {}).get("name") or ""
+    user = (get_user_info(uid) if uid else None) or {}
+    verifiedEmail = get_verified_email(uid) if uid else None
 
     return {
         "message": raw_data.get("message") or "",
-        "email": raw_data.get("email") or "",
-        "verifiedEmail": get_verified_email(uid) if uid else None,
-        "name": name,
+        "email": verifiedEmail or "",
+        "verifiedEmail": verifiedEmail,
+        "name": user.get("name") or "",
         "type": raw_data.get("type") or "general",
-        "username": raw_data.get("username") or "Anonymous",
+        "username": user.get("username") or "Anonymous",
         "timestamp": timestamp.isoformat(),
         "language": resolve_language(raw_data.get("language"), user),
     }

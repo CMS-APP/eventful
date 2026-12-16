@@ -18,8 +18,6 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AuthInput } from "@/features/auth/components/AuthInput";
-import { API_COLLECTIONS } from "@/services/api/constants";
-import { createDocument } from "@/services/api/create";
 import {
   checkUsernameExists,
   convertTimestampsToMillis,
@@ -132,26 +130,15 @@ export function OnboardingNameInputScreen({
           setHelperText(t("onboarding.nameInput.usernameAvailable"));
         }
       } catch (error) {
-        const errorMessage = "Username validation failed";
-        Sentry.captureMessage(errorMessage, "error");
-        await createDocument(
-          {
-            type: "username-validation-failed",
-            message: errorMessage,
-            context: "OnboardingNameInputScreen",
-            uid: userId ?? null,
-            email: email ?? null,
-            username: username.trim().toLowerCase(),
-            error: error instanceof Error ? error.message : String(error),
-            timestamp: new Date()
-          },
-          API_COLLECTIONS.FEEDBACK
+        log(
+          `Username validation failed: ${error instanceof Error ? error.message : String(error)}`,
+          "warn"
         );
         setUsernameValid(false);
         setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }
     })();
-  }, [username, email, userId, t]);
+  }, [username, t]);
 
   useEffect(() => {
     (async () => {
