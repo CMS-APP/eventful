@@ -16,6 +16,7 @@ from src.functions.http_handlers import (
     eventGuestList,
     forgotPassword,
     galleryInfo,
+    isAdmin,
     locationSearch,
     respondToEvent,
     respondToInvite,

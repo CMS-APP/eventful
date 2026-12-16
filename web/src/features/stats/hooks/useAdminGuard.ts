@@ -14,7 +14,7 @@ export function useAdminGuard() {
     async function verifyAdmin() {
       if (loading || !user) return;
       try {
-        const adminStatus = await checkAdmin(user.uid);
+        const adminStatus = await checkAdmin(user);
         setIsAdmin(adminStatus);
       } catch (error) {
         console.error("Error checking admin status:", error);

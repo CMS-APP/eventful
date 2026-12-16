@@ -61,6 +61,10 @@
         }
       },
       {
+        "source": "/isAdmin",
+        "function": { "functionId": "isAdmin", "region": "europe-west2" }
+      },
+      {
         "source": "/sendInvite",
         "function": { "functionId": "sendInvite", "region": "europe-west2" }
       },

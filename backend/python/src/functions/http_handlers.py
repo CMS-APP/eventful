@@ -12,6 +12,7 @@ from src.config import (
     RCS_API,
     RECAPTCHA_SECRET,
 )
+from src.services.admin import handle_is_admin_request
 from src.services.auth import (
     handle_forgot_password_request,
     handle_send_verification_email_request,
@@ -105,3 +106,8 @@ def sendInvite(req):
 @https_fn.on_request(cors=CORS)
 def respondToInvite(req):
     return handle_respond_to_invite_request(req)
+
+
+@https_fn.on_request(cors=CORS)
+def isAdmin(req):
+    return handle_is_admin_request(req)

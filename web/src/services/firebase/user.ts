@@ -1,11 +1,13 @@
-import { FIREBASE_AUTH, FIRESTORE_DB } from "@/services/firebase/firebase";
 import {
+  User,
   deleteUser,
   signInWithEmailAndPassword,
-  signOut,
-  User,
+  signOut
 } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
+
+import { BACKEND_URL } from "@/lib/backendUrl";
+import { FIREBASE_AUTH, FIRESTORE_DB } from "@/services/firebase/firebase";
 
 export async function getUserData(user: User) {
   try {
@@ -36,20 +38,13 @@ export async function signOutUser() {
   }
 }
 
-export async function checkAdmin(userId: string) {
-  try {
-    const adminRef = doc(FIRESTORE_DB, "admin", "admin");
-    const docSnap = await getDoc(adminRef);
-
-    if (docSnap.exists()) {
-      const admins = docSnap.data()?.uids || [];
-      return admins.includes(userId);
-    } else {
-      console.warn("FirebaseFunctions: Admin document does not exist");
-      return false;
-    }
-  } catch (error) {
-    console.error("Error checking admin:", error);
+export async function checkAdmin(user: User) {
+  const res = await fetch(`${BACKEND_URL}/isAdmin`, {
+    headers: { Authorization: `Bearer ${await user.getIdToken()}` }
+  });
+  if (!res.ok) {
     return false;
   }
+  const { isAdmin } = (await res.json()) as { isAdmin: boolean };
+  return isAdmin;
 }

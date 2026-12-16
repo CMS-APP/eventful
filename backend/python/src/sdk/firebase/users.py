@@ -121,10 +121,9 @@ def admin_auth_error():
     return response("Unauthorized", 401)
 
 
-def is_admin(req):
-    if not (uid := get_request_uid(req)):
-        return False
+def is_admin_uid(uid: str) -> bool:
+    return uid in (get("admin", "admin").to_dict() or {}).get("uids", [])
 
-    admin_doc = get("admin", "admin")
-    uids = (admin_doc.to_dict() or {}).get("uids", []) if admin_doc.exists else []
-    return uid in uids
+
+def is_admin(req):
+    return bool(uid := get_request_uid(req)) and is_admin_uid(uid)

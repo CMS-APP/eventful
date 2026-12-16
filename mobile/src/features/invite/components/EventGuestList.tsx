@@ -1,4 +1,3 @@
-import { getAuth } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 
 import { useCallback, useState } from "react";
@@ -39,11 +38,8 @@ export function EventGuestList({ event }: EventGuestListProps) {
   const [guests, setGuests] = useState<EventGuest[]>([]);
 
   const fetchData = useCallback(async () => {
-    const currentUser = getAuth().currentUser;
-    if (!currentUser) return;
-
     try {
-      const guests = await getEventGuestList(event.id, currentUser);
+      const guests = await getEventGuestList(event.id);
       setGuests(guests);
     } catch (error) {
       log(`Error fetching guest list: ${error}`, "error");

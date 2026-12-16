@@ -30,6 +30,7 @@ const ENDPOINTS = {
   userSearch: `${BASE_URL}/searchUsers`,
   locationSearch: `${BASE_URL}/locationSearch`,
   eventGuestList: `${BASE_URL}/eventGuestList`,
+  isAdmin: `${BASE_URL}/isAdmin`,
   sendInvite: `${BASE_URL}/sendInvite`,
   respondToInvite: `${BASE_URL}/respondToInvite`
 };
@@ -64,14 +65,10 @@ async function post(
   return response;
 }
 
-async function get(
-  endpoint: string,
-  params: Record<string, string>,
-  user: FirebaseAuthTypes.User
-) {
+async function get(endpoint: string, params: Record<string, string> = {}) {
   const [appCheckToken, idToken] = await Promise.all([
     getAppCheckToken(),
-    user.getIdToken()
+    FIREBASE_AUTH.currentUser?.getIdToken()
   ]);
   const query = new URLSearchParams(params).toString();
   const response = await fetch(`${endpoint}?${query}`, {
@@ -167,10 +164,9 @@ export async function getPlaceDetails(
 }
 
 export async function getEventGuestList(
-  eventId: string,
-  user: FirebaseAuthTypes.User
+  eventId: string
 ): Promise<EventGuest[]> {
-  const response = await get(ENDPOINTS.eventGuestList, { eventId }, user);
+  const response = await get(ENDPOINTS.eventGuestList, { eventId });
   const { guests } = await response.json();
   return guests;
 }
@@ -191,4 +187,10 @@ export async function respondToInviteRequest(body: {
   dietary?: string;
 }) {
   return await post(ENDPOINTS.respondToInvite, body, { authenticated: true });
+}
+
+export async function isUserAdmin(): Promise<boolean> {
+  const response = await get(ENDPOINTS.isAdmin);
+  const { isAdmin } = await response.json();
+  return isAdmin;
 }

@@ -714,11 +714,6 @@ export async function getUsersFromFollowing(
   return users.filter((user: User | null) => user !== null);
 }
 
-export async function isUserAdmin(userId: string) {
-  const adminData = await getDocument(API_COLLECTIONS.ADMIN, "admin");
-  return adminData?.uids?.includes(userId);
-}
-
 export async function removeExpoToken(userId: string) {
   log("Removing expo token from user", "debug");
   const expoToken = await getExpoToken();
