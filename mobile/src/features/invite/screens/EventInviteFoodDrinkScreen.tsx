@@ -63,6 +63,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
           onChangeText={setDietary}
           value={dietary}
           backgroundColor={colors.white}
+          textColor={colors.black}
         />
       </View>
     </Screen>

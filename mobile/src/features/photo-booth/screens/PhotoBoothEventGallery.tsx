@@ -38,11 +38,12 @@ export function PhotoBoothEventGallery() {
 
       const newEvent = await getEvent(userId, event.eventTitle);
       if (!newEvent) {
+        navigation.goBack();
         return;
       }
       setEvent(newEvent);
     },
-    [userId]
+    [userId, navigation]
   );
 
   const handlePhotoPress = useCallback(

@@ -85,6 +85,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "center",
-    paddingVertical: 12
+    paddingTop: 12
   }
 });

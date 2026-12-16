@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     gap: 12,
     justifyContent: "center",
-    marginTop: 16
+    marginTop: 12
   },
   addressText: {
     textAlign: "center"
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   themeText: {
-    marginTop: 16
+    marginTop: 12
   },
   verticalDivider: {
     backgroundColor: colors.lightGray,
