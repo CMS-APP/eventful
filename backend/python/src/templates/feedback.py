@@ -1,9 +1,16 @@
+from html import escape
+
+
+def _escaped(feedback_data: dict, key: str) -> str:
+    return escape(str(value)) if (value := feedback_data.get(key)) else ""
+
+
 def feedback_email_template(feedback_data: dict) -> str:
-    message = feedback_data.get("message")
-    email = feedback_data.get("email")
-    type_ = feedback_data.get("type")
-    username = feedback_data.get("username")
-    timestamp = feedback_data.get("timestamp")
+    message = _escaped(feedback_data, "message")
+    email = _escaped(feedback_data, "email")
+    type_ = _escaped(feedback_data, "type")
+    username = _escaped(feedback_data, "username")
+    timestamp = _escaped(feedback_data, "timestamp")
 
     return f"""
     <!DOCTYPE html>

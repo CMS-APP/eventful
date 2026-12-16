@@ -20,6 +20,15 @@ def get_user_info(userId: str) -> dict | None:
         return None
 
 
+def get_verified_email(userId: str) -> str | None:
+    try:
+        user = auth.get_user(userId)
+    except Exception as exc:
+        print(f"Error getting auth user: {exc}")
+        return None
+    return user.email if user.email and user.email_verified and not user.disabled else None
+
+
 def snapshot_total_users(as_of: datetime | None = None) -> None:
     db = firestore.client()
     now = as_of or datetime.now(timezone.utc)
