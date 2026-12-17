@@ -28,6 +28,7 @@ from src.services.stats import (
 )
 from src.services.subscriptions import handle_subscriptions_request
 from src.services.user_search import handle_search_users_request
+from src.services.usernames import handle_set_username_request
 
 
 @https_fn.on_request(cors=CORS, secrets=[GOOG_PLA_API])
@@ -88,6 +89,11 @@ def sendInvite(req):
 @https_fn.on_request(cors=CORS)
 def respondToInvite(req):
     return handle_respond_to_invite_request(req)
+
+
+@https_fn.on_request(cors=CORS)
+def setUsername(req):
+    return handle_set_username_request(req)
 
 
 @https_fn.on_request(cors=CORS)

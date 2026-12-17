@@ -65,6 +65,10 @@
         }
       },
       {
+        "source": "/setUsername",
+        "function": { "functionId": "setUsername", "region": "europe-west2" }
+      },
+      {
         "source": "/galleryInfo",
         "function": { "functionId": "galleryInfo", "region": "europe-west2" }
       },

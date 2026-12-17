@@ -21,6 +21,7 @@ from src.functions.http_handlers import (
     searchUsers,
     sendInvite,
     sendVerificationEmail,
+    setUsername,
     subscriptionStats,
 )
 from src.functions.scheduled_handlers import (
