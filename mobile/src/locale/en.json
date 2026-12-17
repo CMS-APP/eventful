@@ -362,7 +362,6 @@
     },
     "dataSettings": {
       "dataSection": "Data",
-      "resetSpotifyData": "Reset Spotify Data",
       "clearCache": "Clear Cache",
       "cacheSizeUnderOneMb": "< 1 MB",
       "cacheSizeMb": "{{size}} MB",
@@ -379,10 +378,7 @@
     "dataActions": {
       "cacheCleared": "The cache has been cleared.",
       "errorClearingCache": "Error Clearing Cache",
-      "clearCacheConfirm": "Are you sure? This will remove all cached images and cached data.",
-      "spotifyDataReset": "Your Spotify data has been reset.",
-      "errorResettingSpotify": "Error Resetting Spotify Data",
-      "resetSpotifyConfirm": "This will remove all your Spotify authentication data from the app. Are you sure?"
+      "clearCacheConfirm": "Are you sure? This will remove all cached images and cached data."
     },
     "deleteAccount": {
       "goodbyeTitle": "Sorry to see you go",
@@ -534,23 +530,8 @@
       "saveChanges": "Save Changes"
     },
     "spotify": {
-      "signIn": "Sign Into Spotify",
-      "signOutOfSpotify": "Sign Out Of Spotify",
-      "signOut": "Sign Out",
-      "signOutMessage": "Are you sure you want to sign out of Spotify?",
-      "playlistAlertTitle": "Spotify Playlist",
-      "removeOrViewPrompt": "Would you like to remove or view the playlist: {{name}}?",
-      "addOrViewPrompt": "Would you like to add or view the playlist: {{name}}?",
-      "view": "View",
-      "addedPlaylistsHeader": "Added Spotify Playlists",
-      "noPlaylistAdded": "No playlist added yet",
-      "yourPlaylistsHeader": "Your Spotify Playlists",
       "trackCount_one": "{{count}} Track",
-      "trackCount_other": "{{count}} Tracks",
-      "errorOpeningPlaylist": "Error Opening Playlist",
-      "errorLoadingPlaylists": "Error Loading Playlists",
-      "premiumRequired": "A Spotify Premium account is required for this feature",
-      "errorConnecting": "Error Connecting Spotify"
+      "trackCount_other": "{{count}} Tracks"
     },
     "inviteGuests": {
       "title": "Invite Guests",

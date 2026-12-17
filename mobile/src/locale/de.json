@@ -362,7 +362,6 @@
     },
     "dataSettings": {
       "dataSection": "Daten",
-      "resetSpotifyData": "Spotify-Daten zurücksetzen",
       "clearCache": "Cache leeren",
       "cacheSizeUnderOneMb": "< 1 MB",
       "cacheSizeMb": "{{size}} MB",
@@ -379,10 +378,7 @@
     "dataActions": {
       "cacheCleared": "Der Cache wurde geleert.",
       "errorClearingCache": "Fehler beim Leeren des Caches",
-      "clearCacheConfirm": "Bist du sicher? Dadurch werden alle zwischengespeicherten Bilder und Daten entfernt.",
-      "spotifyDataReset": "Deine Spotify-Daten wurden zurückgesetzt.",
-      "errorResettingSpotify": "Fehler beim Zurücksetzen der Spotify-Daten",
-      "resetSpotifyConfirm": "Dadurch werden alle deine Spotify-Anmeldedaten aus der App entfernt. Bist du sicher?"
+      "clearCacheConfirm": "Bist du sicher? Dadurch werden alle zwischengespeicherten Bilder und Daten entfernt."
     },
     "deleteAccount": {
       "goodbyeTitle": "Schade, dass du gehst",
@@ -534,23 +530,8 @@
       "saveChanges": "Änderungen speichern"
     },
     "spotify": {
-      "signIn": "Mit Spotify verbinden",
-      "signOutOfSpotify": "Von Spotify abmelden",
-      "signOut": "Abmelden",
-      "signOutMessage": "Möchtest du dich wirklich von Spotify abmelden?",
-      "playlistAlertTitle": "Spotify-Playlist",
-      "removeOrViewPrompt": "Möchtest du die Playlist „{{name}}“ entfernen oder ansehen?",
-      "addOrViewPrompt": "Möchtest du die Playlist „{{name}}“ hinzufügen oder ansehen?",
-      "view": "Ansehen",
-      "addedPlaylistsHeader": "Hinzugefügte Spotify-Playlists",
-      "noPlaylistAdded": "Noch keine Playlist hinzugefügt",
-      "yourPlaylistsHeader": "Deine Spotify-Playlists",
       "trackCount_one": "{{count}} Titel",
-      "trackCount_other": "{{count}} Titel",
-      "errorOpeningPlaylist": "Fehler beim Öffnen der Playlist",
-      "errorLoadingPlaylists": "Fehler beim Laden der Playlists",
-      "premiumRequired": "Für diese Funktion ist ein Spotify-Premium-Konto erforderlich",
-      "errorConnecting": "Fehler beim Verbinden mit Spotify"
+      "trackCount_other": "{{count}} Titel"
     },
     "inviteGuests": {
       "title": "Gäste einladen",

@@ -32,13 +32,7 @@ export function DataSettings() {
   const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
 
-  const {
-    cacheSize,
-    clearCacheAlert,
-    clearingCache,
-    resetSpotifyDataAlert,
-    resettingSpotify
-  } = useDataActions();
+  const { cacheSize, clearCacheAlert, clearingCache } = useDataActions();
 
   const {
     handleDeleteAccount,
@@ -75,13 +69,6 @@ export function DataSettings() {
         <SettingsSectionHeader title={t("settings.dataSettings.dataSection")} />
         <SettingsCard
           rows={[
-            {
-              icon: "spotify",
-              label: t("settings.dataSettings.resetSpotifyData"),
-              onPress: resetSpotifyDataAlert,
-              showChevron: false,
-              loading: resettingSpotify
-            },
             {
               icon: "database",
               label: t("settings.dataSettings.clearCache"),

@@ -31,10 +31,6 @@ export interface User {
   databaseUpdate?: string;
   lastLaunchedAt?: Timestamp | FieldValue;
   profilePictureHash?: string;
-  spotifyData?: {
-    spotifyAccessToken: string;
-    spotifyExpirationDate: string;
-  };
   appleOnboardingName?: {
     firstName?: string | null;
     lastName?: string | null;

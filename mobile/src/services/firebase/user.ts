@@ -24,7 +24,6 @@ import {
   setDocumentMerge,
   updateDocument
 } from "@/services/api/update";
-import { removeData } from "@/services/local/async";
 import { getExpoToken } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
@@ -318,7 +317,6 @@ export async function deleteUserData(userId: string): Promise<void> {
       deleteUserGalleryAsync(userId)
     ]);
 
-    await removeData("spotifyData");
     await deleteDocument(...privateUserPath(userId));
     await deleteDocument(API_COLLECTIONS.USER, userId);
   } catch (error) {

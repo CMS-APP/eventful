@@ -366,7 +366,6 @@
     },
     "dataSettings": {
       "dataSection": "Données",
-      "resetSpotifyData": "Réinitialiser les données Spotify",
       "clearCache": "Vider le cache",
       "cacheSizeUnderOneMb": "< 1 Mo",
       "cacheSizeMb": "{{size}} Mo",
@@ -383,10 +382,7 @@
     "dataActions": {
       "cacheCleared": "Le cache a été vidé.",
       "errorClearingCache": "Erreur lors du vidage du cache",
-      "clearCacheConfirm": "Êtes-vous sûr ? Toutes les images et données en cache seront supprimées.",
-      "spotifyDataReset": "Vos données Spotify ont été réinitialisées.",
-      "errorResettingSpotify": "Erreur lors de la réinitialisation des données Spotify",
-      "resetSpotifyConfirm": "Toutes vos données d'authentification Spotify seront supprimées de l'app. Êtes-vous sûr ?"
+      "clearCacheConfirm": "Êtes-vous sûr ? Toutes les images et données en cache seront supprimées."
     },
     "deleteAccount": {
       "goodbyeTitle": "Désolés de vous voir partir",
@@ -540,24 +536,9 @@
       "saveChanges": "Enregistrer les modifications"
     },
     "spotify": {
-      "signIn": "Se connecter à Spotify",
-      "signOutOfSpotify": "Se déconnecter de Spotify",
-      "signOut": "Se déconnecter",
-      "signOutMessage": "Voulez-vous vraiment vous déconnecter de Spotify ?",
-      "playlistAlertTitle": "Playlist Spotify",
-      "removeOrViewPrompt": "Voulez-vous retirer ou afficher la playlist « {{name}} » ?",
-      "addOrViewPrompt": "Voulez-vous ajouter ou afficher la playlist « {{name}} » ?",
-      "view": "Afficher",
-      "addedPlaylistsHeader": "Playlists Spotify ajoutées",
-      "noPlaylistAdded": "Aucune playlist ajoutée pour l’instant",
-      "yourPlaylistsHeader": "Vos playlists Spotify",
       "trackCount_one": "{{count}} titre",
       "trackCount_many": "{{count}} titres",
-      "trackCount_other": "{{count}} titres",
-      "errorOpeningPlaylist": "Erreur lors de l’ouverture de la playlist",
-      "errorLoadingPlaylists": "Erreur lors du chargement des playlists",
-      "premiumRequired": "Un compte Spotify Premium est requis pour cette fonctionnalité",
-      "errorConnecting": "Erreur de connexion à Spotify"
+      "trackCount_other": "{{count}} titres"
     },
     "inviteGuests": {
       "title": "Inviter des invités",
