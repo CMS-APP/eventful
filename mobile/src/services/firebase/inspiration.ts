@@ -134,7 +134,7 @@ export async function voteForOptionInDatabase(
       pollId: poll.id,
       userId: userId,
       option: option,
-      voteId: generateUUID()
+      voteId: `${poll.id}_${userId}`
     };
     await setDocument(vote, API_COLLECTIONS.POLL_VOTE, vote.voteId);
   }
