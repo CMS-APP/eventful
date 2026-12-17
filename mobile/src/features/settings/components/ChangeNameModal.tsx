@@ -1,4 +1,3 @@
-import { Timestamp } from "@react-native-firebase/firestore";
 import * as Sentry from "@sentry/react-native";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,10 +15,10 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { padding } from "@/design-system/tokens/padding";
 import { trackSettingsNameChanged } from "@/services/analytics/events";
+import { setUsernameRequest } from "@/services/firebase/backend";
 import {
   changeHostname,
   checkUsernameExists,
-  savePrivateUserData,
   savePublicUserData
 } from "@/services/firebase/user";
 import {
@@ -140,9 +139,7 @@ export function ChangeNameModal({
       firstName?: string;
       lastName?: string;
       searchName?: string;
-      username?: string;
     } = {};
-    let newUsernameUpdateDate: Timestamp | null = null;
     try {
       if (type === "name") {
         const firstName = checkValueUtil(newName, "first name");
@@ -218,18 +215,13 @@ export function ChangeNameModal({
           return;
         }
 
-        const updateDate = Timestamp.fromDate(new Date());
-        data = { username: normalizedUsername };
-        newUsernameUpdateDate = updateDate;
-        dispatch(setUsernameUpdateDate(updateDate.toMillis()));
+        await setUsernameRequest(normalizedUsername);
+        dispatch(setUsernameUpdateDate(Date.now()));
         dispatch(setUsername(normalizedUsername));
       }
 
-      await savePublicUserData(userId, data);
-      if (newUsernameUpdateDate) {
-        await savePrivateUserData(userId, {
-          usernameUpdateDate: newUsernameUpdateDate
-        });
+      if (type === "name") {
+        await savePublicUserData(userId, data);
       }
       if (type === "name") {
         trackSettingsNameChanged();

@@ -32,7 +32,8 @@ const ENDPOINTS = {
   eventGuestList: `${BASE_URL}/eventGuestList`,
   isAdmin: `${BASE_URL}/isAdmin`,
   sendInvite: `${BASE_URL}/sendInvite`,
-  respondToInvite: `${BASE_URL}/respondToInvite`
+  respondToInvite: `${BASE_URL}/respondToInvite`,
+  setUsername: `${BASE_URL}/setUsername`
 };
 
 async function post(
@@ -194,4 +195,12 @@ export async function isUserAdmin(): Promise<boolean> {
   const response = await get(ENDPOINTS.isAdmin);
   const { isAdmin } = await response.json();
   return isAdmin;
+}
+
+export async function setUsernameRequest(username: string) {
+  return await post(
+    ENDPOINTS.setUsername,
+    { username },
+    { authenticated: true }
+  );
 }

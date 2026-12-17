@@ -18,6 +18,7 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AuthInput } from "@/features/auth/components/AuthInput";
+import { setUsernameRequest } from "@/services/firebase/backend";
 import {
   checkUsernameExists,
   convertTimestampsToMillis,
@@ -84,26 +85,25 @@ export function OnboardingNameInputScreen({
       await reload(currentUser);
       await getIdToken(currentUser, true);
 
-      const date = Timestamp.fromDate(new Date());
       const publicData = {
         uid: userId,
         firstName: capitalize(first),
         lastName: capitalize(last),
         name: capitalize(first) + " " + capitalize(last),
-        searchName: (first + " " + last).toLowerCase(),
-        username: user.toLowerCase()
+        searchName: (first + " " + last).toLowerCase()
       };
-      const privateData = {
-        email: email,
-        usernameCreateDate: date,
-        usernameUpdateDate: date
-      };
+      const normalizedUsername = user.toLowerCase();
 
       await savePublicUserData(userId, publicData);
-      await savePrivateUserData(userId, privateData);
+      await savePrivateUserData(userId, { email });
+      await setUsernameRequest(normalizedUsername);
+      const date = Timestamp.fromDate(new Date());
       const dataWithMillis = convertTimestampsToMillis({
         ...publicData,
-        ...privateData
+        email,
+        username: normalizedUsername,
+        usernameCreateDate: date,
+        usernameUpdateDate: date
       } as User);
       dispatch(setUserData(dataWithMillis));
       navigation.navigate("OnboardingNotifications");
