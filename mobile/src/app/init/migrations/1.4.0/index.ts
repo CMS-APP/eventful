@@ -1,9 +1,9 @@
-import { followUser, getUserInfo } from "@/services/firebase/user";
+import { followUser, getOwnUserInfo } from "@/services/firebase/user";
 import { log } from "@/utils/logging";
 
 export async function convertUserFollowingToDatabaseFollowing(userId: string) {
   try {
-    const user = (await getUserInfo(userId)) as any;
+    const user = (await getOwnUserInfo(userId)) as any;
 
     if (user?.following && Array.isArray(user.following)) {
       await Promise.all(

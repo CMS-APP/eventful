@@ -18,7 +18,7 @@ import { textFormatter } from "@/design-system/tokens/fonts";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { formatEventAddressDisplay } from "@/services/address/eventAddress";
 import { trackInviteResponseChanged } from "@/services/analytics/events";
-import { updateResponseInDatabase } from "@/services/firebase/invite";
+import { respondToInviteRequest } from "@/services/firebase/backend";
 import { openInMaps } from "@/services/maps/openInMaps";
 import { parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
@@ -55,14 +55,18 @@ export function EventInviteHomeScreen({
     async (newResponse: string) => {
       try {
         setResponse(newResponse);
-        await updateResponseInDatabase(invite, { response: newResponse });
+        await respondToInviteRequest({
+          inviteId: invite.id,
+          response: newResponse
+        });
         trackInviteResponseChanged(newResponse);
       } catch (error) {
+        setResponse(response);
         log(`Error Updating Response: ${error}`, "error");
         showErrorToast(t("invite.home.updateResponseError"));
       }
     },
-    [invite, t]
+    [invite, response, t]
   );
 
   const duration =

@@ -11,7 +11,8 @@ import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
 import i18n from "@/locale/i18n";
-import { updateResponseInDatabase } from "@/services/firebase/invite";
+import { respondToInviteRequest } from "@/services/firebase/backend";
+import { Invite } from "@/types/Invite";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
@@ -20,6 +21,15 @@ type Props = NativeStackScreenProps<
   "EventInviteDietary"
 >;
 
+async function saveDietary(invite: Invite, dietary: string) {
+  try {
+    await respondToInviteRequest({ inviteId: invite.id, dietary });
+  } catch (error) {
+    log(`Error Updating Requirements: ${error}`, "error");
+    showErrorToast(i18n.t("invite.foodDrink.updateError"));
+  }
+}
+
 export function EventInviteFoodDrinkScreen({ route }: Props) {
   const { t } = useTranslation();
   const { event, invite } = route.params;
@@ -27,12 +37,7 @@ export function EventInviteFoodDrinkScreen({ route }: Props) {
 
   useEffect(() => {
     if (invite.dietary !== dietary) {
-      try {
-        updateResponseInDatabase(invite, { dietary });
-      } catch (error) {
-        log(`Error Updating Requirements: ${error}`, "error");
-        showErrorToast(i18n.t("invite.foodDrink.updateError"));
-      }
+      saveDietary(invite, dietary);
     }
   }, [dietary, invite]);
 

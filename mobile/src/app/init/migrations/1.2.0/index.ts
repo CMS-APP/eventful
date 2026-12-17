@@ -5,6 +5,7 @@ import { getEventsFromDatabase } from "@/services/firebase/event";
 import { getSenderInvitesFromDatabase } from "@/services/firebase/invite";
 import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
+import { log } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
 export async function convertEventInvites(userId: string) {
@@ -25,7 +26,11 @@ export async function convertEventInvites(userId: string) {
     });
   });
 
-  await Promise.all(updatePromises);
+  try {
+    await Promise.all(updatePromises);
+  } catch (error) {
+    log(`Error converting invites: ${error}`, "error");
+  }
 }
 
 export async function convertEventGuestList(userId: string) {

@@ -9,10 +9,7 @@ import { API_COLLECTIONS } from "@/services/api/constants";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
-import {
-  respondToInviteRequest,
-  sendInviteRequest
-} from "@/services/firebase/backend";
+import { sendInviteRequest } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Guest } from "@/types/Guest";
@@ -120,17 +117,6 @@ export async function getInviteFromDatabase(
       "error"
     );
     return null;
-  }
-}
-
-export async function updateResponseInDatabase(
-  invite: Invite,
-  data: { response?: string; dietary?: string }
-) {
-  try {
-    await respondToInviteRequest({ inviteId: invite.id, ...data });
-  } catch (error) {
-    log(`Error updating invite response: ${error}`, "error");
   }
 }
 

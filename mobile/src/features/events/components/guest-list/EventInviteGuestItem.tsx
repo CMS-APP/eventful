@@ -99,10 +99,14 @@ export function EventInviteGuestItem({
       const { inviteId } = await sendInvite(user, event);
       setInviteId(inviteId);
       refreshInvites();
+    } catch (error) {
+      setInvited(false);
+      log(`Error Inviting User: ${error}`, "error");
+      showErrorToast(t("invite.eventCard.inviteError"));
     } finally {
       setProcessing(false);
     }
-  }, [invited, user, event, removeUserAlert, refreshInvites]);
+  }, [invited, user, event, removeUserAlert, refreshInvites, t]);
 
   const handlePress = useCallback(() => {
     navigation.navigate("Profile", {
