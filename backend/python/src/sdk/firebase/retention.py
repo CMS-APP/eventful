@@ -9,10 +9,6 @@ WINDOW_DAYS = 30
 REPEAT_WINDOW_DAYS = 90
 COHORT_MONTHS = 12
 COHORT_OFFSETS = 7
-TOP_COUNTRIES = 10
-UNKNOWN = "unknown"
-TOP_UNSUPPORTED_LANGUAGES = 8
-SUPPORTED_LANGUAGES = {"en", "fr", "de"}
 
 
 def _month_index(date: datetime) -> int:
@@ -23,22 +19,12 @@ def _month_key(index: int) -> str:
     return f"{index // 12:04d}-{index % 12 + 1:02d}"
 
 
-def _read_users() -> tuple[dict[str, datetime], dict[str, str], dict[str, str]]:
-    signups = {}
-    regions = {}
-    languages = {}
-    for doc in firestore.client().collection("user").select(["region", "locale"]).stream():
-        if not doc.create_time:
-            continue
-        data = doc.to_dict() or {}
-        signups[doc.id] = datetime.fromtimestamp(doc.create_time.timestamp(), tz=timezone.utc)
-        region = data.get("region")
-        regions[doc.id] = region.upper() if isinstance(region, str) and region else UNKNOWN
-        locale = data.get("locale")
-        languages[doc.id] = (
-            locale.split("-")[0].lower() if isinstance(locale, str) and locale else UNKNOWN
-        )
-    return signups, regions, languages
+def _read_signups() -> dict[str, datetime]:
+    return {
+        doc.id: datetime.fromtimestamp(doc.create_time.timestamp(), tz=timezone.utc)
+        for doc in firestore.client().collection("user").select([]).stream()
+        if doc.create_time
+    }
 
 
 def _event_dates_by_host() -> dict[str, list[datetime]]:
@@ -106,85 +92,12 @@ def _cohorts(signups, eventsByHost, now: datetime) -> list[dict]:
     return cohorts
 
 
-def _countries(signups, regions, now: datetime) -> dict:
-    window = timedelta(days=WINDOW_DAYS)
-    byRegion = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0})
-    for uid, date in signups.items():
-        stats = byRegion[regions[uid]]
-        stats["users"] += 1
-        if now - window <= date < now:
-            stats["current"] += 1
-        elif now - 2 * window <= date < now - window:
-            stats["previous"] += 1
-
-    unknown = byRegion.pop(UNKNOWN, {"current": 0, "users": 0})
-    top = sorted(
-        byRegion.items(),
-        key=lambda item: (item[1]["current"], item[1]["users"]),
-        reverse=True,
-    )[:TOP_COUNTRIES]
-    return {
-        "top": [
-            {
-                "region": region,
-                "signups": {"current": stats["current"], "previous": stats["previous"]},
-                "users": stats["users"],
-            }
-            for region, stats in top
-        ],
-        "unknown": {"signups": unknown["current"], "users": unknown["users"]},
-    }
-
-
-def _languages(signups, languages, now: datetime) -> dict:
-    window = timedelta(days=WINDOW_DAYS)
-    byLanguage = defaultdict(lambda: {"current": 0, "previous": 0, "users": 0})
-    for uid, date in signups.items():
-        stats = byLanguage[languages[uid]]
-        stats["users"] += 1
-        if now - window <= date < now:
-            stats["current"] += 1
-        elif now - 2 * window <= date < now - window:
-            stats["previous"] += 1
-
-    unknown = byLanguage.pop(UNKNOWN, {"current": 0, "users": 0})
-    unsupported = {
-        lang: stats for lang, stats in byLanguage.items() if lang not in SUPPORTED_LANGUAGES
-    }
-
-    def total(group: dict, key: str) -> int:
-        return sum(stats[key] for stats in group.values())
-
-    def share(key: str) -> dict:
-        known = total(byLanguage, key)
-        count = total(unsupported, key)
-        return {"unsupported": count, "known": known, "rate": count / known if known else None}
-
-    top = sorted(
-        unsupported.items(),
-        key=lambda item: (item[1]["current"], item[1]["users"]),
-        reverse=True,
-    )[:TOP_UNSUPPORTED_LANGUAGES]
-    return {
-        "unsupportedShare": {"current": share("current"), "previous": share("previous")},
-        "topUnsupported": [
-            {
-                "language": lang,
-                "signups": {"current": stats["current"], "previous": stats["previous"]},
-                "users": stats["users"],
-            }
-            for lang, stats in top
-        ],
-        "unknown": {"signups": unknown["current"], "users": unknown["users"]},
-    }
-
-
 def compute_retention_stats(now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     window = timedelta(days=WINDOW_DAYS)
     repeatWindow = timedelta(days=REPEAT_WINDOW_DAYS)
 
-    signups, regions, languages = _read_users()
+    signups = _read_signups()
     eventsByHost = _event_dates_by_host()
 
     return {
@@ -218,8 +131,6 @@ def compute_retention_stats(now: datetime | None = None) -> dict:
             "events": sum(len(dates) for dates in eventsByHost.values()),
         },
         "cohorts": _cohorts(signups, eventsByHost, now),
-        "countries": _countries(signups, regions, now),
-        "languages": _languages(signups, languages, now),
     }
 
 
