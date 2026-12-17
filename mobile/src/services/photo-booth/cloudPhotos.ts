@@ -190,7 +190,9 @@ export async function uploadPhotosToCloud(
       const response = await fetch(localUri);
       const blob = await response.blob();
 
-      await uploadBytesResumable(photoRef, blob as Blob);
+      await uploadBytesResumable(photoRef, blob as Blob, {
+        contentType: "image/jpeg"
+      });
       const downloadURL = await getDownloadURL(photoRef);
 
       await createDocument(
