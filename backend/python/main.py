@@ -25,10 +25,9 @@ from src.functions.http_handlers import (
 )
 from src.functions.scheduled_handlers import (
     deleteMailjetContacts,
-    snapshotActiveUsers,
     snapshotRetentionStats,
-    snapshotTotalUsers,
     snapshotUsersByCountry,
+    snapshotUserStats,
 )
 
 initialize_app()
