@@ -263,40 +263,6 @@ export const en = {
       users30Days: "Users (30 days)",
       allTime: "All time"
     },
-    charts: {
-      noFunnelData:
-        "No funnel data yet from Firebase Analytics for this range.",
-      ofPreviousStep: "{{percent}} of previous step",
-      noFeatureData:
-        "No feature usage data yet from Firebase Analytics for this range.",
-      noSignInData: "No sign-in data yet."
-    },
-    deviceTypes: {
-      phone: "Phone",
-      tablet: "Tablet",
-      desktop: "Desktop",
-      tv: "TV",
-      unknown: "Unknown"
-    },
-    authProviders: {
-      email: "Email",
-      apple: "Apple",
-      google: "Google"
-    },
-    users: {
-      title: "User stats",
-      subtitle_one:
-        "Platform, version, region and device breakdown ({{number}} user active in the last 90 days)",
-      subtitle_other:
-        "Platform, version, region and device breakdown ({{number}} users active in the last 90 days)",
-      loading: "Loading user stats...",
-      platform: "Platform",
-      deviceType: "Device type",
-      appVersion: "App version",
-      signInMethod: "Sign-in method",
-      byCountry: "Users by country",
-      totalAsOf: "{{total}} users total as of {{date}}"
-    },
     feedback: {
       loading: "Loading feedback...",
       title: "App Feedback",

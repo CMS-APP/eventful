@@ -5,13 +5,10 @@ import {
   doc,
   getCountFromServer,
   getDocs,
-  limit,
   orderBy,
-  query,
-  where
+  query
 } from "firebase/firestore";
 
-import { HOUR_MS, readLocalCache, writeLocalCache } from "@/lib/localCache";
 import { FIRESTORE_DB } from "@/services/firebase/firebase";
 
 export interface FeedbackItem {
@@ -50,117 +47,6 @@ export async function getAllFeedback(): Promise<FeedbackItem[]> {
 export async function deleteFeedback(feedbackId: string): Promise<void> {
   const feedbackDoc = doc(FIRESTORE_DB, "feedback", feedbackId);
   await deleteDoc(feedbackDoc);
-}
-
-export interface UserDeviceStatsRow {
-  uid: string;
-  platform: string;
-  appVersion: string;
-  appBuildVersion: string;
-  databaseUpdate: string;
-  deviceModel: string;
-  deviceType: string;
-  locale: string;
-  region: string;
-  osVersion: string;
-  authProvider: string;
-  lastLaunchedAt: string | null;
-}
-
-const DEVICE_STATS_ACTIVE_WINDOW_DAYS = 90;
-
-export async function getUsersForDeviceStats(): Promise<UserDeviceStatsRow[]> {
-  const cacheKey = "stats:usersForDeviceStats";
-  const cached = readLocalCache<UserDeviceStatsRow[]>(cacheKey, HOUR_MS);
-  if (cached) return cached;
-
-  try {
-    const usersRef = collection(FIRESTORE_DB, "user");
-    const cutoff = Timestamp.fromMillis(
-      Date.now() - DEVICE_STATS_ACTIVE_WINDOW_DAYS * 24 * 60 * 60 * 1000
-    );
-    const q = query(usersRef, where("lastLaunchedAt", ">=", cutoff));
-    const snapshot = await getDocs(q);
-    const result = snapshot.docs.map((d) => {
-      const data = d.data();
-      const uid = d.id;
-      const lastLaunched = data.lastLaunchedAt as Timestamp | undefined;
-      return {
-        uid,
-        platform: typeof data.platform === "string" ? data.platform : "unknown",
-        appVersion:
-          typeof data.appVersion === "string" ? data.appVersion : "unknown",
-        appBuildVersion:
-          typeof data.appBuildVersion === "string"
-            ? data.appBuildVersion
-            : "unknown",
-        databaseUpdate:
-          typeof data.databaseUpdate === "string"
-            ? data.databaseUpdate
-            : "unknown",
-        deviceModel:
-          typeof data.deviceModel === "string" ? data.deviceModel : "unknown",
-        deviceType:
-          typeof data.deviceType === "string" ? data.deviceType : "unknown",
-        locale: typeof data.locale === "string" ? data.locale : "unknown",
-        region: typeof data.region === "string" ? data.region : "unknown",
-        osVersion:
-          typeof data.osVersion === "string" ? data.osVersion : "unknown",
-        authProvider:
-          typeof data.authProvider === "string" ? data.authProvider : "unknown",
-        lastLaunchedAt: lastLaunched?.toDate?.()?.toISOString?.() ?? null
-      };
-    });
-    writeLocalCache(cacheKey, result);
-    return result;
-  } catch (error) {
-    console.error("Error fetching users for device stats:", error);
-    return [];
-  }
-}
-
-export interface CountryUserStat {
-  region: string;
-  count: number;
-}
-
-export interface CountryUserStats {
-  date: string | null;
-  total: number;
-  byRegion: CountryUserStat[];
-}
-
-export async function getUsersByCountryStats(): Promise<CountryUserStats> {
-  const cacheKey = "stats:usersByCountry";
-  const cached = readLocalCache<CountryUserStats>(cacheKey, HOUR_MS);
-  if (cached) return cached;
-
-  try {
-    const ref = collection(FIRESTORE_DB, "countryUserStats");
-    const q = query(ref, orderBy("date", "desc"), limit(1));
-    const snapshot = await getDocs(q);
-    const data = snapshot.docs[0]?.data();
-
-    const byRegionRaw =
-      data?.byRegion && typeof data.byRegion === "object" ? data.byRegion : {};
-    const byRegion = Object.entries(byRegionRaw)
-      .map(([region, count]) => ({
-        region,
-        count: typeof count === "number" ? count : 0
-      }))
-      .sort((a, b) => b.count - a.count);
-
-    const result: CountryUserStats = {
-      date: typeof data?.date === "string" ? data.date : null,
-      total: typeof data?.total === "number" ? data.total : 0,
-      byRegion
-    };
-    writeLocalCache(cacheKey, result);
-    return result;
-  } catch (error) {
-    console.error("Error fetching users-by-country stats:", error);
-    return { date: null, total: 0, byRegion: [] };
-  }
 }
 
 export async function getTotalEvent() {

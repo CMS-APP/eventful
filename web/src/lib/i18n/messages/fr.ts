@@ -249,8 +249,7 @@ export const fr: Messages = {
       mrrTrend: "MRR · 90 derniers jours",
       newUsersPerDay: "Nouveaux utilisateurs par jour · 90 derniers jours",
       retentionChart: "Rétention",
-      dailyActiveUsers:
-        "Utilisateurs actifs par jour · 90 derniers jours",
+      dailyActiveUsers: "Utilisateurs actifs par jour · 90 derniers jours",
       noDailyUserData:
         "Aucune donnée quotidienne utilisateur de Firebase Analytics.",
       paywallFunnel: "Entonnoir du paywall · 30 derniers jours",
@@ -277,40 +276,6 @@ export const fr: Messages = {
       allUsers: "Tous les utilisateurs",
       users30Days: "Utilisateurs (30 jours)",
       allTime: "Depuis le début"
-    },
-    charts: {
-      noFunnelData:
-        "Aucune donnée d'entonnoir Firebase Analytics pour cette période.",
-      ofPreviousStep: "{{percent}} de l'étape précédente",
-      noFeatureData:
-        "Aucune donnée d'utilisation Firebase Analytics pour cette période.",
-      noSignInData: "Aucune donnée de connexion pour l'instant."
-    },
-    deviceTypes: {
-      phone: "Téléphone",
-      tablet: "Tablette",
-      desktop: "Ordinateur",
-      tv: "TV",
-      unknown: "Inconnu"
-    },
-    authProviders: {
-      email: "E-mail",
-      apple: "Apple",
-      google: "Google"
-    },
-    users: {
-      title: "Statistiques utilisateurs",
-      subtitle_one:
-        "Répartition par plateforme, version, région et appareil ({{number}} utilisateur actif ces 90 derniers jours)",
-      subtitle_other:
-        "Répartition par plateforme, version, région et appareil ({{number}} utilisateurs actifs ces 90 derniers jours)",
-      loading: "Chargement des statistiques...",
-      platform: "Plateforme",
-      deviceType: "Type d'appareil",
-      appVersion: "Version de l'app",
-      signInMethod: "Méthode de connexion",
-      byCountry: "Utilisateurs par pays",
-      totalAsOf: "{{total}} utilisateurs au total au {{date}}"
     },
     feedback: {
       loading: "Chargement des avis...",

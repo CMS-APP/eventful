@@ -245,8 +245,7 @@ export const de: Messages = {
       mrrTrend: "MRR · letzte 90 Tage",
       newUsersPerDay: "Neue Nutzer pro Tag · letzte 90 Tage",
       retentionChart: "Bindung",
-      dailyActiveUsers:
-        "Täglich aktive Nutzer · letzte 90 Tage",
+      dailyActiveUsers: "Täglich aktive Nutzer · letzte 90 Tage",
       noDailyUserData:
         "Noch keine täglichen Nutzerdaten von Firebase Analytics.",
       paywallFunnel: "Paywall-Trichter · letzte 30 Tage",
@@ -273,40 +272,6 @@ export const de: Messages = {
       allUsers: "Alle Nutzer",
       users30Days: "Nutzer (30 Tage)",
       allTime: "Gesamt"
-    },
-    charts: {
-      noFunnelData:
-        "Noch keine Funnel-Daten von Firebase Analytics für diesen Zeitraum.",
-      ofPreviousStep: "{{percent}} des vorherigen Schritts",
-      noFeatureData:
-        "Noch keine Nutzungsdaten von Firebase Analytics für diesen Zeitraum.",
-      noSignInData: "Noch keine Anmeldedaten."
-    },
-    deviceTypes: {
-      phone: "Smartphone",
-      tablet: "Tablet",
-      desktop: "Desktop",
-      tv: "TV",
-      unknown: "Unbekannt"
-    },
-    authProviders: {
-      email: "E-Mail",
-      apple: "Apple",
-      google: "Google"
-    },
-    users: {
-      title: "Nutzerstatistiken",
-      subtitle_one:
-        "Aufschlüsselung nach Plattform, Version, Region und Gerät ({{number}} aktiver Nutzer in den letzten 90 Tagen)",
-      subtitle_other:
-        "Aufschlüsselung nach Plattform, Version, Region und Gerät ({{number}} aktive Nutzer in den letzten 90 Tagen)",
-      loading: "Nutzerstatistiken werden geladen...",
-      platform: "Plattform",
-      deviceType: "Gerätetyp",
-      appVersion: "App-Version",
-      signInMethod: "Anmeldemethode",
-      byCountry: "Nutzer nach Land",
-      totalAsOf: "{{total}} Nutzer insgesamt, Stand {{date}}"
     },
     feedback: {
       loading: "Feedback wird geladen...",
