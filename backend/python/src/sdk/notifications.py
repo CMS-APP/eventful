@@ -24,6 +24,8 @@ def recompute_unread_badge(userId):
 
 
 def recompute_and_notify(userId):
+    if not get("user", userId).exists:
+        return
     badge = recompute_unread_badge(userId)
     send_expo_notifications(userId, badge=badge)
 
