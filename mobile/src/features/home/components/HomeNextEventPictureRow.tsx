@@ -3,10 +3,21 @@ import { StyleSheet, View } from "react-native";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { ContactIcon } from "@/features/home/components/ContactIcon";
-import { UserInvite } from "@/types/UserInvite";
+import { EventGuest } from "@/services/firebase/backend";
+import { User } from "@/types/User";
+
+function GuestIcon({ guest }: { guest: EventGuest }) {
+  return (
+    <ContactIcon
+      user={{ uid: guest.uid ?? "", name: guest.name } as User}
+      type={guest.uid ? "app" : "manual"}
+      size={40}
+    />
+  );
+}
 
 interface HomeNextEventPictureRowProps {
-  accepted: UserInvite[];
+  accepted: EventGuest[];
 }
 
 export function HomeNextEventPictureRow({
@@ -18,13 +29,8 @@ export function HomeNextEventPictureRow({
   if (count <= maxCount) {
     return (
       <View style={styles.container}>
-        {accepted.map((guest) => (
-          <ContactIcon
-            user={guest.user}
-            type={guest.invite.type}
-            key={guest.invite.id}
-            size={40}
-          />
+        {accepted.map((guest, index) => (
+          <GuestIcon guest={guest} key={guest.uid ?? index} />
         ))}
       </View>
     );
@@ -33,13 +39,8 @@ export function HomeNextEventPictureRow({
     const finalAccept = accepted.slice(0, maxCount);
     return (
       <View style={styles.container}>
-        {finalAccept.map((guest) => (
-          <ContactIcon
-            user={guest.user}
-            type={guest.invite.type}
-            key={guest.invite.id}
-            size={40}
-          />
+        {finalAccept.map((guest, index) => (
+          <GuestIcon guest={guest} key={guest.uid ?? index} />
         ))}
 
         <View style={styles.remainingContainer}>

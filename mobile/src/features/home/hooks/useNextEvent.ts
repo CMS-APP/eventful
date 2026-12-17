@@ -4,18 +4,17 @@ import { useCallback, useRef, useState } from "react";
 
 import { useFocusEffect } from "@react-navigation/native";
 
+import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
 import { getAllEvents } from "@/services/firebase/event";
-import { getEventResponses } from "@/services/firebase/invite";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
-import { UserInvite } from "@/types/UserInvite";
 import { log } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 export function useNextEvent(event: Event | null) {
   const [nextEvent, setNextEvent] = useState<Event | null>(null);
   const [percentageComplete, setPercentageComplete] = useState(0);
-  const [accepted, setAccepted] = useState<UserInvite[]>([]);
+  const [accepted, setAccepted] = useState<EventGuest[]>([]);
   const [loading, setLoading] = useState(true);
   const hasLoadedOnce = useRef(false);
   const userId = useSelector((state: UserState) => state.uid);
@@ -45,8 +44,8 @@ export function useNextEvent(event: Event | null) {
       }
       setNextEvent(nextEvent);
       setPercentageComplete(calculatePercentageComplete(nextEvent));
-      const responses = await getEventResponses(nextEvent, userId);
-      setAccepted(responses);
+      const guests = nextEvent ? await getEventGuestList(nextEvent.id) : [];
+      setAccepted(guests.filter((guest) => guest.response === "accept"));
       hasLoadedOnce.current = true;
     } catch (error) {
       log(`Error loading next event: ${error}`, "error");

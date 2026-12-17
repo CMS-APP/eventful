@@ -37,7 +37,8 @@ def _build_guest_list(event_id: str, event: dict) -> list[dict]:
             continue
         if not (name := (get("user", recipient).to_dict() or {}).get("name")):
             continue
-        guests.append({"name": name, "response": _normalize_response(invite.get("response"))})
+        response = _normalize_response(invite.get("response"))
+        guests.append({"uid": recipient, "name": name, "response": response})
 
     for guest in event.get("guestList") or []:
         if not (name := guest.get("name")):

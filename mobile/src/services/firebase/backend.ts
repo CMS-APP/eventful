@@ -132,6 +132,7 @@ export interface PlaceDetailsResult {
 }
 
 export interface EventGuest {
+  uid?: string;
   name: string;
   response: EventGuestResponse;
 }
