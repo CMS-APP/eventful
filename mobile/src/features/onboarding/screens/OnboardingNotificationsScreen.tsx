@@ -1,3 +1,4 @@
+import { serverTimestamp } from "@react-native-firebase/firestore";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -37,7 +38,10 @@ export function OnboardingNotificationsScreen({
   useDisableBackButton();
 
   async function finishNotificationsStep() {
-    await savePrivateUserData(userId, { emailNotifications });
+    await savePrivateUserData(userId, {
+      emailNotifications,
+      lastLaunchedAt: serverTimestamp()
+    });
     dispatch(setEmailNotifications(emailNotifications));
     trackOnboardingCompleted();
     navigation.navigate("Main" as never);
