@@ -4,6 +4,7 @@ from src.config import (
     ALG_API_KEY,
     ALG_APP_ID,
     CORS,
+    EXPO_ACCESS_TOKEN,
     GOOG_PLA_API,
     MJ_API_KEY,
     MJ_SECRET,
@@ -54,7 +55,7 @@ def subscriptionStats(req):
     return handle_subscriptions_request(req, RCS_API.value, RCP_ID.value)
 
 
-@https_fn.on_request(cors=CORS, secrets=[RECAPTCHA_SECRET])
+@https_fn.on_request(cors=CORS, secrets=[RECAPTCHA_SECRET, EXPO_ACCESS_TOKEN])
 def respondToEvent(req):
     return handle_respond_to_event_request(req, RECAPTCHA_SECRET)
 

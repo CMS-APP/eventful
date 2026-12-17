@@ -1,3 +1,4 @@
+from src.config import EXPO_ACCESS_TOKEN
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.http_client import post
 
@@ -6,7 +7,8 @@ EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send"
 
 def send_push_messages(messages):
     try:
-        response = post(EXPO_PUSH_URL, json=messages)
+        headers = {"Authorization": f"Bearer {EXPO_ACCESS_TOKEN.value}"}
+        response = post(EXPO_PUSH_URL, json=messages, headers=headers)
         print(f"Expo notifications sent: {response.status_code} {response.text}")
     except Exception as exc:
         print(f"Error sending Expo notifications: {exc}")
