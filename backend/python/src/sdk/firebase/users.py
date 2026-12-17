@@ -9,18 +9,12 @@ from src.utils.https import get_bearer_token, response
 TOTAL_USER_STATS_COLLECTION = "totalUserStats"
 
 
-def merge_private(public: dict, private: dict) -> dict:
-    tokens = [*(private.get("pushTokens") or []), *(public.get("pushTokens") or [])]
-    pushTokens = list(dict.fromkeys(tokens))
-    return {**public, **private, "pushTokens": pushTokens}
-
-
 def get_user_info(userId: str) -> dict | None:
     try:
         if not (publicSnap := get("user", userId)).exists:
             return None
         privateSnap = get("user", userId, "private", "data")
-        return merge_private(publicSnap.to_dict() or {}, privateSnap.to_dict() or {})
+        return {**(publicSnap.to_dict() or {}), **(privateSnap.to_dict() or {})}
     except Exception as exc:
         print(f"Error getting user details: {exc}")
         return None
