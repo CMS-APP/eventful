@@ -1,10 +1,4 @@
-import { textFormatter } from "@/design-system/tokens/fonts";
-import i18n, {
-  type SupportedLanguage,
-  appLanguage,
-  toSupportedLanguage
-} from "@/locale/i18n";
-import type { User } from "@/types/User";
+import i18n, { type SupportedLanguage, appLanguage } from "@/locale/i18n";
 
 export type NotificationKind = "follow" | "invite" | "response";
 
@@ -28,54 +22,6 @@ const RESPONSE_KEY_SUFFIX: Record<string, string> = {
 
 function responseKeySuffix(response?: string) {
   return RESPONSE_KEY_SUFFIX[response ?? ""] ?? "responseChanged";
-}
-
-export function getUserLanguage(
-  user?: Pick<User, "language" | "locale"> | null
-): SupportedLanguage {
-  return (
-    toSupportedLanguage(user?.language) ??
-    toSupportedLanguage(user?.locale) ??
-    "en"
-  );
-}
-
-export function buildPushMessage(
-  kind: NotificationKind,
-  params: NotificationParams,
-  language: SupportedLanguage
-): NotificationMessage {
-  const t = i18n.getFixedT(language);
-  const eventName = params.eventName?.trim() ?? "";
-
-  switch (kind) {
-    case "follow":
-      return {
-        title: t("services.pushNotifications.followTitle", { ...params }),
-        body: t("services.pushNotifications.followBody")
-      };
-    case "invite":
-      return {
-        title: textFormatter(
-          eventName,
-          50,
-          t("services.notifications.eventInviteTitle")
-        ),
-        body: t("services.notifications.invitedYouBody", { ...params })
-      };
-    case "response":
-      return {
-        title: textFormatter(
-          eventName,
-          50,
-          t("services.notifications.eventFallback")
-        ),
-        body: t(
-          `services.pushNotifications.${responseKeySuffix(params.response)}`,
-          { ...params }
-        )
-      };
-  }
 }
 
 export function buildUpdateMessage(
