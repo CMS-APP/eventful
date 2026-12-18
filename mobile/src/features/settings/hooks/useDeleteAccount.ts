@@ -49,8 +49,7 @@ export function useDeleteAccount() {
 
   const deleteAllUserData = useCallback(async () => {
     await deleteUserData(userId);
-    dispatch(clearStorage());
-  }, [dispatch, userId]);
+  }, [userId]);
 
   const signOutNavigation = useCallback(() => {
     StatusBar.setBarStyle("light-content");
@@ -64,8 +63,9 @@ export function useDeleteAccount() {
           routes: [{ name: "Auth" }]
         })
       );
+      dispatch(clearStorage());
     }, 500);
-  }, [navigation]);
+  }, [dispatch, navigation]);
 
   const finalizeAccountDeletion = useCallback(
     async (user: FirebaseAuthTypes.User, appleAuthorizationCode?: string) => {
@@ -99,7 +99,6 @@ export function useDeleteAccount() {
 
       await deleteUser(user);
       trackAuthAccountDeleted();
-      dispatch(clearStorage());
       signOutNavigation();
 
       Alert.alert(
@@ -107,7 +106,7 @@ export function useDeleteAccount() {
         i18n.t("settings.deleteAccount.goodbyeMessage")
       );
     },
-    [deleteAllUserData, dispatch, signOutNavigation]
+    [deleteAllUserData, signOutNavigation]
   );
 
   const reauthAndDelete = useCallback(

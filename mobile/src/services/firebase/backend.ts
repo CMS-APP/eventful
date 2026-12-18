@@ -1,4 +1,4 @@
-import { FirebaseAuthTypes } from "@react-native-firebase/auth";
+import { FirebaseAuthTypes, getIdToken } from "@react-native-firebase/auth";
 
 import Constants from "expo-constants";
 
@@ -46,7 +46,7 @@ async function post(
 ) {
   const [appCheckToken, idToken] = await Promise.all([
     getAppCheckToken(),
-    authenticated ? FIREBASE_AUTH.currentUser?.getIdToken() : undefined
+    authenticated ? getIdToken(FIREBASE_AUTH.currentUser!) : undefined
   ]);
 
   const response = await fetch(endpoint, {
@@ -69,7 +69,7 @@ async function post(
 async function get(endpoint: string, params: Record<string, string> = {}) {
   const [appCheckToken, idToken] = await Promise.all([
     getAppCheckToken(),
-    FIREBASE_AUTH.currentUser?.getIdToken()
+    getIdToken(FIREBASE_AUTH.currentUser!)
   ]);
   const query = new URLSearchParams(params).toString();
   const response = await fetch(`${endpoint}?${query}`, {

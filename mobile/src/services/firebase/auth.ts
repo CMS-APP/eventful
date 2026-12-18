@@ -6,7 +6,6 @@ import {
   signOut
 } from "@react-native-firebase/auth";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import { Action, Dispatch } from "@reduxjs/toolkit";
 
 import { Platform } from "react-native";
 
@@ -21,7 +20,6 @@ import {
 import { removeAllData } from "@/services/local/async";
 import { clearCache } from "@/services/local/cache";
 import { clearNotifications } from "@/services/pushNotifications";
-import { clearStorage } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
 
 import { setAnalyticsUserId } from "../analytics/analytics";
@@ -41,15 +39,13 @@ export async function handleSignIn(
   return userCredential.user;
 }
 
-export async function handleSignOut(dispatch: Dispatch<Action>) {
+export async function handleSignOut() {
   const auth = getAuth();
 
   await clearCache();
   await clearNotifications();
   await removeExpoToken(auth.currentUser?.uid || "");
   await removeAllData();
-
-  dispatch(clearStorage());
 
   if (Platform.OS === "ios") {
     await setBadgeCountAsync(0);
