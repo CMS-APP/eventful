@@ -940,8 +940,7 @@
   },
   "home": {
     "home": {
-      "title": "Start",
-      "adminCheckError": "Fehler beim Prüfen des Admin-Status"
+      "title": "Start"
     },
     "shared": {
       "updates": "Updates",

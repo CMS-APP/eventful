@@ -940,8 +940,7 @@
   },
   "home": {
     "home": {
-      "title": "Home",
-      "adminCheckError": "Error checking if user is admin"
+      "title": "Home"
     },
     "shared": {
       "updates": "Updates",

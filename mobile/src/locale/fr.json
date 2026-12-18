@@ -952,8 +952,7 @@
   },
   "home": {
     "home": {
-      "title": "Accueil",
-      "adminCheckError": "Erreur lors de la vérification du statut administrateur"
+      "title": "Accueil"
     },
     "shared": {
       "updates": "Actualités",

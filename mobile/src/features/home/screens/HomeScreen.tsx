@@ -21,7 +21,6 @@ import { PostsView } from "@/features/inspiration/posts/PostsView";
 import { isUserAdmin } from "@/services/firebase/backend";
 import { UserState } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
-import { showErrorToast } from "@/utils/toast";
 
 import { HomeButtons } from "../components/HomeButtons";
 import { HomeNextEvent } from "../components/HomeNextEvent";
@@ -42,10 +41,9 @@ export function HomeScreen(_: HomeScreenProps) {
       const isAdmin = await isUserAdmin();
       setIsAdmin(isAdmin);
     } catch (error) {
-      log("Error checking if user is admin: " + error, "error");
-      showErrorToast(t("home.home.adminCheckError"));
+      log("Error checking if user is admin: " + error, "warn");
     }
-  }, [t]);
+  }, []);
 
   useEffect(() => {
     if (uid && isOnline) {
