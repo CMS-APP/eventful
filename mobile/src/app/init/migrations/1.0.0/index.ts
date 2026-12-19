@@ -1,4 +1,4 @@
-import { where } from "@react-native-firebase/firestore";
+import { deleteField, where } from "@react-native-firebase/firestore";
 
 import { API_COLLECTIONS } from "@/services/api/constants";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
@@ -29,13 +29,15 @@ export async function convertEventEventToEvent(userId: string) {
   )) as Event[];
 
   const updatePromises = events.map(async (event: Event) => {
-    const eventData = event as any;
-    if (eventData.event) {
-      eventData.event = undefined;
-      return updateDocument(eventData, API_COLLECTIONS.EVENT, event.id);
-    } else {
+    const legacyEvent = (event as any).event;
+    if (!legacyEvent) {
       return null;
     }
+    return updateDocument(
+      { ...legacyEvent, event: deleteField() },
+      API_COLLECTIONS.EVENT,
+      event.id
+    );
   });
   await Promise.all(updatePromises);
 }

@@ -22,6 +22,7 @@ import {
 } from "@/features/invite/responseLabels";
 import { trackInviteSent } from "@/services/analytics/events";
 import { updateEventInDatabase } from "@/services/firebase/event";
+import { maybeRequestReview } from "@/services/review/review";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { Guest } from "@/types/Guest";
@@ -105,6 +106,7 @@ export function EventInviteGuestManualScreen({
     addGuest(newGuest);
     setNewGuest("");
     trackInviteSent("manual");
+    maybeRequestReview();
   }, [addGuest, newGuest, checkInput]);
 
   const refreshUsers = useCallback(() => {}, []);

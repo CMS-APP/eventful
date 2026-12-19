@@ -20,6 +20,7 @@ import { formatEventAddressDisplay } from "@/services/address/eventAddress";
 import { trackInviteResponseChanged } from "@/services/analytics/events";
 import { respondToInviteRequest } from "@/services/firebase/backend";
 import { openInMaps } from "@/services/maps/openInMaps";
+import { maybeRequestReview } from "@/services/review/review";
 import { parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
 import { log } from "@/utils/logging";
@@ -60,6 +61,9 @@ export function EventInviteHomeScreen({
           response: newResponse
         });
         trackInviteResponseChanged(newResponse);
+        if (newResponse === "accept") {
+          maybeRequestReview();
+        }
       } catch (error) {
         setResponse(response);
         log(`Error Updating Response: ${error}`, "error");

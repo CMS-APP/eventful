@@ -186,6 +186,10 @@ async function scheduleToDoShoppingNotification(event: Event, seconds: number) {
 }
 
 export async function createNotificationForEvent(event: Event) {
+  if (!(await hasAcceptedNotifications())) {
+    return;
+  }
+
   const reminders = [
     {
       messageKey: "services.pushNotifications.reminderOneHour",

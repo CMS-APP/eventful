@@ -10,6 +10,7 @@ import { deleteDocument } from "@/services/api/delete";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
 import { sendInviteRequest } from "@/services/firebase/backend";
+import { maybeRequestReview } from "@/services/review/review";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Guest } from "@/types/Guest";
@@ -47,6 +48,7 @@ export async function sendInvite(recipient: User, event: Event) {
   }
 
   trackInviteSent("app");
+  maybeRequestReview();
   return { inviteId, refresh: true };
 }
 

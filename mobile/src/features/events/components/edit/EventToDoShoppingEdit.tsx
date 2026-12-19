@@ -10,6 +10,7 @@ import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
 import { TO_DO_TAB_LABEL_KEYS } from "@/features/events/constants";
 import { trackEventListItemAdded } from "@/services/analytics/events";
+import { maybeRequestReview } from "@/services/review/review";
 import { Event } from "@/types/Event";
 import { haptics } from "@/utils/haptics";
 
@@ -88,6 +89,9 @@ export function EventToDoShoppingEdit({
       setCompleteList(updated);
       saveData(itemList, updated);
       haptics.soft();
+      if (updated[index] && updated.every(Boolean)) {
+        maybeRequestReview();
+      }
     },
     [completeList, itemList, saveData]
   );
