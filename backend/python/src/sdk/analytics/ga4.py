@@ -37,3 +37,11 @@ def run_report(propertyId: str, body: dict) -> dict:
     return ga4_post(GA4_BASE_URL, propertyId, body, "runReport")
 
 
+
+
+def realtime_active_users(propertyId: str) -> int:
+    body = {"metrics": [{"name": "activeUsers"}]}
+    data = ga4_post(GA4_BASE_URL, propertyId, body, "runRealtimeReport")
+    if (rows := data.get("rows", [])) and (metricValues := rows[0].get("metricValues", [])):
+        return int(metricValues[0].get("value", 0))
+    return 0

@@ -29,11 +29,7 @@ def get_verified_email(userId: str) -> str | None:
     return user.email if user.email and user.email_verified and not user.disabled else None
 
 
-def snapshot_user_stats(as_of: datetime | None = None) -> None:
-    db = firestore.client()
-    now = as_of or datetime.now(timezone.utc)
-    day = timedelta(days=1)
-
+def _last_launches(db) -> dict[str, datetime]:
     last_launches: dict[str, datetime] = {}
     for doc in [
         *db.collection("user").select(["lastLaunchedAt"]).stream(),
@@ -42,8 +38,15 @@ def snapshot_user_stats(as_of: datetime | None = None) -> None:
         if isinstance(launched := (doc.to_dict() or {}).get("lastLaunchedAt"), datetime):
             uid = doc.reference.path.split("/")[1]
             last_launches[uid] = max(launched, last_launches.get(uid, launched))
+    return last_launches
 
-    ages = [now - launched for launched in last_launches.values()]
+
+def snapshot_user_stats(as_of: datetime | None = None) -> None:
+    db = firestore.client()
+    now = as_of or datetime.now(timezone.utc)
+    day = timedelta(days=1)
+
+    ages = [now - launched for launched in _last_launches(db).values()]
     date = (now - day).strftime("%Y-%m-%d")
     db.collection(TOTAL_USER_STATS_COLLECTION).document(date).set(
         {"date": date, "totalUsers": len(ages), "createdAt": SERVER_TIMESTAMP}
@@ -57,6 +60,16 @@ def snapshot_user_stats(as_of: datetime | None = None) -> None:
             "createdAt": SERVER_TIMESTAMP,
         }
     )
+
+
+def _today_user_stats(db, previous_total: int | None) -> dict:
+    midnight = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    launches = _last_launches(db).values()
+    return {
+        "date": midnight.strftime("%Y-%m-%d"),
+        "newUsers": 0 if previous_total is None else max(0, len(launches) - previous_total),
+        "activeUsers": sum(launched >= midnight for launched in launches),
+    }
 
 
 def daily_user_stats(days: int = 90) -> list[dict]:
@@ -95,6 +108,7 @@ def daily_user_stats(days: int = 90) -> list[dict]:
             }
         )
         previous_total = total
+    history.append(_today_user_stats(db, previous_total))
     return history
 
 

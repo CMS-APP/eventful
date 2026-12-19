@@ -236,6 +236,7 @@ export const en = {
       mrrTrend: "MRR · last 90 days",
       newUsersPerDay: "New users per day · last 90 days",
       retentionChart: "Retention",
+      onlineLast30Mins: "{{value}} online in the last 30 mins",
       dailyActiveUsers: "Daily active users · last 90 days",
       noDailyUserData: "No daily user data yet from Firebase Analytics.",
       paywallFunnel: "Paywall funnel · last 30 days",

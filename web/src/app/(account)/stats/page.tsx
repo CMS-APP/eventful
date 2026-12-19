@@ -16,7 +16,11 @@ import { TrendChart } from "@/features/stats/components/TrendChart";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
 import { CHART_COLOR } from "@/features/stats/constants";
 import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
-import { type DailyUserStat, getDailyUserStats } from "@/lib/analytics";
+import {
+  type DailyUserStat,
+  getDailyUserStats,
+  getRealtimeActiveUsers
+} from "@/lib/analytics";
 import { formatCurrency, formatNumber } from "@/lib/currency";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { type RetentionStats, getRetentionStats } from "@/lib/retention";
@@ -41,6 +45,7 @@ export default function Stats() {
   const [loadingRetention, setLoadingRetention] = useState(true);
   const [dailyUsers, setDailyUsers] = useState<DailyUserStat[]>([]);
   const [loadingDailyUsers, setLoadingDailyUsers] = useState(true);
+  const [realtimeUsers, setRealtimeUsers] = useState<number | null>(null);
 
   useEffect(() => {
     if (checkingAdmin || !isAdmin || !user) return;
@@ -81,9 +86,22 @@ export default function Stats() {
       }
     }
 
+    async function getRealtimeUsers() {
+      try {
+        const idToken = await user!.getIdToken();
+        setRealtimeUsers(await getRealtimeActiveUsers(idToken));
+      } catch (error) {
+        console.error("Error fetching realtime users:", error);
+      }
+    }
+
     getRevenue();
     getRetention();
     getDailyUsers();
+    getRealtimeUsers();
+
+    const realtimeInterval = setInterval(getRealtimeUsers, 60_000);
+    return () => clearInterval(realtimeInterval);
   }, [isAdmin, checkingAdmin, user]);
 
   if (loading || checkingAdmin) {
@@ -142,6 +160,16 @@ export default function Stats() {
                 <FontAwesomeIcon icon={faUsers} />
                 {t("stats.overview.dailyActiveUsers")}
               </h2>
+              {realtimeUsers !== null && (
+                <p
+                  className={`chart-card-realtime${realtimeUsers > 0 ? " is-active" : ""}`}
+                >
+                  <span className="chart-card-realtime-dot" aria-hidden />
+                  {t("stats.overview.onlineLast30Mins", {
+                    value: formatNumber(realtimeUsers, language)
+                  })}
+                </p>
+              )}
               <TrendChart
                 history={dailyUsers}
                 metric="activeUsers"

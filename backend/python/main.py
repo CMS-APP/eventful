@@ -15,6 +15,7 @@ from src.functions.http_handlers import (
     galleryInfo,
     isAdmin,
     locationSearch,
+    realtimeUsers,
     respondToEvent,
     respondToInvite,
     retentionStats,

@@ -5,6 +5,7 @@ from src.config import (
     ALG_APP_ID,
     CORS,
     EXPO_ACCESS_TOKEN,
+    GA4_ID,
     GOOG_PLA_API,
     MJ_API_KEY,
     MJ_SECRET,
@@ -24,6 +25,7 @@ from src.services.invites import handle_respond_to_invite_request, handle_send_i
 from src.services.location import handle_location_search_request
 from src.services.stats import (
     handle_daily_users_request,
+    handle_realtime_users_request,
     handle_retention_stats_request,
 )
 from src.services.subscriptions import handle_subscriptions_request
@@ -44,6 +46,11 @@ def galleryInfo(req):
 @https_fn.on_request(cors=CORS)
 def dailyUserStats(req):
     return handle_daily_users_request(req)
+
+
+@https_fn.on_request(cors=CORS, secrets=[GA4_ID])
+def realtimeUsers(req):
+    return handle_realtime_users_request(req, GA4_ID.value)
 
 
 @https_fn.on_request(cors=CORS)

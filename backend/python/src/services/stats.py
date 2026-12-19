@@ -1,3 +1,4 @@
+from src.sdk.analytics.ga4 import realtime_active_users
 from src.sdk.firebase.retention import latest_retention_stats
 from src.sdk.firebase.users import daily_user_stats
 from src.utils.endpoints import endpoint
@@ -19,3 +20,8 @@ def handle_daily_users_request(body):
     except Exception as exc:
         print(f"Daily user stats report failed: {exc}")
         return response("Failed to fetch daily user stats", status=502)
+
+
+@endpoint("GET", admin=True)
+def handle_realtime_users_request(body, property_id):
+    return response({"activeUsers": realtime_active_users(property_id)}, 200)

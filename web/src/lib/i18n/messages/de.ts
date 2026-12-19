@@ -245,6 +245,7 @@ export const de: Messages = {
       mrrTrend: "MRR · letzte 90 Tage",
       newUsersPerDay: "Neue Nutzer pro Tag · letzte 90 Tage",
       retentionChart: "Bindung",
+      onlineLast30Mins: "{{value}} online in den letzten 30 Minuten",
       dailyActiveUsers: "Täglich aktive Nutzer · letzte 90 Tage",
       noDailyUserData:
         "Noch keine täglichen Nutzerdaten von Firebase Analytics.",

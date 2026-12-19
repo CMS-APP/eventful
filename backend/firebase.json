@@ -80,6 +80,13 @@
         }
       },
       {
+        "source": "/stats/realtime-users",
+        "function": {
+          "functionId": "realtimeUsers",
+          "region": "europe-west2"
+        }
+      },
+      {
         "source": "/stats/retention",
         "function": {
           "functionId": "retentionStats",
