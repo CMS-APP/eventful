@@ -20,6 +20,7 @@ import { User } from "@/types/User";
 import { UserInvite } from "@/types/UserInvite";
 import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
+import { isValidUserId } from "@/utils/userId";
 
 import { getUserInfo } from "./user";
 
@@ -70,6 +71,10 @@ export async function deleteEventInvitesFromDatabase(event: Event) {
 }
 
 export async function getInvitedEvents(userId: string) {
+  if (!isValidUserId(userId)) {
+    return [];
+  }
+
   try {
     const invites = (await getDocumentsByQuery(
       [where("recipient", "==", userId)],

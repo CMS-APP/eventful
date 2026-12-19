@@ -25,7 +25,7 @@ import {
   savePrivateUserData
 } from "@/services/firebase/user";
 import { checkIsOnline } from "@/services/network";
-import { setUserData, setUserInSentry } from "@/store/UserSlice";
+import { clearStorage, setUserData, setUserInSentry } from "@/store/UserSlice";
 import { User } from "@/types/User";
 import { log } from "@/utils/logging";
 
@@ -78,6 +78,7 @@ async function runDataInit(
       } catch (error) {
         log(`Error signing out: ${error}`, "error");
       }
+      dispatch(clearStorage());
       return "Auth";
     }
     if (code !== "auth/network-request-failed") {
