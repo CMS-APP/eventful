@@ -18,7 +18,8 @@ service firebase.storage {
     match /gallery/{userId}/{allPaths=**} {
       allow list, delete: if isAuthUser() && request.auth.uid == userId;
       allow create, update: if isAuthUser() && request.auth.uid == userId &&
-        request.resource.size < 15 * 1024 * 1024;
+        request.resource.size < 15 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
     }
 
     match /posts/{postId}/{allPaths=**} {

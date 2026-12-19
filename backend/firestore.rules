@@ -23,6 +23,12 @@ service cloud.firestore {
       return isUser(request.resource.data[field]);
     }
 
+    function hasOnlyPublicUserFields() {
+      return request.resource.data.keys().hasOnly(
+        ["id", "uid", "name", "firstName", "lastName", "searchName", "username", "profilePictureHash"]
+      );
+    }
+
     function isInvited() {
       return isValidUser() && resource.data.invited != null && resource.data.invited.hasAny([request.auth.uid]);
     }
@@ -50,7 +56,11 @@ service cloud.firestore {
 
     match /user/{userId} {
       allow read: if isValidUser();
-      allow create, update, delete: if isUser(userId);
+      allow create: if isUser(userId) && hasOnlyPublicUserFields() &&
+        !request.resource.data.keys().hasAny(["username"]);
+      allow update: if isUser(userId) && hasOnlyPublicUserFields() &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(["username"]);
+      allow delete: if isUser(userId);
 
       match /private/{docId} {
         allow read, write: if isUser(userId) && docId == "data";
@@ -58,17 +68,12 @@ service cloud.firestore {
     }
 
     match /invite/{inviteId} {
-      allow read, create: if isValidUser();
-      allow update, delete: if owns("sender") || owns("recipient");
+      allow read, delete: if owns("sender") || owns("recipient");
     }
 
     match /feedback/{feedbackId} {
       allow create: if willOwn("userId");
       allow read, delete: if isAdmin();
-    }
-
-    match /admin/{adminId} {
-      allow read: if isValidUser();
     }
 
     match /subscriptions/{subscriptionId} {
@@ -86,7 +91,8 @@ service cloud.firestore {
 
     match /pollVote/{voteId} {
       allow read: if isValidUser();
-      allow create: if willOwn("userId");
+      allow create: if willOwn("userId") &&
+        voteId == request.resource.data.pollId + "_" + request.auth.uid;
       allow update, delete: if owns("userID") || owns("userId");
     }
 
@@ -108,8 +114,9 @@ service cloud.firestore {
     }
 
     match /notifications/{notificationId} {
-      allow read, update, delete: if owns("senderId") || owns("userId");
-      allow create: if willOwn("senderId");
+      allow read, delete: if owns("senderId") || owns("userId");
+      allow update: if owns("userId") &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["read"]);
     }
 
     match /photoBoothConfig/{userId} {
