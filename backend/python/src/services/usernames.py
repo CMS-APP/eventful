@@ -1,5 +1,10 @@
 from src.sdk.firebase.firestore import get
-from src.sdk.usernames import changed_recently, normalize_username, save_username
+from src.sdk.usernames import (
+    changed_recently,
+    is_username_taken,
+    normalize_username,
+    save_username,
+)
 from src.utils.endpoints import endpoint
 from src.utils.https import response
 
@@ -15,6 +20,8 @@ def handle_set_username_request(body, uid):
         return response({"username": username}, 200)
     if current and changed_recently(private):
         return response("Username changed too recently", 429)
+    if is_username_taken(uid, username):
+        return response("Username taken", 409)
 
     save_username(uid, username, private)
     return response({"username": username}, 200)

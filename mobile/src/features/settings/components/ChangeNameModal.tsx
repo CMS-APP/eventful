@@ -184,16 +184,6 @@ export function ChangeNameModal({
         }
 
         const normalizedUsername = newName.trim().toLowerCase();
-        const usernameExists = await checkUsernameExists(normalizedUsername);
-
-        if (usernameExists === true) {
-          Alert.alert(
-            t("settings.changeNameModal.usernameTakenTitle"),
-            t("settings.changeNameModal.enterDifferentUsername")
-          );
-          return;
-        }
-
         if (username.toLowerCase() === normalizedUsername) {
           Alert.alert(
             t("settings.changeNameModal.sameUsernameTitle"),
@@ -215,7 +205,13 @@ export function ChangeNameModal({
           return;
         }
 
-        await setUsernameRequest(normalizedUsername);
+        if (!(await setUsernameRequest(normalizedUsername))) {
+          Alert.alert(
+            t("settings.changeNameModal.usernameTakenTitle"),
+            t("settings.changeNameModal.enterDifferentUsername")
+          );
+          return;
+        }
         dispatch(setUsernameUpdateDate(Date.now()));
         dispatch(setUsername(normalizedUsername));
       }

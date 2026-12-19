@@ -198,9 +198,16 @@ export async function isUserAdmin(): Promise<boolean> {
 }
 
 export async function setUsernameRequest(username: string) {
-  return await post(
+  const response = await post(
     ENDPOINTS.setUsername,
     { username },
-    { authenticated: true }
+    { authenticated: true, throwOnError: false }
   );
+  if (response.status === 409) {
+    return false;
+  }
+  if (!response.ok) {
+    throw new Error(`FirebaseBackend: Request failed (${response.status})`);
+  }
+  return true;
 }

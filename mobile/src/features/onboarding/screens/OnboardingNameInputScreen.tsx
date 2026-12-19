@@ -1,6 +1,5 @@
 import { getIdToken, reload } from "@react-native-firebase/auth";
 import { Timestamp } from "@react-native-firebase/firestore";
-import * as Sentry from "@sentry/react-native";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -67,17 +66,6 @@ export function OnboardingNameInputScreen({
         return;
       }
 
-      try {
-        if (await checkUsernameExists(user.toLowerCase())) {
-          setUsernameValid(false);
-          setHelperText(t("onboarding.nameInput.usernameExists"));
-          return;
-        }
-      } catch (error) {
-        Sentry.captureMessage("Username validation failed", "error");
-        throw error;
-      }
-
       const currentUser = FIREBASE_AUTH.currentUser;
       if (!currentUser) {
         throw new Error("No authenticated user found");
@@ -96,7 +84,11 @@ export function OnboardingNameInputScreen({
 
       await savePublicUserData(userId, publicData);
       await savePrivateUserData(userId, { email });
-      await setUsernameRequest(normalizedUsername);
+      if (!(await setUsernameRequest(normalizedUsername))) {
+        setUsernameValid(false);
+        setHelperText(t("onboarding.nameInput.usernameExists"));
+        return;
+      }
       const date = Timestamp.fromDate(new Date());
       const dataWithMillis = convertTimestampsToMillis({
         ...publicData,
