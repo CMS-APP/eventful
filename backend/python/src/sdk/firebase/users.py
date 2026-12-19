@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 from firebase_admin import auth, firestore
 from google.cloud.firestore import SERVER_TIMESTAMP
+from google.cloud.firestore_v1.base_query import FieldFilter
 
 from src.sdk.firebase.firestore import get
 from src.utils.https import get_bearer_token, response
@@ -30,15 +31,11 @@ def get_verified_email(userId: str) -> str | None:
 
 
 def _last_launches(db) -> dict[str, datetime]:
-    last_launches: dict[str, datetime] = {}
-    for doc in [
-        *db.collection("user").select(["lastLaunchedAt"]).stream(),
-        *db.collection_group("private").select(["lastLaunchedAt"]).stream(),
-    ]:
-        if isinstance(launched := (doc.to_dict() or {}).get("lastLaunchedAt"), datetime):
-            uid = doc.reference.path.split("/")[1]
-            last_launches[uid] = max(launched, last_launches.get(uid, launched))
-    return last_launches
+    return {
+        doc.reference.parent.parent.id: launched
+        for doc in db.collection_group("private").select(["lastLaunchedAt"]).stream()
+        if isinstance(launched := (doc.to_dict() or {}).get("lastLaunchedAt"), datetime)
+    }
 
 
 def snapshot_user_stats(as_of: datetime | None = None) -> None:
@@ -62,13 +59,18 @@ def snapshot_user_stats(as_of: datetime | None = None) -> None:
     )
 
 
-def _today_user_stats(db, previous_total: int | None) -> dict:
+def _today_user_stats(db) -> dict:
     midnight = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    launches = _last_launches(db).values()
+    launched_today = FieldFilter("lastLaunchedAt", ">=", midnight)
+    active = {
+        doc.reference.parent.parent.id
+        for doc in db.collection_group("private").where(filter=launched_today).select([]).stream()
+    }
+    users = db.get_all([db.collection("user").document(uid) for uid in active], field_paths=[])
     return {
         "date": midnight.strftime("%Y-%m-%d"),
-        "newUsers": 0 if previous_total is None else max(0, len(launches) - previous_total),
-        "activeUsers": sum(launched >= midnight for launched in launches),
+        "newUsers": sum(bool(user.exists and user.create_time >= midnight) for user in users),
+        "activeUsers": len(active),
     }
 
 
@@ -108,7 +110,7 @@ def daily_user_stats(days: int = 90) -> list[dict]:
             }
         )
         previous_total = total
-    history.append(_today_user_stats(db, previous_total))
+    history.append(_today_user_stats(db))
     return history
 
 
