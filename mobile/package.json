@@ -1,7 +1,7 @@
 {
   "name": "eventful-app",
   "main": "expo/AppEntry",
-  "version": "7.5.1",
+  "version": "7.5.2",
   "scripts": {
     "android": "expo run:android",
     "android:build": "bash ./scripts/build.sh dev android",
