@@ -16,11 +16,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { InviteGuest } from "@/features/events/hooks/useEventInviteFollowing";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
-import { updateEventInDatabase } from "@/services/firebase/event";
-import {
-  deleteInviteFromDatabase,
-  sendInvite
-} from "@/services/firebase/invite";
+import { removeGuestFromEvent, sendInvite } from "@/services/firebase/invite";
 import { deleteUpdateNotification } from "@/services/firebase/notifications";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
@@ -46,19 +42,13 @@ export function EventInviteGuestItem({
   const navigation =
     useNavigation() as StackNavigationProp<AccountStackParamList>;
   const [invited, setInvited] = useState(guest.invited);
-  const [inviteId, setInviteId] = useState(guest.inviteId);
   const [processing, setProcessing] = useState(false);
 
   const removeUserFromEvent = useCallback(async () => {
     setProcessing(true);
     try {
-      const updatedEvent: Event = {
-        ...event,
-        invited: event.invited.filter((invited: string) => invited !== guestId)
-      };
-      await updateEventInDatabase(updatedEvent);
+      await removeGuestFromEvent(event, guestId);
       setInvited(false);
-      await deleteInviteFromDatabase(inviteId ?? "");
       await deleteUpdateNotification(userId, guestId, event.id);
       refreshInvites();
     } catch (error) {
@@ -67,7 +57,7 @@ export function EventInviteGuestItem({
     } finally {
       setProcessing(false);
     }
-  }, [event, guestId, inviteId, userId, refreshInvites, t]);
+  }, [event, guestId, userId, refreshInvites, t]);
 
   const removeUserAlert = useCallback(() => {
     showOptionsAlert(
@@ -96,8 +86,7 @@ export function EventInviteGuestItem({
     setProcessing(true);
     setInvited(true);
     try {
-      const { inviteId } = await sendInvite(user, event);
-      setInviteId(inviteId);
+      await sendInvite(user, event);
       refreshInvites();
     } catch (error) {
       setInvited(false);

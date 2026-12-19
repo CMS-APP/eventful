@@ -1,4 +1,8 @@
-import { Timestamp, where } from "@react-native-firebase/firestore";
+import {
+  Timestamp,
+  arrayRemove,
+  where
+} from "@react-native-firebase/firestore";
 
 import { Alert } from "react-native";
 
@@ -157,12 +161,24 @@ export async function checkInvitedToEvent(event: Event, userId: string) {
   }
 }
 
-export async function deleteInviteFromDatabase(inviteId: string) {
-  try {
-    await deleteDocument(API_COLLECTIONS.INVITE, inviteId);
-  } catch (error) {
-    log(`Error deleting invite: ${error}`, "error");
-  }
+export async function removeGuestFromEvent(event: Event, guestId: string) {
+  const invites = (await getDocumentsByQuery(
+    [
+      where("eventId", "==", event.id),
+      where("sender", "==", event.userId),
+      where("recipient", "==", guestId)
+    ],
+    API_COLLECTIONS.INVITE
+  )) as Invite[];
+
+  await Promise.all(
+    invites.map((invite) => deleteDocument(API_COLLECTIONS.INVITE, invite.id))
+  );
+  await updateDocument(
+    { invited: arrayRemove(guestId) },
+    API_COLLECTIONS.EVENT,
+    event.id
+  );
 }
 
 export async function generateEventLink(event: Event, hostName: string) {

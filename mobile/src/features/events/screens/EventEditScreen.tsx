@@ -64,8 +64,8 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
 
   async function deleteEvent() {
     try {
-      await deleteEventFromDatabase(event.id);
       await deleteEventInvitesFromDatabase(event);
+      await deleteEventFromDatabase(event.id);
       const { upcomingEvents } = await getEventsFromDatabase(userId);
       await createNotificationsForEvents(upcomingEvents);
     } catch (error) {

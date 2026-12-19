@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
@@ -20,11 +20,9 @@ import type {
 } from "@/features/events/components/guest-list/EventInvitesRSVPUserList";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { trackInviteResponseChanged } from "@/services/analytics/events";
-import { updateEventInDatabase } from "@/services/firebase/event";
 import {
-  checkInvitedToEvent,
   deleteEventLinkResponse,
-  deleteInviteFromDatabase,
+  removeGuestFromEvent,
   updateEventLinkResponse
 } from "@/services/firebase/invite";
 import { AlertOptions } from "@/types/AlertOptions";
@@ -59,21 +57,9 @@ export function EventInviteUserItem({
   setResponseManual
 }: EventInviteUserItemProps) {
   const { t } = useTranslation();
-  const [inviteId, setInviteId] = useState<string | null>(null);
   const navigation =
     useNavigation() as StackNavigationProp<AccountStackParamList>;
   const appUser = invite.type === "app";
-
-  useEffect(() => {
-    if (!user || !appUser) return;
-
-    (async () => {
-      const invite = await checkInvitedToEvent(event, user.uid);
-      if (invite) {
-        setInviteId(invite.id);
-      }
-    })();
-  }, [user, appUser, event]);
 
   const handlePress = useCallback(() => {
     if (appUser) {
@@ -87,14 +73,7 @@ export function EventInviteUserItem({
   const deleteGuest = useCallback(async () => {
     if (invite.type === "app") {
       try {
-        const updatedEvent: Event = {
-          ...event,
-          invited: event.invited.filter(
-            (invited: string) => invited !== user.uid
-          )
-        };
-        await updateEventInDatabase(updatedEvent);
-        await deleteInviteFromDatabase(inviteId ?? "");
+        await removeGuestFromEvent(event, user.uid);
       } catch (error) {
         log(`Error Removing User: ${error}`, "error");
         showErrorToast(t("events.removeUser.error"));
@@ -108,7 +87,7 @@ export function EventInviteUserItem({
     if (refreshUsers) {
       refreshUsers();
     }
-  }, [invite, event, user, inviteId, deleteGuestManual, refreshUsers, t]);
+  }, [invite, event, user, deleteGuestManual, refreshUsers, t]);
 
   const moveToResponse = useCallback(
     async (response: string) => {
