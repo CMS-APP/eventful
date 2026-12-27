@@ -43,10 +43,6 @@ export function InviteButtons({
     return event.itinerary?.length || 0;
   }, [event]);
 
-  const getPlaylistCount = useCallback(() => {
-    return event.playlists?.length || 0;
-  }, [event]);
-
   useEffect(() => {
     (async () => {
       await getGuestCount();
@@ -72,7 +68,7 @@ export function InviteButtons({
       />
 
       <InviteMenuRow
-        text={t("invite.buttons.music", { count: getPlaylistCount() })}
+        text={t("invite.buttons.music")}
         icon="play-circle"
         onPress={() =>
           navigation.navigate("EventInviteMusic", { invite, event, host })

@@ -533,10 +533,6 @@
       "perItemBreakdown": "{{total}} / {{quantity}} = {{each}} each",
       "saveChanges": "Save Changes"
     },
-    "spotify": {
-      "trackCount_one": "{{count}} Track",
-      "trackCount_other": "{{count}} Tracks"
-    },
     "inviteGuests": {
       "title": "Invite Guests",
       "noUsersFound": "No users found",
@@ -1073,7 +1069,7 @@
     "buttons": {
       "attendees": "Attendees: {{count}}",
       "activities": "Activities: {{count}}",
-      "music": "Music: {{count}}"
+      "music": "Music"
     },
     "guests": {
       "title": "Attendees",
@@ -1092,8 +1088,8 @@
     },
     "music": {
       "title": "Music",
-      "playlists": "Playlists",
-      "empty": "No playlists found"
+      "empty": "No music yet",
+      "emptyDescription": "The host hasn't added any music yet"
     },
     "foodDrink": {
       "dietaryPlaceholder": "Dietary Preferences",

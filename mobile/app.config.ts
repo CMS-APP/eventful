@@ -70,7 +70,6 @@ export default ({ config }: ConfigContext) => {
         NSPhotoLibraryUsageDescription:
           "This app needs access to your photo library to upload photos to your account and events.",
         LSApplicationQueriesSchemes: [
-          "spotify",
           "comgooglemaps",
           "com.amazon.mobile.shopping.web"
         ],

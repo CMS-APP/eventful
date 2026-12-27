@@ -5,7 +5,7 @@ export function TermsOfServiceContent() {
     <div className="terms-content flex flex-col gap-2">
       <h1>Terms of Service</h1>
 
-      <p>Last updated: 9 November 2026</p>
+      <p>Last updated: 27 December 2026</p>
 
       <h3>1. About these terms</h3>
 
@@ -77,9 +77,9 @@ export function TermsOfServiceContent() {
       <p>
         Eventful helps you plan and host events. Depending on your plan, the
         Service lets you create events, invite guests and track responses,
-        manage guest lists, budgets and essentials, link music playlists, view
-        events in a calendar, and run a photo booth that captures photos at your
-        event and collects them into shareable galleries.
+        manage guest lists, budgets and essentials, view events in a calendar,
+        and run a photo booth that captures photos at your event and collects
+        them into shareable galleries.
       </p>
 
       <p>
@@ -292,11 +292,10 @@ export function TermsOfServiceContent() {
 
       <p>
         The Service works with services provided by others, such as Apple,
-        Google, Spotify, mapping providers and our hosting and payment partners.
-        Your use of those services is governed by their own terms and privacy
-        policies. We are not responsible for third-party services, and we cannot
-        guarantee they will always be available or continue to work with
-        Eventful.
+        Google, mapping providers and our hosting and payment partners. Your use
+        of those services is governed by their own terms and privacy policies.
+        We are not responsible for third-party services, and we cannot guarantee
+        they will always be available or continue to work with Eventful.
       </p>
 
       <h3>11. Our intellectual property</h3>
