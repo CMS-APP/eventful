@@ -8,8 +8,8 @@ import { StyleSheet, View } from "react-native";
 import { RouteProp, useFocusEffect } from "@react-navigation/native";
 
 import { ProfileStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { colors } from "@/design-system/tokens/colors";
 import {

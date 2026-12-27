@@ -1,10 +1,11 @@
+import { useTranslation } from "react-i18next";
+
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { padding } from "@/design-system/tokens/padding";
 import { Subscription } from "@/types/Subscription";
+import { haptics } from "@/utils/haptics";
 
 interface SubscriptionButtonProps {
   subscription: Subscription;
@@ -17,64 +18,114 @@ export function SubscriptionButton({
   selectedSubscription,
   setSelectedSubscription
 }: SubscriptionButtonProps) {
-  const borderColor =
-    selectedSubscription.id === subscription.id
-      ? colors.secondary
-      : colors.lightGray;
+  const { t } = useTranslation();
+  const selected = selectedSubscription.id === subscription.id;
+  const yearly = !!subscription.description;
+  const note =
+    yearly && subscription.monthlyPrice
+      ? t("paywall.paywallScreen.yearlyMonthly", {
+          price: subscription.monthlyPrice
+        })
+      : t("paywall.paywallScreen.cancelAnytime");
 
   return (
     <TouchableOpacity
       onPress={() => {
+        haptics.soft();
         setSelectedSubscription(subscription);
       }}
-      style={styles.container}
-      hitSlop={getHitSlop("large")}
+      style={[styles.card, selected && styles.cardSelected]}
     >
-      <View
-        style={[
-          styles.button,
-          {
-            borderColor,
-            backgroundColor: colors.white
-          }
-        ]}
-      >
-        <Text type="header" color={colors.black} style={styles.titleText}>
+      <View style={[styles.radio, selected && styles.radioSelected]}>
+        {selected && <View style={styles.radioDot} />}
+      </View>
+
+      <View style={styles.info}>
+        <Text type="header" color={colors.black} style={styles.title}>
           {subscription.title}
         </Text>
-        <Text type="body" color={colors.black} style={styles.priceText}>
-          {subscription.priceString}
-        </Text>
-        <Text
-          type="subHeader"
-          color={colors.primaryTint}
-          style={styles.descriptionText}
-        >
-          {subscription.description}
+        <Text type="caption" color={colors.darkGray} style={styles.note}>
+          {note}
         </Text>
       </View>
+
+      <Text type="body" color={colors.black} style={styles.price}>
+        {subscription.priceString}
+      </Text>
+
+      {yearly && (
+        <View style={styles.badge}>
+          <Text type="footnote" color={colors.primaryDark}>
+            {subscription.description}
+          </Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    ...padding.largeWidget,
-    alignItems: "flex-start",
-    borderWidth: 4,
+  badge: {
+    alignItems: "center",
+    backgroundColor: colors.secondary,
+    borderRadius: 10,
+    height: 20,
+    justifyContent: "center",
+    paddingHorizontal: 10,
+    position: "absolute",
+    right: 16,
+    top: -10
+  },
+  card: {
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderColor: colors.lightGray,
+    borderRadius: 20,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 14,
+    minHeight: 76,
+    paddingHorizontal: 16,
+    paddingVertical: 14
+  },
+  cardSelected: {
+    backgroundColor: colors.primaryTint + "1A",
+    borderColor: colors.primary,
+    borderWidth: 2
+  },
+  info: {
     flex: 1,
-    justifyContent: "center"
+    gap: 2
   },
-  container: {
-    flex: 1
+  note: {
+    textTransform: "none"
   },
-  descriptionText: {
-    textAlign: "center"
+  price: {
+    fontFamily: "poppinsMedium",
+    fontSize: 14,
+    letterSpacing: 0,
+    textTransform: "none"
   },
-  priceText: {
-    textAlign: "left"
+  radio: {
+    alignItems: "center",
+    borderColor: colors.primaryTint2,
+    borderRadius: 11,
+    borderWidth: 2,
+    height: 22,
+    justifyContent: "center",
+    width: 22
   },
-  titleText: {
-    textAlign: "center"
+  radioDot: {
+    backgroundColor: colors.primary,
+    borderRadius: 5,
+    height: 10,
+    width: 10
+  },
+  radioSelected: {
+    borderColor: colors.primary
+  },
+  title: {
+    fontSize: 20,
+    lineHeight: 24
   }
 });

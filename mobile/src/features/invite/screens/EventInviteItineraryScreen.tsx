@@ -6,7 +6,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
-import { colors } from "@/design-system/tokens/colors";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { ItineraryList } from "@/features/events/components/edit/components/itinerary/ItineraryList";
 
 type Props = NativeStackScreenProps<
@@ -20,20 +20,9 @@ export function EventInviteItineraryScreen({ route }: Props) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        backgroundColor: colors.white,
-        flatHeaderProps: {
-          title: t("invite.itinerary.title"),
-          backgroundColor: colors.white,
-          backAction: true,
-          icon: "calendar"
-        }
-      }}
-      contentConfig={{
-        backgroundColor: colors.white,
-        tabBarPresent: false
-      }}
+      header={
+        <StackHeader title={t("invite.itinerary.title")} icon="calendar" />
+      }
     >
       <View style={styles.container}>
         <ItineraryList
@@ -49,5 +38,5 @@ export function EventInviteItineraryScreen({ route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 16 }
+  container: { paddingHorizontal: 16, paddingTop: 16 }
 });

@@ -7,6 +7,7 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -28,21 +29,13 @@ export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("events.budgetCategories.drink"),
-          backgroundColor: colors.primaryTint,
-          dark: true,
-          backAction: true,
-          icon: "wine-glass"
-        },
-        backgroundColor: colors.primaryTint
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.primaryTint
-      }}
+      header={
+        <RootHeader
+          title={t("events.budgetCategories.drink")}
+          icon="wine-glass"
+          back={true}
+        />
+      }
     >
       <View style={styles.contentContainer}>
         <EventBudgetCategoryEdit
@@ -61,7 +54,6 @@ export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, drink: text ?? "" }))
           }
-          dark
           backgroundColor={colors.white}
           textColor={colors.black}
           multilineProps={{

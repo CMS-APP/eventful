@@ -1,11 +1,11 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { type ReactNode } from "react";
 
 import {
   Image,
   ImageBackground,
-  Keyboard,
-  type LayoutChangeEvent,
-  Platform,
+  ScrollView,
   StyleSheet,
   TouchableOpacity,
   View
@@ -13,8 +13,6 @@ import {
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { useSafeAreaStyles } from "@/app/hooks/useSafeAreaStyles";
-import { KeyboardScrollView } from "@/components/views/KeyboardScrollView";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -38,33 +36,7 @@ export function AuthLayout({
   children,
   footer
 }: AuthLayoutProps) {
-  const { safeArea } = useSafeAreaStyles();
-  const [footerHeight, setFooterHeight] = useState(0);
-  const [keyboardVisible, setKeyboardVisible] = useState(false);
-
-  useEffect(() => {
-    const isIOS = Platform.OS === "ios";
-    const show = Keyboard.addListener(
-      isIOS ? "keyboardWillShow" : "keyboardDidShow",
-      () => setKeyboardVisible(true)
-    );
-    const hide = Keyboard.addListener(
-      isIOS ? "keyboardWillHide" : "keyboardDidHide",
-      () => setKeyboardVisible(false)
-    );
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
-
-  const contentPaddingBottom = keyboardVisible
-    ? 40
-    : 40 + (footer ? footerHeight : safeArea.paddingBottom);
-
-  function handleFooterLayout(event: LayoutChangeEvent) {
-    setFooterHeight(event.nativeEvent.layout.height);
-  }
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.container}>
@@ -79,7 +51,7 @@ export function AuthLayout({
           <TouchableOpacity
             onPress={onBack}
             hitSlop={getHitSlop("medium")}
-            style={[styles.backButton, { top: safeArea.paddingTop + 6 }]}
+            style={[styles.backButton, { top: insets.top + 6 }]}
           >
             <FontAwesome5 name="arrow-left" size={22} color={colors.white} />
           </TouchableOpacity>
@@ -107,21 +79,19 @@ export function AuthLayout({
       </ImageBackground>
 
       <View style={styles.panel}>
-        <KeyboardScrollView
-          tabBarPresent={false}
-          paddingBottom={contentPaddingBottom}
+        <ScrollView
+          contentContainerStyle={[
+            styles.content,
+            { paddingBottom: 40 + (footer ? 0 : insets.bottom) }
+          ]}
+          automaticallyAdjustKeyboardInsets
+          keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.content}>{children}</View>
-        </KeyboardScrollView>
+          {children}
+        </ScrollView>
 
         {footer && (
-          <View
-            onLayout={handleFooterLayout}
-            style={[
-              styles.footer,
-              { paddingBottom: 16 + safeArea.paddingBottom }
-            ]}
-          >
+          <View style={[styles.footer, { paddingBottom: 16 + insets.bottom }]}>
             {footer}
           </View>
         )}
@@ -149,13 +119,8 @@ const styles = StyleSheet.create({
     paddingTop: 32
   },
   footer: {
-    backgroundColor: colors.white,
-    bottom: 0,
-    left: 0,
     paddingHorizontal: 24,
-    paddingTop: 12,
-    position: "absolute",
-    right: 0
+    paddingTop: 12
   },
   hero: {
     height: HERO_HEIGHT

@@ -2,8 +2,11 @@ import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
 
+import { useContext } from "react";
+
 import { StyleSheet, View } from "react-native";
 
+import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
 import { CommonActions } from "@react-navigation/native";
 
 import { MaterialIcons } from "@expo/vector-icons";
@@ -16,7 +19,6 @@ import { TextButton } from "@/design-system/components/buttons/TextButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
-import { TAB_BAR_HEIGHT } from "@/features/main/components/TabBar";
 import { UserState } from "@/store/UserSlice";
 import { haptics } from "@/utils/haptics";
 import { log } from "@/utils/logging";
@@ -26,6 +28,7 @@ import { OfflineGlow } from "./OfflineGlow";
 export function OfflineOverlay() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useContext(BottomTabBarHeightContext) ?? 0;
   const hasPhotoBoothAccess = useSelector(
     (state: UserState) => state.premium || state.photoBooth
   );
@@ -51,7 +54,7 @@ export function OfflineOverlay() {
       <View
         style={[
           styles.content,
-          { paddingBottom: TAB_BAR_HEIGHT + insets.bottom }
+          { paddingBottom: tabBarHeight || insets.bottom }
         ]}
       >
         <View style={styles.iconCircle}>

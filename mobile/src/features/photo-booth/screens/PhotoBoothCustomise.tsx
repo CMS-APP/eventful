@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 import { Screen } from "@/components/screen/Screen";
-import { SegmentedIconControl } from "@/design-system/components/buttons/SegmentedIconControl";
-import { colors } from "@/design-system/tokens/colors";
+import { StackHeader } from "@/components/screen/StackHeader";
 
 import { LayoutTab } from "../components/customise/tabs/LayoutTab";
 import { SettingsTab } from "../components/customise/tabs/SettingsTab";
@@ -12,35 +11,29 @@ import { TextColorsTab } from "../components/customise/tabs/TextColorsTab";
 
 export function PhotoBoothCustomise() {
   const { t } = useTranslation();
-  const [selectedIcon, setSelectedIcon] = useState("images");
+  const [tab, setTab] = useState("layout");
 
   return (
     <Screen
-      contentConfig={{ tabBarPresent: true }}
-      headerConfig={{
-        type: "curvy-v2",
-        curvyHeaderProps: {
-          title: t("photoBooth.customise.title"),
-          subTitle: t("photoBooth.customise.title"),
-          icon: "cog",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
-      nonScrollChildren={
-        <SegmentedIconControl
-          icons={["images", "font", "sliders-h"]}
-          selectedIcon={selectedIcon}
-          setSelectedIcon={setSelectedIcon}
+      header={
+        <StackHeader
+          title={t("photoBooth.customise.title")}
+          icon="cog"
+          tabs={{
+            options: [
+              { label: t("photoBooth.layoutTab.layout"), value: "layout" },
+              { label: t("photoBooth.textColorsTab.text"), value: "text" },
+              { label: t("common.settings"), value: "settings" }
+            ],
+            selected: tab,
+            onSelect: setTab
+          }}
         />
       }
-      nonScrollConfig={{ paddingTop: 12 }}
     >
-      {selectedIcon === "images" && <LayoutTab />}
-      {selectedIcon === "font" && <TextColorsTab />}
-      {selectedIcon === "sliders-h" && <SettingsTab />}
+      {tab === "layout" && <LayoutTab />}
+      {tab === "text" && <TextColorsTab />}
+      {tab === "settings" && <SettingsTab />}
     </Screen>
   );
 }

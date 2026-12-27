@@ -3,10 +3,11 @@ import {
   deleteObject,
   getDownloadURL,
   listAll,
-  ref,
-  uploadBytesResumable
+  putFile,
+  ref
 } from "@react-native-firebase/storage";
 
+import * as FileSystem from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
 import { SaveFormat } from "expo-image-manipulator";
 
@@ -36,32 +37,12 @@ export async function uploadImageAsync(
     }
   };
 
-  function getBlob(uri: string) {
-    return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.onload = () => resolve(xhr.response);
-      xhr.onerror = (error) => {
-        log("Warning: " + error, "warn");
-        reject(new TypeError("Network Error Failed"));
-      };
-      xhr.responseType = "blob";
-      xhr.open("GET", uri, true);
-      xhr.send(null);
-    });
-  }
+  const info = await FileSystem.getInfoAsync(uri);
+  const sizeInMB = info.exists ? info.size / (1024 * 1024) : 0;
+  const uploadUri = sizeInMB > 1 ? await compressImage(uri) : uri;
 
-  let compressedUri = uri;
-
-  const blob = (await getBlob(uri)) as Blob;
-  const sizeInMB = blob.size / (1024 * 1024);
-
-  if (sizeInMB > 1) {
-    compressedUri = await compressImage(uri);
-  }
-
-  const compressedBlob = (await getBlob(compressedUri)) as Blob;
   const storageRef = ref(FIREBASE_STORAGE, storageString + ".jpg");
-  await uploadBytesResumable(storageRef, compressedBlob);
+  await putFile(storageRef, uploadUri);
 }
 
 export async function deleteImageAsync(storageString: string) {

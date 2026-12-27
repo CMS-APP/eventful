@@ -237,7 +237,11 @@
       "title": "Abonnements",
       "manageSubscription": "Gérer l'abonnement",
       "purchasesNotAllowed": "Les achats ne sont pas autorisés sur cet appareil ou ce compte",
-      "errorSubscribing": "Erreur lors de l'abonnement"
+      "errorSubscribing": "Erreur lors de l'abonnement",
+      "choosePlan": "Choisissez une formule",
+      "cancelAnytime": "Résiliable à tout moment",
+      "yearlyMonthly": "Seulement {{price}} par mois",
+      "renewNote": "Renouvellement automatique jusqu'à résiliation. Résiliez à tout moment dans les réglages de votre téléphone."
     },
     "plans": {
       "photoBooth": "Photo Booth",
@@ -247,14 +251,13 @@
     },
     "paywallButtons": {
       "subscribe": "S'abonner",
-      "openingStore": "Ouverture du store...",
-      "privacyPolicy": "Confiden-\ntialité",
-      "termsOfService": "CGU"
+      "openingStore": "Ouverture du store..."
     },
     "paywallFeatures": {
-      "title": "Fonctionnalités",
-      "photoBoothCreateMemories": "Créez des photos inoubliables avec vos invités grâce à notre photobooth",
       "photoBoothSaveShare": "Enregistrez et partagez vos photos avec vos proches",
+      "photoBoothFilters": "Ajoutez des filtres comme Noir et blanc, Vintage et Polaroid",
+      "photoBoothCustomise": "Importez vos propres fonds et ajoutez votre texte et vos couleurs",
+      "photoBoothLock": "Verrouillez le photobooth avec un code pour que vos invités y restent",
       "premiumAllPhotoBooth": "Toutes les fonctionnalités de l'abonnement Photo Booth",
       "premiumShareGallery": "Partagez vos photos avec vos invités grâce à une galerie en ligne",
       "premiumFoodDrinkLists": "Créez des listes de plats et de boissons sur mesure pour vos événements",
@@ -264,16 +267,14 @@
   },
   "account": {
     "accountScreen": {
-      "title": "Compte",
-      "accountLabel": "Compte :",
-      "username": "Nom d'utilisateur : {{username}}",
-      "email": "E-mail : {{email}}"
+      "title": "Compte"
     },
     "accountButtons": {
       "subscriptions": "Abonnements",
       "signOut": "Se déconnecter",
       "signOutConfirm": "Voulez-vous vraiment vous déconnecter ?",
-      "errorSigningOut": "Erreur lors de la déconnexion"
+      "errorSigningOut": "Erreur lors de la déconnexion",
+      "settingsSubtitle": "Notifications, confidentialité, compte"
     },
     "accountPicture": {
       "profilePicture": "Photo de profil",
@@ -307,11 +308,12 @@
       "title": "Profil"
     },
     "profileTop": {
-      "username": "Nom d'utilisateur : {{username}}",
-      "inviteToEvent": "Inviter à un événement"
+      "inviteToEvent": "Inviter à un événement",
+      "followsYou": "Vous suit",
+      "invite": "Inviter"
     },
     "profileInvites": {
-      "title": "Invitations",
+      "invitesFrom": "Invitations de {{name}}",
       "emptyTitle": "Aucune invitation",
       "emptyDescription": "Demandez à vos amis de vous inviter !"
     },
@@ -753,9 +755,6 @@
     "gallery": {
       "subtitle": "Galerie"
     },
-    "inspiration": {
-      "title": "Inspiration"
-    },
     "photo": {
       "title": "Photo du photomaton",
       "statusUploaded": "Envoyée",
@@ -1053,7 +1052,6 @@
   "invite": {
     "shared": {
       "eventFallback": "Événement",
-      "foodAndDrink": "Repas & boissons",
       "enableLinkInvite": "Activer l'invitation par lien",
       "going": "Participants",
       "alreadyInvited": "Déjà invité"
@@ -1099,9 +1097,6 @@
       "emptyTitle": "Aucun autre invité",
       "emptyDescription": "Aucun autre invité n'a été convié à cet événement"
     },
-    "guestItem": {
-      "food": "Repas : {{dietary}}"
-    },
     "itinerary": {
       "title": "Programme"
     },
@@ -1109,10 +1104,6 @@
       "title": "Musique",
       "empty": "Pas encore de musique",
       "emptyDescription": "L'hôte n'a pas encore ajouté de musique"
-    },
-    "foodDrink": {
-      "dietaryPlaceholder": "Préférences alimentaires",
-      "updateError": "Erreur lors de la mise à jour des préférences"
     },
     "guestLink": {
       "title": "Inviter par lien",

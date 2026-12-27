@@ -8,11 +8,13 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { FontAwesome5 } from "@expo/vector-icons";
+
 import { ProfileStackParamList } from "@/app/navigation";
-import { ArcCutout } from "@/components/views/ArcCutout";
 import { FollowButton } from "@/components/views/FollowButton";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import {
@@ -32,6 +34,7 @@ export function ProfileTop({ user }: { user: User }) {
   const userId = useSelector((state: UserState) => state.uid);
 
   const [isFollowing, setIsFollowing] = useState(false);
+  const [followsMe, setFollowsMe] = useState(false);
   const [followers, setFollowers] = useState<Follower[]>([]);
   const [following, setFollowing] = useState<Follower[]>([]);
 
@@ -41,8 +44,12 @@ export function ProfileTop({ user }: { user: User }) {
   const checkIsFollowing = useCallback(async () => {
     if (!isValidUserId(userId)) return;
 
-    const isFollowing = await isFollowingUser(userId, user.uid);
+    const [isFollowing, followsMe] = await Promise.all([
+      isFollowingUser(userId, user.uid),
+      isFollowingUser(user.uid, userId)
+    ]);
     setIsFollowing(isFollowing);
+    setFollowsMe(followsMe);
   }, [userId, user.uid]);
 
   const getUsers = useCallback(async () => {
@@ -59,116 +66,139 @@ export function ProfileTop({ user }: { user: User }) {
     })();
   }, [getUsers, checkIsFollowing]);
 
-  function followText(
+  function renderStat(
     type: "Followers" | "Following",
     label: string,
-    length: number
+    count: number,
+    divider?: boolean
   ) {
     return (
       <TouchableOpacity
-        style={styles.followButton}
-        onPress={() =>
-          (
-            navigation as any as StackNavigationProp<ProfileStackParamList>
-          ).navigate("ProfileFollowers", { user, type })
-        }
-        hitSlop={getHitSlop("large")}
+        style={[styles.stat, divider && styles.statDivider]}
+        onPress={() => navigation.navigate("ProfileFollowers", { user, type })}
+        hitSlop={getHitSlop("small")}
       >
-        <View style={styles.followButtonContent}>
-          <Text type="body" color={colors.white}>
-            {label}
-          </Text>
-          <Text type="subHeader" color={colors.white}>
-            {length}
-          </Text>
-        </View>
+        <Text type="header" color={colors.primary}>
+          {count}
+        </Text>
+        <Text type="caption" color={colors.primaryTint3}>
+          {label}
+        </Text>
       </TouchableOpacity>
     );
   }
 
-  function inviteToEvent() {
-    navigation.navigate("ProfileInvite", { user: user as User });
-  }
-
   return (
-    <View style={styles.container}>
-      <View style={styles.statsContainer}>
-        {followText(
+    <View style={styles.card}>
+      <ProfilePicture
+        user={user}
+        size={96}
+        borderColor={colors.white}
+        borderWidth={4}
+      />
+
+      <View style={styles.identity}>
+        <Text type="header" color={colors.black} center>
+          {user.name}
+        </Text>
+        <Text
+          type="body"
+          italic
+          color={colors.primaryTint3}
+          style={styles.noTransform}
+        >
+          @{user.username}
+        </Text>
+      </View>
+
+      {followsMe && (
+        <View style={styles.pill}>
+          <FontAwesome5 name="user-check" size={10} color={colors.primary} />
+          <Text type="caption" color={colors.primary}>
+            {t("profile.profileTop.followsYou")}
+          </Text>
+        </View>
+      )}
+
+      <View style={styles.stats}>
+        {renderStat(
           "Followers",
           t("profile.shared.followers"),
           followers.length
         )}
-        <ProfilePicture user={user} size={100} />
-        {followText(
+        {renderStat(
           "Following",
           t("profile.shared.following"),
-          following.length
+          following.length,
+          true
         )}
       </View>
 
-      <View style={styles.nameContainer}>
-        <Text type="subHeader" color={colors.white}>
-          {user.name}
-        </Text>
-        <Text type="body" color={colors.gray}>
-          {t("profile.profileTop.username", { username: user.username })}
-        </Text>
-      </View>
-
-      <View style={styles.buttonsContainer}>
+      <View style={styles.buttons}>
         <FollowButton user={user} flex={1} onFollowingChange={setIsFollowing} />
-
         {isFollowing && (
           <Button
             size="small"
-            text={t("profile.profileTop.inviteToEvent")}
-            onPress={inviteToEvent}
-            color={colors.primaryTint}
+            text={t("profile.profileTop.invite")}
+            onPress={() =>
+              navigation.navigate("ProfileInvite", { user: user as User })
+            }
+            color={colors.primary}
             textColor={colors.white}
             flex={1}
             leadingIcon="calendar-plus"
           />
         )}
       </View>
-
-      <View style={styles.arcCutout}>
-        <ArcCutout color={colors.white} />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  arcCutout: {
-    bottom: 40,
-    position: "absolute",
-    right: 0
-  },
-  buttonsContainer: {
+  buttons: {
+    alignSelf: "stretch",
     flexDirection: "row",
-    gap: 12,
-    justifyContent: "center",
-    marginHorizontal: 24,
-    marginTop: 24
+    gap: 10
   },
-  container: {
-    backgroundColor: colors.primary,
-    paddingBottom: 24
-  },
-  followButton: {
-    flex: 1
-  },
-  followButtonContent: {
-    alignItems: "center"
-  },
-  nameContainer: {
+  card: {
+    ...card.medium,
     alignItems: "center",
-    justifyContent: "center"
+    borderRadius: 24,
+    gap: 14,
+    paddingBottom: 20,
+    paddingHorizontal: 20,
+    paddingTop: 24
   },
-  statsContainer: {
+  identity: {
     alignItems: "center",
+    gap: 4
+  },
+  noTransform: {
+    textTransform: "none"
+  },
+  pill: {
+    alignItems: "center",
+    backgroundColor: colors.primaryTint + "33",
+    borderRadius: 13,
     flexDirection: "row",
-    gap: 12,
-    marginBottom: 20
+    gap: 6,
+    height: 26,
+    paddingHorizontal: 12
+  },
+  stat: {
+    alignItems: "center",
+    flex: 1,
+    gap: 2
+  },
+  statDivider: {
+    borderLeftColor: colors.lightGray,
+    borderLeftWidth: 1
+  },
+  stats: {
+    alignSelf: "stretch",
+    borderTopColor: colors.lightGray,
+    borderTopWidth: 1,
+    flexDirection: "row",
+    paddingTop: 14
   }
 });

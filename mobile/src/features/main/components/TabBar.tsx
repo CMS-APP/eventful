@@ -1,6 +1,13 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
 
-import { useCallback, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore
+} from "react";
 
 import {
   Dimensions,
@@ -10,11 +17,13 @@ import {
   View
 } from "react-native";
 
-import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import {
+  BottomTabBarHeightCallbackContext,
+  BottomTabBarProps
+} from "@react-navigation/bottom-tabs";
 import { NavigationState, StackActions } from "@react-navigation/native";
 
 import { useInAppNotificationBadges } from "@/app/hooks/useInAppNotificationBadges";
-import { useSafeAreaStyles } from "@/app/hooks/useSafeAreaStyles";
 import { MainStackParamList } from "@/app/navigation";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -26,6 +35,25 @@ import { TabBarCamera } from "./TabBarCamera";
 import { TabBarIcon } from "./TabBarIcon";
 
 export const TAB_BAR_HEIGHT = 48;
+
+let currentTabBarHeight = 0;
+const tabBarHeightListeners = new Set<() => void>();
+
+function publishTabBarHeight(height: number) {
+  currentTabBarHeight = height;
+  tabBarHeightListeners.forEach((listener) => listener());
+}
+
+function subscribeTabBarHeight(listener: () => void) {
+  tabBarHeightListeners.add(listener);
+  return () => {
+    tabBarHeightListeners.delete(listener);
+  };
+}
+
+export function useTabBarHeight() {
+  return useSyncExternalStore(subscribeTabBarHeight, () => currentTabBarHeight);
+}
 
 const RAISED_TAB_ROUTE_NAME = "PhotoBooth";
 
@@ -62,7 +90,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
   const photoBooth = useSelector((state: UserState) => state.photoBooth);
   const hasPhotoBoothAccess = premium || photoBooth;
   const notifications = useInAppNotificationBadges(userId);
-  const safeArea = useSafeAreaStyles().safeArea;
+  const insets = useSafeAreaInsets();
   const [barWidth, setBarWidth] = useState(Dimensions.get("window").width);
 
   const onBarLayout = useCallback((event: LayoutChangeEvent) => {
@@ -120,13 +148,23 @@ export function TabBar({ state, navigation }: TabBarProps) {
     [navigation]
   );
 
-  if (isFullScreenRouteActive || hasModalActive || photoBoothLocked) {
+  const hidden = isFullScreenRouteActive || hasModalActive || photoBoothLocked;
+  const setTabBarHeight = useContext(BottomTabBarHeightCallbackContext);
+
+  useEffect(() => {
+    const height = hidden ? 0 : TAB_BAR_HEIGHT + insets.bottom;
+    setTabBarHeight?.(height);
+    publishTabBarHeight(height);
+    return () => publishTabBarHeight(0);
+  }, [hidden, setTabBarHeight, insets.bottom]);
+
+  if (hidden) {
     return null;
   }
 
   const mainContainerStyle = {
     ...styles.mainContainer,
-    height: TAB_BAR_HEIGHT + safeArea.paddingBottom
+    height: TAB_BAR_HEIGHT + insets.bottom
   };
 
   return (

@@ -44,7 +44,8 @@ function getSubscriptionProduct(
         : i18n.t("app.payments.pricePerYear", {
             price: product.pricePerYearString
           }),
-    packageType: "subscription"
+    packageType: "subscription",
+    monthlyPrice: product.pricePerMonthString
   };
 }
 

@@ -5,9 +5,8 @@ import {
   AppStackParamList,
   EventInviteStackParamList
 } from "../../app/navigation";
-import { profileNavigatorGestureOptions } from "../profile/profileNavigatorScreenOptions";
 import { ProfileNavigator } from "../profile/ProfileNavigator";
-import { EventInviteFoodDrinkScreen } from "./screens/EventInviteFoodDrinkScreen";
+import { profileNavigatorGestureOptions } from "../profile/profileNavigatorScreenOptions";
 import { EventInviteGuestsScreen } from "./screens/EventInviteGuestsScreen";
 import { EventInviteHomeScreen } from "./screens/EventInviteHomeScreen";
 import { EventInviteItineraryScreen } from "./screens/EventInviteItineraryScreen";
@@ -38,11 +37,6 @@ export function EventInviteNavigator() {
       <Stack.Screen
         name="EventInviteMusic"
         component={EventInviteMusicScreen}
-        initialParams={initialParams}
-      />
-      <Stack.Screen
-        name="EventInviteDietary"
-        component={EventInviteFoodDrinkScreen}
         initialParams={initialParams}
       />
       <Stack.Screen

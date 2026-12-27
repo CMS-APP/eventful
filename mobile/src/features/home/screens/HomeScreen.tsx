@@ -14,8 +14,8 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { useNetwork } from "@/app/context/network/NetworkContext";
 import { AllStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { PollView } from "@/features/inspiration/components/PollView";
 import { PostsView } from "@/features/inspiration/posts/PostsView";
 import { isUserAdmin } from "@/services/firebase/backend";

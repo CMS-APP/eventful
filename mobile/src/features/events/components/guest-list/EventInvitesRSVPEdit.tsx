@@ -193,7 +193,7 @@ export function EventInvitesRSVPEdit({
         selectionValues={selectionValues}
         selectedButton={selectedButton}
         setSelectedButton={setSelectedButton}
-        nonPressColor={colors.white}
+        nonPressColor={colors.gray}
         disabled={fetchingData}
       />
 
@@ -211,7 +211,6 @@ export function EventInvitesRSVPEdit({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.darkGray,
     flex: 1
   },
   section: {

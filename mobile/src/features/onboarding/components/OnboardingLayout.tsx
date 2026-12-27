@@ -1,8 +1,11 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 import type { ReactNode } from "react";
 
 import {
   Image,
   type ImageSourcePropType,
+  ScrollView,
   StyleSheet,
   TouchableOpacity,
   View
@@ -10,8 +13,6 @@ import {
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { useSafeAreaStyles } from "@/app/hooks/useSafeAreaStyles";
-import { KeyboardScrollView } from "@/components/views/KeyboardScrollView";
 import { StepDots } from "@/design-system/components/feedback/StepDots";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -42,11 +43,10 @@ export function OnboardingLayout({
   children,
   footer
 }: OnboardingLayoutProps) {
-  const { safeArea } = useSafeAreaStyles();
-  const contentPaddingBottom = footer ? 40 : 56 + safeArea.paddingBottom;
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.container, { paddingTop: safeArea.paddingTop }]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.topBar}>
         {onBack ? (
           <TouchableOpacity
@@ -87,20 +87,19 @@ export function OnboardingLayout({
       </View>
 
       <View style={[styles.sheet, !expandHero && styles.sheetExpanded]}>
-        <KeyboardScrollView
-          tabBarPresent={false}
-          paddingBottom={contentPaddingBottom}
+        <ScrollView
+          contentContainerStyle={[
+            styles.sheetContent,
+            { paddingBottom: footer ? 40 : 56 + insets.bottom }
+          ]}
+          automaticallyAdjustKeyboardInsets
+          keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.sheetContent}>{children}</View>
-        </KeyboardScrollView>
+          {children}
+        </ScrollView>
 
         {footer && (
-          <View
-            style={[
-              styles.footer,
-              { paddingBottom: 16 + safeArea.paddingBottom }
-            ]}
-          >
+          <View style={[styles.footer, { paddingBottom: 16 + insets.bottom }]}>
             {footer}
           </View>
         )}

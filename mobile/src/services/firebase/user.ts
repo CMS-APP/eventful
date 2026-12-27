@@ -57,7 +57,10 @@ export async function getUserInfo(userId: string): Promise<User | null> {
   const userData = await getDocument(API_COLLECTIONS.USER, userId);
 
   if (userData) {
-    return convertTimestampsToMillis(userData as User);
+    return convertTimestampsToMillis({
+      ...userData,
+      uid: userData.uid ?? userId
+    } as User);
   } else {
     return null;
   }
@@ -709,7 +712,10 @@ export async function getUsersFromFollowing(
         )
     )
   );
-  return users.filter((user: User | null) => user !== null);
+  return users.filter(
+    (user: User | null): user is User =>
+      !!user && !!(user.name || user.username)
+  );
 }
 
 export async function removeExpoToken(userId: string) {

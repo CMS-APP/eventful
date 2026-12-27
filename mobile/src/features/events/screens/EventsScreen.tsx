@@ -2,15 +2,12 @@ import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 
-import { StyleSheet, View } from "react-native";
-
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
-import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { colors } from "@/design-system/tokens/colors";
 
@@ -50,21 +47,14 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
           title={t("events.eventsScreen.title")}
           icon="book"
           accountButton={true}
+          action={{
+            label: t("events.eventsList.newEvent"),
+            icon: "plus",
+            onPress: newEventAction
+          }}
         />
       }
     >
-      <View style={styles.viewSwitcherContainer}>
-        <View style={styles.flexSpacer} />
-        <IconButton
-          iconName="plus"
-          onPress={newEventAction}
-          size="small"
-          color={colors.primary}
-          marginTop={0}
-          marginBottom={0}
-        />
-      </View>
-
       <SegmentedControl
         selections={["Upcoming", "Past", "Declined"]}
         labels={[
@@ -90,15 +80,3 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  flexSpacer: {
-    flex: 1
-  },
-  viewSwitcherContainer: {
-    alignItems: "center",
-    flexDirection: "row",
-    marginBottom: 12,
-    marginHorizontal: 24
-  }
-});

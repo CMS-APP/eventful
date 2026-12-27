@@ -9,8 +9,8 @@ import { RouteProp, useFocusEffect } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, ProfileStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { InviteEventCard } from "@/features/invite/components/InviteEventCard";
 import { getFutureEventsFromDatabase } from "@/services/firebase/event";

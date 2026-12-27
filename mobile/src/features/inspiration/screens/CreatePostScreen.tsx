@@ -8,9 +8,8 @@ import { StyleSheet, View } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList } from "@/app/navigation";
-import { FlatHeader } from "@/components/screen/FlatHeader";
-import { FlatHeaderProps } from "@/components/screen/props";
-import { KeyboardScrollView } from "@/components/views/KeyboardScrollView";
+import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -74,66 +73,49 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
     );
   }
 
-  const headerConfig: FlatHeaderProps = {
-    title: t("inspiration.createPost.title"),
-    backgroundColor: colors.white,
-    backAction: true
-  };
-
   return (
-    <View style={styles.container}>
-      <KeyboardScrollView
-        tabBarPresent={false}
-        handleScroll={() => {}}
-        _handleScroll={() => {}}
-        backgroundColor={colors.white}
-      >
-        <View style={styles.headerContainer}>
-          <FlatHeader {...headerConfig} />
-          <View style={styles.contentContainer}>
-            <Input
-              placeholder={t("inspiration.createPost.titlePlaceholder")}
-              value={postTitle}
-              onChangeText={setPostTitle}
-              backgroundColor={colors.lightGray}
-              textColor={colors.black}
-            />
+    <Screen
+      header={<StackHeader modal title={t("inspiration.createPost.title")} />}
+    >
+      <View style={styles.contentContainer}>
+        <Input
+          placeholder={t("inspiration.createPost.titlePlaceholder")}
+          value={postTitle}
+          onChangeText={setPostTitle}
+          backgroundColor={colors.white}
+          textColor={colors.black}
+        />
 
-            <Input
-              placeholder={t("inspiration.createPost.descriptionPlaceholder")}
-              value={postDescription}
-              onChangeText={setPostDescription}
-              backgroundColor={colors.lightGray}
-              textColor={colors.black}
-              multilineProps={{
-                numberOfLines: 10,
-                height: 200
-              }}
-            />
+        <Input
+          placeholder={t("inspiration.createPost.descriptionPlaceholder")}
+          value={postDescription}
+          onChangeText={setPostDescription}
+          backgroundColor={colors.white}
+          textColor={colors.black}
+          multilineProps={{
+            numberOfLines: 10,
+            height: 200
+          }}
+        />
 
-            <UploadPhoto photos={photos} setPhotos={setPhotos} />
+        <UploadPhoto photos={photos} setPhotos={setPhotos} />
 
-            <View style={styles.divider} />
+        <View style={styles.divider} />
 
-            <Button
-              text={t("inspiration.createPost.submitButton")}
-              color={colors.primary}
-              textColor={colors.white}
-              onPress={createNewPostAlert}
-              loading={loading}
-              leadingIcon="plus"
-            />
-          </View>
-        </View>
-      </KeyboardScrollView>
-    </View>
+        <Button
+          text={t("inspiration.createPost.submitButton")}
+          color={colors.primary}
+          textColor={colors.white}
+          onPress={createNewPostAlert}
+          loading={loading}
+          leadingIcon="plus"
+        />
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1
-  },
   contentContainer: {
     gap: 12,
     paddingHorizontal: 24
@@ -142,9 +124,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.gray,
     height: 0.5,
     marginVertical: 12
-  },
-  headerContainer: {
-    gap: 12,
-    paddingTop: 24
   }
 });

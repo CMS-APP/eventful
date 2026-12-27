@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSelector } from "react-redux";
 
 import { useCallback, useRef, useState } from "react";
@@ -17,8 +16,8 @@ import {
   PhotoBoothStackParamList
 } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { colors } from "@/design-system/tokens/colors";
-import { TAB_BAR_HEIGHT } from "@/features/main/components/TabBar";
 import { trackPhotoBoothPhotoShared } from "@/services/analytics/events";
 import {
   deletePhotoCloud,
@@ -37,28 +36,22 @@ import { showErrorToast, showWarningToast } from "@/utils/toast";
 import { GalleryPhotoItem } from "../components/gallery/GalleryPhotoItem";
 import { PhotoBoothResultsButton } from "../components/result/PhotoBoothResultsButton";
 
-const FOOTER_OFFSET = 28;
 const PHOTO_GAP = 16;
-const CONTAINER_PADDING_TOP = 52;
 
 export function PhotoBoothPhoto() {
   const { t } = useTranslation();
   const { photo: initialPhoto, shareOnly = false } =
     useRoute<RouteProp<PhotoBoothStackParamList, "PhotoBoothPhoto">>().params;
   const navigation = useNavigation<PhotoBoothStackNavigation>();
-  const insets = useSafeAreaInsets();
   const containerRef = useRef<View>(null);
   const footerRef = useRef<View>(null);
-  const [footerHeight, setFooterHeight] = useState(0);
   const [photoMaxHeight, setPhotoMaxHeight] = useState<number | undefined>();
 
   const measureAvailableHeight = useCallback(() => {
     containerRef.current?.measureInWindow((_x, containerY) => {
       footerRef.current?.measureInWindow((_fx, footerY) => {
         if (footerY > containerY) {
-          setPhotoMaxHeight(
-            footerY - containerY - CONTAINER_PADDING_TOP - PHOTO_GAP
-          );
+          setPhotoMaxHeight(footerY - containerY - PHOTO_GAP);
         }
       });
     });
@@ -73,18 +66,6 @@ export function PhotoBoothPhoto() {
   const [uploading, setUploading] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const { queueUpload, isUploading: isUploadingGlobal } = usePhotoBoothUpload();
-
-  function getSubTitle() {
-    if (photo.type === "cloud") {
-      return t("photoBooth.photo.statusUploaded");
-    } else if (photo.type === "local") {
-      return t("photoBooth.photo.statusOnDevice");
-    } else if (photo.type === "both") {
-      return t("photoBooth.photo.statusSynced");
-    }
-  }
-
-  const subTitle = getSubTitle();
 
   const handleShare = useCallback(() => {
     const source = photo.url ?? photo.uri;
@@ -182,107 +163,77 @@ export function PhotoBoothPhoto() {
   }, [photo, userId, isOnline, t]);
 
   return (
-    <View style={styles.root}>
-      <Screen
-        contentConfig={{
-          tabBarPresent: true,
-          paddingBottom: footerHeight + FOOTER_OFFSET + PHOTO_GAP
-        }}
-        headerConfig={{
-          type: "curvy",
-          curvyHeaderProps: {
-            title: t("photoBooth.photo.title"),
-            subTitle: subTitle,
-            icon: "image",
-            color: colors.white,
-            accountButton: false,
-            backgroundColor: colors.primary,
-            backAction: true
-          }
-        }}
-      >
+    <Screen
+      header={<StackHeader title={t("photoBooth.photo.title")} icon="image" />}
+      footer={
         <View
-          ref={containerRef}
-          style={styles.container}
+          ref={footerRef}
+          style={styles.footer}
           onLayout={measureAvailableHeight}
         >
-          <GalleryPhotoItem photo={photo} maxHeight={photoMaxHeight} />
+          <PhotoBoothResultsButton
+            onPress={handleShare}
+            icon="share-alt"
+            title={t("common.share")}
+            color={colors.primary}
+            textColor={colors.white}
+          />
+
+          {!shareOnly && photo.type === "local" && (
+            <PhotoBoothResultsButton
+              onPress={handleUpload}
+              icon="cloud-upload-alt"
+              title={t("photoBooth.photo.upload")}
+              color={colors.primary}
+              textColor={colors.white}
+              loading={uploading}
+              disabled={!isOnline || (premium && isUploadingGlobal)}
+            />
+          )}
+
+          {!shareOnly && photo.type === "cloud" && (
+            <PhotoBoothResultsButton
+              onPress={handleDownload}
+              icon="cloud-download-alt"
+              title={t("photoBooth.photo.download")}
+              color={colors.primary}
+              textColor={colors.white}
+              loading={downloading}
+              disabled={!isOnline}
+            />
+          )}
+
+          {!shareOnly && (
+            <PhotoBoothResultsButton
+              onPress={deletePhotoAlert}
+              icon="trash"
+              title={t("common.delete")}
+              color={colors.tertiary}
+              textColor={colors.white}
+            />
+          )}
         </View>
-      </Screen>
-
+      }
+    >
       <View
-        ref={footerRef}
-        style={[
-          styles.footer,
-          { bottom: TAB_BAR_HEIGHT + insets.bottom + FOOTER_OFFSET }
-        ]}
-        pointerEvents="box-none"
-        onLayout={(event) => {
-          setFooterHeight(event.nativeEvent.layout.height);
-          measureAvailableHeight();
-        }}
+        ref={containerRef}
+        style={styles.container}
+        onLayout={measureAvailableHeight}
       >
-        <PhotoBoothResultsButton
-          onPress={handleShare}
-          icon="share-alt"
-          title={t("common.share")}
-          color={colors.primary}
-          textColor={colors.white}
-        />
-
-        {!shareOnly && photo.type === "local" && (
-          <PhotoBoothResultsButton
-            onPress={handleUpload}
-            icon="cloud-upload-alt"
-            title={t("photoBooth.photo.upload")}
-            color={colors.primary}
-            textColor={colors.white}
-            loading={uploading}
-            disabled={!isOnline || (premium && isUploadingGlobal)}
-          />
-        )}
-
-        {!shareOnly && photo.type === "cloud" && (
-          <PhotoBoothResultsButton
-            onPress={handleDownload}
-            icon="cloud-download-alt"
-            title={t("photoBooth.photo.download")}
-            color={colors.primary}
-            textColor={colors.white}
-            loading={downloading}
-            disabled={!isOnline}
-          />
-        )}
-
-        {!shareOnly && (
-          <PhotoBoothResultsButton
-            onPress={deletePhotoAlert}
-            icon="trash"
-            title={t("common.delete")}
-            color={colors.tertiary}
-            textColor={colors.white}
-          />
-        )}
+        <GalleryPhotoItem photo={photo} maxHeight={photoMaxHeight} />
       </View>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     gap: 16,
-    marginHorizontal: 24,
-    paddingTop: CONTAINER_PADDING_TOP
+    marginHorizontal: 24
   },
   footer: {
     flexDirection: "row",
     gap: 12,
-    left: 24,
-    position: "absolute",
-    right: 24
-  },
-  root: {
-    flex: 1
+    marginHorizontal: 24
   }
 });

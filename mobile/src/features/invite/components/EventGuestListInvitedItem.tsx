@@ -84,12 +84,6 @@ export function EventGuestListInvitedItem({
           <Text type="body" italic style={styles.usernameText}>
             {user.username}
           </Text>
-
-          {invite.dietary && (
-            <Text type="body" italic style={styles.dietaryText}>
-              {t("invite.guestItem.food", { dietary: invite.dietary })}
-            </Text>
-          )}
         </View>
         <View style={[styles.button, { backgroundColor: responseColor() }]}>
           <Text type="body" color="white" style={styles.responseText}>
@@ -106,11 +100,6 @@ const styles = StyleSheet.create({
     ...card.small,
     ...padding.smallWidget,
     backgroundColor: colors.primary
-  },
-  dietaryText: {
-    color: colors.gray,
-    fontSize: 10,
-    textTransform: "capitalize"
   },
   image: {
     borderRadius: 24,

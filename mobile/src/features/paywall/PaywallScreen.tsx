@@ -18,8 +18,9 @@ import {
 import { AppStackParamList } from "@/app/navigation";
 import { openSubscriptionManagement } from "@/app/update";
 import { Screen } from "@/components/screen/Screen";
-import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { TextButton } from "@/design-system/components/buttons/TextButton";
+import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import {
   trackPaywallViewed,
@@ -139,81 +140,67 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
     t
   ]);
 
+  function selectPlan(plan: string) {
+    const next = plan as PlanType;
+    setSelectedPlan(next);
+    const list =
+      next === "photoBooth" ? photo_booth_subscriptions : premium_subscriptions;
+    if (list.length > 0) setSelectedSubscription(list[0]);
+  }
+
+  const subscriptions =
+    selectedPlan === "photoBooth"
+      ? photo_booth_subscriptions
+      : premium_subscriptions;
+
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        modal: true,
-        flatHeaderProps: {
-          title: t("paywall.paywallScreen.title"),
-          dark: true,
-          backAction: true,
-          backgroundColor: colors.primary
-        },
-        backgroundColor: colors.primary
-      }}
-      contentConfig={{
-        tabBarPresent: false
-      }}
+      header={
+        <StackHeader
+          modal
+          title={t("paywall.paywallScreen.title")}
+          icon="crown"
+          tabs={{
+            options: PLANS.map((plan) => ({
+              label: t(`paywall.plans.${plan}`),
+              value: plan
+            })),
+            selected: selectedPlan,
+            onSelect: selectPlan
+          }}
+        />
+      }
+      footer={
+        <PaywallButtons
+          price={selectedSubscription?.priceString}
+          subscribeToProduct={handleSubscribeToProduct}
+          isSubscribing={loading}
+        />
+      }
     >
       <View style={styles.container}>
-        <View style={styles.headerBackground}>
-          <SegmentedControl
-            selections={PLANS}
-            labels={PLANS.map((plan) => t(`paywall.plans.${plan}`))}
-            selectedButton={selectedPlan}
-            setSelectedButton={(plan) => setSelectedPlan(plan as PlanType)}
-            onChange={(plan: string) => {
-              if (plan === "photoBooth") {
-                setSelectedSubscription(photo_booth_subscriptions[0]);
-              } else if (plan === "premium") {
-                setSelectedSubscription(premium_subscriptions[0]);
-              }
-            }}
-          />
-
-          <View style={styles.subscriptionContainer}>
-            <View style={styles.subscriptionButtons}>
-              {selectedPlan === "photoBooth" &&
-                photo_booth_subscriptions.map((subscription) => {
-                  return (
-                    <SubscriptionButton
-                      key={subscription.id}
-                      subscription={subscription}
-                      selectedSubscription={selectedSubscription}
-                      setSelectedSubscription={setSelectedSubscription}
-                    />
-                  );
-                })}
-
-              {selectedPlan === "premium" &&
-                premium_subscriptions.map((subscription) => {
-                  return (
-                    <SubscriptionButton
-                      key={subscription.id}
-                      subscription={subscription}
-                      selectedSubscription={selectedSubscription}
-                      setSelectedSubscription={setSelectedSubscription}
-                    />
-                  );
-                })}
-            </View>
-
-            <PaywallButtons
-              subscribeToProduct={handleSubscribeToProduct}
-              isSubscribing={loading}
-            />
-          </View>
-        </View>
-
         <PaywallFeatures plan={selectedPlan} />
+
+        <View style={styles.plans}>
+          <Text type="body" color={colors.primary}>
+            {t("paywall.paywallScreen.choosePlan")}
+          </Text>
+          {subscriptions.map((subscription) => (
+            <SubscriptionButton
+              key={subscription.id}
+              subscription={subscription}
+              selectedSubscription={selectedSubscription}
+              setSelectedSubscription={setSelectedSubscription}
+            />
+          ))}
+        </View>
 
         {hasActiveSubscription && (
           <TextButton
             text={t("paywall.paywallScreen.manageSubscription")}
             textColor={colors.primaryTint}
             textAlign="center"
-            type="subHeader"
+            type="body"
             onPress={openSubscriptionManagement}
           />
         )}
@@ -224,21 +211,11 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.white,
-    flex: 1
+    gap: 24,
+    paddingHorizontal: 24,
+    paddingTop: 16
   },
-  headerBackground: {
-    backgroundColor: colors.primary,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40
-  },
-  subscriptionButtons: {
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "center",
-    marginVertical: 12
-  },
-  subscriptionContainer: {
-    paddingHorizontal: 24
+  plans: {
+    gap: 12
   }
 });

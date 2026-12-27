@@ -1,222 +1,93 @@
-import { type ReactNode, useState } from "react";
-
 import {
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  Platform,
-  StyleSheet,
-  View
-} from "react-native";
+  SafeAreaView,
+  useSafeAreaInsets
+} from "react-native-safe-area-context";
 
-import { BlurView } from "expo-blur";
+import React, { useContext } from "react";
 
-import { useSafeAreaStyles } from "@/app/hooks/useSafeAreaStyles";
+import { ScrollView, StyleSheet, View } from "react-native";
+
+import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
+
 import { colors } from "@/design-system/tokens/colors";
 
-import { AccountButton } from "../../features/account/components/AccountButton";
-import { KeyboardScrollView } from "../views/KeyboardScrollView";
-import { CurvyHeader } from "./CurvyHeader";
-import { CurvyHeaderV2 } from "./CurvyHeaderV2";
-import { FlatHeader } from "./FlatHeader";
-import { FootNote } from "./Footnote";
-import { CurvyHeaderProps, FlatHeaderProps } from "./props";
+import { RootHeader } from "./RootHeader";
+import { StackHeader } from "./StackHeader";
 
-interface HeaderProps {
-  type?: "curvy" | "curvy-v2" | "flat";
-  backgroundColor?: string;
-  modal?: boolean;
-  flatHeaderProps?: FlatHeaderProps;
-  curvyHeaderProps?: CurvyHeaderProps;
-}
+type ScreenProps = {
+  header?: React.ReactNode;
+  fixed?: React.ReactNode;
+  footer?: React.ReactNode;
+  headerPadding?: boolean;
+  handleScroll?: (event: any) => void;
+  children?: React.ReactNode;
+};
 
-interface ContentProps {
-  tabBarPresent?: boolean;
-  paddingBottom?: number;
-  backgroundColor?: string;
-  bottomMargin?: boolean;
-}
-
-interface NonScrollProps {
-  paddingTop?: number;
-}
-
-interface BlurOverlayProps {
-  visible: boolean;
-  intensity?: number;
-  tint?: "light" | "dark" | "default";
-  children?: ReactNode;
-}
-
-interface ScreenProps {
-  children?: ReactNode;
-  headerConfig?: HeaderProps;
-  contentConfig?: ContentProps;
-  nonScrollConfig?: NonScrollProps;
-  nonScrollChildren?: ReactNode;
-  handleScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
-  blurOverlay?: BlurOverlayProps;
+function getHeaderPadding(header: React.ReactNode) {
+  if (!React.isValidElement(header)) return 0;
+  if (header.type === RootHeader) return 60;
+  if (header.type === StackHeader) return 16;
+  return 0;
 }
 
 export function Screen({
-  children,
-  headerConfig,
-  contentConfig = {
-    tabBarPresent: true,
-    paddingBottom: 24,
-    bottomMargin: true
-  },
-  nonScrollChildren,
-  nonScrollConfig,
+  header,
+  fixed,
+  footer,
+  headerPadding: withHeaderPadding = true,
   handleScroll,
-  blurOverlay
+  children
 }: ScreenProps) {
-  const [scrollY, setScrollY] = useState(0);
-  const safeArea = useSafeAreaStyles().safeArea;
-
-  function _handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
-    setScrollY(event.nativeEvent.contentOffset.y);
-  }
+  const tabBarHeight = useContext(BottomTabBarHeightContext) ?? 0;
+  const insets = useSafeAreaInsets();
+  const headerPadding = withHeaderPadding ? getHeaderPadding(header) : 0;
+  const bottomInset = tabBarHeight ? 0 : insets.bottom;
 
   const containerStyle = {
-    ...styles.root,
-    backgroundColor: headerConfig?.backgroundColor || colors.primary,
-    paddingTop:
-      headerConfig?.modal && Platform.OS === "ios" ? 24 : safeArea.paddingTop
+    backgroundColor: header ? colors.primary : colors.white,
+    marginBottom: tabBarHeight
   };
 
-  const contentStyle = {
-    ...styles.content,
-    backgroundColor: contentConfig?.backgroundColor || colors.white
-  };
-
-  const nonScrollChildrenContainerStyle = {
-    paddingTop: nonScrollConfig?.paddingTop ?? 0
+  const contentContainerStyle = {
+    paddingTop: fixed ? 0 : headerPadding,
+    paddingBottom: 24 + (footer ? 0 : bottomInset)
   };
 
   return (
-    <View style={containerStyle}>
-      <View style={styles.headerContainer}>
-        {headerConfig?.type === "curvy" && (
-          <>
-            <CurvyHeader
-              {...(headerConfig?.curvyHeaderProps as CurvyHeaderProps)}
-            />
-            {(headerConfig?.curvyHeaderProps?.accountButton ?? true) && (
-              <AccountButton />
-            )}
-
-            <View style={styles.footNoteContainer}>
-              <FootNote
-                icon={headerConfig?.curvyHeaderProps?.icon || undefined}
-                color={colors.secondary}
-                colorLeft={colors.secondaryDark}
-              />
-            </View>
-          </>
-        )}
-
-        {headerConfig?.type === "curvy-v2" && (
-          <CurvyHeaderV2 curvyHeaderProps={headerConfig?.curvyHeaderProps} hasNonScrollChildren={!!nonScrollChildren}>
-            <View style={nonScrollChildrenContainerStyle}>
-              {nonScrollChildren}
-            </View>
-          </CurvyHeaderV2>
-        )}
-      </View>
-
-      <View style={contentStyle}>
-        {nonScrollChildren && headerConfig?.type !== "curvy-v2" && (
-          <View style={nonScrollChildrenContainerStyle}>
-            {nonScrollChildren}
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.container, containerStyle]}
+    >
+      {header}
+      <View style={styles.content}>
+        {fixed && <View style={{ paddingTop: headerPadding }}>{fixed}</View>}
+        <ScrollView
+          contentContainerStyle={contentContainerStyle}
+          onScroll={handleScroll}
+          automaticallyAdjustKeyboardInsets
+          keyboardShouldPersistTaps="handled"
+        >
+          <View>{children}</View>
+        </ScrollView>
+        {footer && (
+          <View style={[styles.footer, { paddingBottom: 12 + bottomInset }]}>
+            {footer}
           </View>
         )}
-        <KeyboardScrollView
-          tabBarPresent={contentConfig?.tabBarPresent ?? true}
-          handleScroll={handleScroll ?? (() => {})}
-          _handleScroll={_handleScroll}
-          backgroundColor={contentConfig?.backgroundColor}
-          paddingBottom={contentConfig?.paddingBottom ?? 24}
-          bottomMargin={contentConfig?.bottomMargin ?? true}
-        >
-          {headerConfig?.type === "flat" && (
-            <>
-              <View
-                style={[
-                  styles.animatedBackground,
-                  {
-                    backgroundColor: headerConfig?.backgroundColor,
-                    height: -scrollY + 100,
-                    top: scrollY - 100
-                  }
-                ]}
-              />
-              <FlatHeader
-                {...(headerConfig?.flatHeaderProps as FlatHeaderProps)}
-                backgroundColor={headerConfig?.backgroundColor}
-              />
-            </>
-          )}
-          {children}
-        </KeyboardScrollView>
       </View>
-
-      {blurOverlay?.visible && (
-        <>
-          <BlurView
-            intensity={blurOverlay.intensity ?? 40}
-            tint={blurOverlay.tint ?? "light"}
-            experimentalBlurMethod={
-              Platform.OS === "android" ? "dimezisBlurView" : undefined
-            }
-            style={styles.blurOverlay}
-            pointerEvents="none"
-          />
-
-          {blurOverlay.children && (
-            <View style={styles.blurOverlayContent}>
-              {blurOverlay.children}
-            </View>
-          )}
-        </>
-      )}
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  animatedBackground: {
-    left: 0,
-    opacity: 1,
-    position: "absolute",
-    right: 0,
-    zIndex: 0
-  },
-  blurOverlay: {
-    ...StyleSheet.absoluteFill,
-    zIndex: 2000
-  },
-  blurOverlayContent: {
-    ...StyleSheet.absoluteFill,
-    alignItems: "center",
-    gap: 12,
-    justifyContent: "center",
-    paddingHorizontal: 24,
-    zIndex: 2001
+  container: {
+    flex: 1
   },
   content: {
+    backgroundColor: colors.white,
     flex: 1
   },
-  footNoteContainer: {
-    bottom: -40,
-    position: "absolute",
-    zIndex: 1000
-  },
-  headerContainer: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  root: {
-    flex: 1
+  footer: {
+    paddingTop: 12
   }
 });

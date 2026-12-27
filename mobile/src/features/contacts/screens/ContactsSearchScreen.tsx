@@ -9,8 +9,8 @@ import { StyleSheet, TextInput, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
 
 import { ContactsStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";

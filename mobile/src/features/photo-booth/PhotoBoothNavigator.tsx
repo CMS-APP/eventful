@@ -15,7 +15,6 @@ import { PhotoBoothEventGallery } from "./screens/PhotoBoothEventGallery";
 import { PhotoBoothGallery } from "./screens/PhotoBoothGallery";
 import { PhotoBoothGuidedAccessInfo } from "./screens/PhotoBoothGuidedAccessInfo";
 import { PhotoBoothHome } from "./screens/PhotoBoothHome";
-import { PhotoBoothInspiration } from "./screens/PhotoBoothInspiration";
 import { PhotoBoothPhoto } from "./screens/PhotoBoothPhoto";
 import { PhotoBoothRedoPhoto } from "./screens/PhotoBoothRedoPhoto";
 import { PhotoBoothResult } from "./screens/PhotoBoothResult";
@@ -73,10 +72,6 @@ export function PhotoBoothNavigator() {
       <Stack.Screen
         name="PhotoBoothGuidedAccessInfo"
         component={PhotoBoothGuidedAccessInfo}
-      />
-      <Stack.Screen
-        name="PhotoBoothInspiration"
-        component={PhotoBoothInspiration}
       />
     </Stack.Navigator>
   );

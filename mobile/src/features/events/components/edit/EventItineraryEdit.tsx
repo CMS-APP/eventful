@@ -119,6 +119,7 @@ export function EventItineraryEdit({
             event={event}
             itinerary={itinerary}
             onActivityPress={handleEditActivity}
+            theme="light"
           />
 
           <View style={styles.buttonContainer}>
@@ -126,8 +127,8 @@ export function EventItineraryEdit({
               fullWidth
               text={t("events.itinerary.addActivity")}
               onPress={handleAddActivity}
-              color={colors.primaryTint}
-              textColor={colors.white}
+              color={colors.white}
+              textColor={colors.black}
               flex={undefined}
               leadingIcon="plus"
               loading={false}
@@ -157,7 +158,6 @@ const styles = StyleSheet.create({
     justifyContent: "center"
   },
   container: {
-    backgroundColor: colors.primary,
     flex: 1,
     gap: 12,
     paddingHorizontal: 16

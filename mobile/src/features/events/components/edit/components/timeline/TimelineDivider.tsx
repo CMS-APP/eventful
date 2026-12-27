@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   divider: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     height: 30,
     marginBottom: 12,
     width: 6

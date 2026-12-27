@@ -129,7 +129,7 @@ export function HomeNextEvent({
   return (
     <TouchableWithoutFeedback onPress={goToEvent}>
       {nextEvent && (
-        <View style={styles.contentContainer}>
+        <View style={[styles.contentContainer, edit && styles.editContent]}>
           {title && (
             <Text
               type="header"
@@ -209,6 +209,9 @@ const styles = StyleSheet.create({
   contentContainer: {
     gap: 4,
     paddingHorizontal: 24
+  },
+  editContent: {
+    paddingHorizontal: 16
   },
   headerText: {
     marginTop: 12,

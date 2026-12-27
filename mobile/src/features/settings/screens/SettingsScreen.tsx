@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 
 import { StyleSheet, View } from "react-native";
 
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 
 import { AccountSettings } from "../components/AccountSettings";
 import { DataSettings } from "../components/DataSettings";

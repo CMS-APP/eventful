@@ -12,8 +12,8 @@ import {
   PhotoBoothStackNavigation,
   PhotoBoothStackParamList
 } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
-import { colors } from "@/design-system/tokens/colors";
 import { getEvent } from "@/services/photo-booth/events";
 import { UserState } from "@/store/UserSlice";
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
@@ -61,19 +61,14 @@ export function PhotoBoothEventGallery() {
 
   return (
     <Screen
-      contentConfig={{ tabBarPresent: true }}
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("photoBooth.shared.photoBooth"),
-          subTitle: event.eventTitle,
-          icon: "folder",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
+      header={
+        <RootHeader
+          title={t("photoBooth.shared.photoBooth")}
+          subTitle={event.eventTitle}
+          icon="folder"
+          back={true}
+        />
+      }
     >
       <View style={styles.container}>
         <UploadProgress event={event} refreshEvent={refreshEvent} />
@@ -92,9 +87,7 @@ export function PhotoBoothEventGallery() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     gap: 8,
-    paddingHorizontal: 24,
-    paddingTop: 52
+    paddingHorizontal: 24
   }
 });

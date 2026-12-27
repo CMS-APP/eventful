@@ -42,20 +42,21 @@ export function EventDetailsEdit({ event, setEvent }: EventDetailsEditProps) {
         placeholder={t("events.eventDetails.namePlaceholder")}
         value={event.name}
         onChangeText={(text) => setEventName(text)}
-        dark
+        backgroundColor={colors.white}
+        textColor={colors.black}
       />
 
       <Input
         placeholder={t("events.eventDetails.themePlaceholder")}
         value={event.theme}
         onChangeText={(text) => setEventTheme(text)}
-        dark
+        backgroundColor={colors.white}
+        textColor={colors.black}
       />
 
       <EventDateTimeRangeEditor
         event={event}
         setEvent={setEvent}
-        dark
         handleSaveChanges={() => {}}
         showSaveChanges={false}
       />
@@ -65,7 +66,6 @@ export function EventDetailsEdit({ event, setEvent }: EventDetailsEditProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.primary,
     flex: 1,
     gap: 12,
     paddingHorizontal: 16

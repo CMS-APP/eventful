@@ -9,8 +9,9 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
-import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
 import { Text } from "@/design-system/components/text/Text";
@@ -181,20 +182,13 @@ export function EventInviteGuestManualScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("invite.guestManual.title"),
-          backgroundColor: colors.darkGray,
-          dark: true,
-          backAction: true,
-          icon: "user-edit"
-        },
-        backgroundColor: colors.darkGray
-      }}
-      contentConfig={{
-        backgroundColor: colors.darkGray
-      }}
+      header={
+        <RootHeader
+          title={t("invite.guestManual.title")}
+          icon="user-edit"
+          back={true}
+        />
+      }
     >
       <View style={styles.section}>
         <View style={styles.inputContainer}>
@@ -204,20 +198,19 @@ export function EventInviteGuestManualScreen({
               onChangeText={setNewGuest}
               onSubmitEditing={handleAddGuest}
               value={newGuest}
-              backgroundColor={colors.lightGray}
+              backgroundColor={colors.white}
               textColor={colors.black}
-              dark
             />
           </View>
 
-          <IconButton
-            size="medium"
-            marginTop={0}
-            marginBottom={-24}
-            iconName="plus"
-            color={colors.secondary}
-            onPress={handleAddGuest}
-          />
+          <View style={styles.addButton}>
+            <IconButtonV2
+              icon="plus"
+              size="large"
+              color={colors.secondary}
+              onPress={handleAddGuest}
+            />
+          </View>
         </View>
 
         <Text type="caption" color={colors.gray}>
@@ -235,7 +228,7 @@ export function EventInviteGuestManualScreen({
         ]}
         selectedButton={selectedButton}
         setSelectedButton={setSelectedButton}
-        nonPressColor={colors.white}
+        nonPressColor={colors.gray}
       />
 
       <View style={styles.userListContainer}>
@@ -258,6 +251,9 @@ export function EventInviteGuestManualScreen({
 }
 
 const styles = StyleSheet.create({
+  addButton: {
+    marginTop: 24
+  },
   inputContainer: {
     alignItems: "center",
     flexDirection: "row",

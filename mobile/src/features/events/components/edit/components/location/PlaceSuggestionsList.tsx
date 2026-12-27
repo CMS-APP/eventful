@@ -62,7 +62,7 @@ export function PlaceSuggestionsList({
 
       <TextButton
         text={t("events.location.closeResults")}
-        textColor={colors.white}
+        textColor={colors.primary}
         textAlign="center"
         type="body"
         onPress={() => onClose()}
@@ -90,7 +90,9 @@ const styles = StyleSheet.create({
   },
   resultsList: {
     backgroundColor: colors.white,
+    borderColor: colors.lightGray,
     borderRadius: 16,
+    borderWidth: 1,
     gap: 4,
     height: 200,
     paddingVertical: 4

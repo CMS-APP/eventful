@@ -1,8 +1,9 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 import type { ReactNode } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { useSafeAreaStyles } from "@/app/hooks/useSafeAreaStyles";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { padding } from "@/design-system/tokens/padding";
@@ -20,7 +21,7 @@ export function CameraOverlayHeader({
   visible = true,
   children
 }: CameraOverlayHeaderProps) {
-  const { paddingTop } = useSafeAreaStyles().safeArea;
+  const paddingTop = useSafeAreaInsets().top;
 
   if (!visible) return null;
 

@@ -17,7 +17,7 @@ import { toastColors, toastIcons } from "@/app/context/toast/const";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { TAB_BAR_HEIGHT } from "@/features/main/components/TabBar";
+import { useTabBarHeight } from "@/features/main/components/TabBar";
 import { UploadQueueItem } from "@/types/PhotoBoothUpload";
 
 interface PhotoBoothUploadBarProps {
@@ -34,6 +34,7 @@ export function PhotoBoothUploadBar({
   const { t } = useTranslation();
   const [animation] = useState(() => new Animated.Value(0));
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useTabBarHeight();
 
   useEffect(() => {
     Animated.timing(animation, {
@@ -88,7 +89,7 @@ export function PhotoBoothUploadBar({
       ? t("app.photoBoothUploadBar.failed", { errorCount, count: total })
       : t("app.photoBoothUploadBar.uploaded", { count: total });
 
-  const bottom = TAB_BAR_HEIGHT + insets.bottom + 24;
+  const bottom = (tabBarHeight || insets.bottom) + 24;
 
   return (
     <Animated.View

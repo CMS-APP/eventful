@@ -87,14 +87,7 @@ export function EventInviteHomeScreen({
 
   return (
     <View style={styles.screenContainer}>
-      <Screen
-        headerConfig={{
-          backgroundColor: colors.white
-        }}
-        contentConfig={{
-          tabBarPresent: false
-        }}
-      >
+      <Screen>
         <View style={styles.container}>
           <View style={styles.headerRow}>
             <TouchableOpacity

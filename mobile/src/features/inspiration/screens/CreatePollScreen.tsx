@@ -7,9 +7,8 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList } from "@/app/navigation";
-import { FlatHeader } from "@/components/screen/FlatHeader";
-import { FlatHeaderProps } from "@/components/screen/props";
-import { KeyboardScrollView } from "@/components/views/KeyboardScrollView";
+import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Input } from "@/design-system/components/inputs/Input";
 import { Divider } from "@/design-system/components/layout/Divider";
@@ -62,121 +61,99 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
     );
   }
 
-  const headerConfig: FlatHeaderProps = {
-    title: t("inspiration.createPoll.title"),
-    backgroundColor: colors.white,
-    backAction: true
-  };
-
   return (
-    <View style={styles.container}>
-      <KeyboardScrollView
-        tabBarPresent={false}
-        handleScroll={() => {}}
-        _handleScroll={() => {}}
-        backgroundColor={colors.white}
-      >
-        <View style={styles.headerContainer}>
-          <FlatHeader {...headerConfig} />
-          <View style={styles.contentContainer}>
-            <Input
-              placeholder={t("inspiration.createPoll.titlePlaceholder")}
-              value={pollTitle}
-              onChangeText={setPollTitle}
-              backgroundColor={colors.lightGray}
-              textColor={colors.black}
-            />
+    <Screen
+      header={<StackHeader modal title={t("inspiration.createPoll.title")} />}
+    >
+      <View style={styles.contentContainer}>
+        <Input
+          placeholder={t("inspiration.createPoll.titlePlaceholder")}
+          value={pollTitle}
+          onChangeText={setPollTitle}
+          backgroundColor={colors.white}
+          textColor={colors.black}
+        />
 
-            <Input
-              placeholder={t("inspiration.createPoll.subtitlePlaceholder")}
-              value={pollSubtitle}
-              onChangeText={setPollSubtitle}
-              backgroundColor={colors.lightGray}
-              textColor={colors.black}
-            />
+        <Input
+          placeholder={t("inspiration.createPoll.subtitlePlaceholder")}
+          value={pollSubtitle}
+          onChangeText={setPollSubtitle}
+          backgroundColor={colors.white}
+          textColor={colors.black}
+        />
 
-            <Text type="subHeader">
-              {t("inspiration.createPoll.optionsHeader")}
-            </Text>
+        <Text type="subHeader">
+          {t("inspiration.createPoll.optionsHeader")}
+        </Text>
 
-            {pollOptions.map((option, index) => (
-              <View
-                key={`option-${index}-${option}`}
-                style={[padding.smallWidget, styles.optionContainer]}
-              >
-                <View style={styles.optionContent}>
-                  <Text type="body" style={styles.optionLabel}>
-                    {t("inspiration.createPoll.optionLabel", {
-                      number: index + 1
-                    })}
-                  </Text>
-                  <Text type="body">{option}</Text>
-                </View>
+        {pollOptions.map((option, index) => (
+          <View
+            key={`option-${index}-${option}`}
+            style={[padding.smallWidget, styles.optionContainer]}
+          >
+            <View style={styles.optionContent}>
+              <Text type="body" style={styles.optionLabel}>
+                {t("inspiration.createPoll.optionLabel", {
+                  number: index + 1
+                })}
+              </Text>
+              <Text type="body">{option}</Text>
+            </View>
 
-                <TouchableOpacity
-                  onPress={() =>
-                    setPollOptions((prev: string[]) =>
-                      prev.filter((_, i) => i !== index)
-                    )
-                  }
-                  hitSlop={getHitSlop("medium")}
-                >
-                  <View style={[padding.smallWidget, styles.removeButton]}>
-                    <Text type="body" style={styles.removeButtonText}>
-                      {t("common.remove")}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() =>
+                setPollOptions((prev: string[]) =>
+                  prev.filter((_, i) => i !== index)
+                )
+              }
+              hitSlop={getHitSlop("medium")}
+            >
+              <View style={[padding.smallWidget, styles.removeButton]}>
+                <Text type="body" style={styles.removeButtonText}>
+                  {t("common.remove")}
+                </Text>
               </View>
-            ))}
-
-            <Divider />
-
-            <Input
-              placeholder={t("inspiration.createPoll.newOptionPlaceholder")}
-              value={pollOption}
-              onChangeText={setPollOption}
-              onSubmitEditing={addPollOption}
-              backgroundColor={colors.lightGray}
-              textColor={colors.black}
-            />
-
-            <Button
-              text={t("inspiration.createPoll.addOption")}
-              color={colors.primary}
-              textColor={colors.white}
-              onPress={addPollOption}
-              leadingIcon="plus"
-            />
-
-            <Divider />
-
-            <Button
-              text={t("inspiration.createPoll.submitButton")}
-              color={colors.primary}
-              textColor={colors.white}
-              onPress={createNewPollAlert}
-              leadingIcon="poll"
-            />
+            </TouchableOpacity>
           </View>
-        </View>
-      </KeyboardScrollView>
-    </View>
+        ))}
+
+        <Divider />
+
+        <Input
+          placeholder={t("inspiration.createPoll.newOptionPlaceholder")}
+          value={pollOption}
+          onChangeText={setPollOption}
+          onSubmitEditing={addPollOption}
+          backgroundColor={colors.white}
+          textColor={colors.black}
+        />
+
+        <Button
+          text={t("inspiration.createPoll.addOption")}
+          color={colors.primary}
+          textColor={colors.white}
+          onPress={addPollOption}
+          leadingIcon="plus"
+        />
+
+        <Divider />
+
+        <Button
+          text={t("inspiration.createPoll.submitButton")}
+          color={colors.primary}
+          textColor={colors.white}
+          onPress={createNewPollAlert}
+          leadingIcon="poll"
+        />
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    gap: 12
-  },
   contentContainer: {
     gap: 12,
     paddingHorizontal: 24
-  },
-  headerContainer: {
-    gap: 12,
-    paddingTop: 24
   },
   optionContainer: {
     ...card.small,

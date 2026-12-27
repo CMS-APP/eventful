@@ -2,7 +2,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -30,11 +30,6 @@ export function CalendarHeader({
   const handleNextPress = () => {
     haptics.soft();
     monthChange(1);
-  };
-
-  const handleRefreshPress = () => {
-    haptics.soft();
-    refresh();
   };
 
   return (
@@ -66,13 +61,10 @@ export function CalendarHeader({
       </View>
 
       <View style={styles.flex}>
-        <IconButton
-          iconName="sync"
-          onPress={handleRefreshPress}
-          size="small"
+        <IconButtonV2
+          icon="arrows-rotate"
+          onPress={refresh}
           color={colors.primary}
-          marginTop={0}
-          marginBottom={0}
         />
       </View>
     </View>
@@ -81,7 +73,7 @@ export function CalendarHeader({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "flex-start",
+    alignItems: "center",
     flexDirection: "row",
     justifyContent: "center",
     marginBottom: 16,

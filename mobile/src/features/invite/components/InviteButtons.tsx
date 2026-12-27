@@ -74,14 +74,6 @@ export function InviteButtons({
           navigation.navigate("EventInviteMusic", { invite, event, host })
         }
       />
-
-      <InviteMenuRow
-        text={t("invite.shared.foodAndDrink")}
-        icon="coffee"
-        onPress={() =>
-          navigation.navigate("EventInviteDietary", { invite, event, host })
-        }
-      />
     </View>
   );
 }

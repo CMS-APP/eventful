@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, ContactsStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { haptics } from "@/utils/haptics";
 
 import { ContactsInviteInfo } from "../components/ContactsInviteInfo";

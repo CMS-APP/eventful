@@ -9,8 +9,10 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { InputAccessory } from "@/design-system/components/inputs/InputAccessory";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { textStyles } from "@/design-system/tokens/text";
 
 interface ContactsSearchProps {
   search?: string;
@@ -23,7 +25,6 @@ interface ContactsSearchProps {
   inset?: boolean;
   onFocus?: () => void;
   onBlur?: () => void;
-  dark?: boolean;
 }
 
 export function ContactsSearch({
@@ -36,13 +37,10 @@ export function ContactsSearch({
   showSeparator = true,
   inset = true,
   onFocus,
-  onBlur,
-  dark = false
+  onBlur
 }: ContactsSearchProps) {
   const { t } = useTranslation();
   const placeholder = placeholderProp ?? t("contacts.search.placeholder");
-  const iconColor = dark ? colors.white : colors.black;
-  const textColor = dark ? colors.white : colors.black;
 
   const renderSearch = useCallback(
     (disabled: boolean) => {
@@ -54,13 +52,10 @@ export function ContactsSearch({
               ? styles.searchContainerWithButton
               : inset
                 ? styles.searchContainerWithoutButton
-                : styles.searchContainerFullWidth,
-            {
-              backgroundColor: dark ? colors.primaryTint3 : colors.lightGray
-            }
+                : styles.searchContainerFullWidth
           ]}
         >
-          <FontAwesome5 name="search" size={16} color={iconColor} />
+          <FontAwesome5 name="search" size={16} color={colors.darkGray} />
           {disabled ? (
             <Text type="body" style={styles.buttonLabel} color={colors.gray}>
               {placeholder}
@@ -70,7 +65,7 @@ export function ContactsSearch({
               <TextInput
                 ref={textInputRef}
                 aria-disabled={disabled}
-                style={[styles.textInput, { color: textColor }]}
+                style={styles.textInput}
                 value={search}
                 onChangeText={(text) => setSearch(text)}
                 onFocus={onFocus}
@@ -94,7 +89,7 @@ export function ContactsSearch({
                   <FontAwesome5
                     name="times-circle"
                     size={16}
-                    color={dark ? colors.white : colors.black}
+                    color={colors.black}
                   />
                 </TouchableOpacity>
               )}
@@ -118,9 +113,6 @@ export function ContactsSearch({
       accessoryId,
       onFocus,
       onBlur,
-      textColor,
-      iconColor,
-      dark,
       inset
     ]
   );
@@ -156,17 +148,17 @@ export function ContactsSearch({
 const styles = StyleSheet.create({
   buttonLabel: {
     flex: 1,
-    fontSize: 12,
-    letterSpacing: 2,
-    textTransform: "capitalize"
+    fontFamily: "poppinsMediumItalic",
+    fontSize: textStyles.body.fontSize,
+    letterSpacing: 1
   },
   searchContainer: {
+    ...card.small,
     alignItems: "center",
-    borderRadius: 12,
     flexDirection: "row",
     gap: 8,
-    minHeight: 44,
-    paddingHorizontal: 16
+    minHeight: 52,
+    paddingHorizontal: 12
   },
   searchContainerFullWidth: {
     marginHorizontal: 0
@@ -183,11 +175,11 @@ const styles = StyleSheet.create({
   textInput: {
     color: colors.black,
     flex: 1,
-    fontSize: 12,
-    letterSpacing: 2,
+    fontFamily: "poppinsMediumItalic",
+    fontSize: textStyles.body.fontSize,
+    letterSpacing: 1,
     minHeight: 44,
     paddingVertical: 0,
-    textAlignVertical: "center",
-    textTransform: "capitalize"
+    textAlignVertical: "center"
   }
 });

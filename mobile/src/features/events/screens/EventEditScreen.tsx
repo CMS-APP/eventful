@@ -7,9 +7,8 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
-import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { HomeNextEvent } from "@/features/home/components/HomeNextEvent";
@@ -101,21 +100,15 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
           subTitle={formatDate(event.date)}
           icon="book"
           back={true}
+          action={{
+            label: t("common.delete"),
+            icon: "trash",
+            onPress: deleteEventAlert
+          }}
         />
       }
     >
       <View style={styles.contentContainer}>
-        <View style={styles.trashButtonContainer}>
-          <IconButton
-            iconName={"trash"}
-            onPress={deleteEventAlert}
-            size="small"
-            color={colors.primary}
-            marginBottom={0}
-            marginTop={0}
-          />
-        </View>
-
         <View style={styles.buttonRow}>
           <SectionButton
             color={colors.primary}
@@ -190,12 +183,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     gap: 16,
-    paddingHorizontal: 24
+    paddingHorizontal: 16
   },
   contentContainer: {
-    backgroundColor: colors.white,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40,
     gap: 16,
     marginBottom: 16,
     paddingBottom: 16
@@ -207,9 +197,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flex: 1,
     justifyContent: "center"
-  },
-  trashButtonContainer: {
-    alignItems: "flex-end",
-    paddingHorizontal: 24
   }
 });

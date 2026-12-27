@@ -6,6 +6,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { EventGuestListInvitedItem } from "@/features/invite/components/EventGuestListInvitedItem";
@@ -23,20 +24,7 @@ export function EventInviteGuestsScreen({ route }: Props) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        backgroundColor: colors.white,
-        flatHeaderProps: {
-          title: t("invite.guests.title"),
-          backgroundColor: colors.white,
-          backAction: true,
-          icon: "users"
-        }
-      }}
-      contentConfig={{
-        backgroundColor: colors.white,
-        tabBarPresent: false
-      }}
+      header={<StackHeader title={t("invite.guests.title")} icon="users" />}
     >
       <View style={styles.container}>
         <Text type="subHeader" color={colors.black}>
@@ -64,6 +52,7 @@ export function EventInviteGuestsScreen({ route }: Props) {
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    paddingTop: 16
   }
 });

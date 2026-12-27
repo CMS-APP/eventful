@@ -7,6 +7,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { ImageBackground } from "expo-image";
 
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
@@ -49,19 +50,14 @@ function getHighlightStyle(
 export function PhotoBoothGuidedAccessInfo() {
   const { t } = useTranslation();
   const { screenWidth, screenHeight } = useAppDimensions();
-  const [containerSize, setContainerSize] = useState({
-    width: screenWidth,
-    height: screenHeight * 0.65
-  });
-
   const [currentStep, setCurrentStep] = useState(0);
 
   const imageSize = useMemo(() => {
     const source = Image.resolveAssetSource(IMAGES[currentStep]);
-    const sourceWidth = source?.width || containerSize.width;
-    const sourceHeight = source?.height || containerSize.height;
-    const maxWidth = containerSize.width * 0.7;
-    const maxHeight = containerSize.height * 0.7;
+    const maxWidth = screenWidth * 0.7;
+    const maxHeight = screenHeight * 0.65 * 0.7;
+    const sourceWidth = source?.width || maxWidth;
+    const sourceHeight = source?.height || maxHeight;
     const scaleFactor = Math.min(
       maxWidth / sourceWidth,
       maxHeight / sourceHeight
@@ -71,7 +67,7 @@ export function PhotoBoothGuidedAccessInfo() {
       width: sourceWidth * scaleFactor,
       height: sourceHeight * scaleFactor
     };
-  }, [containerSize, currentStep]);
+  }, [screenWidth, screenHeight, currentStep]);
 
   const highlightStyle = useMemo(
     () => getHighlightStyle(HIGHLIGHT_PLACEMENTS[currentStep], imageSize),
@@ -90,33 +86,16 @@ export function PhotoBoothGuidedAccessInfo() {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("photoBooth.shared.photoBooth"),
-          subTitle: t("photoBooth.guidedAccessInfo.subtitle"),
-          icon: "camera",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
-      contentConfig={{
-        tabBarPresent: true
-      }}
+      header={
+        <RootHeader
+          title={t("photoBooth.shared.photoBooth")}
+          subTitle={t("photoBooth.guidedAccessInfo.subtitle")}
+          icon="camera"
+          back={true}
+        />
+      }
     >
-      <View
-        style={styles.imageContainer}
-        onLayout={(event) => {
-          const { width, height } = event.nativeEvent.layout;
-          setContainerSize((prev) =>
-            prev.width === width && prev.height === height
-              ? prev
-              : { width, height }
-          );
-        }}
-      >
+      <View style={styles.imageContainer}>
         <View style={[styles.imageShadow, imageSize]}>
           <View style={styles.imageWrapper}>
             <ImageBackground
@@ -177,9 +156,7 @@ const styles = StyleSheet.create({
   },
   imageContainer: {
     alignItems: "center",
-    flex: 1,
     gap: 30,
-    justifyContent: "center",
     width: "100%"
   },
   imageShadow: {

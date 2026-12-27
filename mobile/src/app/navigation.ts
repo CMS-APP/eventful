@@ -159,7 +159,6 @@ export type PhotoBoothStackParamList = {
     photo: GalleryPhoto;
     shareOnly?: boolean;
   };
-  PhotoBoothInspiration: undefined;
   PhotoBoothGuidedAccessInfo: undefined;
 };
 
@@ -174,7 +173,6 @@ export type EventInviteStackParamList = {
   EventInviteGuests: { invite: Invite; event: Event; host: User };
   EventInviteItinerary: { invite: Invite; event: Event; host: User };
   EventInviteMusic: { invite: Invite; event: Event; host: User };
-  EventInviteDietary: { invite: Invite; event: Event; host: User };
   Profile: {
     screen: "ProfileView";
     params: { user: User };

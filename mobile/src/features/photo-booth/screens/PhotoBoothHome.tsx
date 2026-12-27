@@ -8,8 +8,8 @@ import { StyleSheet, View } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 
 import { PhotoBoothStackNavigation } from "@/app/navigation";
-import { RootHeader } from "@/components/new/RootHeader";
-import { Screen } from "@/components/new/Screen";
+import { RootHeader } from "@/components/screen/RootHeader";
+import { Screen } from "@/components/screen/Screen";
 import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
 import { colors } from "@/design-system/tokens/colors";
 import { PhotoBoothHomeBlur } from "@/features/photo-booth/components/home/PhotoBoothHomeBlur";
