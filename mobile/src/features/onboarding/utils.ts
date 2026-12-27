@@ -1,5 +1,5 @@
 import { FIREBASE_AUTH } from "@/app/init/firebase";
-import { getUserInfo } from "@/services/firebase/user";
+import { getOwnUserInfo } from "@/services/firebase/user";
 
 export async function getLoginNames() {
   const user = FIREBASE_AUTH.currentUser;
@@ -7,7 +7,7 @@ export async function getLoginNames() {
     throw new Error("No authenticated user found");
   }
 
-  const userDetails = await getUserInfo(user?.uid);
+  const userDetails = await getOwnUserInfo(user.uid);
   if (userDetails?.appleOnboardingName) {
     const appleOnboardingName = userDetails?.appleOnboardingName;
     return {

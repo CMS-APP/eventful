@@ -1,6 +1,5 @@
 import { getIdToken, reload } from "@react-native-firebase/auth";
 import { Timestamp } from "@react-native-firebase/firestore";
-import * as Sentry from "@sentry/react-native";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -18,12 +17,12 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AuthInput } from "@/features/auth/components/AuthInput";
-import { API_COLLECTIONS } from "@/services/api/constants";
-import { createDocument } from "@/services/api/create";
+import { setUsernameRequest } from "@/services/firebase/backend";
 import {
   checkUsernameExists,
   convertTimestampsToMillis,
-  createUserInfo
+  savePrivateUserData,
+  savePublicUserData
 } from "@/services/firebase/user";
 import { UserState, setUserData } from "@/store/UserSlice";
 import { User } from "@/types/User";
@@ -67,17 +66,6 @@ export function OnboardingNameInputScreen({
         return;
       }
 
-      try {
-        if (await checkUsernameExists(user.toLowerCase())) {
-          setUsernameValid(false);
-          setHelperText(t("onboarding.nameInput.usernameExists"));
-          return;
-        }
-      } catch (error) {
-        Sentry.captureMessage("Username validation failed", "error");
-        throw error;
-      }
-
       const currentUser = FIREBASE_AUTH.currentUser;
       if (!currentUser) {
         throw new Error("No authenticated user found");
@@ -85,21 +73,30 @@ export function OnboardingNameInputScreen({
       await reload(currentUser);
       await getIdToken(currentUser, true);
 
-      const date = Timestamp.fromDate(new Date());
-      const data = {
+      const publicData = {
         uid: userId,
         firstName: capitalize(first),
         lastName: capitalize(last),
         name: capitalize(first) + " " + capitalize(last),
-        searchName: (first + " " + last).toLowerCase(),
-        username: user.toLowerCase(),
-        email: email,
+        searchName: (first + " " + last).toLowerCase()
+      };
+      const normalizedUsername = user.toLowerCase();
+
+      await savePublicUserData(userId, publicData);
+      await savePrivateUserData(userId, { email });
+      if (!(await setUsernameRequest(normalizedUsername))) {
+        setUsernameValid(false);
+        setHelperText(t("onboarding.nameInput.usernameExists"));
+        return;
+      }
+      const date = Timestamp.fromDate(new Date());
+      const dataWithMillis = convertTimestampsToMillis({
+        ...publicData,
+        email,
+        username: normalizedUsername,
         usernameCreateDate: date,
         usernameUpdateDate: date
-      };
-
-      await createUserInfo(userId, data as User);
-      const dataWithMillis = convertTimestampsToMillis(data as User);
+      } as User);
       dispatch(setUserData(dataWithMillis));
       navigation.navigate("OnboardingNotifications");
     } catch (error) {
@@ -132,26 +129,15 @@ export function OnboardingNameInputScreen({
           setHelperText(t("onboarding.nameInput.usernameAvailable"));
         }
       } catch (error) {
-        const errorMessage = "Username validation failed";
-        Sentry.captureMessage(errorMessage, "error");
-        await createDocument(
-          {
-            type: "username-validation-failed",
-            message: errorMessage,
-            context: "OnboardingNameInputScreen",
-            uid: userId ?? null,
-            email: email ?? null,
-            username: username.trim().toLowerCase(),
-            error: error instanceof Error ? error.message : String(error),
-            timestamp: new Date()
-          },
-          API_COLLECTIONS.FEEDBACK
+        log(
+          `Username validation failed: ${error instanceof Error ? error.message : String(error)}`,
+          "warn"
         );
         setUsernameValid(false);
         setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }
     })();
-  }, [username, email, userId, t]);
+  }, [username, t]);
 
   useEffect(() => {
     (async () => {
@@ -160,7 +146,7 @@ export function OnboardingNameInputScreen({
         if (loginNames.type === "apple") {
           setEditable(false);
         }
-        setFirstName(loginNames?.firstName);
+        setFirstName(loginNames?.firstName || "");
         setLastName(loginNames?.lastName || "");
       }
     })();

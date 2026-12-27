@@ -1,4 +1,3 @@
-import { Timestamp } from "@react-native-firebase/firestore";
 import * as Sentry from "@sentry/react-native";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,10 +15,11 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { padding } from "@/design-system/tokens/padding";
 import { trackSettingsNameChanged } from "@/services/analytics/events";
+import { setUsernameRequest } from "@/services/firebase/backend";
 import {
   changeHostname,
   checkUsernameExists,
-  updateUserInfo
+  savePublicUserData
 } from "@/services/firebase/user";
 import {
   UserState,
@@ -139,8 +139,6 @@ export function ChangeNameModal({
       firstName?: string;
       lastName?: string;
       searchName?: string;
-      username?: string;
-      usernameUpdateDate?: Timestamp;
     } = {};
     try {
       if (type === "name") {
@@ -186,16 +184,6 @@ export function ChangeNameModal({
         }
 
         const normalizedUsername = newName.trim().toLowerCase();
-        const usernameExists = await checkUsernameExists(normalizedUsername);
-
-        if (usernameExists === true) {
-          Alert.alert(
-            t("settings.changeNameModal.usernameTakenTitle"),
-            t("settings.changeNameModal.enterDifferentUsername")
-          );
-          return;
-        }
-
         if (username.toLowerCase() === normalizedUsername) {
           Alert.alert(
             t("settings.changeNameModal.sameUsernameTitle"),
@@ -217,16 +205,20 @@ export function ChangeNameModal({
           return;
         }
 
-        const updateDate = Timestamp.fromDate(new Date());
-        data = {
-          username: normalizedUsername,
-          usernameUpdateDate: updateDate
-        };
-        dispatch(setUsernameUpdateDate(updateDate.toMillis()));
+        if (!(await setUsernameRequest(normalizedUsername))) {
+          Alert.alert(
+            t("settings.changeNameModal.usernameTakenTitle"),
+            t("settings.changeNameModal.enterDifferentUsername")
+          );
+          return;
+        }
+        dispatch(setUsernameUpdateDate(Date.now()));
         dispatch(setUsername(normalizedUsername));
       }
 
-      await updateUserInfo(userId, data);
+      if (type === "name") {
+        await savePublicUserData(userId, data);
+      }
       if (type === "name") {
         trackSettingsNameChanged();
       }

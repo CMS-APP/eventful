@@ -8,6 +8,7 @@ import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
+import { isValidUserId } from "@/utils/userId";
 
 import { deleteDocument } from "../api/delete";
 
@@ -79,6 +80,10 @@ export async function getNextEvent(userId: string) {
 }
 
 export async function getAllEvents(userId: string) {
+  if (!isValidUserId(userId)) {
+    return { upcomingEvents: [], pastEvents: [], declineEvents: [] };
+  }
+
   const { upcomingEvents, pastEvents } = await getEventsFromDatabase(userId);
   const {
     upcomingEvents: upcomingInvitedEvents,
@@ -162,7 +167,22 @@ export async function getFutureEventsFromDatabaseByIds(
   );
 }
 
+async function getInvitedEvent(eventId: string): Promise<Event | null> {
+  try {
+    return (
+      ((await getDocument(API_COLLECTIONS.EVENT, eventId)) as Event) ?? null
+    );
+  } catch (error) {
+    log(`Skipping invited event ${eventId}: ${error}`, "warn");
+    return null;
+  }
+}
+
 export async function getSortedInvites(userId: string) {
+  if (!isValidUserId(userId)) {
+    return { upcomingEvents: [], pastEvents: [] };
+  }
+
   const invites = (await getDocumentsByQuery(
     [where("recipient", "==", userId)],
     API_COLLECTIONS.INVITE
@@ -172,10 +192,7 @@ export async function getSortedInvites(userId: string) {
   const pastEvents: Event[] = [];
 
   const eventPromises = invites.map(async (invite: Invite) => {
-    const event = (await getDocument(
-      API_COLLECTIONS.EVENT,
-      invite.eventId
-    )) as Event;
+    const event = await getInvitedEvent(invite.eventId);
     if (event) {
       if (isActiveEvent(event)) {
         upcomingEvents.push(event);
@@ -211,14 +228,9 @@ async function getDeclinedEvents(userId: string) {
     return { declinedEvents: [] as Event[] };
   }
 
-  const events = (
-    await Promise.all(
-      eventIds.map(async (eventId) => {
-        const data = await getDocument(API_COLLECTIONS.EVENT, eventId);
-        return data ? (data as Event) : null;
-      })
-    )
-  ).filter((e): e is Event => e !== null);
+  const events = (await Promise.all(eventIds.map(getInvitedEvent))).filter(
+    (e): e is Event => e !== null
+  );
 
   return { declinedEvents: events };
 }

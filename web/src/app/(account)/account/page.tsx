@@ -30,7 +30,7 @@ export default function Home() {
     closeDeleteModal();
   }
 
-  const email = userData?.email ?? "";
+  const email = user?.email ?? "";
   const name = userData?.name ?? "";
   const username = userData?.username ?? "";
 

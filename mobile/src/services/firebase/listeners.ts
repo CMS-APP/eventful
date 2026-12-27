@@ -8,7 +8,7 @@ import {
   where
 } from "@react-native-firebase/firestore";
 
-import { FIRESTORE_DB } from "@/app/init/firebase";
+import { FIREBASE_AUTH, FIRESTORE_DB } from "@/app/init/firebase";
 import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { Invites } from "@/types/Invites";
@@ -60,7 +60,9 @@ export function getInvitationsFromDatabaseSnapshot(
       callback(events);
     },
     (error) => {
-      log(`Error in invitations listener: ${error}`, "error");
+      if (FIREBASE_AUTH.currentUser) {
+        log(`Error in invitations listener: ${error}`, "error");
+      }
     }
   );
 }

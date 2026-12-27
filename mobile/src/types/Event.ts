@@ -8,7 +8,6 @@ import { EventAddress } from "./EventAddress";
 import { Guest } from "./Guest";
 import { Itinerary } from "./Itinerary";
 import { ListItem } from "./ListItem";
-import { SpotifyPlaylist } from "./SpotifyPlaylist";
 
 export interface Event {
   id: string;
@@ -25,7 +24,6 @@ export interface Event {
   address: EventAddress | string;
   directions: string;
   music: string;
-  playlists: SpotifyPlaylist[];
   checklist: ListItem[];
   toDoList: ListItem[];
   shoppingList: ListItem[];
@@ -60,7 +58,6 @@ export const NewEvent = (date: Date, userId: string, name: string): Event => {
     address: { type: "manual", value: "" },
     directions: "",
     music: "",
-    playlists: [],
     checklist: [],
     toDoList: [],
     shoppingList: [],

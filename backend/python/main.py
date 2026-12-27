@@ -9,26 +9,26 @@ from src.functions.firestore_handlers import (
     syncFollowing,
 )
 from src.functions.http_handlers import (
-    analyticsFeatureUsage,
-    analyticsFunnel,
-    analyticsRealtimeUsers,
-    analyticsScreenViews,
+    dailyUserStats,
     eventGuestList,
     forgotPassword,
     galleryInfo,
+    isAdmin,
     locationSearch,
+    realtimeUsers,
     respondToEvent,
+    respondToInvite,
     retentionStats,
     searchUsers,
+    sendInvite,
     sendVerificationEmail,
+    setUsername,
     subscriptionStats,
 )
 from src.functions.scheduled_handlers import (
     deleteMailjetContacts,
-    snapshotActiveUsers,
     snapshotRetentionStats,
-    snapshotTotalUsers,
-    snapshotUsersByCountry,
+    snapshotUserStats,
 )
 
 initialize_app()

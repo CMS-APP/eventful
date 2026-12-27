@@ -14,6 +14,7 @@ import {
 } from "@/app/context/photoBoothUpload/PhotoBoothUploadContext";
 import { trackPhotoBoothPhotosUploaded } from "@/services/analytics/events";
 import { uploadPhotosToCloud } from "@/services/photo-booth/cloudPhotos";
+import { maybeRequestReview } from "@/services/review/review";
 import { UploadQueueItem } from "@/types/PhotoBoothUpload";
 import { GalleryPhoto } from "@/types/photoBoothGallery";
 import { generateUUID } from "@/utils/uuid";
@@ -103,6 +104,9 @@ export function PhotoBoothUploadProvider({
         );
 
         trackPhotoBoothPhotosUploaded(succeeded.length);
+        if (succeeded.length > 0) {
+          maybeRequestReview();
+        }
 
         return { succeeded, failed };
       } finally {

@@ -1,4 +1,3 @@
-import { getAuth } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 
 import { useCallback, useEffect, useState } from "react";
@@ -32,11 +31,8 @@ export function InviteButtons({
     useNavigation() as StackNavigationProp<EventInviteStackParamList>;
 
   const getGuestCount = useCallback(async () => {
-    const currentUser = getAuth().currentUser;
-    if (!currentUser) return;
-
     try {
-      const guests = await getEventGuestList(event.id, currentUser);
+      const guests = await getEventGuestList(event.id);
       setGuestCount(guests.length + 1);
     } catch (error) {
       log(`Error fetching guest count: ${error}`, "error");
@@ -45,10 +41,6 @@ export function InviteButtons({
 
   const getActivityCount = useCallback(() => {
     return event.itinerary?.length || 0;
-  }, [event]);
-
-  const getPlaylistCount = useCallback(() => {
-    return event.playlists?.length || 0;
   }, [event]);
 
   useEffect(() => {
@@ -76,7 +68,7 @@ export function InviteButtons({
       />
 
       <InviteMenuRow
-        text={t("invite.buttons.music", { count: getPlaylistCount() })}
+        text={t("invite.buttons.music")}
         icon="play-circle"
         onPress={() =>
           navigation.navigate("EventInviteMusic", { invite, event, host })

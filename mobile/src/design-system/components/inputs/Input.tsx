@@ -40,6 +40,7 @@ interface InputProps {
   editable?: boolean;
   children?: React.ReactNode;
   flex?: boolean;
+  onSubmitEditing?: () => void;
 }
 
 export function Input({
@@ -59,7 +60,8 @@ export function Input({
   password = false,
   editable = true,
   children,
-  flex = false
+  flex = false,
+  onSubmitEditing
 }: InputProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [accessoryId] = useState(() => `input-${placeholder}`);
@@ -124,6 +126,9 @@ export function Input({
             secureTextEntry={password && !showPassword}
             editable={editable}
             allowFontScaling={false}
+            onSubmitEditing={onSubmitEditing}
+            returnKeyType={onSubmitEditing ? "done" : undefined}
+            submitBehavior={onSubmitEditing ? "submit" : undefined}
           />
           {password && (
             <TouchableOpacity

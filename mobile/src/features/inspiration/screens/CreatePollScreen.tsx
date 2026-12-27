@@ -136,6 +136,7 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
               placeholder={t("inspiration.createPoll.newOptionPlaceholder")}
               value={pollOption}
               onChangeText={setPollOption}
+              onSubmitEditing={addPollOption}
               backgroundColor={colors.lightGray}
               textColor={colors.black}
             />

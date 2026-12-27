@@ -9,10 +9,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
-import { getEventRecipientInvites } from "@/services/firebase/invite";
 import { getUserInfo } from "@/services/firebase/user";
 import { Event } from "@/types/Event";
-import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
 
 interface InviteProfilePicturesProps {
@@ -27,17 +25,18 @@ export function InviteProfilePictures({ event }: InviteProfilePicturesProps) {
 
   useEffect(() => {
     async function fetchInvites() {
-      const invites = await getEventRecipientInvites(event.id);
-      const userPromises = invites.map((invite: Invite) =>
-        getUserInfo(invite.recipient)
+      const userPromises = (event.invited ?? []).map((uid: string) =>
+        getUserInfo(uid)
       );
-      const users = await Promise.all(userPromises);
+      const users = (await Promise.all(userPromises)).filter(
+        (user): user is User => user !== null
+      );
 
       if (users.length > maxDisplayUsers) {
-        setUsers(users.slice(0, maxDisplayUsers) as User[]);
+        setUsers(users.slice(0, maxDisplayUsers));
         setRemainder(users.length - maxDisplayUsers);
       } else {
-        setUsers(users as User[]);
+        setUsers(users);
       }
     }
     fetchInvites();

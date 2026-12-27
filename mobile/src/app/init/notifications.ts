@@ -1,6 +1,6 @@
 import { arrayUnion } from "@react-native-firebase/firestore";
 
-import { getUserInfo, updateUserInfo } from "@/services/firebase/user";
+import { savePrivateUserData } from "@/services/firebase/user";
 import {
   getExpoToken,
   hasAcceptedNotifications
@@ -20,12 +20,7 @@ export async function notificationsInit(userId: string) {
       return;
     }
 
-    const user = await getUserInfo(userId);
-    if (user?.pushTokens?.includes(expoToken)) {
-      return;
-    }
-
-    await updateUserInfo(userId, { pushTokens: arrayUnion(expoToken) });
+    await savePrivateUserData(userId, { pushTokens: arrayUnion(expoToken) });
   } catch (error) {
     log(`Error initializing notifications: ${error}`, "error");
   }

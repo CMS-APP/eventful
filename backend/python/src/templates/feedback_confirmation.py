@@ -1,4 +1,6 @@
-from src.templates.messages import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
+from html import escape
+
+from src.translations import COMMON_COPY, FEEDBACK_CONFIRMATION_COPY
 
 
 def _get_first_name(name: str | None, username: str | None) -> str | None:
@@ -11,7 +13,7 @@ def _get_first_name(name: str | None, username: str | None) -> str | None:
 
 def _greeting(first_name: str | None, language: str) -> str:
     common = COMMON_COPY[language]
-    return common["hi"].format(name=n) if (n := first_name) else common["hi_no_name"]
+    return common["hi"].format(name=escape(n)) if (n := first_name) else common["hi_no_name"]
 
 
 def _is_bug_report(type_: str | None) -> bool:

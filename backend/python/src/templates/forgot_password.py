@@ -1,4 +1,4 @@
-from src.templates.messages import COMMON_COPY, FORGOT_PASSWORD_COPY
+from src.translations import COMMON_COPY, FORGOT_PASSWORD_COPY
 
 
 def forgot_password_template(forgot_password_link: str, language: str) -> str:

@@ -1,4 +1,4 @@
-from src.sdk.firebase.app_check import app_check_error, verify_app_check
+from src.sdk.firebase.app_check import verify_app_check
 from src.sdk.firebase.auth import (
     EmailAlreadyVerified,
     TooManyAttempts,
@@ -8,20 +8,14 @@ from src.sdk.firebase.auth import (
     send_email_verification,
 )
 from src.sdk.integrations.recaptcha import verify_recaptcha
+from src.utils.endpoints import endpoint
 from src.utils.https import format_request, require_method, response
 
 
-def handle_send_verification_email_request(req, mjApiKey, mjSecret):
-    if err := require_method(req, "POST"):
-        return err
-    if not verify_app_check(req):
-        return app_check_error()
-
-    req = format_request(req)
-    email = req.get("email", "")
-
+@endpoint("POST", app_check=True)
+def handle_send_verification_email_request(body, mjApiKey, mjSecret):
     try:
-        send_email_verification(mjApiKey, mjSecret, email, req.get("language"))
+        send_email_verification(mjApiKey, mjSecret, body["email"], body.get("language"))
     except UserNotFound:
         return response("User not found", 400)
     except EmailAlreadyVerified:
@@ -43,15 +37,10 @@ def handle_forgot_password_request(req, recaptchaSecret, mjApiKey, mjSecret):
 
     hasAppCheck = verify_app_check(req)
     req = format_request(req)
-    email = req.get("email", "")
-    if not email:
-        return response("Missing required fields", 400)
+    email = req["email"]
 
     if not hasAppCheck:
-        recaptchaToken = req.get("recaptchaToken", "")
-        if not recaptchaToken:
-            return response("Missing required fields", 400)
-        if not verify_recaptcha(recaptchaSecret, recaptchaToken):
+        if not verify_recaptcha(recaptchaSecret, req["recaptchaToken"]):
             return response("reCAPTCHA validation failed", 403)
 
     genericSuccess = response(

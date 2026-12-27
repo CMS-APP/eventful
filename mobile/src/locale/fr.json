@@ -230,6 +230,9 @@
     }
   },
   "paywall": {
+    "premiumLock": {
+      "unlock": "Débloquer Premium"
+    },
     "paywallScreen": {
       "title": "Abonnements",
       "manageSubscription": "Gérer l'abonnement",
@@ -366,12 +369,12 @@
     },
     "dataSettings": {
       "dataSection": "Données",
-      "resetSpotifyData": "Réinitialiser les données Spotify",
       "clearCache": "Vider le cache",
       "cacheSizeUnderOneMb": "< 1 Mo",
       "cacheSizeMb": "{{size}} Mo",
       "supportSection": "Assistance",
       "appFeedback": "Votre avis sur l'app",
+      "rateApp": "Noter l'app",
       "accountActionsSection": "Actions sur le compte",
       "deleteAccount": "Supprimer le compte",
       "deleteAccountDisclaimer": "Toutes vos données seront définitivement supprimées",
@@ -383,10 +386,7 @@
     "dataActions": {
       "cacheCleared": "Le cache a été vidé.",
       "errorClearingCache": "Erreur lors du vidage du cache",
-      "clearCacheConfirm": "Êtes-vous sûr ? Toutes les images et données en cache seront supprimées.",
-      "spotifyDataReset": "Vos données Spotify ont été réinitialisées.",
-      "errorResettingSpotify": "Erreur lors de la réinitialisation des données Spotify",
-      "resetSpotifyConfirm": "Toutes vos données d'authentification Spotify seront supprimées de l'app. Êtes-vous sûr ?"
+      "clearCacheConfirm": "Êtes-vous sûr ? Toutes les images et données en cache seront supprimées."
     },
     "deleteAccount": {
       "goodbyeTitle": "Désolés de vous voir partir",
@@ -538,26 +538,6 @@
       "quantityPlaceholder": "Quantité",
       "perItemBreakdown": "{{total}} / {{quantity}} = {{each}} l’unité",
       "saveChanges": "Enregistrer les modifications"
-    },
-    "spotify": {
-      "signIn": "Se connecter à Spotify",
-      "signOutOfSpotify": "Se déconnecter de Spotify",
-      "signOut": "Se déconnecter",
-      "signOutMessage": "Voulez-vous vraiment vous déconnecter de Spotify ?",
-      "playlistAlertTitle": "Playlist Spotify",
-      "removeOrViewPrompt": "Voulez-vous retirer ou afficher la playlist « {{name}} » ?",
-      "addOrViewPrompt": "Voulez-vous ajouter ou afficher la playlist « {{name}} » ?",
-      "view": "Afficher",
-      "addedPlaylistsHeader": "Playlists Spotify ajoutées",
-      "noPlaylistAdded": "Aucune playlist ajoutée pour l’instant",
-      "yourPlaylistsHeader": "Vos playlists Spotify",
-      "trackCount_one": "{{count}} titre",
-      "trackCount_many": "{{count}} titres",
-      "trackCount_other": "{{count}} titres",
-      "errorOpeningPlaylist": "Erreur lors de l’ouverture de la playlist",
-      "errorLoadingPlaylists": "Erreur lors du chargement des playlists",
-      "premiumRequired": "Un compte Spotify Premium est requis pour cette fonctionnalité",
-      "errorConnecting": "Erreur de connexion à Spotify"
     },
     "inviteGuests": {
       "title": "Inviter des invités",
@@ -971,8 +951,7 @@
   },
   "home": {
     "home": {
-      "title": "Accueil",
-      "adminCheckError": "Erreur lors de la vérification du statut administrateur"
+      "title": "Accueil"
     },
     "shared": {
       "updates": "Actualités",
@@ -1109,7 +1088,7 @@
     "buttons": {
       "attendees": "Participants : {{count}}",
       "activities": "Activités : {{count}}",
-      "music": "Musique : {{count}}"
+      "music": "Musique"
     },
     "guests": {
       "title": "Participants",
@@ -1128,8 +1107,8 @@
     },
     "music": {
       "title": "Musique",
-      "playlists": "Playlists",
-      "empty": "Aucune playlist trouvée"
+      "empty": "Pas encore de musique",
+      "emptyDescription": "L'hôte n'a pas encore ajouté de musique"
     },
     "foodDrink": {
       "dietaryPlaceholder": "Préférences alimentaires",
@@ -1217,12 +1196,6 @@
       "androidChannelName": "Notifications",
       "permissionDeniedTitle": "Demande refusée",
       "permissionDeniedMessage": "Veuillez activer les notifications push dans vos réglages.",
-      "followTitle": "{{name}} ({{username}}) vous suit !",
-      "followBody": "Ouvrez l'app pour le suivre en retour",
-      "responseAccepted": "{{name}} ({{username}}) a accepté votre invitation",
-      "responseDeclined": "{{name}} ({{username}}) a refusé votre invitation",
-      "responseMaybe": "{{name}} ({{username}}) a répondu « peut-être » à votre invitation",
-      "responseChanged": "{{name}} ({{username}}) a modifié sa réponse à votre invitation",
       "oneWeekTitle": "{{eventName}} dans une semaine",
       "toDoRemaining": "Tâches restantes : {{count}}",
       "shoppingRemaining": "Articles restants sur la liste de courses : {{count}}",

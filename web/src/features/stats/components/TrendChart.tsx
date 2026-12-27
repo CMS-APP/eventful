@@ -92,47 +92,52 @@ export function TrendChart<T extends { date: string }>({
   }
 
   return (
-    <div>
+    <div className="chart-card-body">
       <div className="chart-card-summary">
         <span className="chart-card-summary-value">{formatValue(latest)}</span>
       </div>
-      <ResponsiveContainer width="100%" height={180}>
-        <LineChart
-          data={history}
-          margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
-        >
-          <CartesianGrid stroke="rgba(255, 255, 255, 0.08)" vertical={false} />
-          <XAxis
-            dataKey="date"
-            tickFormatter={(date) => formatShortUtcDate(date, language)}
-            tick={AXIS_TICK}
-            axisLine={false}
-            tickLine={false}
-            minTickGap={24}
-          />
-          <YAxis
-            domain={
-              startAtZero
-                ? [(dataMin: number) => Math.min(0, dataMin), "auto"]
-                : ["auto", "auto"]
-            }
-            tickFormatter={(v) => formatValue(Number(v))}
-            tick={AXIS_TICK}
-            axisLine={false}
-            tickLine={false}
-            width={56}
-          />
-          <Tooltip content={renderTooltip} />
-          <Line
-            type="monotone"
-            dataKey={metric as string}
-            stroke={color}
-            strokeWidth={2}
-            dot={{ r: 3, fill: color, strokeWidth: 0 }}
-            activeDot={{ r: 6 }}
-          />
-        </LineChart>
-      </ResponsiveContainer>
+      <div className="chart-card-plot">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={history}
+            margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
+          >
+            <CartesianGrid
+              stroke="rgba(255, 255, 255, 0.08)"
+              vertical={false}
+            />
+            <XAxis
+              dataKey="date"
+              tickFormatter={(date) => formatShortUtcDate(date, language)}
+              tick={AXIS_TICK}
+              axisLine={false}
+              tickLine={false}
+              minTickGap={24}
+            />
+            <YAxis
+              domain={
+                startAtZero
+                  ? [(dataMin: number) => Math.min(0, dataMin), "auto"]
+                  : ["auto", "auto"]
+              }
+              tickFormatter={(v) => formatValue(Number(v))}
+              tick={AXIS_TICK}
+              axisLine={false}
+              tickLine={false}
+              width={56}
+            />
+            <Tooltip content={renderTooltip} />
+            <Line
+              type="monotone"
+              dataKey={metric as string}
+              stroke={color}
+              strokeWidth={2}
+              dot={{ r: 3, fill: color, strokeWidth: 0 }}
+              activeDot={{ r: 6 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }

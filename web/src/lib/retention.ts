@@ -17,24 +17,6 @@ export interface RetentionCohort {
   retention: (number | null)[];
 }
 
-export interface CountryStat {
-  region: string;
-  signups: PeriodCount;
-  users: number;
-}
-
-export interface LanguageShare {
-  unsupported: number;
-  known: number;
-  rate: number | null;
-}
-
-export interface LanguageStat {
-  language: string;
-  signups: PeriodCount;
-  users: number;
-}
-
 export interface RetentionStats {
   generatedAt: string;
   currentMonth: string;
@@ -46,15 +28,6 @@ export interface RetentionStats {
   };
   totals: { signups: number; hosts: number; events: number };
   cohorts: RetentionCohort[];
-  countries?: {
-    top: CountryStat[];
-    unknown: { signups: number; users: number };
-  };
-  languages?: {
-    unsupportedShare: { current: LanguageShare; previous: LanguageShare };
-    topUnsupported: LanguageStat[];
-    unknown: { signups: number; users: number };
-  };
 }
 
 export async function getRetentionStats(

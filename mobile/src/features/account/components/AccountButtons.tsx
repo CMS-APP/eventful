@@ -12,6 +12,7 @@ import { AllStackParamList, navigationRef } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
 import { handleSignOut } from "@/services/firebase/auth";
+import { clearStorage } from "@/store/UserSlice";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -25,7 +26,7 @@ export function AccountButtons() {
   async function signOut() {
     try {
       setSigningOut(true);
-      await handleSignOut(dispatch);
+      await handleSignOut();
       signOutNavigation();
     } catch (error) {
       log(`Error Signing Out: ${error}`, "error");
@@ -64,6 +65,7 @@ export function AccountButtons() {
           routes: [{ name: "Auth" }]
         })
       );
+      dispatch(clearStorage());
     }, 1000);
   }
 

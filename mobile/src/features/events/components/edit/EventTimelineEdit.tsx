@@ -12,6 +12,7 @@ import {
   TIMELINE_TEXT_LIST
 } from "@/features/events/constants";
 import { trackEventTimelineItemToggled } from "@/services/analytics/events";
+import { maybeRequestReview } from "@/services/review/review";
 import { Event } from "@/types/Event";
 
 import { TimelineBottom } from "./components/timeline/TimelineBottom";
@@ -67,6 +68,9 @@ export function EventTimelineEdit({ event, setEvent }: EventTimelineEditProps) {
       updatedList[index] = !updatedList[index];
       setTimelineList(updatedList);
       trackEventTimelineItemToggled(updatedList[index]);
+      if (updatedList[index] && updatedList.every(Boolean)) {
+        maybeRequestReview();
+      }
     },
     [timelineList]
   );

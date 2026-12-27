@@ -19,7 +19,7 @@ import { User } from "@/types/User";
 import { log } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
-import { isUserAdmin } from "./user";
+import { isUserAdmin } from "./backend";
 
 export async function createPostInDatabase(
   postTitle: string,
@@ -28,7 +28,7 @@ export async function createPostInDatabase(
   user: Partial<User>
 ) {
   const postId = generateUUID();
-  if (!(await isUserAdmin(user.uid || ""))) {
+  if (!(await isUserAdmin())) {
     throw new Error("User is not admin");
   }
 
@@ -134,7 +134,7 @@ export async function voteForOptionInDatabase(
       pollId: poll.id,
       userId: userId,
       option: option,
-      voteId: generateUUID()
+      voteId: `${poll.id}_${userId}`
     };
     await setDocument(vote, API_COLLECTIONS.POLL_VOTE, vote.voteId);
   }

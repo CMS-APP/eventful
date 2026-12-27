@@ -15,8 +15,8 @@ export default ({ config }: ConfigContext) => {
     slug: "Eventful",
     scheme: "eventful",
     owner: "chrissharp",
-    version: "7.5.0",
-    runtimeVersion: "7.5.0",
+    version: "7.5.2",
+    runtimeVersion: "7.5.2",
     orientation: "portrait",
     icon: "./src/assets/logos/eventful-logo.png",
     userInterfaceStyle: "light",
@@ -32,7 +32,7 @@ export default ({ config }: ConfigContext) => {
     android: {
       package: bundleId,
       icon: "./src/assets/logos/eventful-logo-android.png",
-      versionCode: 396,
+      versionCode: 402,
       softwareKeyboardLayoutMode: "pan",
       intentFilters: [
         {
@@ -62,7 +62,7 @@ export default ({ config }: ConfigContext) => {
     ios: {
       bundleIdentifier: bundleId,
       icon: "./src/assets/logos/eventful-logo.png",
-      buildNumber: "396",
+      buildNumber: "402",
       supportsTablet: true,
       appleTeamId: "4LMZHG2P3T",
       associatedDomains: ["applinks:app.eventfulapp.com"],
@@ -70,7 +70,6 @@ export default ({ config }: ConfigContext) => {
         NSPhotoLibraryUsageDescription:
           "This app needs access to your photo library to upload photos to your account and events.",
         LSApplicationQueriesSchemes: [
-          "spotify",
           "comgooglemaps",
           "com.amazon.mobile.shopping.web"
         ],

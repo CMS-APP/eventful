@@ -1,4 +1,8 @@
-import { Timestamp, where } from "@react-native-firebase/firestore";
+import {
+  Timestamp,
+  arrayRemove,
+  where
+} from "@react-native-firebase/firestore";
 
 import { Alert } from "react-native";
 
@@ -9,7 +13,8 @@ import { API_COLLECTIONS } from "@/services/api/constants";
 import { deleteDocument } from "@/services/api/delete";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
 import { setDocument, updateDocument } from "@/services/api/update";
-import { sendInviteNotification } from "@/services/pushNotifications";
+import { sendInviteRequest } from "@/services/firebase/backend";
+import { maybeRequestReview } from "@/services/review/review";
 import { Event } from "@/types/Event";
 import { EventLinkResponse } from "@/types/EventLinkResponse";
 import { Guest } from "@/types/Guest";
@@ -19,11 +24,8 @@ import { User } from "@/types/User";
 import { UserInvite } from "@/types/UserInvite";
 import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
 import { log } from "@/utils/logging";
-import { generateUUID } from "@/utils/uuid";
+import { isValidUserId } from "@/utils/userId";
 
-import { createDocument } from "../api/create";
-import { getEventInfo, updateEventInDatabase } from "./event";
-import { createUpdateNotification } from "./notifications";
 import { getUserInfo } from "./user";
 
 export async function getInviteInfo(invite: Invite): Promise<Invite | null> {
@@ -31,79 +33,40 @@ export async function getInviteInfo(invite: Invite): Promise<Invite | null> {
   return (inviteData as Invite) || null;
 }
 
-export async function sendInvite(
-  userId: string,
-  name: string,
-  username: string,
-  recipient: User,
-  event: Event
-) {
-  const invite = {
-    id: "id",
+export async function sendInvite(recipient: User, event: Event) {
+  const { inviteId, created } = await sendInviteRequest({
     eventId: event.id,
-    sender: userId,
-    recipient: recipient.uid,
-    response: "maybe"
-  };
+    recipientId: recipient.uid
+  });
 
   event.invited = event.invited || [];
-
   if (!event.invited.includes(recipient.uid)) {
     event.invited.push(recipient.uid);
   }
 
-  await updateEventInDatabase(event);
-  const existingInvite = await getInviteFromDatabase(event, recipient.uid);
-  if (existingInvite) {
+  if (!created) {
     Alert.alert(
       i18n.t("services.invite.alreadyExistsTitle"),
       i18n.t("services.invite.alreadyExistsMessage")
     );
-    return { inviteId: existingInvite.id, refresh: false };
+    return { inviteId, refresh: false };
   }
 
-  const createdInvite = await createDocument(invite, API_COLLECTIONS.INVITE);
-  const inviteId = createdInvite;
-  invite.id = inviteId;
   trackInviteSent("app");
-
-  await createUpdateNotification(userId, recipient.uid, event.id, "invite", {
-    name,
-    username,
-    eventName: event.name
-  });
-
-  await sendInviteNotification(
-    recipient,
-    {
-      uid: userId,
-      name,
-      username,
-      email: "",
-      emailVerified: false,
-      pushTokens: []
-    },
-    event,
-    { invite, event }
-  );
+  maybeRequestReview();
   return { inviteId, refresh: true };
 }
 
-export async function getEventRecipientInvites(
-  eventId: string
-): Promise<Invite[]> {
+async function getEventRecipientInvites(event: Event): Promise<Invite[]> {
   const invites = await getDocumentsByQuery(
-    [where("eventId", "==", eventId)],
+    [where("eventId", "==", event.id), where("sender", "==", event.userId)],
     API_COLLECTIONS.INVITE
   );
   return invites as Invite[];
 }
 
-export async function deleteEventInvitesFromDatabase(eventId: string) {
-  const invites = (await getDocumentsByQuery(
-    [where("eventId", "==", eventId)],
-    API_COLLECTIONS.INVITE
-  )) as Invite[];
+export async function deleteEventInvitesFromDatabase(event: Event) {
+  const invites = await getEventRecipientInvites(event);
 
   const deletePromises = invites.map((invite: Invite) =>
     deleteDocument(API_COLLECTIONS.INVITE, invite.id)
@@ -112,6 +75,10 @@ export async function deleteEventInvitesFromDatabase(eventId: string) {
 }
 
 export async function getInvitedEvents(userId: string) {
+  if (!isValidUserId(userId)) {
+    return [];
+  }
+
   try {
     const invites = (await getDocumentsByQuery(
       [where("recipient", "==", userId)],
@@ -158,44 +125,6 @@ export async function getInviteFromDatabase(
   }
 }
 
-export async function updateResponseInDatabase(
-  invite: Invite,
-  data: { response: string; dietary?: string }
-) {
-  try {
-    await updateDocument(data, API_COLLECTIONS.INVITE, invite.id);
-
-    if (
-      data.response === "accept" ||
-      data.response === "decline" ||
-      data.response === "maybe"
-    ) {
-      const userDetails = await getUserInfo(invite.recipient);
-      const eventDetails = await getEventInfo({ id: invite.eventId } as Event);
-
-      if (!userDetails || !eventDetails) {
-        log("User or event details not found", "warn");
-        return;
-      }
-
-      await createUpdateNotification(
-        invite.recipient,
-        invite.sender,
-        invite.eventId,
-        "response",
-        {
-          name: userDetails.name,
-          username: userDetails.username,
-          eventName: eventDetails.name,
-          response: data.response
-        }
-      );
-    }
-  } catch (error) {
-    log(`Error updating invite response: ${error}`, "error");
-  }
-}
-
 export async function getSenderInvitesFromDatabase(
   userId: string
 ): Promise<Invite[]> {
@@ -214,7 +143,11 @@ export async function getSenderInvitesFromDatabase(
 export async function checkInvitedToEvent(event: Event, userId: string) {
   try {
     const invite = (await getDocumentsByQuery(
-      [where("eventId", "==", event.id), where("recipient", "==", userId)],
+      [
+        where("eventId", "==", event.id),
+        where("sender", "==", event.userId),
+        where("recipient", "==", userId)
+      ],
       API_COLLECTIONS.INVITE
     )) as Invite[];
     if (invite.length > 0) {
@@ -228,12 +161,24 @@ export async function checkInvitedToEvent(event: Event, userId: string) {
   }
 }
 
-export async function deleteInviteFromDatabase(inviteId: string) {
-  try {
-    await deleteDocument(API_COLLECTIONS.INVITE, inviteId);
-  } catch (error) {
-    log(`Error deleting invite: ${error}`, "error");
-  }
+export async function removeGuestFromEvent(event: Event, guestId: string) {
+  const invites = (await getDocumentsByQuery(
+    [
+      where("eventId", "==", event.id),
+      where("sender", "==", event.userId),
+      where("recipient", "==", guestId)
+    ],
+    API_COLLECTIONS.INVITE
+  )) as Invite[];
+
+  await Promise.all(
+    invites.map((invite) => deleteDocument(API_COLLECTIONS.INVITE, invite.id))
+  );
+  await updateDocument(
+    { invited: arrayRemove(guestId) },
+    API_COLLECTIONS.EVENT,
+    event.id
+  );
 }
 
 export async function generateEventLink(event: Event, hostName: string) {
@@ -336,7 +281,7 @@ export async function deleteEventLinkResponse(eventLinkId: string) {
 
 export async function getRSVPAppUsers(event: Event): Promise<UserInvite[]> {
   try {
-    const invites = await getEventRecipientInvites(event.id);
+    const invites = await getEventRecipientInvites(event);
 
     const refactoredInvites = await Promise.all(
       invites.map(async (invite: Invite) => {
@@ -463,7 +408,7 @@ export async function getInvitesFromUser(
 
 export async function getInvitedGuests(event: Event, userId: string) {
   const invites = (await getDocumentsByQuery(
-    [where("eventId", "==", event.id), where("recipient", "!=", userId)],
+    [where("eventId", "==", event.id), where("sender", "==", userId)],
     API_COLLECTIONS.INVITE
   )) as Invite[];
 
@@ -478,67 +423,6 @@ export async function getInvitedGuests(event: Event, userId: string) {
   );
 
   return users as UserInvite[];
-}
-
-export async function getEventResponses(
-  event: Event,
-  viewerId: string
-): Promise<UserInvite[]> {
-  if (!event) {
-    return [];
-  }
-
-  const invites = (await getDocumentsByQuery(
-    [where("eventId", "==", event.id)],
-    API_COLLECTIONS.INVITE
-  )) as Invite[];
-  const invitePromises = invites.map(async (invite: Invite) => {
-    if (invite.response === "accept") {
-      const user = await getUserInfo(invite.recipient);
-      if (user) {
-        return { invite, user };
-      }
-    }
-    return null;
-  });
-  const inviteResponses = (await Promise.all(invitePromises)).filter(
-    (response): response is UserInvite => response !== null
-  );
-
-  const guestList = event.guestList;
-  const guestPromises = guestList.map(async (guest: Guest) => {
-    if (guest.response === "accept") {
-      const invite: Invite = {
-        response: "maybe",
-        recipient: guest.id,
-        sender: "",
-        eventId: event.id,
-        id: generateUUID(),
-        type: "manual"
-      };
-      const user: User = {
-        uid: guest.id,
-        name: guest.name,
-        username: guest.name,
-        pushTokens: [],
-        emailVerified: false
-      };
-
-      return { invite, user };
-    }
-    return null;
-  });
-
-  const guests = (await Promise.all(guestPromises)).filter(
-    (response): response is UserInvite => response !== null
-  );
-
-  const webUsers = (await getRSVPWebUsers(event, viewerId)).filter(
-    (user: UserInvite) => user.invite.response === "accept"
-  );
-
-  const responses = [...inviteResponses, ...guests, ...webUsers];
-  return responses;
 }
 
 export async function getInvitationsForUser(userId: string) {

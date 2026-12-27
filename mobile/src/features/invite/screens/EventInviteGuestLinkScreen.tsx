@@ -29,6 +29,7 @@ import {
   updateEventInDatabase
 } from "@/services/firebase/event";
 import { generateEventLink, getRSVPWebUsers } from "@/services/firebase/invite";
+import { maybeRequestReview } from "@/services/review/review";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { UserInvite } from "@/types/UserInvite";
@@ -86,7 +87,8 @@ export function EventInviteGuestLinkScreen({
 
     Alert.alert(
       t("invite.guestLink.copiedTitle"),
-      t("invite.guestLink.copiedMessage")
+      t("invite.guestLink.copiedMessage"),
+      [{ text: t("common.ok"), onPress: () => maybeRequestReview() }]
     );
   }
 

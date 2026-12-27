@@ -1,4 +1,4 @@
-from src.templates.messages import COMMON_COPY, VERIFY_EMAIL_COPY
+from src.translations import COMMON_COPY, VERIFY_EMAIL_COPY
 
 
 def verify_email_template(verification_link: str, language: str) -> str:

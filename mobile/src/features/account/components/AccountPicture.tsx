@@ -23,7 +23,7 @@ import {
   deleteImageAsync,
   uploadImageAsync
 } from "@/services/firebase/storage";
-import { getUserInfo, updateUserInfo } from "@/services/firebase/user";
+import { getUserInfo, savePublicUserData } from "@/services/firebase/user";
 import {
   computeImageHash,
   deleteCachedImage,
@@ -91,7 +91,7 @@ export function AccountPicture() {
           );
 
           const imageHash = await computeImageHash(uri);
-          await updateUserInfo(userId, {
+          await savePublicUserData(userId, {
             profilePictureHash: imageHash
           } as User);
           dispatch(setProfilePictureHash(imageHash));
@@ -122,7 +122,7 @@ export function AccountPicture() {
       setImageLoading(true);
       setImage(null);
       await deleteCachedImage("profilePicture");
-      await updateUserInfo(userId, {
+      await savePublicUserData(userId, {
         profilePictureHash: deleteField() as any
       });
       await deleteImageAsync(`profilePhotos/${userId}/profilePicture`);

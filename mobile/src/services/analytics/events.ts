@@ -156,16 +156,6 @@ export function trackAccountPictureUpdated() {
   track("account_picture_updated");
 }
 
-// Spotify
-
-export function trackSpotifyConnected() {
-  track("spotify_connected");
-}
-
-export function trackSpotifyPlaylistAdded() {
-  track("spotify_playlist_added");
-}
-
 // Payments
 
 export function trackPaywallViewed(source: string) {

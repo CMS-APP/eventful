@@ -16,11 +16,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { InviteGuest } from "@/features/events/hooks/useEventInviteFollowing";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
-import { updateEventInDatabase } from "@/services/firebase/event";
-import {
-  deleteInviteFromDatabase,
-  sendInvite
-} from "@/services/firebase/invite";
+import { removeGuestFromEvent, sendInvite } from "@/services/firebase/invite";
 import { deleteUpdateNotification } from "@/services/firebase/notifications";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
@@ -43,24 +39,16 @@ export function EventInviteGuestItem({
   const { user } = guest;
   const guestId = user.uid;
   const userId = useSelector((state: UserState) => state.uid);
-  const name = useSelector((state: UserState) => state.name);
-  const username = useSelector((state: UserState) => state.username);
   const navigation =
     useNavigation() as StackNavigationProp<AccountStackParamList>;
   const [invited, setInvited] = useState(guest.invited);
-  const [inviteId, setInviteId] = useState(guest.inviteId);
   const [processing, setProcessing] = useState(false);
 
   const removeUserFromEvent = useCallback(async () => {
     setProcessing(true);
     try {
-      const updatedEvent: Event = {
-        ...event,
-        invited: event.invited.filter((invited: string) => invited !== guestId)
-      };
-      await updateEventInDatabase(updatedEvent);
+      await removeGuestFromEvent(event, guestId);
       setInvited(false);
-      await deleteInviteFromDatabase(inviteId ?? "");
       await deleteUpdateNotification(userId, guestId, event.id);
       refreshInvites();
     } catch (error) {
@@ -69,7 +57,7 @@ export function EventInviteGuestItem({
     } finally {
       setProcessing(false);
     }
-  }, [event, guestId, inviteId, userId, refreshInvites, t]);
+  }, [event, guestId, userId, refreshInvites, t]);
 
   const removeUserAlert = useCallback(() => {
     showOptionsAlert(
@@ -98,28 +86,16 @@ export function EventInviteGuestItem({
     setProcessing(true);
     setInvited(true);
     try {
-      const { inviteId } = await sendInvite(
-        userId,
-        name,
-        username,
-        user,
-        event
-      );
-      setInviteId(inviteId);
+      await sendInvite(user, event);
       refreshInvites();
+    } catch (error) {
+      setInvited(false);
+      log(`Error Inviting User: ${error}`, "error");
+      showErrorToast(t("invite.eventCard.inviteError"));
     } finally {
       setProcessing(false);
     }
-  }, [
-    invited,
-    userId,
-    name,
-    username,
-    user,
-    event,
-    removeUserAlert,
-    refreshInvites
-  ]);
+  }, [invited, user, event, removeUserAlert, refreshInvites, t]);
 
   const handlePress = useCallback(() => {
     navigation.navigate("Profile", {

@@ -31,15 +31,12 @@ export interface User {
   databaseUpdate?: string;
   lastLaunchedAt?: Timestamp | FieldValue;
   profilePictureHash?: string;
-  spotifyData?: {
-    spotifyAccessToken: string;
-    spotifyExpirationDate: string;
-  };
   appleOnboardingName?: {
-    firstName: string;
-    lastName: string;
+    firstName?: string | null;
+    lastName?: string | null;
   };
   googleOnboardingName?: {
-    firstName: string;
+    firstName?: string;
+    lastName?: string;
   };
 }

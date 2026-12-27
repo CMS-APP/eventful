@@ -17,7 +17,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { trackAccountPictureUpdated } from "@/services/analytics/events";
 import { uploadImageAsync } from "@/services/firebase/storage";
-import { updateUserInfo } from "@/services/firebase/user";
+import { savePublicUserData } from "@/services/firebase/user";
 import {
   computeImageHash,
   saveLocalImageToCache
@@ -72,7 +72,7 @@ export function AccountPictureCameraModal({
 
       const imageHash = await computeImageHash(processedImage.uri);
 
-      await updateUserInfo(userId, {
+      await savePublicUserData(userId, {
         profilePictureHash: imageHash
       } as User);
 

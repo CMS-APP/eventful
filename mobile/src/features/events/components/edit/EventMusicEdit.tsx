@@ -6,7 +6,6 @@ import { StyleSheet, View } from "react-native";
 
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
-import { SpotifyPlaylists } from "@/features/events/components/music/SpotifyPlaylists";
 import { Event } from "@/types/Event";
 
 interface EventMusicEditProps {
@@ -37,8 +36,6 @@ export function EventMusicEdit({ event, setEvent }: EventMusicEditProps) {
         titleColor={colors.white}
         multilineProps={{ numberOfLines: 10, height: 100 }}
       />
-
-      <SpotifyPlaylists event={event} setEvent={setEvent} />
     </View>
   );
 }

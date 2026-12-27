@@ -22,6 +22,7 @@ import {
   trackSubscriptionPurchased,
   trackSubscriptionRestored
 } from "@/services/analytics/events";
+import { maybeRequestReview } from "@/services/review/review";
 import { log } from "@/utils/logging";
 
 import { UserState, setPhotoBooth, setPremium } from "../../../store/UserSlice";
@@ -139,6 +140,7 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
         }
 
         trackSubscriptionPurchased(type);
+        maybeRequestReview(1);
         return "success";
       } catch (error) {
         if ((error as { code: string }).code === "1") {

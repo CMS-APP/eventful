@@ -8,6 +8,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import * as Application from "expo-application";
 
 import { AppStackParamList } from "@/app/navigation";
+import { openAppReview } from "@/app/update";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { useDataActions } from "@/features/settings/hooks/useDataActions";
@@ -32,13 +33,7 @@ export function DataSettings() {
   const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
 
-  const {
-    cacheSize,
-    clearCacheAlert,
-    clearingCache,
-    resetSpotifyDataAlert,
-    resettingSpotify
-  } = useDataActions();
+  const { cacheSize, clearCacheAlert, clearingCache } = useDataActions();
 
   const {
     handleDeleteAccount,
@@ -76,13 +71,6 @@ export function DataSettings() {
         <SettingsCard
           rows={[
             {
-              icon: "spotify",
-              label: t("settings.dataSettings.resetSpotifyData"),
-              onPress: resetSpotifyDataAlert,
-              showChevron: false,
-              loading: resettingSpotify
-            },
-            {
               icon: "database",
               label: t("settings.dataSettings.clearCache"),
               value: formatCacheSize(cacheSize),
@@ -104,6 +92,11 @@ export function DataSettings() {
               icon: "comment-dots",
               label: t("settings.dataSettings.appFeedback"),
               onPress: openFeedback
+            },
+            {
+              icon: "star",
+              label: t("settings.dataSettings.rateApp"),
+              onPress: openAppReview
             },
             {
               icon: "lock",

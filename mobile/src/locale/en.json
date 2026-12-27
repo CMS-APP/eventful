@@ -227,6 +227,9 @@
     }
   },
   "paywall": {
+    "premiumLock": {
+      "unlock": "Unlock Premium"
+    },
     "paywallScreen": {
       "title": "Subscriptions",
       "manageSubscription": "Manage subscription",
@@ -362,12 +365,12 @@
     },
     "dataSettings": {
       "dataSection": "Data",
-      "resetSpotifyData": "Reset Spotify Data",
       "clearCache": "Clear Cache",
       "cacheSizeUnderOneMb": "< 1 MB",
       "cacheSizeMb": "{{size}} MB",
       "supportSection": "Support",
       "appFeedback": "App Feedback",
+      "rateApp": "Rate the App",
       "accountActionsSection": "Account Actions",
       "deleteAccount": "Delete Account",
       "deleteAccountDisclaimer": "This removes all your data permanently",
@@ -379,10 +382,7 @@
     "dataActions": {
       "cacheCleared": "The cache has been cleared.",
       "errorClearingCache": "Error Clearing Cache",
-      "clearCacheConfirm": "Are you sure? This will remove all cached images and cached data.",
-      "spotifyDataReset": "Your Spotify data has been reset.",
-      "errorResettingSpotify": "Error Resetting Spotify Data",
-      "resetSpotifyConfirm": "This will remove all your Spotify authentication data from the app. Are you sure?"
+      "clearCacheConfirm": "Are you sure? This will remove all cached images and cached data."
     },
     "deleteAccount": {
       "goodbyeTitle": "Sorry to see you go",
@@ -532,25 +532,6 @@
       "quantityPlaceholder": "Quantity",
       "perItemBreakdown": "{{total}} / {{quantity}} = {{each}} each",
       "saveChanges": "Save Changes"
-    },
-    "spotify": {
-      "signIn": "Sign Into Spotify",
-      "signOutOfSpotify": "Sign Out Of Spotify",
-      "signOut": "Sign Out",
-      "signOutMessage": "Are you sure you want to sign out of Spotify?",
-      "playlistAlertTitle": "Spotify Playlist",
-      "removeOrViewPrompt": "Would you like to remove or view the playlist: {{name}}?",
-      "addOrViewPrompt": "Would you like to add or view the playlist: {{name}}?",
-      "view": "View",
-      "addedPlaylistsHeader": "Added Spotify Playlists",
-      "noPlaylistAdded": "No playlist added yet",
-      "yourPlaylistsHeader": "Your Spotify Playlists",
-      "trackCount_one": "{{count}} Track",
-      "trackCount_other": "{{count}} Tracks",
-      "errorOpeningPlaylist": "Error Opening Playlist",
-      "errorLoadingPlaylists": "Error Loading Playlists",
-      "premiumRequired": "A Spotify Premium account is required for this feature",
-      "errorConnecting": "Error Connecting Spotify"
     },
     "inviteGuests": {
       "title": "Invite Guests",
@@ -959,8 +940,7 @@
   },
   "home": {
     "home": {
-      "title": "Home",
-      "adminCheckError": "Error checking if user is admin"
+      "title": "Home"
     },
     "shared": {
       "updates": "Updates",
@@ -1089,7 +1069,7 @@
     "buttons": {
       "attendees": "Attendees: {{count}}",
       "activities": "Activities: {{count}}",
-      "music": "Music: {{count}}"
+      "music": "Music"
     },
     "guests": {
       "title": "Attendees",
@@ -1108,8 +1088,8 @@
     },
     "music": {
       "title": "Music",
-      "playlists": "Playlists",
-      "empty": "No playlists found"
+      "empty": "No music yet",
+      "emptyDescription": "The host hasn't added any music yet"
     },
     "foodDrink": {
       "dietaryPlaceholder": "Dietary Preferences",
@@ -1197,12 +1177,6 @@
       "androidChannelName": "Notifications",
       "permissionDeniedTitle": "Request Unsuccessful",
       "permissionDeniedMessage": "Please enable push notifications in your settings.",
-      "followTitle": "{{name}} ({{username}}) followed you!",
-      "followBody": "Open the app to follow them back",
-      "responseAccepted": "{{name}} ({{username}}) accepted your invite",
-      "responseDeclined": "{{name}} ({{username}}) declined your invite",
-      "responseMaybe": "{{name}} ({{username}}) has marked your invite as maybe",
-      "responseChanged": "{{name}} ({{username}}) changed their response to your invite",
       "oneWeekTitle": "{{eventName}} in one week",
       "toDoRemaining": "To Do List Items remaining: {{count}}",
       "shoppingRemaining": "Shopping List Items remaining: {{count}}",

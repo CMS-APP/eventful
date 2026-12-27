@@ -3,12 +3,13 @@ import { useSelector } from "react-redux";
 
 import { Dispatch, SetStateAction, useCallback, useState } from "react";
 
-import { StyleSheet, TouchableWithoutFeedback, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AppStackParamList } from "@/app/navigation";
+import { PremiumLock } from "@/components/premium/PremiumLock";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -120,13 +121,13 @@ export function EventBudgetCategoryEdit({
   }, [editingIndex, setItems, title]);
 
   const editingItem = editingIndex !== null ? items[editingIndex] : null;
-  const opacity = premium ? 1 : 0.4;
-
   return (
-    <TouchableWithoutFeedback
-      onPress={!premium ? handlePaywallPress : undefined}
+    <PremiumLock
+      locked={!premium}
+      onPress={handlePaywallPress}
+      subtitle={t("paywall.paywallFeatures.premiumBudget")}
     >
-      <View style={[styles.container, { opacity }]}>
+      <View style={styles.container}>
         <BudgetSpendCard
           title={title}
           color={categoryConfig.color}
@@ -190,7 +191,7 @@ export function EventBudgetCategoryEdit({
           onDelete={handleDeleteItem}
         />
       </View>
-    </TouchableWithoutFeedback>
+    </PremiumLock>
   );
 }
 

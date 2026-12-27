@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
 
@@ -19,10 +18,9 @@ import { textFormatter } from "@/design-system/tokens/fonts";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { formatEventAddressDisplay } from "@/services/address/eventAddress";
 import { trackInviteResponseChanged } from "@/services/analytics/events";
-import { updateResponseInDatabase } from "@/services/firebase/invite";
+import { respondToInviteRequest } from "@/services/firebase/backend";
 import { openInMaps } from "@/services/maps/openInMaps";
-import { updateResponseNotification } from "@/services/pushNotifications";
-import { UserState } from "@/store/UserSlice";
+import { maybeRequestReview } from "@/services/review/review";
 import { parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
 import { log } from "@/utils/logging";
@@ -44,7 +42,6 @@ export function EventInviteHomeScreen({
 }: EventInviteHomeScreenProps) {
   const { t } = useTranslation();
   const { invite, event, host } = route.params;
-  const name = useSelector((state: UserState) => state.name);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,7 +49,6 @@ export function EventInviteHomeScreen({
       return () => StatusBar.setBarStyle("light-content");
     }, [])
   );
-  const username = useSelector((state: UserState) => state.username);
   const [response, setResponse] = useState(invite.response);
   const address = formatEventAddressDisplay(event.address);
 
@@ -60,21 +56,21 @@ export function EventInviteHomeScreen({
     async (newResponse: string) => {
       try {
         setResponse(newResponse);
-        await updateResponseInDatabase(invite, { response: newResponse });
+        await respondToInviteRequest({
+          inviteId: invite.id,
+          response: newResponse
+        });
         trackInviteResponseChanged(newResponse);
-        await updateResponseNotification(
-          host,
-          name,
-          username,
-          event,
-          newResponse
-        );
+        if (newResponse === "accept") {
+          maybeRequestReview();
+        }
       } catch (error) {
+        setResponse(response);
         log(`Error Updating Response: ${error}`, "error");
         showErrorToast(t("invite.home.updateResponseError"));
       }
     },
-    [invite, host, name, username, event, t]
+    [invite, response, t]
   );
 
   const duration =
@@ -288,7 +284,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     gap: 12,
     justifyContent: "center",
-    marginTop: 16
+    marginTop: 12
   },
   addressText: {
     textAlign: "center"
@@ -368,7 +364,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   themeText: {
-    marginTop: 16
+    marginTop: 12
   },
   verticalDivider: {
     backgroundColor: colors.lightGray,

@@ -234,6 +234,11 @@ export const en = {
       noLanguageData: "No language stats saved yet.",
       money: "Money",
       mrrTrend: "MRR · last 90 days",
+      newUsersPerDay: "New users per day · last 90 days",
+      retentionChart: "Retention",
+      onlineLast30Mins: "{{value}} online in the last 30 mins",
+      dailyActiveUsers: "Daily active users · last 90 days",
+      noDailyUserData: "No daily user data yet from Firebase Analytics.",
       paywallFunnel: "Paywall funnel · last 30 days",
       noSubscriptionData:
         "No subscription data yet from RevenueCat for this range.",
@@ -258,40 +263,6 @@ export const en = {
       allUsers: "All users",
       users30Days: "Users (30 days)",
       allTime: "All time"
-    },
-    charts: {
-      noFunnelData:
-        "No funnel data yet from Firebase Analytics for this range.",
-      ofPreviousStep: "{{percent}} of previous step",
-      noFeatureData:
-        "No feature usage data yet from Firebase Analytics for this range.",
-      noSignInData: "No sign-in data yet."
-    },
-    deviceTypes: {
-      phone: "Phone",
-      tablet: "Tablet",
-      desktop: "Desktop",
-      tv: "TV",
-      unknown: "Unknown"
-    },
-    authProviders: {
-      email: "Email",
-      apple: "Apple",
-      google: "Google"
-    },
-    users: {
-      title: "User stats",
-      subtitle_one:
-        "Platform, version, region and device breakdown ({{number}} user active in the last 90 days)",
-      subtitle_other:
-        "Platform, version, region and device breakdown ({{number}} users active in the last 90 days)",
-      loading: "Loading user stats...",
-      platform: "Platform",
-      deviceType: "Device type",
-      appVersion: "App version",
-      signInMethod: "Sign-in method",
-      byCountry: "Users by country",
-      totalAsOf: "{{total}} users total as of {{date}}"
     },
     feedback: {
       loading: "Loading feedback...",

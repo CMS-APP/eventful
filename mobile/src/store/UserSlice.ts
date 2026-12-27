@@ -26,10 +26,6 @@ export interface UserState {
   profilePictureHash: string;
   usernameCreateDate: Timestamp;
   usernameUpdateDate: Timestamp;
-  spotify: {
-    spotifyAccessToken: string;
-    spotifyExpirationDate: string;
-  };
   premium: boolean;
   photoBooth: boolean;
   photoBoothLocked: boolean;
@@ -65,7 +61,6 @@ const userSlice = createSlice({
     profilePictureHash: "",
     usernameCreateDate: null,
     usernameUpdateDate: null,
-    spotify: null,
     premium: __DEV__,
     photoBooth: false,
     photoBoothLocked: false,
@@ -83,7 +78,6 @@ const userSlice = createSlice({
       state.profilePictureHash = action.payload.profilePictureHash;
       state.usernameUpdateDate = action.payload.usernameUpdateDate;
       state.usernameCreateDate = action.payload.usernameCreateDate;
-      state.spotify = action.payload.spotify;
       state.pushNotifications = action.payload.pushNotifications ?? false;
       state.emailNotifications = action.payload.emailNotifications ?? false;
     },
@@ -105,12 +99,6 @@ const userSlice = createSlice({
     setUsernameUpdateDate: (state, action) => {
       state.usernameUpdateDate = action.payload;
     },
-    setSpotifyData: (state, action) => {
-      state.spotify = action.payload;
-    },
-    clearSpotifyData: (state) => {
-      state.spotify = null;
-    },
     clearStorage: (state) => {
       state.name = "";
       state.firstName = "";
@@ -120,7 +108,6 @@ const userSlice = createSlice({
       state.username = "";
       state.profilePictureHash = "";
       state.usernameUpdateDate = null;
-      state.spotify = null;
       state.premium = __DEV__;
       state.photoBooth = false;
       state.photoBoothLocked = false;
@@ -154,8 +141,6 @@ export const {
   setProfilePictureHash,
   setUsernameUpdateDate,
   clearStorage,
-  setSpotifyData,
-  clearSpotifyData,
   setPremium,
   setPhotoBooth,
   setPhotoBoothLocked,

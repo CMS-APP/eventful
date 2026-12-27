@@ -6,7 +6,6 @@ export interface EventLinkResponse {
   id: string;
   name: string;
   response: string;
-  responseIp: string;
   responseTimestamp: string;
   username: string;
 }

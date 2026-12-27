@@ -30,3 +30,11 @@ export enum API_FOLLOWERS_COLLECTIONS {
 export enum API_FOLLOWING_COLLECTIONS {
   FOLLOWING = "following"
 }
+
+export enum API_USER_COLLECTIONS {
+  PRIVATE = "private"
+}
+
+export enum API_USER_DOCUMENTS {
+  PRIVATE_DATA = "data"
+}

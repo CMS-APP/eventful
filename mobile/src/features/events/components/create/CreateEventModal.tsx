@@ -18,6 +18,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { EventDateTimeRangeEditor } from "@/features/events/components/edit/components/EventDateTimeRangeEditor";
 import { trackEventCreated } from "@/services/analytics/events";
 import { createEventInDatabase } from "@/services/firebase/event";
+import { maybeRequestReview } from "@/services/review/review";
 import { UserState } from "@/store/UserSlice";
 import { Event, NewEvent } from "@/types/Event";
 import { log } from "@/utils/logging";
@@ -63,6 +64,7 @@ export function CreateEventModal({
       const user = getAuth().currentUser;
       await createEventInDatabase(event, user);
       trackEventCreated();
+      maybeRequestReview();
 
       navigation.navigate("EventEdit", { event });
     } catch (error) {
