@@ -140,27 +140,6 @@ export async function getSenderInvitesFromDatabase(
   }
 }
 
-export async function checkInvitedToEvent(event: Event, userId: string) {
-  try {
-    const invite = (await getDocumentsByQuery(
-      [
-        where("eventId", "==", event.id),
-        where("sender", "==", event.userId),
-        where("recipient", "==", userId)
-      ],
-      API_COLLECTIONS.INVITE
-    )) as Invite[];
-    if (invite.length > 0) {
-      return invite[0];
-    } else {
-      return null;
-    }
-  } catch (error) {
-    log(`Error checking if user is invited to event: ${error}`, "error");
-    return null;
-  }
-}
-
 export async function removeGuestFromEvent(event: Event, guestId: string) {
   const invites = (await getDocumentsByQuery(
     [

@@ -246,8 +246,7 @@
     "plans": {
       "photoBooth": "Photo Booth",
       "premium": "Premium",
-      "free": "Gratuit",
-      "boothBadge": "Booth"
+      "free": "Gratuit"
     },
     "paywallButtons": {
       "subscribe": "S'abonner",
@@ -744,8 +743,6 @@
       "subtitle": "Refaire la photo {{number}}"
     },
     "colorPicker": {
-      "subtitleFrame": "Sélecteur de couleur - Cadre",
-      "subtitleText": "Sélecteur de couleur - Texte",
       "selectedColor": "Couleur sélectionnée",
       "saveColor": "Enregistrer la couleur"
     },
@@ -757,9 +754,6 @@
     },
     "photo": {
       "title": "Photo du photomaton",
-      "statusUploaded": "Envoyée",
-      "statusOnDevice": "Sur l’appareil",
-      "statusSynced": "Synchronisée",
       "noImageToShare": "Aucune image à partager.",
       "connectToDeleteUploaded": "Connectez-vous à Internet pour supprimer les photos envoyées",
       "deletionCancelled": "Suppression de la photo annulée",

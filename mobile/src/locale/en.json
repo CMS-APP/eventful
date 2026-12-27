@@ -243,8 +243,7 @@
     "plans": {
       "photoBooth": "Photo Booth",
       "premium": "Premium",
-      "free": "Free",
-      "boothBadge": "Booth"
+      "free": "Free"
     },
     "paywallButtons": {
       "subscribe": "Subscribe",
@@ -737,8 +736,6 @@
       "subtitle": "Redo Photo {{number}}"
     },
     "colorPicker": {
-      "subtitleFrame": "Color Picker - Frame",
-      "subtitleText": "Color Picker - Text",
       "selectedColor": "Selected Color",
       "saveColor": "Save Color"
     },
@@ -750,9 +747,6 @@
     },
     "photo": {
       "title": "Photo Booth Photo",
-      "statusUploaded": "Uploaded",
-      "statusOnDevice": "On Device",
-      "statusSynced": "Synced",
       "noImageToShare": "No image is available to share.",
       "connectToDeleteUploaded": "Connect to the internet to delete uploaded photos",
       "deletionCancelled": "Photo deletion cancelled",

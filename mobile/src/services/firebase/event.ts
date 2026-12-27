@@ -1,4 +1,4 @@
-import { limit, orderBy, where } from "@react-native-firebase/firestore";
+import { where } from "@react-native-firebase/firestore";
 
 import { API_COLLECTIONS } from "@/services/api/constants";
 import { getDocument, getDocumentsByQuery } from "@/services/api/get";
@@ -64,19 +64,6 @@ export async function getEventsFromDatabase(userId: string) {
     log(`Error getting events: ${error}`, "error");
     return { upcomingEvents: [], pastEvents: [] };
   }
-}
-
-export async function getNextEvent(userId: string) {
-  const events = (await getDocumentsByQuery(
-    [
-      where("userId", "==", userId),
-      where("date", ">=", new Date()),
-      orderBy("date", "asc"),
-      limit(1)
-    ],
-    API_COLLECTIONS.EVENT
-  )) as Event[];
-  return events[0] || null;
 }
 
 export async function getAllEvents(userId: string) {

@@ -243,8 +243,7 @@
     "plans": {
       "photoBooth": "Photo Booth",
       "premium": "Premium",
-      "free": "Kostenlos",
-      "boothBadge": "Booth"
+      "free": "Kostenlos"
     },
     "paywallButtons": {
       "subscribe": "Jetzt abonnieren",
@@ -737,8 +736,6 @@
       "subtitle": "Foto {{number}} wiederholen"
     },
     "colorPicker": {
-      "subtitleFrame": "Farbauswahl - Rahmen",
-      "subtitleText": "Farbauswahl - Text",
       "selectedColor": "Ausgewählte Farbe",
       "saveColor": "Farbe speichern"
     },
@@ -750,9 +747,6 @@
     },
     "photo": {
       "title": "Fotobox-Foto",
-      "statusUploaded": "Hochgeladen",
-      "statusOnDevice": "Auf dem Gerät",
-      "statusSynced": "Synchronisiert",
       "noImageToShare": "Kein Bild zum Teilen verfügbar.",
       "connectToDeleteUploaded": "Verbinde dich mit dem Internet, um hochgeladene Fotos zu löschen",
       "deletionCancelled": "Löschen des Fotos abgebrochen",
