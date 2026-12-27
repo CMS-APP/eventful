@@ -10,6 +10,7 @@ export type TextStyle = {
   textAlign?: "center" | "left" | "right";
   textTransform?: "uppercase" | "lowercase" | "capitalize";
   letterSpacing?: number;
+  top?: number;
 };
 const defaultText: Record<TextType, TextStyle> = {
   title: {
