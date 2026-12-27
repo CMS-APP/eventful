@@ -26,7 +26,7 @@ export function ItineraryQuickAdd({
   const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <Text type="body" color="white" style={styles.title}>
+      <Text type="body" style={styles.title}>
         {t("events.itinerary.quickAddTitle")}
       </Text>
       <View style={styles.buttonsContainer}>

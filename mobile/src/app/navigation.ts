@@ -62,7 +62,10 @@ export type AccountStackParamList = {
   AccountPictureCamera: undefined;
   Profile:
     | { user: User }
-    | { screen: string; params: { type: string; user: { uid: string } } };
+    | {
+        screen: string;
+        params: { type: string; user: { uid: string; name: string } };
+      };
   Settings: undefined;
 };
 
@@ -156,7 +159,6 @@ export type PhotoBoothStackParamList = {
     photo: GalleryPhoto;
     shareOnly?: boolean;
   };
-  PhotoBoothInspiration: undefined;
   PhotoBoothGuidedAccessInfo: undefined;
 };
 
@@ -171,7 +173,6 @@ export type EventInviteStackParamList = {
   EventInviteGuests: { invite: Invite; event: Event; host: User };
   EventInviteItinerary: { invite: Invite; event: Event; host: User };
   EventInviteMusic: { invite: Invite; event: Event; host: User };
-  EventInviteDietary: { invite: Invite; event: Event; host: User };
   Profile: {
     screen: "ProfileView";
     params: { user: User };

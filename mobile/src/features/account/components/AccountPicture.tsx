@@ -16,7 +16,7 @@ import { useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 
 import { AllStackParamList } from "@/app/navigation";
-import { card } from "@/design-system/tokens/card";
+import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import {
@@ -44,6 +44,7 @@ export function AccountPicture() {
   const [imageLoading, setImageLoading] = useState(true);
 
   const userId = useSelector((state: UserState) => state.uid);
+  const name = useSelector((state: UserState) => state.name);
   const dispatch = useDispatch();
 
   const navigation = useNavigation<StackNavigationProp<AllStackParamList>>();
@@ -195,13 +196,17 @@ export function AccountPicture() {
     }
   }, [image, photoAlert, buttonPress]);
 
+  const initials = (name ?? "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
   const renderImage = useCallback(() => {
     if (imageLoading) {
-      return (
-        <View style={styles.image}>
-          <ActivityIndicator size="large" color={colors.secondary} />
-        </View>
-      );
+      return <ActivityIndicator color={colors.white} />;
     }
     if (image) {
       return (
@@ -215,30 +220,53 @@ export function AccountPicture() {
         />
       );
     }
-    return <FontAwesome5 name="camera" size={44} color={colors.primary} />;
-  }, [imageLoading, image, t]);
+    return (
+      <Text type="title" color={colors.white} style={styles.initials}>
+        {initials}
+      </Text>
+    );
+  }, [imageLoading, image, initials, t]);
 
   return (
     <TouchableOpacity onPress={addPhoto} hitSlop={getHitSlop("medium")}>
-      <View style={styles.imageContainer}>
-        <View style={styles.image}>{renderImage()}</View>
+      <View style={styles.avatar}>{renderImage()}</View>
+      <View style={styles.badge}>
+        <FontAwesome5 name="camera" size={12} color={colors.white} />
       </View>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  image: {
-    ...card.small,
+  avatar: {
     alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 120,
-    height: 100,
+    backgroundColor: colors.primaryTint,
+    borderColor: colors.white,
+    borderRadius: 48,
+    borderWidth: 4,
+    height: 96,
     justifyContent: "center",
-    width: 100
+    overflow: "hidden",
+    width: 96
   },
-  imageContainer: {
+  badge: {
     alignItems: "center",
-    justifyContent: "center"
+    backgroundColor: colors.primary,
+    borderColor: colors.white,
+    borderRadius: 16,
+    borderWidth: 3,
+    bottom: 2,
+    height: 32,
+    justifyContent: "center",
+    position: "absolute",
+    right: -2,
+    width: 32
+  },
+  image: {
+    height: "100%",
+    width: "100%"
+  },
+  initials: {
+    lineHeight: 40
   }
 });

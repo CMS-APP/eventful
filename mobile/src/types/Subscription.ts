@@ -4,4 +4,5 @@ export interface Subscription {
   description: string;
   priceString: string;
   packageType: string;
+  monthlyPrice?: string | null;
 }

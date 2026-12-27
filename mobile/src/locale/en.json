@@ -234,24 +234,26 @@
       "title": "Subscriptions",
       "manageSubscription": "Manage subscription",
       "purchasesNotAllowed": "Purchases aren't allowed on this device or account",
-      "errorSubscribing": "Error Subscribing"
+      "errorSubscribing": "Error Subscribing",
+      "choosePlan": "Choose a plan",
+      "cancelAnytime": "Cancel anytime",
+      "yearlyMonthly": "Just {{price}} a month",
+      "renewNote": "Renews automatically until you cancel. Cancel anytime in your phone's settings."
     },
     "plans": {
       "photoBooth": "Photo Booth",
       "premium": "Premium",
-      "free": "Free",
-      "boothBadge": "Booth"
+      "free": "Free"
     },
     "paywallButtons": {
       "subscribe": "Subscribe",
-      "openingStore": "Opening store...",
-      "privacyPolicy": "Privacy\nPolicy",
-      "termsOfService": "TOS"
+      "openingStore": "Opening store..."
     },
     "paywallFeatures": {
-      "title": "Features",
-      "photoBoothCreateMemories": "Create memorable photos with your guests using our photo booth",
       "photoBoothSaveShare": "Save and share your photos with friends and family",
+      "photoBoothFilters": "Add filters like Black & White, Vintage and Polaroid",
+      "photoBoothCustomise": "Upload your own backgrounds and add your own text and colours",
+      "photoBoothLock": "Lock the booth with a PIN so guests stay in the photo booth",
       "premiumAllPhotoBooth": "All features in the Photo Booth Subscription",
       "premiumShareGallery": "Share photos with guests through an online gallery",
       "premiumFoodDrinkLists": "Create custom food and drink lists for your events",
@@ -261,16 +263,14 @@
   },
   "account": {
     "accountScreen": {
-      "title": "Account",
-      "accountLabel": "Account:",
-      "username": "Username: {{username}}",
-      "email": "Email: {{email}}"
+      "title": "Account"
     },
     "accountButtons": {
       "subscriptions": "Subscriptions",
       "signOut": "Sign out",
       "signOutConfirm": "Are you sure you want to sign out?",
-      "errorSigningOut": "Error Signing Out"
+      "errorSigningOut": "Error Signing Out",
+      "settingsSubtitle": "Notifications, privacy, account"
     },
     "accountPicture": {
       "profilePicture": "Profile Picture",
@@ -304,11 +304,12 @@
       "title": "Profile"
     },
     "profileTop": {
-      "username": "Username: {{username}}",
-      "inviteToEvent": "Invite To Event"
+      "inviteToEvent": "Invite To Event",
+      "followsYou": "Follows you",
+      "invite": "Invite"
     },
     "profileInvites": {
-      "title": "Invites",
+      "invitesFrom": "Invites from {{name}}",
       "emptyTitle": "No Invites Found",
       "emptyDescription": "Ask your friends to invite you!"
     },
@@ -735,8 +736,6 @@
       "subtitle": "Redo Photo {{number}}"
     },
     "colorPicker": {
-      "subtitleFrame": "Color Picker - Frame",
-      "subtitleText": "Color Picker - Text",
       "selectedColor": "Selected Color",
       "saveColor": "Save Color"
     },
@@ -746,14 +745,8 @@
     "gallery": {
       "subtitle": "Gallery"
     },
-    "inspiration": {
-      "title": "Inspiration"
-    },
     "photo": {
       "title": "Photo Booth Photo",
-      "statusUploaded": "Uploaded",
-      "statusOnDevice": "On Device",
-      "statusSynced": "Synced",
       "noImageToShare": "No image is available to share.",
       "connectToDeleteUploaded": "Connect to the internet to delete uploaded photos",
       "deletionCancelled": "Photo deletion cancelled",
@@ -1036,7 +1029,6 @@
   "invite": {
     "shared": {
       "eventFallback": "Event",
-      "foodAndDrink": "Food & Drink",
       "enableLinkInvite": "Enable Link Invite",
       "going": "Going",
       "alreadyInvited": "Already Invited"
@@ -1080,9 +1072,6 @@
       "emptyTitle": "No other guests",
       "emptyDescription": "No other guests have been invited to this event"
     },
-    "guestItem": {
-      "food": "Food: {{dietary}}"
-    },
     "itinerary": {
       "title": "Itinerary"
     },
@@ -1090,10 +1079,6 @@
       "title": "Music",
       "empty": "No music yet",
       "emptyDescription": "The host hasn't added any music yet"
-    },
-    "foodDrink": {
-      "dietaryPlaceholder": "Dietary Preferences",
-      "updateError": "Error Updating Requirements"
     },
     "guestLink": {
       "title": "Invite Via Link",

@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { ArcCutout } from "@/components/views/ArcCutout";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -52,9 +51,18 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
 
   return (
     <View style={styles.container}>
-      <Text type="header" center>
-        {t("profile.profileInvites.title")}
-      </Text>
+      <View style={styles.heading}>
+        <Text type="header" color={colors.black} style={styles.title}>
+          {t("profile.profileInvites.invitesFrom", {
+            name: user.firstName ?? user.name
+          })}
+        </Text>
+        {!loading && (
+          <Text type="caption" color={colors.primaryTint3}>
+            {events.length}
+          </Text>
+        )}
+      </View>
 
       {loading ? (
         <ActivityIndicator size="large" color={colors.secondary} />
@@ -71,25 +79,22 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
           icon="calendar"
         />
       )}
-
-      <View style={styles.arcCutout}>
-        <ArcCutout color={colors.primary} rotation={270} />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  arcCutout: {
-    left: 40,
-    position: "absolute",
-    top: 0
-  },
   container: {
-    backgroundColor: colors.white,
-    flex: 1,
+    gap: 12
+  },
+  heading: {
+    alignItems: "baseline",
+    flexDirection: "row",
     gap: 12,
-    paddingHorizontal: 24,
-    paddingTop: 24
+    justifyContent: "space-between",
+    paddingHorizontal: 4
+  },
+  title: {
+    flexShrink: 1
   }
 });

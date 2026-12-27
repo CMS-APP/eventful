@@ -7,9 +7,9 @@ import { StyleSheet, TouchableOpacity, View, ViewStyle } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
-import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { shadows } from "@/design-system/tokens/shadows";
 import { TextType } from "@/design-system/tokens/text";
 import { haptics } from "@/utils/haptics";
 
@@ -70,6 +70,7 @@ interface ButtonProps {
   onPress: () => void;
   flex?: number | null;
   leadingIcon?: keyof typeof FontAwesome5.glyphMap;
+  trailingIcon?: keyof typeof FontAwesome5.glyphMap;
   disabled?: boolean;
   loading?: boolean;
   align?: buttonAlign;
@@ -84,6 +85,7 @@ export function Button({
   onPress,
   flex = 0,
   leadingIcon,
+  trailingIcon,
   disabled = false,
   loading = false,
   align = "center",
@@ -103,13 +105,18 @@ export function Button({
     style.opacity = 0.5;
   }
 
+  const buttonStyle = buttonStyles[size];
   const containerStyle = [
     styles.container,
     style,
     fullWidth && styles.fullWidth,
-    color === colors.white && { ...card.small, elevation: 8 }
+    color === colors.white && {
+      ...shadows.lightShadow,
+      backgroundColor: colors.white,
+      borderRadius: buttonStyle.borderRadius,
+      elevation: 8
+    }
   ];
-  const buttonStyle = buttonStyles[size];
   let iconSize = iconSizes[size];
 
   if (leadingIcon === "apple") {
@@ -155,6 +162,13 @@ export function Button({
           >
             {text}
           </Text>
+          {trailingIcon && (
+            <FontAwesome5
+              name={trailingIcon}
+              size={iconSize}
+              color={textColor}
+            />
+          )}
           {loading && <ActivityIndicator size={iconSize} color={textColor} />}
         </View>
       </View>

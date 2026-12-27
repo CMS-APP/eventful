@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
@@ -25,10 +25,10 @@ export function TabBarIcon({ route, isFocused, notifications }: TabBarIconProps)
   const iconColor = isFocused ? colors.secondary : colors.black;
 
   return (
-    <>
+    <View>
       <FontAwesome5 name={iconName} size={24} color={iconColor} />
       <Badge count={notifications} style={styles.badgeOffset} />
-    </>
+    </View>
   );
 }
 

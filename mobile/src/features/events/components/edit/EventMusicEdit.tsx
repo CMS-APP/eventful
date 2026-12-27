@@ -33,7 +33,6 @@ export function EventMusicEdit({ event, setEvent }: EventMusicEditProps) {
         onChangeText={setEventMusic}
         backgroundColor={colors.white}
         textColor={colors.black}
-        titleColor={colors.white}
         multilineProps={{ numberOfLines: 10, height: 100 }}
       />
     </View>

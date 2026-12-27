@@ -13,7 +13,7 @@ export function TimelineTop({ percentageComplete }: TimelineTopProps) {
       <View style={styles.progressBarContainer}>
         <SemiCircleProgressBar
           percentage={percentageComplete}
-          colorScheme={[colors.primary, colors.white, colors.transparent]}
+          colorScheme={[colors.primary, colors.lightGray, colors.transparent]}
           showProgress={false}
           title=""
         />
@@ -30,12 +30,12 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   divider: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     height: 30,
     width: 6
   },
   progressBar: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     height: 6,
     width: 100
   },

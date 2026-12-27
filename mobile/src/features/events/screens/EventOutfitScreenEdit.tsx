@@ -6,6 +6,7 @@ import { StyleSheet, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
 
 import { EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -25,21 +26,13 @@ export function EventOutfitScreenEdit({ route }: EventOutfitScreenEditProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("events.budgetCategories.outfit"),
-          backgroundColor: colors.primaryTint,
-          dark: true,
-          backAction: true,
-          icon: "tshirt"
-        },
-        backgroundColor: colors.primaryTint
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.primaryTint
-      }}
+      header={
+        <RootHeader
+          title={t("events.budgetCategories.outfit")}
+          icon="tshirt"
+          back={true}
+        />
+      }
     >
       <View style={styles.content}>
         <EventBudgetCategoryEdit
@@ -59,7 +52,6 @@ export function EventOutfitScreenEdit({ route }: EventOutfitScreenEditProps) {
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, outfit: text ?? "" }))
           }
-          dark
           backgroundColor={colors.white}
           textColor={colors.black}
           multilineProps={{

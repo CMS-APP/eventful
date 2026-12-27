@@ -7,6 +7,7 @@ import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -31,21 +32,13 @@ export function EventDecorScreenEdit({
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("events.budgetCategories.decor"),
-          backgroundColor: colors.primaryTint,
-          dark: true,
-          backAction: true,
-          icon: "gift"
-        },
-        backgroundColor: colors.primaryTint
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.primaryTint
-      }}
+      header={
+        <RootHeader
+          title={t("events.budgetCategories.decor")}
+          icon="gift"
+          back={true}
+        />
+      }
     >
       <View style={styles.contentContainer}>
         <EventBudgetCategoryEdit
@@ -65,7 +58,6 @@ export function EventDecorScreenEdit({
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, decor: text ?? "" }))
           }
-          dark
           backgroundColor={colors.white}
           textColor={colors.black}
           multilineProps={{

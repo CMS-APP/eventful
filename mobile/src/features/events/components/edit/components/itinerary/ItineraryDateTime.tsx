@@ -35,7 +35,6 @@ export function ItineraryDateTime({
       <EventDateTimeRangeEditor
         event={event}
         setEvent={setEvent}
-        dark
         handleSaveChanges={handleSaveChanges}
       />
     );
@@ -45,14 +44,14 @@ export function ItineraryDateTime({
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={styles.column}>
-          <Text type="body" color="white">
+          <Text type="body" color={colors.black}>
             {t("events.itinerary.startDate")}
           </Text>
 
           <Button
             size="small"
-            color={colors.primaryTint}
-            textColor={colors.white}
+            color={colors.white}
+            textColor={colors.black}
             text={`${formatDate(eventDate)}, ${formatTime(eventDate)}`}
             onPress={handleEditDateTime}
           />
@@ -60,14 +59,14 @@ export function ItineraryDateTime({
 
         {event.multiDate && eventEndDate && (
           <View style={styles.column}>
-            <Text type="body" color="white">
+            <Text type="body" color={colors.black}>
               {t("events.itinerary.endDate")}
             </Text>
 
             <Button
               size="small"
-              color={colors.primaryTint}
-              textColor={colors.white}
+              color={colors.white}
+              textColor={colors.black}
               text={`${formatDate(eventEndDate)}, ${formatTime(eventEndDate)}`}
               onPress={handleEditDateTime}
             />

@@ -5,71 +5,99 @@ import { StyleSheet, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { usePaymentProvider } from "@/app/context/payment/PaymentContext";
 import { AppStackParamList } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
+import { TextButton } from "@/design-system/components/buttons/TextButton";
+import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-
-import { AllStackParamList } from "../../app/navigation";
+import { log } from "@/utils/logging";
+import { showErrorToast } from "@/utils/toast";
 
 interface PaywallButtonsProps {
+  price?: string;
   subscribeToProduct: () => void;
   isSubscribing?: boolean;
 }
 
 export function PaywallButtons({
+  price,
   subscribeToProduct,
   isSubscribing = false
 }: PaywallButtonsProps) {
   const { t } = useTranslation();
-  const navigation = useNavigation<StackNavigationProp<AllStackParamList>>();
-  const navigateToWebView = (title: string, uri: string) => {
-    (navigation as StackNavigationProp<AppStackParamList>).navigate("WebView", {
-      title,
-      uri
-    });
-  };
+  const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
+  const { restorePermissions } = usePaymentProvider();
+
+  const subscribeText = isSubscribing
+    ? t("paywall.paywallButtons.openingStore")
+    : [t("paywall.paywallButtons.subscribe"), price]
+        .filter(Boolean)
+        .join(" · ");
+
+  async function restore() {
+    try {
+      await restorePermissions();
+    } catch (error) {
+      log(`Error Restoring Purchases: ${error}`, "error");
+      showErrorToast(t("settings.accountSettings.errorRestoringPurchases"));
+    }
+  }
 
   return (
     <View style={styles.container}>
       <Button
-        text={t(
-          isSubscribing
-            ? "paywall.paywallButtons.openingStore"
-            : "paywall.paywallButtons.subscribe"
-        )}
+        text={subscribeText}
         onPress={subscribeToProduct}
         color={colors.secondary}
-        textColor={colors.white}
-        leadingIcon="credit-card"
+        textColor={colors.primaryDark}
+        leadingIcon="lock"
         disabled={isSubscribing}
         loading={isSubscribing}
+        fullWidth
       />
 
-      <View style={styles.buttonContainer}>
-        <Button
-          text={t("paywall.paywallButtons.privacyPolicy")}
-          onPress={() =>
-            navigateToWebView(
-              t("auth.legal.privacyPolicy"),
-              "https://app.eventfulapp.com/about/privacy-headerless"
-            )
-          }
-          textColor={colors.white}
-          color={colors.primaryTint}
-          flex={1}
-        />
+      <Text type="caption" color={colors.darkGray} center style={styles.note}>
+        {t("paywall.paywallScreen.renewNote")}
+      </Text>
 
-        <Button
-          text={t("paywall.paywallButtons.termsOfService")}
+      <View style={styles.links}>
+        <TextButton
+          text={t("settings.accountSettings.restorePurchases")}
+          textColor={colors.primary}
+          textAlign="center"
+          type="body"
+          onPress={restore}
+        />
+        <Text type="body" color={colors.primaryTint2}>
+          ·
+        </Text>
+        <TextButton
+          text={t("auth.legal.privacyPolicy")}
+          textColor={colors.primary}
+          textAlign="center"
+          type="body"
           onPress={() =>
-            navigateToWebView(
-              t("auth.legal.termsOfService"),
-              "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
-            )
+            navigation.navigate("WebView", {
+              title: t("auth.legal.privacyPolicy"),
+              uri: "https://app.eventfulapp.com/about/privacy-headerless"
+            })
           }
-          textColor={colors.white}
-          color={colors.primaryTint}
-          flex={1}
+        />
+        <Text type="body" color={colors.primaryTint2}>
+          ·
+        </Text>
+        <TextButton
+          text={t("auth.legal.termsOfService")}
+          textColor={colors.primary}
+          textAlign="center"
+          type="body"
+          onPress={() =>
+            navigation.navigate("WebView", {
+              title: t("auth.legal.termsOfService"),
+              uri: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+            })
+          }
         />
       </View>
     </View>
@@ -77,13 +105,19 @@ export function PaywallButtons({
 }
 
 const styles = StyleSheet.create({
-  buttonContainer: {
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "center",
-    marginBottom: 24
-  },
   container: {
-    gap: 12
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 24
+  },
+  links: {
+    alignItems: "center",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    justifyContent: "center"
+  },
+  note: {
+    textTransform: "none"
   }
 });

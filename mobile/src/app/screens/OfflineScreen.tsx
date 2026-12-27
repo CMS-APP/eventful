@@ -4,12 +4,14 @@ import { useEffect, useRef } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { FontAwesome5 } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 
 import { useNetwork } from "@/app/context/network/NetworkContext";
+import { OfflineGlow } from "@/components/offline/OfflineGlow";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { shadows } from "@/design-system/tokens/shadows";
 import { haptics } from "@/utils/haptics";
 
 export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
@@ -31,34 +33,65 @@ export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
 
   return (
     <View style={styles.container}>
-      <FontAwesome5 name="wifi" size={64} color={colors.white} />
+      <OfflineGlow />
 
-      <Text type="header" color={colors.white}>
-        {t("app.offlineScreen.title")}
-      </Text>
+      <View style={styles.content}>
+        <View style={styles.iconCircle}>
+          <MaterialIcons name="wifi-off" size={40} color={colors.primary} />
+        </View>
 
-      <Text type="body" color={colors.white} center>
-        {t("app.offlineScreen.message")}
-      </Text>
+        <Text type="title" color={colors.primary} style={styles.title}>
+          {t("app.offlineScreen.title")}
+        </Text>
 
-      <Button
-        text={t("common.tryAgain")}
-        onPress={handleRetry}
-        color={colors.primaryTint}
-        textColor={colors.white}
-        leadingIcon="redo"
-      />
+        <Text type="body" color={colors.darkGray} center style={styles.message}>
+          {t("app.offlineScreen.message")}
+        </Text>
+
+        <View style={styles.actions}>
+          <Button
+            text={t("common.tryAgain")}
+            onPress={handleRetry}
+            color={colors.primary}
+            textColor={colors.white}
+            leadingIcon="redo"
+          />
+        </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  actions: {
+    marginTop: 12
+  },
   container: {
+    backgroundColor: colors.white,
+    flex: 1
+  },
+  content: {
     alignItems: "center",
-    backgroundColor: colors.primary,
     flex: 1,
-    gap: 12,
+    gap: 20,
     justifyContent: "center",
-    padding: 24
+    paddingHorizontal: 40,
+    paddingTop: 120
+  },
+  iconCircle: {
+    ...shadows.mediumShadow,
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderRadius: 44,
+    height: 88,
+    justifyContent: "center",
+    width: 88
+  },
+  message: {
+    lineHeight: 20,
+    maxWidth: 280
+  },
+  title: {
+    marginTop: 8
   }
 });

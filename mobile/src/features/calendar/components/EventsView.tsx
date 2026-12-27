@@ -6,7 +6,6 @@ import { StyleSheet, View } from "react-native";
 
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
-import { colors } from "@/design-system/tokens/colors";
 import { Event } from "@/types/Event";
 import { parseDatabaseDate } from "@/utils/date";
 
@@ -69,7 +68,6 @@ export function EventsView({
 
       {currentEvents.length === 0 && (
         <EmptyStateContainer
-          dark
           title={t("calendar.eventsView.emptyTitle")}
           description={t("calendar.eventsView.emptyDescription")}
           icon="calendar-plus"
@@ -86,16 +84,10 @@ export function EventsView({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.primary,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
     gap: 12,
-    marginTop: 12,
-    paddingHorizontal: 24,
-    paddingVertical: 24
+    paddingHorizontal: 24
   },
   eventsHeaderText: {
-    color: colors.white,
     marginBottom: 12
   },
   eventsList: {

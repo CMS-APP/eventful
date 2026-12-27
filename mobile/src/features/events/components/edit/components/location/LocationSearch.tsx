@@ -321,11 +321,11 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text type="body" color={colors.white}>
+        <Text type="body" color={colors.black}>
           {t("events.location.searchLabel")}
         </Text>
 
-        {loading && <ActivityIndicator size={16} color={colors.white} />}
+        {loading && <ActivityIndicator size={16} color={colors.primary} />}
       </View>
 
       <ContactsSearch
@@ -336,7 +336,6 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         showSeparator={false}
         inset={false}
         onFocus={handleSearchFocus}
-        dark
       />
 
       {showResults && query.trim() && !loading && (
@@ -362,9 +361,8 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
             placeholder={t("events.location.addressPlaceholder")}
             value={manualAddress}
             onChangeText={handleManualAddressChange}
-            dark
-            backgroundColor={colors.primaryTint3}
-            textColor={colors.white}
+            backgroundColor={colors.white}
+            textColor={colors.black}
             multilineProps={{
               numberOfLines: 10,
               height: 100
@@ -373,15 +371,14 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         )
       )}
 
-      {addressFields.length > 0 && <Divider dark />}
+      {addressFields.length > 0 && <Divider />}
 
       <Input
         placeholder={t("events.location.directionsPlaceholder")}
         value={directions}
         onChangeText={handleDirectionsChange}
-        dark
-        backgroundColor={colors.primaryTint3}
-        textColor={colors.white}
+        backgroundColor={colors.white}
+        textColor={colors.black}
         multilineProps={{
           numberOfLines: 10,
           height: 100

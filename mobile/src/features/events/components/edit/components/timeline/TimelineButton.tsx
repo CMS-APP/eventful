@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   },
   navButton: {
     alignItems: "center",
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     borderRadius: 20,
     flex: 1,
     height: 40,

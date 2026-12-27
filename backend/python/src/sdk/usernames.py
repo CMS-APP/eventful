@@ -30,7 +30,7 @@ def is_username_taken(uid: str, username: str) -> bool:
 
 
 def save_username(uid: str, username: str, private: dict) -> None:
-    doc("user", uid).set({"username": username}, merge=True)
+    doc("user", uid).set({"uid": uid, "username": username}, merge=True)
     private_update = {"usernameUpdateDate": SERVER_TIMESTAMP}
     if "usernameCreateDate" not in private:
         private_update["usernameCreateDate"] = SERVER_TIMESTAMP

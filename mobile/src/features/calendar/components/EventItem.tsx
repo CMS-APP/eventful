@@ -10,6 +10,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AppStackParamList, MainStackParamList } from "@/app/navigation";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { getInviteFromDatabase } from "@/services/firebase/invite";
@@ -113,7 +114,7 @@ export function EventItem({ index, event }: EventItemProps) {
       <View style={styles.eventContainer}>
         <Text
           type="header"
-          color={colors.secondary}
+          color={colors.primary}
           style={
             event.endDate
               ? styles.eventDayTextWithEndDate
@@ -145,9 +146,12 @@ export function EventItem({ index, event }: EventItemProps) {
 
 const styles = StyleSheet.create({
   eventContainer: {
+    ...card.medium,
     alignItems: "center",
+    elevation: 2,
     flexDirection: "row",
-    gap: 16
+    gap: 16,
+    padding: 16
   },
   eventDayTextDefault: {
     fontSize: 24
@@ -159,10 +163,9 @@ const styles = StyleSheet.create({
     flex: 1
   },
   eventNameText: {
-    color: colors.white,
+    color: colors.black,
     flexWrap: "wrap",
-    fontSize: 14,
-    paddingRight: 60
+    fontSize: 14
   },
   hostInfoText: {
     color: colors.gray

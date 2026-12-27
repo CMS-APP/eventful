@@ -209,15 +209,15 @@ export function EventDateTimeRangeEditor({
 
       {showSaveChanges && (
         <View style={styles.column}>
-          <Text type="body" color="white">
+          <Text type="body" color={dark ? colors.white : colors.black}>
             {t("events.dateTimeEditor.saveChanges")}
           </Text>
 
           <Button
             text={t("events.dateTimeEditor.saveChanges")}
             onPress={handleSaveChanges}
-            color={colors.primaryTint}
-            textColor={colors.white}
+            color={dark ? colors.primaryTint : colors.white}
+            textColor={dark ? colors.white : colors.black}
             size="small"
             leadingIcon="check"
           />

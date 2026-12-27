@@ -7,7 +7,8 @@ import { Alert, StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 
-import { FlatHeader } from "@/components/screen/FlatHeader";
+import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
@@ -56,9 +57,7 @@ export function FeedbackScreen() {
   }, [description, userId, email, name, username, type, navigation, t]);
 
   return (
-    <View style={styles.container}>
-      <FlatHeader title={t("settings.feedback.title")} backAction={true} />
-
+    <Screen header={<StackHeader modal title={t("settings.feedback.title")} />}>
       <View style={styles.content}>
         <SegmentedControl
           selections={FEEDBACK_TYPES}
@@ -92,16 +91,11 @@ export function FeedbackScreen() {
           />
         </View>
       </View>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.white,
-    flex: 1,
-    paddingTop: 24
-  },
   content: {
     gap: 20
   },

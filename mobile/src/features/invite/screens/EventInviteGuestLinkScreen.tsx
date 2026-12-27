@@ -8,6 +8,7 @@ import { Alert, Clipboard, StyleSheet, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
 
 import { EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Button } from "@/design-system/components/buttons/Button";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
@@ -164,20 +165,13 @@ export function EventInviteGuestLinkScreen({
       />
 
       <Screen
-        headerConfig={{
-          type: "flat",
-          flatHeaderProps: {
-            title: t("invite.guestLink.title"),
-            backgroundColor: colors.darkGray,
-            dark: true,
-            backAction: true,
-            icon: "link"
-          },
-          backgroundColor: colors.darkGray
-        }}
-        contentConfig={{
-          backgroundColor: colors.darkGray
-        }}
+        header={
+          <RootHeader
+            title={t("invite.guestLink.title")}
+            icon="link"
+            back={true}
+          />
+        }
       >
         <View style={styles.contentContainer}>
           <View style={styles.switchContainer}>
@@ -220,7 +214,7 @@ export function EventInviteGuestLinkScreen({
             ]}
             selectedButton={selectedButton}
             setSelectedButton={setSelectedButton}
-            nonPressColor={colors.white}
+            nonPressColor={colors.gray}
           />
 
           <View style={styles.userListContainer}>

@@ -15,6 +15,7 @@ import {
   EventsStackParamList,
   MainStackParamList
 } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Divider } from "@/design-system/components/layout/Divider";
@@ -49,21 +50,18 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("events.inviteGuests.title"),
-          backgroundColor: colors.darkGray,
-          dark: true,
-          backAction: true,
-          iconRight: "search",
-          iconRightAction: handleIconRightAction
-        },
-        backgroundColor: colors.darkGray
-      }}
-      contentConfig={{
-        backgroundColor: colors.darkGray
-      }}
+      header={
+        <RootHeader
+          title={t("events.inviteGuests.title")}
+          icon="user-plus"
+          back={true}
+          action={{
+            label: t("common.search"),
+            icon: "search",
+            onPress: handleIconRightAction
+          }}
+        />
+      }
     >
       <View style={styles.container}>
         <ContactsSearch
@@ -85,12 +83,8 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
 
           {!loading && guests.length === 0 && search.trim() !== "" && (
             <View style={styles.noResultsContainer}>
-              <FontAwesome5 name="search" size={24} color={colors.white} />
-              <Text
-                type="body"
-                color={colors.white}
-                style={styles.noResultsText}
-              >
+              <FontAwesome5 name="search" size={24} color={colors.darkGray} />
+              <Text type="body" style={styles.noResultsText}>
                 {t("events.inviteGuests.noUsersFound")}
               </Text>
             </View>
@@ -124,8 +118,6 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.darkGray,
-    flex: 1,
     gap: 12
   },
   contentContainer: {
@@ -144,7 +136,6 @@ const styles = StyleSheet.create({
     marginTop: 12
   },
   noResultsText: {
-    color: colors.white,
     flex: 1,
     flexShrink: 1,
     textAlign: "left"

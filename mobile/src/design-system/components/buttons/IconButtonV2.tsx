@@ -3,6 +3,7 @@ import { TouchableOpacity } from "react-native";
 import { FontAwesome6 } from "@expo/vector-icons";
 
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { haptics } from "@/utils/haptics";
 
 type IconButtonV2Props = {
   icon: string;
@@ -25,8 +26,13 @@ export function IconButtonV2({
     large: 24
   };
 
+  function handlePress() {
+    haptics.soft();
+    onPress();
+  }
+
   return (
-    <TouchableOpacity onPress={onPress} hitSlop={hitSlop}>
+    <TouchableOpacity onPress={handlePress} hitSlop={hitSlop}>
       <FontAwesome6 name={icon} color={color} size={sizeMap[size]} />
     </TouchableOpacity>
   );

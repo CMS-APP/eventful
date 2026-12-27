@@ -111,8 +111,8 @@ export function FollowButton({
         size="small"
         text={t(`components.followButton.${status}`)}
         onPress={handlePress}
-        color={status === "following" ? colors.primaryTint : colors.secondary}
-        textColor={colors.white}
+        color={status === "following" ? colors.white : colors.primary}
+        textColor={status === "following" ? colors.primary : colors.white}
         flex={flex}
         leadingIcon={status === "following" ? "check" : "user-plus"}
       />

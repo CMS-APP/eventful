@@ -234,24 +234,26 @@
       "title": "Abos",
       "manageSubscription": "Abo verwalten",
       "purchasesNotAllowed": "Käufe sind auf diesem Gerät oder Konto nicht erlaubt",
-      "errorSubscribing": "Fehler beim Abschließen des Abos"
+      "errorSubscribing": "Fehler beim Abschließen des Abos",
+      "choosePlan": "Wähle einen Tarif",
+      "cancelAnytime": "Jederzeit kündbar",
+      "yearlyMonthly": "Nur {{price}} pro Monat",
+      "renewNote": "Verlängert sich automatisch, bis du kündigst. Du kannst jederzeit in den Einstellungen deines Telefons kündigen."
     },
     "plans": {
       "photoBooth": "Photo Booth",
       "premium": "Premium",
-      "free": "Kostenlos",
-      "boothBadge": "Booth"
+      "free": "Kostenlos"
     },
     "paywallButtons": {
       "subscribe": "Jetzt abonnieren",
-      "openingStore": "Store wird geöffnet...",
-      "privacyPolicy": "Daten-\nschutz",
-      "termsOfService": "AGB"
+      "openingStore": "Store wird geöffnet..."
     },
     "paywallFeatures": {
-      "title": "Funktionen",
-      "photoBoothCreateMemories": "Halte mit unserer Fotobox unvergessliche Momente mit deinen Gästen fest",
       "photoBoothSaveShare": "Speichere deine Fotos und teile sie mit Freunden und Familie",
+      "photoBoothFilters": "Füge Filter wie Schwarzweiß, Vintage und Polaroid hinzu",
+      "photoBoothCustomise": "Lade eigene Hintergründe hoch und füge eigenen Text und Farben hinzu",
+      "photoBoothLock": "Sperre die Fotobox mit einer PIN, damit deine Gäste darin bleiben",
       "premiumAllPhotoBooth": "Alle Funktionen des Photo Booth-Abos",
       "premiumShareGallery": "Teile Fotos mit deinen Gästen über eine Online-Galerie",
       "premiumFoodDrinkLists": "Erstelle individuelle Essens- und Getränkelisten für deine Events",
@@ -261,16 +263,14 @@
   },
   "account": {
     "accountScreen": {
-      "title": "Konto",
-      "accountLabel": "Konto:",
-      "username": "Benutzername: {{username}}",
-      "email": "E-Mail: {{email}}"
+      "title": "Konto"
     },
     "accountButtons": {
       "subscriptions": "Abos",
       "signOut": "Abmelden",
       "signOutConfirm": "Möchtest du dich wirklich abmelden?",
-      "errorSigningOut": "Fehler beim Abmelden"
+      "errorSigningOut": "Fehler beim Abmelden",
+      "settingsSubtitle": "Benachrichtigungen, Datenschutz, Konto"
     },
     "accountPicture": {
       "profilePicture": "Profilbild",
@@ -304,11 +304,12 @@
       "title": "Profil"
     },
     "profileTop": {
-      "username": "Benutzername: {{username}}",
-      "inviteToEvent": "Zum Event einladen"
+      "inviteToEvent": "Zum Event einladen",
+      "followsYou": "Folgt dir",
+      "invite": "Einladen"
     },
     "profileInvites": {
-      "title": "Einladungen",
+      "invitesFrom": "Einladungen von {{name}}",
       "emptyTitle": "Keine Einladungen gefunden",
       "emptyDescription": "Bitte deine Freunde, dich einzuladen!"
     },
@@ -735,8 +736,6 @@
       "subtitle": "Foto {{number}} wiederholen"
     },
     "colorPicker": {
-      "subtitleFrame": "Farbauswahl - Rahmen",
-      "subtitleText": "Farbauswahl - Text",
       "selectedColor": "Ausgewählte Farbe",
       "saveColor": "Farbe speichern"
     },
@@ -746,14 +745,8 @@
     "gallery": {
       "subtitle": "Galerie"
     },
-    "inspiration": {
-      "title": "Inspiration"
-    },
     "photo": {
       "title": "Fotobox-Foto",
-      "statusUploaded": "Hochgeladen",
-      "statusOnDevice": "Auf dem Gerät",
-      "statusSynced": "Synchronisiert",
       "noImageToShare": "Kein Bild zum Teilen verfügbar.",
       "connectToDeleteUploaded": "Verbinde dich mit dem Internet, um hochgeladene Fotos zu löschen",
       "deletionCancelled": "Löschen des Fotos abgebrochen",
@@ -1036,7 +1029,6 @@
   "invite": {
     "shared": {
       "eventFallback": "Event",
-      "foodAndDrink": "Essen & Trinken",
       "enableLinkInvite": "Link-Einladung aktivieren",
       "going": "Dabei",
       "alreadyInvited": "Bereits eingeladen"
@@ -1080,9 +1072,6 @@
       "emptyTitle": "Keine weiteren Gäste",
       "emptyDescription": "Zu diesem Event wurden keine weiteren Gäste eingeladen"
     },
-    "guestItem": {
-      "food": "Essen: {{dietary}}"
-    },
     "itinerary": {
       "title": "Ablauf"
     },
@@ -1090,10 +1079,6 @@
       "title": "Musik",
       "empty": "Noch keine Musik",
       "emptyDescription": "Der Gastgeber hat noch keine Musik hinzugefügt"
-    },
-    "foodDrink": {
-      "dietaryPlaceholder": "Ernährungswünsche",
-      "updateError": "Fehler beim Aktualisieren der Wünsche"
     },
     "guestLink": {
       "title": "Per Link einladen",

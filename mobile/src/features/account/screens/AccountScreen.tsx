@@ -8,19 +8,25 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { FontAwesome5 } from "@expo/vector-icons";
+
+import * as Application from "expo-application";
+
 import { AccountStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
-import { ArcCutout } from "@/components/views/ArcCutout";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { getUserFollowers, getUserFollowing } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
-import { User } from "@/types/User";
 import { haptics } from "@/utils/haptics";
 
 import { AccountButtons } from "../components/AccountButtons";
 import { AccountPicture } from "../components/AccountPicture";
+
+type ContactSection = "Followers" | "Following";
 
 export function AccountScreen() {
   const { t } = useTranslation();
@@ -33,186 +39,163 @@ export function AccountScreen() {
   const navigation =
     useNavigation<StackNavigationProp<AccountStackParamList>>();
 
-  const [userFollowers, setUserFollowers] = useState(0);
-  const [userFollowing, setUserFollowing] = useState(0);
-
-  const setData = useCallback(async (userData: User) => {
-    if (!userData.uid || userData.uid === "null") return;
-
-    const followers = await getUserFollowers(userData.uid);
-    const following = await getUserFollowing(userData.uid);
-    setUserFollowers(followers.length);
-    setUserFollowing(following.length);
-  }, []);
+  const [followers, setFollowers] = useState(0);
+  const [following, setFollowing] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
-      setData({
-        uid: userId,
-        emailVerified: false,
-        name: "",
-        username: "",
-        pushTokens: []
-      } as User);
-    }, [setData, userId])
+      if (!userId || userId === "null") return;
+      getUserFollowers(userId).then((list) => setFollowers(list.length));
+      getUserFollowing(userId).then((list) => setFollowing(list.length));
+    }, [userId])
   );
 
-  function goToContactSections(section: string) {
-    haptics.soft();
+  const paid = photoBooth || premium;
+  const planName = t(
+    photoBooth
+      ? "paywall.plans.photoBooth"
+      : premium
+        ? "paywall.plans.premium"
+        : "paywall.plans.free"
+  );
 
+  function goToContactSection(type: ContactSection) {
+    haptics.soft();
     navigation.navigate("Profile", {
       screen: "ProfileFollowers",
-      params: {
-        type: section,
-        user: { uid: userId }
-      }
+      params: { type, user: { uid: userId, name } }
     });
   }
 
-  function followersText(
-    type: "Followers" | "Following",
+  function renderStat(
+    type: ContactSection,
     label: string,
-    count: number
+    count: number,
+    divider?: boolean
   ) {
     return (
       <TouchableOpacity
-        onPress={() => {
-          goToContactSections(type);
-        }}
-        style={styles.contactText}
-        hitSlop={getHitSlop("medium")}
+        onPress={() => goToContactSection(type)}
+        hitSlop={getHitSlop("small")}
+        style={[styles.stat, divider && styles.statDivider]}
       >
-        <Text type="body" color={colors.white}>
-          {label}
-        </Text>
-        <Text type="subHeader" color={colors.white}>
+        <Text type="header" color={colors.primary}>
           {count}
+        </Text>
+        <Text type="caption" color={colors.primaryTint3}>
+          {label}
         </Text>
       </TouchableOpacity>
     );
   }
 
-  function getAccountType() {
-    if (photoBooth) {
-      return t("paywall.plans.photoBooth");
-    } else if (premium) {
-      return t("paywall.plans.premium");
-    } else {
-      return t("paywall.plans.free");
-    }
-  }
-
   return (
-    <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("account.accountScreen.title"),
-          backgroundColor: colors.primary,
-          dark: true,
-          backAction: true
-        },
-        backgroundColor: colors.primary
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.white
-      }}
-    >
-      <View style={styles.accountCard}>
-        <View style={styles.infoRow}>
-          {followersText(
-            "Followers",
-            t("profile.shared.followers"),
-            userFollowers
-          )}
+    <Screen header={<StackHeader title={t("account.accountScreen.title")} />}>
+      <View style={styles.container}>
+        <View style={styles.profileCard}>
           <AccountPicture />
-          {followersText(
-            "Following",
-            t("profile.shared.following"),
-            userFollowing
-          )}
-        </View>
 
-        <View>
-          <View style={styles.accountTypeContainer}>
-            <Text
-              type="subHeader"
-              color={colors.secondary}
-              style={styles.accountLabel}
-            >
-              {t("account.accountScreen.accountLabel")}
-            </Text>
-            <Text
-              type="subHeader"
-              color={
-                photoBooth
-                  ? colors.white
-                  : premium
-                    ? colors.secondary
-                    : colors.white
-              }
-            >
-              {getAccountType()}
-            </Text>
-          </View>
-          <View style={styles.nameContainer}>
-            <Text type="subHeader" color={colors.white}>
+          <View style={styles.identity}>
+            <Text type="header" color={colors.black} center>
               {name}
             </Text>
-            <Text type="body" color={colors.gray}>
-              {t("account.accountScreen.username", { username })}
+            <Text
+              type="body"
+              italic
+              color={colors.primaryTint3}
+              style={styles.noTransform}
+            >
+              @{username}
             </Text>
-
-            <Text type="body" color={colors.gray}>
-              {t("account.accountScreen.email", { email })}
+            <Text type="caption" italic style={styles.email}>
+              {email}
             </Text>
           </View>
-        </View>
-        <View style={styles.arcCutout}>
-          <ArcCutout color={colors.primary} rotation={270} />
-        </View>
-      </View>
 
-      <AccountButtons />
+          <View style={[styles.planPill, paid && styles.planPillPaid]}>
+            {paid && (
+              <FontAwesome5 name="crown" size={10} color={colors.secondary} />
+            )}
+            <Text type="caption" color={colors.darkGray}>
+              {planName}
+            </Text>
+          </View>
+
+          <View style={styles.stats}>
+            {renderStat("Followers", t("profile.shared.followers"), followers)}
+            {renderStat(
+              "Following",
+              t("profile.shared.following"),
+              following,
+              true
+            )}
+          </View>
+        </View>
+
+        <AccountButtons />
+
+        <Text type="caption" color={colors.gray} center>
+          {t("settings.dataSettings.appVersion", {
+            version: Application.nativeApplicationVersion,
+            build: Application.nativeBuildVersion
+          })}
+        </Text>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  accountCard: {
-    backgroundColor: colors.primary,
-    borderBottomRightRadius: 40,
-    paddingBottom: 24
+  container: {
+    gap: 16,
+    paddingHorizontal: 24
   },
-  accountLabel: {
-    marginRight: 6
+  email: {
+    color: colors.gray,
+    textTransform: "none"
   },
-  accountTypeContainer: {
-    alignSelf: "center",
+  identity: {
+    alignItems: "center",
+    gap: 4
+  },
+  noTransform: {
+    textTransform: "none"
+  },
+  planPill: {
+    alignItems: "center",
+    backgroundColor: colors.lightGray,
+    borderRadius: 13,
     flexDirection: "row",
-    justifyContent: "center",
-    marginBottom: 12
+    gap: 6,
+    height: 26,
+    paddingHorizontal: 12
   },
-  arcCutout: {
-    bottom: 0,
-    left: 40,
-    position: "absolute"
+  planPillPaid: {
+    backgroundColor: colors.secondary + "33"
   },
-  contactText: {
+  profileCard: {
+    ...card.medium,
+    alignItems: "center",
+    borderRadius: 24,
+    gap: 14,
+    paddingBottom: 20,
+    paddingHorizontal: 20,
+    paddingTop: 24
+  },
+  stat: {
     alignItems: "center",
     flex: 1,
-    justifyContent: "center"
+    gap: 2
   },
-  infoRow: {
-    alignItems: "center",
-    alignSelf: "center",
+  statDivider: {
+    borderLeftColor: colors.lightGray,
+    borderLeftWidth: 1
+  },
+  stats: {
+    alignSelf: "stretch",
+    borderTopColor: colors.lightGray,
+    borderTopWidth: 1,
     flexDirection: "row",
-    justifyContent: "center",
-    marginBottom: 24
-  },
-  nameContainer: {
-    alignItems: "center",
-    justifyContent: "center"
+    paddingTop: 14
   }
 });

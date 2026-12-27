@@ -27,7 +27,10 @@ export function GalleryPhotoItem({
   const defaultMaxHeight = useAppDimensions().screenHeight - 200;
   const maxHeight = maxHeightOverride ?? defaultMaxHeight;
 
-  const imageUri = photo.url ?? photo.uri;
+  const imageUri =
+    photo.type === "local"
+      ? (photo.uri ?? photo.url)
+      : (photo.url ?? photo.uri);
   const { photoId } = photo;
 
   const [loading, setLoading] = useState(true);
@@ -66,7 +69,8 @@ export function GalleryPhotoItem({
           <ImageBackground
             source={{
               uri: imageUri ?? "",
-              cacheKey: photo.storageId ?? photoId
+              cacheKey:
+                photo.type === "local" ? photoId : (photo.storageId ?? photoId)
             }}
             cachePolicy="memory-disk"
             transition={300}

@@ -32,10 +32,10 @@ export function EventListProgressBar({
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
-        <Text type="caption" color={colors.white}>
+        <Text type="caption" color={colors.darkGray}>
           {t("events.toDoShopping.progress", { done: doneCount, total })}
         </Text>
-        <Text type="caption" color={colors.white}>
+        <Text type="caption" color={colors.darkGray}>
           {formatPercent(percentage / 100)}
         </Text>
       </View>

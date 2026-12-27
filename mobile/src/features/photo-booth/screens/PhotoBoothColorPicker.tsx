@@ -13,6 +13,7 @@ import {
   PhotoBoothStackParamList
 } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -47,24 +48,10 @@ export function PhotoBoothColorPicker() {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: t("photoBooth.shared.photoBooth"),
-          subTitle: t(
-            type === "frame"
-              ? "photoBooth.colorPicker.subtitleFrame"
-              : "photoBooth.colorPicker.subtitleText"
-          ),
-          icon: "camera",
-          color: colors.white,
-          accountButton: false,
-          backgroundColor: colors.primary,
-          backAction: true
-        }
-      }}
-      contentConfig={{ tabBarPresent: false }}
-      nonScrollChildren={
+      header={
+        <StackHeader title={t("photoBooth.shared.photoBooth")} icon="camera" />
+      }
+      fixed={
         <View style={styles.container}>
           <View style={styles.colorPickerWrapper}>
             <ColorPicker

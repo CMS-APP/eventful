@@ -46,7 +46,7 @@
       "source.organizeImports.ruff": "explicit"
     }
   },
-  "files.autoSave": "afterDelay",
+  "files.autoSave": "off",
   "files.autoSaveDelay": 1000,
   "python.defaultInterpreterPath": "${workspaceFolder}/backend/python/venv/bin/python",
   "basedpyright.analysis.venvPath": "${workspaceFolder}/backend/python",

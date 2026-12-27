@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 
 import { StyleSheet, View } from "react-native";
 
@@ -6,7 +6,6 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { EventsStackParamList } from "@/app/navigation";
-import { colors } from "@/design-system/tokens/colors";
 import {
   TIMELINE_ACTIONS,
   TIMELINE_TEXT_LIST
@@ -28,8 +27,13 @@ interface EventTimelineEditProps {
 export function EventTimelineEdit({ event, setEvent }: EventTimelineEditProps) {
   const navigation =
     useNavigation() as StackNavigationProp<EventsStackParamList>;
-  const [timelineList, setTimelineList] = useState<boolean[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const timelineList = useMemo(
+    () =>
+      event.timelineList?.length
+        ? event.timelineList
+        : Array(TIMELINE_TEXT_LIST.length).fill(false),
+    [event.timelineList]
+  );
 
   const calculatePercentageComplete = useCallback((list: boolean[]) => {
     const completed = list.filter((item: boolean) => item).length;
@@ -41,38 +45,20 @@ export function EventTimelineEdit({ event, setEvent }: EventTimelineEditProps) {
     [timelineList, calculatePercentageComplete]
   );
 
-  const [prevEventTimelineList, setPrevEventTimelineList] = useState(
-    event.timelineList
-  );
-  if (event.timelineList !== prevEventTimelineList) {
-    setPrevEventTimelineList(event.timelineList);
-    setTimelineList(
-      event.timelineList && event.timelineList.length > 0
-        ? event.timelineList
-        : Array(TIMELINE_TEXT_LIST.length).fill(false)
-    );
-    setIsInitialized(true);
-  }
-
-  useEffect(() => {
-    if (!isInitialized) return;
-    setEvent((prevEvent: Event) => ({
-      ...prevEvent,
-      timelineList: timelineList as unknown as boolean[]
-    }));
-  }, [timelineList, isInitialized, setEvent]);
-
   const updateList = useCallback(
     (index: number) => {
       const updatedList = [...timelineList];
       updatedList[index] = !updatedList[index];
-      setTimelineList(updatedList);
+      setEvent((prevEvent: Event) => ({
+        ...prevEvent,
+        timelineList: updatedList
+      }));
       trackEventTimelineItemToggled(updatedList[index]);
       if (updatedList[index] && updatedList.every(Boolean)) {
         maybeRequestReview();
       }
     },
-    [timelineList]
+    [timelineList, setEvent]
   );
 
   const navigateToAction = useCallback(
@@ -122,7 +108,6 @@ export function EventTimelineEdit({ event, setEvent }: EventTimelineEditProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.primaryTint2,
     flex: 1,
     paddingHorizontal: 16
   },

@@ -1,21 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
-import { useState } from "react";
-
-import {
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  StyleSheet,
-  View
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
-import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { HomeNextEvent } from "@/features/home/components/HomeNextEvent";
@@ -45,7 +38,6 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
   const originalEvent = route.params.event;
   const { event } = useEventEditor(originalEvent);
 
-  const [scrollY, setScrollY] = useState(0);
   const userId = useSelector((state: UserState) => state.uid);
 
   function goToSection(section: string) {
@@ -56,10 +48,6 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
         section
       }
     );
-  }
-
-  function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
-    setScrollY(-event.nativeEvent.contentOffset.y);
   }
 
   async function deleteEvent() {
@@ -106,47 +94,21 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "curvy",
-        curvyHeaderProps: {
-          title: event.name.trim() || t("events.eventEdit.headerFallbackTitle"),
-          subTitle: formatDate(event.date),
-          color: colors.white,
-          backgroundColor: colors.primary,
-          icon: "book",
-          backAction: true,
-          accountButton: false
-        },
-        backgroundColor: colors.primary
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.lightGray
-      }}
-      handleScroll={handleScroll}
+      header={
+        <RootHeader
+          title={event.name.trim() || t("events.eventEdit.headerFallbackTitle")}
+          subTitle={formatDate(event.date)}
+          icon="book"
+          back={true}
+          action={{
+            label: t("common.delete"),
+            icon: "trash",
+            onPress: deleteEventAlert
+          }}
+        />
+      }
     >
-      <View
-        style={[
-          styles.animatedBackground,
-          {
-            top: -scrollY - 100,
-            height: scrollY + 100
-          }
-        ]}
-      />
-
       <View style={styles.contentContainer}>
-        <View style={styles.trashButtonContainer}>
-          <IconButton
-            iconName={"trash"}
-            onPress={deleteEventAlert}
-            size="small"
-            color={colors.primary}
-            marginBottom={0}
-            marginTop={0}
-          />
-        </View>
-
         <View style={styles.buttonRow}>
           <SectionButton
             color={colors.primary}
@@ -217,26 +179,16 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  animatedBackground: {
-    backgroundColor: colors.white,
-    left: 0,
-    position: "absolute",
-    right: 0
-  },
   buttonRow: {
     alignItems: "center",
     flexDirection: "row",
     gap: 16,
-    paddingHorizontal: 24
+    paddingHorizontal: 16
   },
   contentContainer: {
-    backgroundColor: colors.white,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40,
     gap: 16,
     marginBottom: 16,
-    paddingBottom: 16,
-    paddingTop: 16
+    paddingBottom: 16
   },
   flex1: {
     flex: 1
@@ -245,9 +197,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flex: 1,
     justifyContent: "center"
-  },
-  trashButtonContainer: {
-    alignItems: "flex-end",
-    paddingHorizontal: 24
   }
 });

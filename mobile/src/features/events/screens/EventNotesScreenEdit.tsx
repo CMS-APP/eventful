@@ -5,6 +5,7 @@ import { StyleSheet, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
 
 import { EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -21,21 +22,13 @@ export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: t("events.notesScreen.title"),
-          backgroundColor: colors.primaryTint,
-          dark: true,
-          backAction: true,
-          icon: "sticky-note"
-        },
-        backgroundColor: colors.primaryTint
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: colors.primaryTint
-      }}
+      header={
+        <RootHeader
+          title={t("events.notesScreen.title")}
+          icon="sticky-note"
+          back={true}
+        />
+      }
     >
       <View style={styles.container}>
         <Input
@@ -44,8 +37,7 @@ export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, notes: text ?? "" }))
           }
-          dark
-          backgroundColor={colors.lightGray}
+          backgroundColor={colors.white}
           textColor={colors.black}
           multilineProps={{ numberOfLines: 10, height: 300 }}
         />

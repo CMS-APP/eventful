@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
-import { colors } from "@/design-system/tokens/colors";
+import { card } from "@/design-system/tokens/card";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { haptics } from "@/utils/haptics";
 
@@ -21,7 +21,7 @@ export function QuickAddButton({ title, onPress }: QuickAddButtonProps) {
   return (
     <TouchableOpacity onPress={handlePress} hitSlop={getHitSlop("small")}>
       <View style={styles.container}>
-        <Text type="body" color="white" center>
+        <Text type="body" center>
           {title}
         </Text>
       </View>
@@ -30,8 +30,7 @@ export function QuickAddButton({ title, onPress }: QuickAddButtonProps) {
 }
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.primaryTint3,
-    borderRadius: 12,
+    ...card.small,
     padding: 12
   }
 });

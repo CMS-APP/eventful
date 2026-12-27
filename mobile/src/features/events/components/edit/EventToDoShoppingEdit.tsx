@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -44,8 +44,14 @@ export function EventToDoShoppingEdit({
       : "events.toDoShopping.newShoppingPlaceholder"
   );
 
-  const [itemList, setItemList] = useState<string[]>([]);
-  const [completeList, setCompleteList] = useState<boolean[]>([]);
+  const [itemList, setItemList] = useState<string[]>(() =>
+    ((event as any)[listType] || []).map((item: { item: string }) => item.item)
+  );
+  const [completeList, setCompleteList] = useState<boolean[]>(() =>
+    ((event as any)[listType] || []).map(
+      (item: { complete: boolean }) => item.complete
+    )
+  );
   const [newText, setNewText] = useState("");
 
   const [prevEvent, setPrevEvent] = useState(event);
@@ -144,20 +150,19 @@ export function EventToDoShoppingEdit({
             value={newText}
             onChangeText={setNewText}
             onSubmitEditing={handleAddPress}
-            backgroundColor={colors.lightGray}
+            backgroundColor={colors.white}
             textColor={colors.black}
-            dark
             flex
           />
 
-          <IconButton
-            size="medium"
-            marginTop={0}
-            marginBottom={-24}
-            iconName="plus"
-            color={colors.primary}
-            onPress={handleAddPress}
-          />
+          <View style={styles.addButton}>
+            <IconButtonV2
+              icon="plus"
+              size="large"
+              color={colors.primary}
+              onPress={handleAddPress}
+            />
+          </View>
         </View>
       </View>
 
@@ -167,7 +172,7 @@ export function EventToDoShoppingEdit({
         selectedButton={selectedButton}
         setSelectedButton={setSelectedButton}
         pressColor={colors.primary}
-        nonPressColor={colors.white}
+        nonPressColor={colors.gray}
       />
 
       <View style={styles.paddedSection}>
@@ -187,8 +192,10 @@ export function EventToDoShoppingEdit({
 }
 
 const styles = StyleSheet.create({
+  addButton: {
+    marginTop: 24
+  },
   container: {
-    backgroundColor: colors.gray,
     flex: 1
   },
   inputContainer: {

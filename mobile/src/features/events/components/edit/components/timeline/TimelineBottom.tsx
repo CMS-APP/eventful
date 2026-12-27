@@ -13,7 +13,7 @@ export function TimelineBottom() {
 
 const styles = StyleSheet.create({
   bottomBar: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     height: 6,
     width: 60
   },
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   divider: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightGray,
     height: 30,
     width: 6
   }

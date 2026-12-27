@@ -37,9 +37,8 @@ export function AddressFieldsForm({
           placeholder={field.label}
           value={values[field.key] ?? ""}
           onChangeText={(text) => onFieldChange(field.key, text)}
-          dark
-          backgroundColor={colors.primaryTint3}
-          textColor={colors.white}
+          backgroundColor={colors.white}
+          textColor={colors.black}
         />
       ))}
 
@@ -47,15 +46,14 @@ export function AddressFieldsForm({
         placeholder={t("events.location.countryPlaceholder")}
         value={countryName}
         onChangeText={onCountryNameChange}
-        dark
-        backgroundColor={colors.primaryTint3}
-        textColor={colors.white}
+        backgroundColor={colors.white}
+        textColor={colors.black}
       />
 
       <View style={styles.clearAddressButton}>
         <TextButton
           text={t("events.location.clearAddress")}
-          textColor={colors.white}
+          textColor={colors.primary}
           textAlign="center"
           type="body"
           onPress={() => onClear()}

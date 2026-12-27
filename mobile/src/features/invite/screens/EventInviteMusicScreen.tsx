@@ -6,6 +6,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -21,20 +22,9 @@ export function EventInviteMusicScreen({ route }: Props) {
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        backgroundColor: colors.white,
-        flatHeaderProps: {
-          title: t("invite.music.title"),
-          backgroundColor: colors.white,
-          backAction: true,
-          icon: "play-circle"
-        }
-      }}
-      contentConfig={{
-        backgroundColor: colors.white,
-        tabBarPresent: false
-      }}
+      header={
+        <StackHeader title={t("invite.music.title")} icon="play-circle" />
+      }
     >
       <View style={styles.container}>
         {event.music?.trim() ? (
@@ -56,6 +46,7 @@ export function EventInviteMusicScreen({ route }: Props) {
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    paddingTop: 16
   }
 });

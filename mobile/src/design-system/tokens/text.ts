@@ -10,12 +10,13 @@ export type TextStyle = {
   textAlign?: "center" | "left" | "right";
   textTransform?: "uppercase" | "lowercase" | "capitalize";
   letterSpacing?: number;
+  top?: number;
 };
 const defaultText: Record<TextType, TextStyle> = {
   title: {
     fontFamily: "playfairRegular",
     fontSize: 36,
-    lineHeight: 48,
+    lineHeight: 40,
     textAlign: "center"
   },
   header: {

@@ -21,9 +21,6 @@ export const SubscriptionTypes = {
   ...PREMIUM_PRODUCTS
 } as const;
 
-export type SubscriptionType =
-  (typeof SubscriptionTypes)[keyof typeof SubscriptionTypes];
-
 export const PHOTO_BOOTH_SUBSCRIPTIONS = Object.values(PHOTO_BOOTH_PRODUCTS);
 
 export const PREMIUM_SUBSCRIPTIONS = Object.values(PREMIUM_PRODUCTS);

@@ -3,8 +3,8 @@ import { serverTimestamp, where } from "@react-native-firebase/firestore";
 import {
   deleteObject,
   getDownloadURL,
-  ref,
-  uploadBytesResumable
+  putFile,
+  ref
 } from "@react-native-firebase/storage";
 
 import * as FileSystem from "expo-file-system/legacy";
@@ -187,12 +187,17 @@ export async function uploadPhotosToCloud(
       const photoRef = ref(FIREBASE_STORAGE, `${storagePath}/${storageId}.jpg`);
       const asset = await MediaLibrary.getAssetInfoAsync(photoId);
       const localUri = asset.localUri || asset.uri;
-      const response = await fetch(localUri);
-      const blob = await response.blob();
+      const isPng = localUri.toLowerCase().endsWith(".png");
+      const tempUri = `${FileSystem.cacheDirectory}upload-${storageId}.${isPng ? "png" : "jpg"}`;
+      await FileSystem.copyAsync({ from: localUri, to: tempUri });
 
-      await uploadBytesResumable(photoRef, blob as Blob, {
-        contentType: "image/jpeg"
-      });
+      try {
+        await putFile(photoRef, tempUri, {
+          contentType: isPng ? "image/png" : "image/jpeg"
+        });
+      } finally {
+        await FileSystem.deleteAsync(tempUri, { idempotent: true });
+      }
       const downloadURL = await getDownloadURL(photoRef);
 
       await createDocument(
@@ -220,6 +225,7 @@ export async function uploadPhotosToCloud(
       onPhotoSettled?.(photo, result);
       return result;
     } catch (error) {
+      log(`Error uploading photo ${photo.photoId}: ${error}`, "error");
       onPhotoSettled?.(photo, null);
       throw error;
     }

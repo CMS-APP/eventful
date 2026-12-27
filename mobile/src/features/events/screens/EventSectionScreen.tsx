@@ -1,10 +1,16 @@
 import { useTranslation } from "react-i18next";
 
+import { useState } from "react";
+
+import { StyleSheet, View } from "react-native";
+
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
+import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
+import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
 
 import { EventDetailsEdit } from "../components/edit/EventDetailsEdit";
@@ -18,6 +24,8 @@ import { EventInvitesRSVPEdit } from "../components/guest-list/EventInvitesRSVPE
 import { SECTION_LABEL_KEYS } from "../constants";
 import { useEventEditor } from "../hooks/useEventEditor";
 
+const SECTION_ORDER = Object.keys(SECTION_LABEL_KEYS);
+
 interface EventSectionScreenProps {
   navigation: StackNavigationProp<AllStackParamList>;
   route: RouteProp<EventsStackParamList, "EventEditSection">;
@@ -29,18 +37,14 @@ export function EventSectionScreen({
 }: EventSectionScreenProps) {
   const { t } = useTranslation();
   const { event, setEvent, saveNow } = useEventEditor(route.params.event);
-  const section = route.params.section;
-
-  function getBackgroundColor() {
-    if (section === "Details") return colors.primary;
-    if (section === "Essentials") return colors.primaryTint;
-    if (section === "Location") return colors.primary;
-    if (section === "To Do") return colors.gray;
-    if (section === "Music") return colors.secondary;
-    if (section === "Timeline") return colors.primaryTint2;
-    if (section === "Invites") return colors.darkGray;
-    if (section === "Itinerary") return colors.primary;
-  }
+  const [section, setSection] = useState(route.params.section);
+  const sectionIndex = SECTION_ORDER.indexOf(section);
+  const previousSection =
+    sectionIndex > 0 ? SECTION_ORDER[sectionIndex - 1] : null;
+  const nextSection =
+    sectionIndex >= 0 && sectionIndex < SECTION_ORDER.length - 1
+      ? SECTION_ORDER[sectionIndex + 1]
+      : null;
 
   function getIcon() {
     if (section === "Details") return "edit";
@@ -55,23 +59,50 @@ export function EventSectionScreen({
 
   return (
     <Screen
-      headerConfig={{
-        type: "flat",
-        flatHeaderProps: {
-          title: SECTION_LABEL_KEYS[section]
-            ? t(SECTION_LABEL_KEYS[section])
-            : section,
-          backgroundColor: getBackgroundColor(),
-          dark: true,
-          backAction: true,
-          icon: getIcon()
-        },
-        backgroundColor: getBackgroundColor()
-      }}
-      contentConfig={{
-        tabBarPresent: true,
-        backgroundColor: getBackgroundColor()
-      }}
+      key={section}
+      header={
+        <RootHeader
+          title={
+            SECTION_LABEL_KEYS[section]
+              ? t(SECTION_LABEL_KEYS[section])
+              : section
+          }
+          icon={getIcon()}
+          back={true}
+        />
+      }
+      footer={
+        sectionIndex >= 0 && (
+          <View style={styles.footer}>
+            {previousSection ? (
+              <Button
+                text={t(SECTION_LABEL_KEYS[previousSection])}
+                leadingIcon="chevron-left"
+                color={colors.white}
+                textColor={colors.primary}
+                size="small"
+                flex={1}
+                onPress={() => setSection(previousSection)}
+              />
+            ) : (
+              <View style={styles.flex1} />
+            )}
+            {nextSection ? (
+              <Button
+                text={t(SECTION_LABEL_KEYS[nextSection])}
+                trailingIcon="chevron-right"
+                color={colors.primary}
+                textColor={colors.white}
+                size="small"
+                flex={1}
+                onPress={() => setSection(nextSection)}
+              />
+            ) : (
+              <View style={styles.flex1} />
+            )}
+          </View>
+        )
+      }
     >
       {section === "Details" && (
         <EventDetailsEdit event={event} setEvent={setEvent} />
@@ -89,7 +120,11 @@ export function EventSectionScreen({
         <EventToDoShoppingEdit
           event={event}
           setEvent={setEvent}
-          initialTab={route.params.initialTab}
+          initialTab={
+            section === route.params.section
+              ? route.params.initialTab
+              : undefined
+          }
         />
       )}
 
@@ -115,3 +150,14 @@ export function EventSectionScreen({
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  flex1: {
+    flex: 1
+  },
+  footer: {
+    flexDirection: "row",
+    gap: 16,
+    paddingHorizontal: 16
+  }
+});

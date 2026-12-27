@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useEffect, useState } from "react";
 
@@ -21,11 +20,11 @@ import * as ImagePicker from "expo-image-picker";
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
 import type { PhotoBoothStackNavigation } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { TAB_BAR_HEIGHT } from "@/features/main/components/TabBar";
 import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import {
   MAX_BACKGROUNDS,
@@ -78,7 +77,6 @@ function getBackgroundFit(
 export function PhotoBoothBackgrounds() {
   const { t } = useTranslation();
   const navigation = useNavigation<PhotoBoothStackNavigation>();
-  const insets = useSafeAreaInsets();
   const { screenWidth } = useAppDimensions();
 
   const tileWidth =
@@ -172,136 +170,122 @@ export function PhotoBoothBackgrounds() {
   }
 
   return (
-    <View style={styles.root}>
-      <Screen
-        contentConfig={{ tabBarPresent: true, paddingBottom: 150 }}
-        headerConfig={{
-          type: "curvy-v2",
-          curvyHeaderProps: {
-            title: t("photoBooth.backgrounds.title"),
-            subTitle: t("photoBooth.backgrounds.title"),
-            icon: "images",
-            color: colors.white,
-            accountButton: false,
-            backgroundColor: colors.primary,
-            backAction: true
-          }
-        }}
-      >
-        <View style={styles.container}>
-          <View style={styles.infoCard}>
-            <View style={styles.infoText}>
-              <Text type="footnote" color={colors.darkGray}>
-                {t("photoBooth.backgrounds.uploadAt")}
-              </Text>
-              <Text type="body" color={colors.primary} style={styles.sizeValue}>
-                {collageSize ? formatCollageSize(collageSize) : "–"}
-              </Text>
-            </View>
-            <TemplateButton />
-          </View>
-
-          <Text type="caption" color={colors.darkGray}>
-            {t("photoBooth.backgrounds.saved", {
-              count: backgrounds.length,
-              max: MAX_BACKGROUNDS
-            })}
-          </Text>
-
-          <View style={styles.grid}>
-            <TouchableOpacity
-              onPress={handleAdd}
-              disabled={adding}
-              hitSlop={getHitSlop("xSmall")}
-              style={[styles.addTile, { width: tileWidth }]}
-            >
-              <View style={styles.addIcon}>
-                {adding ? (
-                  <ActivityIndicator size="small" color={colors.white} />
-                ) : (
-                  <FontAwesome5 name="plus" size={16} color={colors.white} />
-                )}
-              </View>
-              <Text
-                type="footnote"
-                color={colors.primary}
-                style={styles.addLabel}
-              >
-                {t("photoBooth.backgrounds.addPhoto")}
-              </Text>
-            </TouchableOpacity>
-
-            {backgrounds.map((background) => {
-              const selected = background.id === selectedId;
-              const fit = getBackgroundFit(background, required);
-              const label = FIT_LABELS[fit];
-              return (
-                <View
-                  key={background.id}
-                  style={[styles.tile, { width: tileWidth }]}
-                >
-                  <TouchableOpacity
-                    onPress={() => setPickedId(background.id)}
-                    onLongPress={() => handleDeleteAlert(background)}
-                    hitSlop={getHitSlop("xSmall")}
-                    style={styles.tileButton}
-                  >
-                    <Image
-                      source={{ uri: getBackgroundUri(background) }}
-                      contentFit="cover"
-                      style={styles.image}
-                    />
-                    {selected && <SelectedBorder />}
-                    {selected && <CheckBadge />}
-                    {fit === "lowRes" && (
-                      <View style={styles.lowResBadge}>
-                        <Text
-                          type="footnote"
-                          color={colors.primaryDark}
-                          style={styles.lowResText}
-                        >
-                          {t("photoBooth.backgrounds.lowRes")}
-                        </Text>
-                      </View>
-                    )}
-                  </TouchableOpacity>
-                  <View style={styles.sizeRow}>
-                    {label.icon && (
-                      <FontAwesome5
-                        name={label.icon}
-                        size={9}
-                        color={label.color}
-                      />
-                    )}
-                    <Text
-                      type="footnote"
-                      color={label.color}
-                      style={styles.sizeText}
-                    >
-                      {`${background.width} × ${background.height}`}
-                    </Text>
-                  </View>
-                </View>
-              );
-            })}
-          </View>
+    <Screen
+      header={
+        <StackHeader title={t("photoBooth.backgrounds.title")} icon="images" />
+      }
+      footer={
+        <View style={styles.footer}>
+          <Button
+            text={t("photoBooth.backgrounds.useBackground")}
+            onPress={handleUseBackground}
+            color={colors.primary}
+            textColor={colors.white}
+            disabled={!selectedId}
+            fullWidth
+          />
         </View>
-      </Screen>
+      }
+    >
+      <View style={styles.container}>
+        <View style={styles.infoCard}>
+          <View style={styles.infoText}>
+            <Text type="footnote" color={colors.darkGray}>
+              {t("photoBooth.backgrounds.uploadAt")}
+            </Text>
+            <Text type="body" color={colors.primary} style={styles.sizeValue}>
+              {collageSize ? formatCollageSize(collageSize) : "–"}
+            </Text>
+          </View>
+          <TemplateButton />
+        </View>
 
-      <View
-        style={[styles.footer, { bottom: TAB_BAR_HEIGHT + insets.bottom + 28 }]}
-        pointerEvents="box-none"
-      >
-        <Button
-          text={t("photoBooth.backgrounds.useBackground")}
-          onPress={handleUseBackground}
-          color={colors.primary}
-          textColor={colors.white}
-          disabled={!selectedId}
-          fullWidth
-        />
+        <Text type="caption" color={colors.darkGray}>
+          {t("photoBooth.backgrounds.saved", {
+            count: backgrounds.length,
+            max: MAX_BACKGROUNDS
+          })}
+        </Text>
+
+        <View style={styles.grid}>
+          <TouchableOpacity
+            onPress={handleAdd}
+            disabled={adding}
+            hitSlop={getHitSlop("xSmall")}
+            style={[styles.addTile, { width: tileWidth }]}
+          >
+            <View style={styles.addIcon}>
+              {adding ? (
+                <ActivityIndicator size="small" color={colors.white} />
+              ) : (
+                <FontAwesome5 name="plus" size={16} color={colors.white} />
+              )}
+            </View>
+            <Text
+              type="footnote"
+              color={colors.primary}
+              style={styles.addLabel}
+            >
+              {t("photoBooth.backgrounds.addPhoto")}
+            </Text>
+          </TouchableOpacity>
+
+          {backgrounds.map((background) => {
+            const selected = background.id === selectedId;
+            const fit = getBackgroundFit(background, required);
+            const label = FIT_LABELS[fit];
+            return (
+              <View
+                key={background.id}
+                style={[styles.tile, { width: tileWidth }]}
+              >
+                <TouchableOpacity
+                  onPress={() => setPickedId(background.id)}
+                  onLongPress={() => handleDeleteAlert(background)}
+                  hitSlop={getHitSlop("xSmall")}
+                  style={styles.tileButton}
+                >
+                  <Image
+                    source={{ uri: getBackgroundUri(background) }}
+                    contentFit="cover"
+                    style={styles.image}
+                  />
+                  {selected && <SelectedBorder />}
+                  {selected && <CheckBadge />}
+                  {fit === "lowRes" && (
+                    <View style={styles.lowResBadge}>
+                      <Text
+                        type="footnote"
+                        color={colors.primaryDark}
+                        style={styles.lowResText}
+                      >
+                        {t("photoBooth.backgrounds.lowRes")}
+                      </Text>
+                    </View>
+                  )}
+                </TouchableOpacity>
+                <View style={styles.sizeRow}>
+                  {label.icon && (
+                    <FontAwesome5
+                      name={label.icon}
+                      size={9}
+                      color={label.color}
+                    />
+                  )}
+                  <Text
+                    type="footnote"
+                    color={label.color}
+                    style={styles.sizeText}
+                  >
+                    {`${background.width} × ${background.height}`}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
       </View>
-    </View>
+    </Screen>
   );
 }
 
@@ -331,13 +315,10 @@ const styles = StyleSheet.create({
   },
   container: {
     gap: 14,
-    marginTop: 24,
     paddingHorizontal: HORIZONTAL_PADDING
   },
   footer: {
-    left: HORIZONTAL_PADDING,
-    position: "absolute",
-    right: HORIZONTAL_PADDING
+    paddingHorizontal: HORIZONTAL_PADDING
   },
   grid: {
     flexDirection: "row",
@@ -375,9 +356,6 @@ const styles = StyleSheet.create({
   },
   lowResText: {
     fontFamily: "poppinsMedium"
-  },
-  root: {
-    flex: 1
   },
   sizeRow: {
     alignItems: "center",

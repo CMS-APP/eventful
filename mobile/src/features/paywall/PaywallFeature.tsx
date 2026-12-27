@@ -3,9 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
-import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
-import { padding } from "@/design-system/tokens/padding";
 
 interface PaywallFeatureProps {
   icon: keyof typeof FontAwesome5.glyphMap;
@@ -15,14 +13,12 @@ interface PaywallFeatureProps {
 export function PaywallFeature({ icon, description }: PaywallFeatureProps) {
   return (
     <View style={styles.container}>
-      <View style={[styles.iconContainer, {}]}>
-        <FontAwesome5 name={icon} size={24} color={colors.white} />
+      <View style={styles.iconTile}>
+        <FontAwesome5 name={icon} size={16} color={colors.primary} />
       </View>
-      <View style={styles.textContainer}>
-        <Text type="body" color={colors.black} style={styles.descriptionText}>
-          {description}
-        </Text>
-      </View>
+      <Text type="body" color={colors.black} style={styles.description}>
+        {description}
+      </Text>
     </View>
   );
 }
@@ -31,28 +27,22 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     flexDirection: "row",
-    flex: 1,
-    gap: 12
+    gap: 14
   },
-  descriptionText: {
+  description: {
     flex: 1,
-    textAlign: "left"
+    fontFamily: "poppinsMedium",
+    fontSize: 13,
+    letterSpacing: 0,
+    lineHeight: 18,
+    textTransform: "none"
   },
-  iconContainer: {
-    ...padding.smallWidget,
+  iconTile: {
     alignItems: "center",
-    backgroundColor: colors.primaryTint,
+    backgroundColor: colors.primaryTint + "26",
     borderRadius: 12,
-    height: 52,
+    height: 40,
     justifyContent: "center",
-    padding: 12,
-    width: 52
-  },
-  textContainer: {
-    ...card.small,
-    alignItems: "flex-start",
-    flex: 1,
-    justifyContent: "center",
-    padding: 12
+    width: 40
   }
 });
