@@ -2,20 +2,14 @@ import { useTranslation } from "react-i18next";
 
 import { useEffect, useState } from "react";
 
-import {
-  Animated,
-  Image,
-  Linking,
-  Platform,
-  StyleSheet,
-  View
-} from "react-native";
+import { Animated, Image, StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
 import { AppStackParamList } from "@/app/navigation";
+import { openAppReview } from "@/app/update";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Confetti } from "@/design-system/components/feedback/Confetti";
 import { Text } from "@/design-system/components/text/Text";
@@ -58,29 +52,6 @@ export function CelebrationScreen({
       }
     });
   }, [scaleValue, fadeValue]);
-
-  async function handleLeaveReview() {
-    if (Platform.OS === "ios") {
-      const itunesItemId = 6449842590;
-
-      const canOpen = await Linking.canOpenURL(
-        `https://apps.apple.com/app/id${itunesItemId}?action=write-review`
-      );
-
-      if (canOpen) {
-        Linking.openURL(
-          `https://apps.apple.com/app/id${itunesItemId}?action=write-review`
-        );
-      } else {
-        Linking.openURL(`https://apps.apple.com/app/id${itunesItemId}`);
-      }
-    } else {
-      const slug = "com.hostinghappily.app";
-      Linking.openURL(
-        `https://play.google.com/store/apps/details?id=${slug}&showAllReviews=true`
-      );
-    }
-  }
 
   return (
     <View style={styles.container}>
@@ -134,7 +105,7 @@ export function CelebrationScreen({
 
         <Button
           text={t("app.celebrationScreen.leaveReview")}
-          onPress={handleLeaveReview}
+          onPress={openAppReview}
           color={colors.primaryTint}
           textColor={colors.white}
           leadingIcon="star"

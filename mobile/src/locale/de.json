@@ -227,6 +227,9 @@
     }
   },
   "paywall": {
+    "premiumLock": {
+      "unlock": "Premium freischalten"
+    },
     "paywallScreen": {
       "title": "Abos",
       "manageSubscription": "Abo verwalten",
@@ -367,6 +370,7 @@
       "cacheSizeMb": "{{size}} MB",
       "supportSection": "Support",
       "appFeedback": "App-Feedback",
+      "rateApp": "App bewerten",
       "accountActionsSection": "Kontoaktionen",
       "deleteAccount": "Konto löschen",
       "deleteAccountDisclaimer": "Dadurch werden alle deine Daten dauerhaft gelöscht",

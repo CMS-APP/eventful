@@ -2,15 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { useCallback, useState } from "react";
 
-import {
-  StyleSheet,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { PremiumLock } from "@/components/premium/PremiumLock";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -69,11 +65,13 @@ export function BudgetOverviewCard({
     segments.push({ color: colors.tertiary, value: summary.overAmount });
   }
 
-  const opacity = premium ? 1 : 0.4;
-
   return (
-    <TouchableWithoutFeedback onPress={!premium ? onPaywallPress : undefined}>
-      <View style={[styles.container, { opacity }]}>
+    <PremiumLock
+      locked={!premium}
+      onPress={onPaywallPress}
+      subtitle={t("paywall.paywallFeatures.premiumBudget")}
+    >
+      <View style={styles.container}>
         <View style={styles.topRow}>
           <Text type="caption" color={colors.gray}>
             {t("events.budgetOverview.totalSpent")}
@@ -161,7 +159,7 @@ export function BudgetOverviewCard({
           onSave={handleSaveBudgetMaximum}
         />
       </View>
-    </TouchableWithoutFeedback>
+    </PremiumLock>
   );
 }
 

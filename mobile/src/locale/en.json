@@ -227,6 +227,9 @@
     }
   },
   "paywall": {
+    "premiumLock": {
+      "unlock": "Unlock Premium"
+    },
     "paywallScreen": {
       "title": "Subscriptions",
       "manageSubscription": "Manage subscription",
@@ -367,6 +370,7 @@
       "cacheSizeMb": "{{size}} MB",
       "supportSection": "Support",
       "appFeedback": "App Feedback",
+      "rateApp": "Rate the App",
       "accountActionsSection": "Account Actions",
       "deleteAccount": "Delete Account",
       "deleteAccountDisclaimer": "This removes all your data permanently",

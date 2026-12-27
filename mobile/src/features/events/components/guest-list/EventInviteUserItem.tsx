@@ -160,9 +160,8 @@ export function EventInviteUserItem({
   return (
     <View style={styles.container}>
       <TouchableOpacity
-        disabled={!appUser}
         style={styles.touchableContainer}
-        onPress={handlePress}
+        onPress={appUser ? handlePress : onEllipsisPress}
         hitSlop={getHitSlop("medium")}
       >
         <View style={styles.userRow}>

@@ -17,6 +17,14 @@ export async function openAppStore(): Promise<void> {
   await Linking.openURL(storeUrl);
 }
 
+export async function openAppReview(): Promise<void> {
+  const reviewUrl =
+    Platform.OS === "ios"
+      ? `${APP_STORE_URL}?action=write-review`
+      : `${PLAY_STORE_URL}&showAllReviews=true`;
+  await Linking.openURL(reviewUrl);
+}
+
 export async function openSubscriptionManagement(): Promise<void> {
   const url =
     Platform.OS === "ios"

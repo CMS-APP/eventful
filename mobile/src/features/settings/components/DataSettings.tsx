@@ -8,6 +8,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import * as Application from "expo-application";
 
 import { AppStackParamList } from "@/app/navigation";
+import { openAppReview } from "@/app/update";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { useDataActions } from "@/features/settings/hooks/useDataActions";
@@ -91,6 +92,11 @@ export function DataSettings() {
               icon: "comment-dots",
               label: t("settings.dataSettings.appFeedback"),
               onPress: openFeedback
+            },
+            {
+              icon: "star",
+              label: t("settings.dataSettings.rateApp"),
+              onPress: openAppReview
             },
             {
               icon: "lock",

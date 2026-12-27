@@ -143,6 +143,7 @@ export function EventToDoShoppingEdit({
             placeholder={placeholder}
             value={newText}
             onChangeText={setNewText}
+            onSubmitEditing={handleAddPress}
             backgroundColor={colors.lightGray}
             textColor={colors.black}
             dark

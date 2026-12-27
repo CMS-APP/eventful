@@ -202,6 +202,7 @@ export function EventInviteGuestManualScreen({
             <Input
               placeholder={t("invite.guestManual.namePlaceholder")}
               onChangeText={setNewGuest}
+              onSubmitEditing={handleAddGuest}
               value={newGuest}
               backgroundColor={colors.lightGray}
               textColor={colors.black}

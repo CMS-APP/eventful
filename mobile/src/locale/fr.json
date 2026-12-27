@@ -230,6 +230,9 @@
     }
   },
   "paywall": {
+    "premiumLock": {
+      "unlock": "Débloquer Premium"
+    },
     "paywallScreen": {
       "title": "Abonnements",
       "manageSubscription": "Gérer l'abonnement",
@@ -371,6 +374,7 @@
       "cacheSizeMb": "{{size}} Mo",
       "supportSection": "Assistance",
       "appFeedback": "Votre avis sur l'app",
+      "rateApp": "Noter l'app",
       "accountActionsSection": "Actions sur le compte",
       "deleteAccount": "Supprimer le compte",
       "deleteAccountDisclaimer": "Toutes vos données seront définitivement supprimées",
