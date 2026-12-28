@@ -1,11 +1,14 @@
-import { arrayUnion } from "@react-native-firebase/firestore";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useCallback } from "react";
 
 import i18n from "@/locale/i18n";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
-import { removeExpoToken, savePrivateUserData } from "@/services/firebase/user";
+import {
+  enablePushNotifications,
+  removeExpoToken,
+  savePrivateUserData
+} from "@/services/firebase/user";
 import { registerForPushNotificationsAsync } from "@/services/pushNotifications";
 import { UserState, setPushNotifications } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
@@ -35,10 +38,7 @@ export function usePushNotificationsToggle() {
         return;
       }
 
-      await savePrivateUserData(userId, {
-        pushTokens: arrayUnion(token) as any,
-        pushNotifications: true
-      });
+      await enablePushNotifications(userId, token);
       dispatch(setPushNotifications(true));
       trackSettingsNotificationsToggled("push", true);
     } catch (error) {

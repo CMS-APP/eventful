@@ -1,4 +1,3 @@
-import { FirebaseAuthTypes, getAuth } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
@@ -32,7 +31,6 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);
-  const user = getAuth().currentUser;
   const textInputRef = useRef<TextInput>(null);
 
   useEffect(() => {
@@ -45,7 +43,7 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
 
   async function getUsers() {
     try {
-      const users = await userSearch(search, user as FirebaseAuthTypes.User);
+      const users = await userSearch(search);
       setUsers(users);
       trackContactsSearchPerformed();
     } catch (error) {

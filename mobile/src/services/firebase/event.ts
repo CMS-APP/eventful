@@ -18,7 +18,7 @@ export async function getEventInfo(event: Event): Promise<Event | null> {
   return (eventData as Event) || null;
 }
 
-export async function createEventInDatabase(data: Event, user: any) {
+export async function createEventInDatabase(data: Event) {
   log("Creating event in database", "debug");
   await setDocument(data, API_COLLECTIONS.EVENT, data.id);
   await createNotificationForEvent(data);

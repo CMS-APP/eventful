@@ -103,10 +103,7 @@ export async function forgotPassword(email: string) {
   );
 }
 
-export async function userSearch(
-  searchInput: string,
-  _user: FirebaseAuthTypes.User
-) {
+export async function userSearch(searchInput: string) {
   const response = await post(ENDPOINTS.userSearch, { q: searchInput });
   const { hits } = await response.json();
   return hits;
@@ -140,8 +137,7 @@ export interface EventGuest {
 
 export async function searchPlaces(
   input: string,
-  sessionToken: string,
-  _user: FirebaseAuthTypes.User
+  sessionToken: string
 ): Promise<PlaceSuggestion[]> {
   const response = await post(ENDPOINTS.locationSearch, {
     action: "autocomplete",
@@ -154,8 +150,7 @@ export async function searchPlaces(
 
 export async function getPlaceDetails(
   placeId: string,
-  sessionToken: string,
-  _user: FirebaseAuthTypes.User
+  sessionToken: string
 ): Promise<PlaceDetailsResult> {
   const response = await post(ENDPOINTS.locationSearch, {
     action: "details",

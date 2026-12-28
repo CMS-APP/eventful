@@ -1,4 +1,3 @@
-import { deleteField } from "@react-native-firebase/firestore";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,7 +22,11 @@ import {
   deleteImageAsync,
   uploadImageAsync
 } from "@/services/firebase/storage";
-import { getUserInfo, savePublicUserData } from "@/services/firebase/user";
+import {
+  getUserInfo,
+  removeProfilePictureHash,
+  savePublicUserData
+} from "@/services/firebase/user";
 import {
   computeImageHash,
   deleteCachedImage,
@@ -123,9 +126,7 @@ export function AccountPicture() {
       setImageLoading(true);
       setImage(null);
       await deleteCachedImage("profilePicture");
-      await savePublicUserData(userId, {
-        profilePictureHash: deleteField() as any
-      });
+      await removeProfilePictureHash(userId);
       await deleteImageAsync(`profilePhotos/${userId}/profilePicture`);
       dispatch(setProfilePictureHash(undefined));
     } catch (error) {

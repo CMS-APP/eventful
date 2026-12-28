@@ -1,4 +1,3 @@
-import { getAuth } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native-paper";
 
@@ -75,7 +74,6 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
   );
   const [directions, setDirections] = useState(event.directions ?? "");
 
-  const user = getAuth().currentUser;
   const sessionTokenRef = useRef(generateUUID());
   const eventRef = useRef(event);
   const fieldSaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
@@ -116,7 +114,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
     let debounceTimeout: ReturnType<typeof setTimeout> | undefined;
 
     (() => {
-      if (!query.trim() || !user) {
+      if (!query.trim()) {
         setSuggestions([]);
         setLoading(false);
         return;
@@ -128,11 +126,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         if (cancelled) return;
 
         try {
-          const results = await searchPlaces(
-            query,
-            sessionTokenRef.current,
-            user
-          );
+          const results = await searchPlaces(query, sessionTokenRef.current);
           if (!cancelled) {
             setSuggestions(results);
             trackEventLocationSearched();
@@ -157,7 +151,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, user?.uid]);
+  }, [query]);
 
   function safeFormatAddress(
     nextCountryCode: string,
@@ -263,7 +257,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
   }
 
   async function handleSelect(suggestion: PlaceSuggestion) {
-    if (!user || !suggestion.placeId) {
+    if (!suggestion.placeId) {
       return;
     }
 
@@ -272,8 +266,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
     try {
       const details = await getPlaceDetails(
         suggestion.placeId,
-        sessionTokenRef.current,
-        user
+        sessionTokenRef.current
       );
       const raw = extractRawPlaceAddress(
         details.addressComponents,

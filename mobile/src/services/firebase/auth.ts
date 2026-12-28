@@ -2,6 +2,8 @@ import {
   FirebaseAuthTypes,
   createUserWithEmailAndPassword,
   getAuth,
+  getIdToken,
+  reload,
   signInWithEmailAndPassword,
   signOut
 } from "@react-native-firebase/auth";
@@ -63,6 +65,15 @@ export async function handleSignOut() {
   trackAuthSignOut();
   setAnalyticsUserId(null);
   await signOut(auth);
+}
+
+export async function refreshCurrentUser() {
+  const user = getAuth().currentUser;
+  if (!user) {
+    throw new Error("No authenticated user found");
+  }
+  await reload(user);
+  await getIdToken(user, true);
 }
 
 export async function handleSignUp(

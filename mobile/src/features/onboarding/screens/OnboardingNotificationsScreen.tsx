@@ -1,4 +1,3 @@
-import { serverTimestamp } from "@react-native-firebase/firestore";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -15,7 +14,7 @@ import { SwitchButtonGroup } from "@/design-system/components/buttons/SwitchButt
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { trackOnboardingCompleted } from "@/services/analytics/events";
-import { savePrivateUserData } from "@/services/firebase/user";
+import { saveOnboardingNotifications } from "@/services/firebase/user";
 import { UserState, setEmailNotifications } from "@/store/UserSlice";
 
 import { OnboardingLayout } from "../components/OnboardingLayout";
@@ -38,10 +37,7 @@ export function OnboardingNotificationsScreen({
   useDisableBackButton();
 
   async function finishNotificationsStep() {
-    await savePrivateUserData(userId, {
-      emailNotifications,
-      lastLaunchedAt: serverTimestamp()
-    });
+    await saveOnboardingNotifications(userId, emailNotifications);
     dispatch(setEmailNotifications(emailNotifications));
     trackOnboardingCompleted();
     navigation.navigate("Main" as never);

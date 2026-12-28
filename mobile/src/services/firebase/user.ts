@@ -2,6 +2,9 @@ import {
   FieldValue,
   Timestamp,
   arrayRemove,
+  arrayUnion,
+  deleteField,
+  serverTimestamp,
   where
 } from "@react-native-firebase/firestore";
 
@@ -716,6 +719,29 @@ export async function getUsersFromFollowing(
     (user: User | null): user is User =>
       !!user && !!(user.name || user.username)
   );
+}
+
+export async function enablePushNotifications(userId: string, token: string) {
+  await savePrivateUserData(userId, {
+    pushTokens: arrayUnion(token) as any,
+    pushNotifications: true
+  });
+}
+
+export async function saveOnboardingNotifications(
+  userId: string,
+  emailNotifications: boolean
+) {
+  await savePrivateUserData(userId, {
+    emailNotifications,
+    lastLaunchedAt: serverTimestamp()
+  });
+}
+
+export async function removeProfilePictureHash(userId: string) {
+  await savePublicUserData(userId, {
+    profilePictureHash: deleteField() as any
+  });
 }
 
 export async function removeExpoToken(userId: string) {

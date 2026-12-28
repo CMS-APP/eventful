@@ -1,4 +1,3 @@
-import { getIdToken, reload } from "@react-native-firebase/auth";
 import { Timestamp } from "@react-native-firebase/firestore";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,12 +10,12 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { FIREBASE_AUTH } from "@/app/init/firebase";
 import { OnboardingStackParamList } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AuthInput } from "@/features/auth/components/AuthInput";
+import { refreshCurrentUser } from "@/services/firebase/auth";
 import { setUsernameRequest } from "@/services/firebase/backend";
 import {
   checkUsernameExists,
@@ -66,12 +65,7 @@ export function OnboardingNameInputScreen({
         return;
       }
 
-      const currentUser = FIREBASE_AUTH.currentUser;
-      if (!currentUser) {
-        throw new Error("No authenticated user found");
-      }
-      await reload(currentUser);
-      await getIdToken(currentUser, true);
+      await refreshCurrentUser();
 
       const publicData = {
         uid: userId,

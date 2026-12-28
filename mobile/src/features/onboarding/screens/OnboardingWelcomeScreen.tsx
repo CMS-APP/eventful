@@ -1,4 +1,3 @@
-import { getAuth, signOut } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
@@ -18,6 +17,7 @@ import {
 import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
 import { trackOnboardingStarted } from "@/services/analytics/events";
+import { handleSignOut } from "@/services/firebase/auth";
 import { clearStorage } from "@/store/UserSlice";
 import { log } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
@@ -36,8 +36,7 @@ export function OnboardingWelcomeScreen({
 
   async function handleExit() {
     try {
-      const auth = getAuth();
-      await signOut(auth);
+      await handleSignOut();
       await signOutNavigation();
     } catch (error) {
       log(`Error Signing Out: ${error}`, "error");

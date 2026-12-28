@@ -1,4 +1,3 @@
-import { getAuth } from "@react-native-firebase/auth";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
@@ -61,8 +60,7 @@ export function CreateEventModal({
       setEventName("");
       setShowModal(false);
 
-      const user = getAuth().currentUser;
-      await createEventInDatabase(event, user);
+      await createEventInDatabase(event);
       trackEventCreated();
       maybeRequestReview();
 
