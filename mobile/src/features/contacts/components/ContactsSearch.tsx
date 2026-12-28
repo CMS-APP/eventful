@@ -6,7 +6,6 @@ import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { InputAccessory } from "@/design-system/components/inputs/InputAccessory";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -20,7 +19,6 @@ interface ContactsSearchProps {
   buttonAction?: (() => void) | undefined;
   textInputRef?: React.RefObject<TextInput | null>;
   placeholder?: string;
-  accessoryId?: string;
   showSeparator?: boolean;
   inset?: boolean;
   onFocus?: () => void;
@@ -33,7 +31,6 @@ export function ContactsSearch({
   buttonAction = undefined,
   textInputRef = undefined,
   placeholder: placeholderProp,
-  accessoryId = "contactSearchInput",
   showSeparator = true,
   inset = true,
   onFocus,
@@ -78,7 +75,6 @@ export function ContactsSearch({
                 spellCheck={false}
                 textContentType="none"
                 importantForAutofill="no"
-                inputAccessoryViewID={accessoryId}
               />
 
               {search !== "" && (
@@ -93,12 +89,6 @@ export function ContactsSearch({
                   />
                 </TouchableOpacity>
               )}
-
-              <InputAccessory
-                value={search}
-                placeholder={placeholder}
-                nativeID={accessoryId}
-              />
             </>
           )}
         </View>
@@ -110,7 +100,6 @@ export function ContactsSearch({
       search,
       setSearch,
       placeholder,
-      accessoryId,
       onFocus,
       onBlur,
       inset

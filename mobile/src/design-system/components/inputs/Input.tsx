@@ -17,7 +17,6 @@ import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 
 import { textStyles } from "../../tokens/text";
-import { InputAccessory } from "./InputAccessory";
 
 interface InputProps {
   placeholder: string;
@@ -64,7 +63,6 @@ export function Input({
   onSubmitEditing
 }: InputProps) {
   const [showPassword, setShowPassword] = useState(false);
-  const [accessoryId] = useState(() => `input-${placeholder}`);
   const isEmailInput = keyboardType === "email-address";
   const resolvedAutoCapitalize =
     autoCapitalize ?? (password || isEmailInput ? "none" : "sentences");
@@ -117,7 +115,6 @@ export function Input({
             onChangeText={onChangeText}
             placeholder={placeholder}
             placeholderTextColor={colors.gray}
-            inputAccessoryViewID={accessoryId}
             keyboardType={keyboardType}
             autoCapitalize={resolvedAutoCapitalize}
             autoCorrect={resolvedAutoCorrect}
@@ -145,14 +142,6 @@ export function Input({
         </View>
         {children}
       </View>
-
-      <InputAccessory
-        key={placeholder}
-        value={value}
-        placeholder={placeholder}
-        nativeID={accessoryId}
-        password={password}
-      />
     </View>
   );
 }

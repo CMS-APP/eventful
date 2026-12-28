@@ -332,7 +332,6 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
         search={query}
         setSearch={handleQueryChange}
         placeholder={t("events.location.searchPlaceholder")}
-        accessoryId="placeSearchInput"
         showSeparator={false}
         inset={false}
         onFocus={handleSearchFocus}
