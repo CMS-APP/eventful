@@ -72,7 +72,6 @@ export function GalleryPhotoItem({
               cacheKey:
                 photo.type === "local" ? photoId : (photo.storageId ?? photoId)
             }}
-            cachePolicy="memory-disk"
             transition={300}
             style={[styles.imageBackground, imageSize]}
             onLoadEnd={() => setLoading(false)}
