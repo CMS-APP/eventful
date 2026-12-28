@@ -35,14 +35,12 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
             shouldSendNotification = False
             print("Not sending notification: followed recently")
 
-    followerDoc.set(
-        {
-            "status": data.get("status"),
-            "followedAt": data.get("followedAt"),
-            "unfollowedAt": data.get("unfollowedAt"),
-        },
-        merge=True,
-    )
+    update = {"status": data.get("status")}
+    if data.get("status") == "active":
+        update["followedAt"] = now
+    else:
+        update["unfollowedAt"] = now
+    followerDoc.set(update, merge=True)
 
     if shouldSendNotification and data.get("status") == "active":
         followedUserInfo = get_user_info(user_a) or {}
