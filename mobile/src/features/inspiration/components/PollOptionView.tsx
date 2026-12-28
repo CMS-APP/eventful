@@ -14,7 +14,7 @@ import { UserState } from "@/store/UserSlice";
 import { Poll } from "@/types/Poll";
 import { PollVote } from "@/types/PollVote";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { generateUUID } from "@/utils/uuid";
 
@@ -92,7 +92,7 @@ export function PollOptionView({
       await voteForOptionInDatabase(poll, userId, option);
       trackPollVoted();
     } catch (error) {
-      log(`Error Voting: ${error}`, "error");
+      logError("Error Voting", error);
       showErrorToast(t("inspiration.pollOption.voteError"));
       throw error;
     }

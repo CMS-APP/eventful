@@ -20,7 +20,7 @@ import { usePhotoBoothBackground } from "@/features/photo-booth/context/backgrou
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { trackPhotoBoothTemplateShared } from "@/services/analytics/events";
 import { sharePhoto } from "@/services/photo-booth/localPhotos";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import {
@@ -60,7 +60,7 @@ export function TemplateButton() {
       });
       if (shared) trackPhotoBoothTemplateShared(collageStyle);
     } catch (error) {
-      log(`Error creating background template: ${error}`, "error");
+      logError("Error creating background template", error);
       showErrorToast(t("photoBooth.template.error"));
     } finally {
       setSharing(false);

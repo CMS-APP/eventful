@@ -5,7 +5,7 @@ import * as Sentry from "@sentry/react-native";
 import { Platform } from "react-native";
 
 import { User } from "../types/User";
-import { log } from "../utils/logging";
+import { logError } from "../utils/logging";
 
 interface AppleOnboardingName {
   firstName: string;
@@ -43,7 +43,7 @@ const sentryReduxMiddleware = (_store: any) => (next: any) => (action: any) => {
       level: "info"
     });
   } catch {
-    log("Error adding Sentry breadcrumb", "error");
+    logError("Error adding Sentry breadcrumb");
   }
 
   return next(action);

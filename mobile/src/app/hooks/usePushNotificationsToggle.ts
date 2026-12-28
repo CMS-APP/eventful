@@ -11,7 +11,7 @@ import {
 } from "@/services/firebase/user";
 import { registerForPushNotificationsAsync } from "@/services/pushNotifications";
 import { UserState, setPushNotifications } from "@/store/UserSlice";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function usePushNotificationsToggle() {
@@ -42,7 +42,7 @@ export function usePushNotificationsToggle() {
       dispatch(setPushNotifications(true));
       trackSettingsNotificationsToggled("push", true);
     } catch (error) {
-      log(`Error Toggling Push Notifications: ${error}`, "error");
+      logError("Error Toggling Push Notifications", error);
       showErrorToast(
         i18n.t("app.pushNotificationsToggle.errorUpdatingNotifications")
       );

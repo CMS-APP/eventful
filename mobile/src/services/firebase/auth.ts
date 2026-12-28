@@ -23,7 +23,7 @@ import {
 import { removeAllData } from "@/services/local/async";
 import { clearCache } from "@/services/local/cache";
 import { clearNotifications } from "@/services/pushNotifications";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { setAnalyticsUserId } from "../analytics/analytics";
 import { removeExpoToken } from "./user";
@@ -57,7 +57,7 @@ export async function handleSignOut() {
   try {
     await GoogleSignin.signOut();
   } catch (error) {
-    log(`Error signing out from Google Sign-In: ${error}`, "error");
+    logError("Error signing out from Google Sign-In", error);
   }
 
   await storeSignOut();

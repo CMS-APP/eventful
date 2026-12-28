@@ -4,7 +4,7 @@ import * as FileSystem from "expo-file-system";
 import { Photo } from "@/types/Photo";
 import { User } from "@/types/User";
 
-import { log } from "../../utils/logging";
+import { logError } from "../../utils/logging";
 import { downloadImageAsync } from "../firebase/storage";
 import { savePublicUserData } from "../firebase/user";
 
@@ -113,7 +113,7 @@ export async function saveDatabaseImageToCache(
         return cacheFile.uri;
       }
     }
-    log(`CacheStorage: Error saving image to cache: ${error}`, "error");
+    logError("CacheStorage: Error saving image to cache", error);
     return null;
   }
 }
@@ -128,7 +128,6 @@ export async function deleteCachedImage(filename: string) {
       (error as Error & { code: string }).code ===
       "ERR_FILESYSTEM_CANNOT_DELETE"
     ) {
-      log(`Image not found in cache: ${filename}`, "warn");
       return;
     }
     throw error;
@@ -145,7 +144,6 @@ export async function computeImageHash(imageUri: string) {
 
 export async function syncUserPicture(user: User, activeUser = false) {
   if (!user || !user.uid) {
-    log("CacheStorage: No user or user ID provided", "warn");
     return null;
   }
 
@@ -208,9 +206,7 @@ async function handleImageDownload(
     );
     return await saveDatabaseImageToCache(url, path, overwrite);
   } catch (error) {
-    if ((error as { code: string }).code === "storage/object-not-found") {
-      log("CacheStorage: Image not in storage - should remove", "warn");
-    } else {
+    if ((error as { code: string }).code !== "storage/object-not-found") {
       throw error;
     }
   }

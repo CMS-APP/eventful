@@ -10,7 +10,7 @@ import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { getEvents } from "@/services/photo-booth/events";
 import { UserState } from "@/store/UserSlice";
 import { GalleryEvent } from "@/types/photoBoothGallery";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 import { GalleryEventListItem } from "./GalleryEventListItem";
@@ -27,7 +27,7 @@ export function GalleryEventList() {
       const events = await getEvents(userId);
       setEvents(events);
     } catch {
-      log("Error Getting Events: ", "error");
+      logError("Error Getting Events");
     }
   }, [userId]);
 

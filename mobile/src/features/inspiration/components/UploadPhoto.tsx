@@ -15,6 +15,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { Photo } from "@/types/Photo";
 import { haptics } from "@/utils/haptics";
+import { logError } from "@/utils/logging";
 
 interface UploadPhotoProps {
   photos: Photo[];
@@ -87,7 +88,8 @@ export function UploadPhoto({
           setPhotos([...photos, ...newPhotos]);
         }
       }
-    } catch {
+    } catch (error) {
+      logError("Error picking photos", error);
       Alert.alert(t("common.error"), t("inspiration.uploadPhoto.pickError"));
     } finally {
       setLoading(false);

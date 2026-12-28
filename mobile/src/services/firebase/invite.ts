@@ -23,7 +23,7 @@ import { Invites } from "@/types/Invites";
 import { User } from "@/types/User";
 import { UserInvite } from "@/types/UserInvite";
 import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 import { getUserInfo } from "./user";
@@ -96,7 +96,7 @@ export async function getInvitedEvents(userId: string) {
       .filter((event: Event) => inviteList.includes(event.id))
       .map((event: Event) => ({ ...event }));
   } catch (error) {
-    log(`Error fetching invited events: ${error}`, "error");
+    logError("Error fetching invited events", error);
     return [];
   }
 }
@@ -117,10 +117,7 @@ export async function getInviteFromDatabase(
       return null;
     }
   } catch (error) {
-    log(
-      `FirebaseFunctions: Error getting invite from database: ${error}`,
-      "error"
-    );
+    logError("FirebaseFunctions: Error getting invite from database", error);
     return null;
   }
 }
@@ -167,7 +164,7 @@ export async function generateEventLink(event: Event, hostName: string) {
 
     return eventLink;
   } catch (error) {
-    log(`Error generating event link: ${error}`, "error");
+    logError("Error generating event link", error);
     throw error;
   }
 }
@@ -194,7 +191,7 @@ export async function updateEventLinkInDatabase(event: Event) {
 
     await updateDocument(eventLinkData, API_COLLECTIONS.EVENT_LINKS, event.id);
   } catch (error) {
-    log(`Error updating event link: ${error}`, "error");
+    logError("Error updating event link", error);
   }
 }
 
@@ -209,10 +206,7 @@ export async function getEventLinkResponses(
     );
     return eventLinks as EventLinkResponse[];
   } catch (error) {
-    log(
-      `FirebaseFunctions: Error getting event link responses: ${error}`,
-      "error"
-    );
+    logError("FirebaseFunctions: Error getting event link responses", error);
     return [];
   }
 }
@@ -228,10 +222,7 @@ export async function updateEventLinkResponse(
       eventLinkId
     );
   } catch (error) {
-    log(
-      `FirebaseFunctions: Error updating event link response: ${error}`,
-      "error"
-    );
+    logError("FirebaseFunctions: Error updating event link response", error);
   }
 }
 
@@ -239,7 +230,7 @@ export async function deleteEventLinkResponse(eventLinkId: string) {
   try {
     await deleteDocument(API_COLLECTIONS.EVENT_RESPONSES, eventLinkId);
   } catch (error) {
-    log(`Error deleting event link response: ${error}`, "error");
+    logError("Error deleting event link response", error);
   }
 }
 
@@ -253,10 +244,6 @@ export async function getRSVPAppUsers(event: Event): Promise<UserInvite[]> {
         const userDetails = await getUserInfo(invite.recipient);
 
         if (!userDetails) {
-          log(
-            "FirebaseFunctions: User not found for invite: " + invite.id,
-            "warn"
-          );
           return null;
         }
 
@@ -268,7 +255,7 @@ export async function getRSVPAppUsers(event: Event): Promise<UserInvite[]> {
       (item): item is { user: User; invite: Invite } => item !== null
     );
   } catch (error) {
-    log(`FirebaseFunctions: Error getting RSVP app users: ${error}`, "error");
+    logError("FirebaseFunctions: Error getting RSVP app users", error);
     return [];
   }
 }
@@ -307,7 +294,7 @@ export async function getRSVPWebUsers(
 
     return webUsers;
   } catch (error) {
-    log(`FirebaseFunctions: Error getting RSVP web users: ${error}`, "error");
+    logError("FirebaseFunctions: Error getting RSVP web users", error);
     return [];
   }
 }
@@ -358,10 +345,7 @@ export async function getInvitesFromUser(
     );
     return invites as Invite[];
   } catch (error) {
-    log(
-      `FirebaseFunctions: Error getting invites from user: ${error}`,
-      "error"
-    );
+    logError("FirebaseFunctions: Error getting invites from user", error);
     return [];
   }
 }
@@ -421,7 +405,7 @@ export async function getInvitationsForUser(userId: string) {
 
     return events;
   } catch (error) {
-    log(`Error getting invitations for user: ${error}`, "error");
+    logError("Error getting invitations for user", error);
     return { respond: [], noRespond: [] };
   }
 }

@@ -23,7 +23,7 @@ import {
   trackSubscriptionRestored
 } from "@/services/analytics/events";
 import { maybeRequestReview } from "@/services/review/review";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { UserState, setPhotoBooth, setPremium } from "../../../store/UserSlice";
 
@@ -79,12 +79,10 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
     try {
       const customerInfo = await Purchases.getCustomerInfo();
       await updateUserInfo(customerInfo);
-      getProducts().catch((error) =>
-        log(`Error loading products: ${error}`, "error")
-      );
+      getProducts().catch((error) => logError("Error loading products", error));
       setIsReady(true);
     } catch {
-      log("Error initializing Purchases", "error");
+      logError("Error initializing Purchases");
     } finally {
       setLoading(false);
     }

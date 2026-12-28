@@ -13,7 +13,7 @@ import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { Invites } from "@/types/Invites";
 import { isActiveEvent } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export function getInvitationsFromDatabaseSnapshot(
   userId: string,
@@ -48,7 +48,7 @@ export function getInvitationsFromDatabaseSnapshot(
               }
             }
           } catch (error) {
-            log(`Error getting event in listener: ${error}`, "error");
+            logError("Error getting event in listener", error);
           }
         }
       );
@@ -58,7 +58,7 @@ export function getInvitationsFromDatabaseSnapshot(
     },
     (error) => {
       if (FIREBASE_AUTH.currentUser) {
-        log(`Error in invitations listener: ${error}`, "error");
+        logError("Error in invitations listener", error);
       }
     }
   );

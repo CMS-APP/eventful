@@ -8,7 +8,7 @@ import * as MediaLibrary from "expo-media-library/legacy";
 import i18n from "@/locale/i18n";
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
 import { formatDate, parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { getPhotoIdSplit } from "./utils";
@@ -45,7 +45,7 @@ export async function getPhotosDataLocally() {
 
     return JSON.parse(photoData);
   } catch (error) {
-    log(`Error getting photo data: ${error}`, "error");
+    logError("Error getting photo data", error);
     return [];
   }
 }
@@ -79,7 +79,7 @@ export async function savePhotoDataLocally(
 
     await AsyncStorage.setItem("photosData", JSON.stringify(photoData));
   } catch (error) {
-    log(`Error saving photo data: ${error}`, "error");
+    logError("Error saving photo data", error);
   }
 }
 
@@ -100,7 +100,7 @@ export async function deletePhotoLocally(photo: GalleryPhoto): Promise<void> {
       throw new PhotoDeletionCancelledError();
     }
 
-    log(`Error deleting photo data: ${error}`, "error");
+    logError("Error deleting photo data", error);
     throw error;
   }
 }
@@ -118,7 +118,6 @@ export async function getLocalEvents(): Promise<GalleryEvent[]> {
       photosData.map((photo: GalleryPhoto & { id?: string; uri?: string }) => {
         const ref = mediaLibraryAssetRef(photo);
         if (!ref) {
-          log("No ref found for photo: " + photo.photoId, "warn");
           return Promise.resolve(null);
         }
         return MediaLibrary.getAssetInfoAsync(ref);
@@ -171,7 +170,7 @@ export async function getLocalEvents(): Promise<GalleryEvent[]> {
     await AsyncStorage.setItem("photosData", JSON.stringify(photosData));
     return Object.values(eventsData);
   } catch (error) {
-    log(`Error getting events data: ${error}`, "error");
+    logError("Error getting events data", error);
     return [];
   }
 }
@@ -260,7 +259,7 @@ export async function sharePhoto(
   } catch (error) {
     const message = (error as Error)?.message ?? "";
     if (message !== "User did not share") {
-      log(`Error sharing photo: ${error}`, "error");
+      logError("Error sharing photo", error);
       showErrorToast(i18n.t("services.sharePhoto.error"));
     }
     return false;

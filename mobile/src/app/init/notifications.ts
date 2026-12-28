@@ -5,7 +5,7 @@ import {
   getExpoToken,
   hasAcceptedNotifications
 } from "@/services/pushNotifications";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export async function notificationsInit(userId: string) {
   try {
@@ -16,12 +16,11 @@ export async function notificationsInit(userId: string) {
 
     const expoToken = await getExpoToken();
     if (!expoToken) {
-      log("No expo token found on device", "warn");
       return;
     }
 
     await savePrivateUserData(userId, { pushTokens: arrayUnion(expoToken) });
   } catch (error) {
-    log(`Error initializing notifications: ${error}`, "error");
+    logError("Error initializing notifications", error);
   }
 }

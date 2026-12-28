@@ -20,7 +20,7 @@ import { navigationRef } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
 import { trackAuthSignIn, trackAuthSignUp } from "@/services/analytics/events";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { saveGoogleOnboardingName } from "../utils";
@@ -80,7 +80,7 @@ export function GoogleLogin() {
         return;
       }
       showErrorToast(t("auth.googleLogin.errorSigningIn"));
-      log(error as string, "error");
+      logError("Error", error);
     } finally {
       setIsSubmitting(false);
     }

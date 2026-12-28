@@ -11,7 +11,6 @@ import { Platform } from "react-native";
 import Constants from "expo-constants";
 
 import { isDuplicate } from "@/services/analytics/dedupe";
-import { log } from "@/utils/logging";
 
 let userId: string | null = null;
 let ready = false;
@@ -57,7 +56,6 @@ export function track(
   if (__DEV__) return;
   if (dedupeKey && isDuplicate(`${name}:${dedupeKey}`)) return;
 
-  log(`Tracking event: ${name}`, "debug");
   logEvent(getAnalytics(), name, {
     ...commonParams(),
     ...params
@@ -67,7 +65,6 @@ export function track(
 export function trackScreen(screenName: string | undefined): void {
   if (__DEV__ || !screenName) return;
 
-  log(`Tracking screen view: ${screenName}`, "debug");
   logEvent(getAnalytics(), "screen_view", {
     ...commonParams(),
     screen_name: screenName,

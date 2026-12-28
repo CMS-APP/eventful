@@ -12,7 +12,7 @@ import * as ImageManipulator from "expo-image-manipulator";
 import { SaveFormat } from "expo-image-manipulator";
 
 import { FIREBASE_STORAGE } from "@/app/init/firebase";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export async function downloadImageAsync(storageString: string) {
   const storageRef = ref(FIREBASE_STORAGE, storageString + ".jpg");
@@ -32,7 +32,7 @@ export async function uploadImageAsync(
       });
       return manipResult.uri;
     } catch (error) {
-      log("Image compression warning: " + error, "warn");
+      logError("Error compressing image", error);
       return uri;
     }
   };
@@ -69,10 +69,9 @@ export async function deleteUserImageAsnyc(userId: string) {
     await deleteImageAsync(`profilePhotos/${userId}/profilePicture`);
   } catch (error) {
     if ((error as any).code === "storage/object-not-found") {
-      log(`User image "${userId}" does not exist`, "warn");
       return;
     }
-    log(`Error deleting user image "${userId}": ${error}`, "error");
+    logError(`Error deleting user image "${userId}"`, error);
     throw error;
   }
 }

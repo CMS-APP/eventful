@@ -9,7 +9,7 @@ import { updateEventLinkInDatabase } from "@/services/firebase/invite";
 import { updateNotificationsForEvent } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 const SAVE_DEBOUNCE_MS = 250;
@@ -57,7 +57,7 @@ export function useEventEditor(seedEvent: Event): UseEventEditorResult {
           setEvent(eventData);
           baselineRef.current = eventData;
         } else {
-          log("Error Loading Event: Event not found", "error");
+          logError("Error Loading Event: Event not found");
           showErrorToast(i18n.t("events.eventEditor.errorLoading"));
         }
       }

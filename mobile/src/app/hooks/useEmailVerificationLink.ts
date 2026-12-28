@@ -18,7 +18,7 @@ import * as Linking from "expo-linking";
 import { dataInit } from "@/app/init/data";
 import { resolveBootDeepLink, runAfterBoot } from "@/app/init/pendingDeepLink";
 import { navigationRef } from "@/app/navigation";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast, showSuccessToast } from "@/utils/toast";
 
 const handledCodes = new Set<string>();
@@ -68,7 +68,7 @@ export function useEmailVerificationLink() {
       handledCodes.add(oobCode);
       runAfterBoot(() =>
         verifyEmail(oobCode, dispatch, t).catch((error) => {
-          log(`Error handling verification link: ${error}`, "error");
+          logError("Error handling verification link", error);
           showErrorToast(t("auth.verifyLink.failed"));
         })
       );

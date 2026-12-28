@@ -24,7 +24,7 @@ import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { formatDate, formatTime, parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { isValidUserId } from "@/utils/userId";
 
@@ -86,7 +86,7 @@ export function InviteEventCard({
         setRefreshKey((prev: number) => prev + 1);
       }
     } catch (error) {
-      log(`Error Inviting User: ${error}`, "error");
+      logError("Error Inviting User", error);
       showErrorToast(t("invite.eventCard.inviteError"));
     }
   }, [user, event, t]);

@@ -29,7 +29,7 @@ import { deleteUserData } from "@/services/firebase/user";
 import { removeAllData } from "@/services/local/async";
 import { UserState, clearStorage } from "@/store/UserSlice";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 type ReauthMethod = "google" | "apple" | "password";
@@ -88,14 +88,9 @@ export function useDeleteAccount() {
         ) &&
         appleAuthorizationCode
       ) {
-        try {
-          await revokeSignInWithAppleToken(appleAuthorizationCode);
-        } catch (error) {
-          log(
-            `Error revoking Apple token (continuing anyway): ${error}`,
-            "warn"
-          );
-        }
+        await revokeSignInWithAppleToken(appleAuthorizationCode).catch(
+          (error) => logError("Error revoking Apple token", error)
+        );
       }
 
       await deleteUser(user);
@@ -143,7 +138,7 @@ export function useDeleteAccount() {
           await finalizeAccountDeletion(user, authorizationCode ?? undefined);
         }
       } catch (error) {
-        log(`Error Deleting Account (${method}): ${error}`, "error");
+        logError(`Error Deleting Account (${method})`, error);
         showErrorToast(i18n.t("settings.deleteAccount.errorDeletingAccount"));
       } finally {
         setDeleting(false);
@@ -224,7 +219,7 @@ export function useDeleteAccount() {
           i18n.t("settings.deleteAccount.incorrectPassword")
         );
       } else {
-        log(`Error Deleting Account (password): ${error}`, "error");
+        logError("Error Deleting Account (password)", error);
         showErrorToast(i18n.t("settings.deleteAccount.errorDeletingAccount"));
       }
     } finally {

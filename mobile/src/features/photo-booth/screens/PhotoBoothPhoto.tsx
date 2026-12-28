@@ -30,7 +30,7 @@ import {
 } from "@/services/photo-booth/localPhotos";
 import { UserState } from "@/store/UserSlice";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast, showWarningToast } from "@/utils/toast";
 
 import { GalleryPhotoItem } from "../components/gallery/GalleryPhotoItem";
@@ -96,7 +96,10 @@ export function PhotoBoothPhoto() {
         showWarningToast(t("photoBooth.photo.deletionCancelled"));
         return;
       }
-      log(`Error deleting photo: ${error} ${JSON.stringify(photo)}`, "error");
+      logError(
+        `Error deleting photo: ${error} ${JSON.stringify(photo)}`,
+        error
+      );
       showErrorToast(t("photoBooth.photo.errorDeletingPhoto"));
     }
   }, [navigation, userId, photo, isOnline, t]);
@@ -155,7 +158,7 @@ export function PhotoBoothPhoto() {
       await downloadCloudPhoto(photo, userId);
       setPhoto({ ...photo, type: "both" });
     } catch (error) {
-      log(`Error Downloading Photo: ${error}`, "error");
+      logError("Error Downloading Photo", error);
       showErrorToast(t("photoBooth.photo.errorDownloadingPhoto"));
     } finally {
       setDownloading(false);

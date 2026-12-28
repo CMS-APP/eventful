@@ -20,7 +20,6 @@ import { PollView } from "@/features/inspiration/components/PollView";
 import { PostsView } from "@/features/inspiration/posts/PostsView";
 import { isUserAdmin } from "@/services/firebase/backend";
 import { UserState } from "@/store/UserSlice";
-import { log } from "@/utils/logging";
 
 import { HomeButtons } from "../components/HomeButtons";
 import { HomeNextEvent } from "../components/HomeNextEvent";
@@ -37,12 +36,7 @@ export function HomeScreen(_: HomeScreenProps) {
   const { isOnline } = useNetwork();
 
   const checkIsAdmin = useCallback(async () => {
-    try {
-      const isAdmin = await isUserAdmin();
-      setIsAdmin(isAdmin);
-    } catch (error) {
-      log("Error checking if user is admin: " + error, "warn");
-    }
+    setIsAdmin(await isUserAdmin().catch(() => false));
   }, []);
 
   useEffect(() => {

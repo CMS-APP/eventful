@@ -4,7 +4,7 @@ import { useFocusRefresh } from "@/app/hooks/useFocusRefresh";
 import { getEvents } from "@/services/photo-booth/events";
 import { GalleryPhoto } from "@/types/photoBoothGallery";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 const MAX_SHOTS = 8;
 
@@ -30,7 +30,7 @@ export function useLatestPhotoBoothShots(userId: string) {
         .slice(0, MAX_SHOTS);
       setShots(latest);
     } catch (error) {
-      log(`Error loading latest photo booth shots: ${error}`, "error");
+      logError("Error loading latest photo booth shots", error);
       setShots([]);
     }
   }, [userId]);

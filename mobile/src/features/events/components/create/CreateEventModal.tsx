@@ -20,7 +20,7 @@ import { createEventInDatabase } from "@/services/firebase/event";
 import { maybeRequestReview } from "@/services/review/review";
 import { UserState } from "@/store/UserSlice";
 import { Event, NewEvent } from "@/types/Event";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 interface CreateEventModalProps {
@@ -66,7 +66,7 @@ export function CreateEventModal({
 
       navigation.navigate("EventEdit", { event });
     } catch (error) {
-      log(`Error Creating Event: ${error}`, "error");
+      logError("Error Creating Event", error);
       showErrorToast(t("events.createEvent.errorCreating"));
     }
   }, [draftEvent, eventName, userId, navigation, setShowModal, t]);

@@ -16,7 +16,7 @@ import { Poll } from "@/types/Poll";
 import { PollVote } from "@/types/PollVote";
 import { Post } from "@/types/Post";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
 import { isUserAdmin } from "./backend";
@@ -83,7 +83,7 @@ export async function getPostsFromDatabase(): Promise<Post[]> {
     posts.sort((a, b) => b?.createdAt?.localeCompare(a?.createdAt));
     return posts as Post[];
   } catch (error) {
-    log(`Error getting posts: ${error}`, "error");
+    logError("Error getting posts", error);
     return [];
   }
 }
@@ -151,7 +151,7 @@ export async function getVoteForUserInDatabase(
     );
     return votes[0] as PollVote | null;
   } catch (error) {
-    log(`Error getting votes: ${error}`, "error");
+    logError("Error getting votes", error);
     return null;
   }
 }
@@ -164,7 +164,7 @@ export async function getVotesInDatabase(poll: Poll): Promise<PollVote[]> {
     );
     return votes as PollVote[];
   } catch (error) {
-    log(`Error getting votes: ${error}`, "error");
+    logError("Error getting votes", error);
     return [];
   }
 }
@@ -174,7 +174,7 @@ export async function getPollInDatabase(): Promise<Poll | null> {
     const polls = await getDocuments(API_COLLECTIONS.POLL);
     return (polls[0] as Poll) || null;
   } catch (error) {
-    log(`Error getting poll: ${error}`, "error");
+    logError("Error getting poll", error);
     return null;
   }
 }

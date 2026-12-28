@@ -37,7 +37,7 @@ import { UserState, setProfilePictureHash } from "@/store/UserSlice";
 import { User } from "@/types/User";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function AccountPicture() {
@@ -102,7 +102,7 @@ export function AccountPicture() {
         }
       }, 10);
     } catch (error) {
-      log(`Error Opening Photos: ${error}`, "error");
+      logError("Error Opening Photos", error);
       showErrorToast(t("account.accountPicture.errorOpeningPhotos"));
     } finally {
       setImageLoading(false);
@@ -130,7 +130,7 @@ export function AccountPicture() {
       await deleteImageAsync(`profilePhotos/${userId}/profilePicture`);
       dispatch(setProfilePictureHash(undefined));
     } catch (error) {
-      log(`Error Deleting Photo: ${error}`, "error");
+      logError("Error Deleting Photo", error);
       showErrorToast(t("account.accountPicture.errorDeletingPhoto"));
     } finally {
       setImageLoading(false);
@@ -215,7 +215,7 @@ export function AccountPicture() {
           source={{ uri: image }}
           style={styles.image}
           onError={() => {
-            log("Error Loading Photo", "error");
+            logError("Error Loading Photo");
             showErrorToast(t("account.accountPicture.errorLoadingPhoto"));
           }}
         />

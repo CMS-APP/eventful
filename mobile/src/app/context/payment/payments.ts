@@ -7,7 +7,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { AppStackParamList } from "@/app/navigation";
 import i18n from "@/locale/i18n";
 import { Subscription } from "@/types/Subscription";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { SubscriptionTypes } from "./const";
 
@@ -24,7 +24,7 @@ function getSubscriptionProduct(
     SubscriptionTypes[key.toUpperCase() as keyof typeof SubscriptionTypes];
   const product = products.find((p) => p.identifier === value);
   if (!product) {
-    log("No product found: Payment Failed", "error");
+    logError("No product found: Payment Failed");
     return null;
   }
 

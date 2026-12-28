@@ -19,7 +19,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { trackOnboardingStarted } from "@/services/analytics/events";
 import { handleSignOut } from "@/services/firebase/auth";
 import { clearStorage } from "@/store/UserSlice";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { OnboardingLayout } from "../components/OnboardingLayout";
@@ -39,7 +39,7 @@ export function OnboardingWelcomeScreen({
       await handleSignOut();
       await signOutNavigation();
     } catch (error) {
-      log(`Error Signing Out: ${error}`, "error");
+      logError("Error Signing Out", error);
       showErrorToast(t("onboarding.welcome.errorSigningOut"));
     }
   }

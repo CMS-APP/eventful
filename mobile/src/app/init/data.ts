@@ -27,7 +27,7 @@ import {
 import { checkIsOnline } from "@/services/network";
 import { clearStorage, setUserData, setUserInSentry } from "@/store/UserSlice";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { notificationsInit } from "./notifications";
 import { checkIfUpdateRequired } from "./version";
@@ -37,9 +37,10 @@ export async function dataInit(dispatch: Dispatch, nextStep?: () => void) {
     return runDataInit(dispatch, true, nextStep);
   }
 
-  const result = await runDataInit(dispatch, false, nextStep).catch((error) =>
-    log(`Offline boot failed: ${error}`, "warn")
-  );
+  const result = await runDataInit(dispatch, false, nextStep).catch((error) => {
+    logError("Offline boot failed", error);
+    return null;
+  });
   return result === "Main" ? result : "Offline";
 }
 
@@ -76,7 +77,7 @@ async function runDataInit(
       try {
         await signOut(FIREBASE_AUTH);
       } catch (error) {
-        log(`Error signing out: ${error}`, "error");
+        logError("Error signing out", error);
       }
       dispatch(clearStorage());
       return "Auth";
@@ -84,7 +85,6 @@ async function runDataInit(
     if (code !== "auth/network-request-failed") {
       throw error;
     }
-    log("Skipping auth reload: network unavailable", "warn");
   }
 
   const hasFederatedProvider = user.providerData.some(
@@ -129,7 +129,7 @@ async function runDataInit(
   savePrivateUserData(user.uid, {
     ...deviceInfo,
     lastLaunchedAt: serverTimestamp()
-  }).catch((error) => log(`Error saving device info: ${error}`, "error"));
+  }).catch((error) => logError("Error saving device info", error));
   const finalDataWithDeviceInfo: User = {
     ...userDetails,
     ...(deviceInfo as Partial<User>)
@@ -169,7 +169,7 @@ export function useDataInit() {
       );
       resolveBootDeepLink(result);
     } catch (error) {
-      log(`Error initialising app: ${error}`, "error");
+      logError("Error initialising app", error);
       resolveBootDeepLink("Error");
       setBootError(error instanceof Error ? error : new Error(String(error)));
     } finally {

@@ -23,7 +23,7 @@ import { openInMaps } from "@/services/maps/openInMaps";
 import { maybeRequestReview } from "@/services/review/review";
 import { parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { InviteButtons } from "../components/InviteButtons";
@@ -66,7 +66,7 @@ export function EventInviteHomeScreen({
         }
       } catch (error) {
         setResponse(response);
-        log(`Error Updating Response: ${error}`, "error");
+        logError("Error Updating Response", error);
         showErrorToast(t("invite.home.updateResponseError"));
       }
     },

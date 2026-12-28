@@ -6,7 +6,7 @@ import {
   checkIfPhotoBoothSubscription,
   checkIfPremiumSubscription
 } from "@/app/context/payment/const";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export const APIKeys = {
   apple: "appl_vEgCoymbcARgHbeFJiIwklqnzLs",
@@ -41,7 +41,7 @@ export async function storeSignOut() {
   try {
     await Purchases.logOut();
   } catch (error) {
-    log(`Error signing out from RevenueCat: ${error}`, "error");
+    logError("Error signing out from RevenueCat", error);
   }
 }
 
@@ -57,7 +57,7 @@ export async function hasPhotoBoothAccess(): Promise<boolean> {
       checkIfPhotoBoothSubscription(customerInfo)
     );
   } catch (error) {
-    log(`Error reading cached subscription: ${error}`, "warn");
+    logError("Error reading cached subscription", error);
     return false;
   }
 }

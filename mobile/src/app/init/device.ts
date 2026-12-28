@@ -7,7 +7,7 @@ import * as Device from "expo-device";
 
 import { appLanguage } from "@/locale/i18n";
 import type { PrivateUserData } from "@/services/firebase/user";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { getCurrentVersion } from "./version";
 
@@ -32,7 +32,7 @@ export function getDeviceInfo(): PrivateUserData {
     }
     payload.language = appLanguage;
   } catch (error) {
-    log(`Error getting device info: ${error}`, "error");
+    logError("Error getting device info", error);
     return {};
   }
 

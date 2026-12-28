@@ -7,7 +7,7 @@ import { getUserInfo } from "@/services/firebase/user";
 import { syncUserPicture } from "@/services/local/cache";
 import { UserState } from "@/store/UserSlice";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 interface ProfilePictureCacheEntry {
@@ -67,7 +67,7 @@ export function useAccountProfilePicture() {
         })
         .catch((error) => {
           if (!cancelled) {
-            log(`Error syncing profile picture: ${error}`, "error");
+            logError("Error syncing profile picture", error);
             showErrorToast(i18n.t("account.accountPicture.errorLoadingPhoto"));
             setImage(null);
             setLoading(false);

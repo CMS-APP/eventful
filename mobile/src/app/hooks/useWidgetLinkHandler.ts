@@ -11,7 +11,6 @@ import {
   isBootReadyOnMain,
   setPendingDeepLink
 } from "@/app/init/pendingDeepLink";
-import { log } from "@/utils/logging";
 
 async function navigateToWidgetTarget(queryParams: Linking.QueryParams) {
   const eventId = String(queryParams.eventId);
@@ -35,8 +34,6 @@ async function handleWidgetUrl(url: string) {
     await navigateToWidgetTarget(queryParams);
   } else if (isBootPending()) {
     setPendingDeepLink(() => navigateToWidgetTarget(queryParams));
-  } else {
-    log("Widget navigation discarded: app did not boot to Main", "warn");
   }
 }
 

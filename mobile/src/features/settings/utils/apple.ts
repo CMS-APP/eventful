@@ -3,7 +3,7 @@ import auth from "@react-native-firebase/auth";
 
 import { Platform } from "react-native";
 
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export async function revokeSignInWithAppleToken(authorizationCode: string) {
   try {
@@ -13,7 +13,7 @@ export async function revokeSignInWithAppleToken(authorizationCode: string) {
 
     await auth().revokeToken(authorizationCode);
   } catch (error) {
-    log(`Error revoking Apple token: ${error}`, "error");
+    logError("Error revoking Apple token", error);
     throw error;
   }
 }

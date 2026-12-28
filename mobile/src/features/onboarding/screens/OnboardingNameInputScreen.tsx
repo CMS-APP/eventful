@@ -25,7 +25,7 @@ import {
 } from "@/services/firebase/user";
 import { UserState, setUserData } from "@/store/UserSlice";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { capitalize, checkNames, checkUsernameValid } from "@/utils/validation";
 
@@ -97,7 +97,7 @@ export function OnboardingNameInputScreen({
       dispatch(setUserData(dataWithMillis));
       navigation.navigate("OnboardingNotifications");
     } catch (error) {
-      log(`Error Creating Account: ${error}`, "error");
+      logError("Error Creating Account", error);
       showErrorToast(t("onboarding.nameInput.errorCreatingAccount"));
     } finally {
       setSubmitting(false);
@@ -138,10 +138,7 @@ export function OnboardingNameInputScreen({
           setHelperText(t("onboarding.nameInput.usernameAvailable"));
         }
       } catch (error) {
-        log(
-          `Username validation failed: ${error instanceof Error ? error.message : String(error)}`,
-          "warn"
-        );
+        logError("Username validation failed", error);
         setUsernameValid(false);
         setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }

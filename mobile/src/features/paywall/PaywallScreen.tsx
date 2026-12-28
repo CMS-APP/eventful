@@ -25,7 +25,7 @@ import {
   trackSubscribeButtonClicked
 } from "@/services/analytics/events";
 import { Subscription } from "@/types/Subscription";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { AllStackParamList } from "../../app/navigation";
@@ -116,7 +116,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
         navigation as StackNavigationProp<AppStackParamList>
       );
     } catch (error) {
-      log(`Error Subscribing: ${error}`, "error");
+      logError("Error Subscribing", error);
       const errorCode = (error as { code?: string })?.code;
       if (errorCode === PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR) {
         showErrorToast(t("paywall.paywallScreen.purchasesNotAllowed"));

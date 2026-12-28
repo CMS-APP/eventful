@@ -12,7 +12,7 @@ import {
 } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
 import { PB_CONFIG, PhotoBoothConfig } from "@/types/PhotoBoothConfig";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 type ConfigState = {
@@ -131,7 +131,7 @@ export function PhotoBoothSettingsProvider({
       const appliedConfig = applyConfigWithDefaults(fetchedConfig, premium);
       setConfig(appliedConfig);
     } catch (error) {
-      log(`Error Loading Settings: ${error}`, "error");
+      logError("Error Loading Settings", error);
       showErrorToast(
         i18n.t("photoBooth.settingsProvider.errorLoadingSettings")
       );

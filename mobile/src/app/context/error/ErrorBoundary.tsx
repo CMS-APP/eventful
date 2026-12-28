@@ -4,6 +4,8 @@ import React, { Component, ReactNode } from "react";
 
 import * as Updates from "expo-updates";
 
+import { logError } from "@/utils/logging";
+
 import { ErrorFallback } from "./ErrorFallback";
 
 interface ErrorBoundaryState {
@@ -56,7 +58,8 @@ export class ErrorBoundary extends Component<
       });
 
       await Updates.reloadAsync();
-    } catch {
+    } catch (error) {
+      logError("Error reloading app", error);
       this.setState({
         hasError: false,
         error: null

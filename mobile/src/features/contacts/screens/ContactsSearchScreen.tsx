@@ -17,7 +17,7 @@ import { ProfileButton } from "@/features/profile/components/ProfileButton";
 import { trackContactsSearchPerformed } from "@/services/analytics/events";
 import { userSearch } from "@/services/firebase/backend";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { ContactsSearch } from "../components/ContactsSearch";
@@ -47,7 +47,7 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
       setUsers(users);
       trackContactsSearchPerformed();
     } catch (error) {
-      log(`Error Loading Users: ${error}`, "error");
+      logError("Error Loading Users", error);
       showErrorToast(t("contacts.search.loadUsersError"));
     } finally {
       setLoading(false);

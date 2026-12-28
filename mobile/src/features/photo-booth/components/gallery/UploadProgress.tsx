@@ -19,7 +19,7 @@ import { downloadCloudPhotos } from "@/services/photo-booth/cloudPhotos";
 import { convertEventTitleToHash } from "@/services/photo-booth/utils";
 import { UserState } from "@/store/UserSlice";
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast, showSuccessToast } from "@/utils/toast";
 
 import { SyncActionRow } from "./SyncActionRow";
@@ -80,7 +80,7 @@ export function UploadProgress({
       await downloadCloudPhotos(event, photoState.cloud);
       await refreshEvent(event);
     } catch (error) {
-      log(`Error Downloading Photos: ${error}`, "error");
+      logError("Error Downloading Photos", error);
       showErrorToast(t("photoBooth.uploadProgress.errorDownloadingPhotos"));
     } finally {
       setDownloading(false);
@@ -121,7 +121,7 @@ export function UploadProgress({
       Clipboard.setString(url);
       showSuccessToast(t("photoBooth.uploadProgress.linkCopied"));
     } catch (error) {
-      log(`Error Copying Link: ${error}`, "error");
+      logError("Error Copying Link", error);
       showErrorToast(t("photoBooth.uploadProgress.errorCopyingLink"));
     }
   }, [canCopyWebGalleryLink, event.eventTitle, isSyncing, userId, t]);

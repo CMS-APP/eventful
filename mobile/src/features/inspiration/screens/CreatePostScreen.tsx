@@ -17,7 +17,7 @@ import { createPostInDatabase } from "@/services/firebase/inspiration";
 import { UserState } from "@/store/UserSlice";
 import { Photo } from "@/types/Photo";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { UploadPhoto } from "../components/UploadPhoto";
@@ -45,7 +45,7 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
       setLoading(false);
       navigation.goBack();
     } catch (error) {
-      log(`Error Creating Post: ${error}`, "error");
+      logError("Error Creating Post", error);
       showErrorToast(t("inspiration.createPost.error"));
     } finally {
       setLoading(false);

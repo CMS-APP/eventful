@@ -8,7 +8,7 @@ import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
 import { getAllEvents } from "@/services/firebase/event";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 export function useNextEvent(event: Event | null) {
@@ -48,7 +48,7 @@ export function useNextEvent(event: Event | null) {
       setAccepted(guests.filter((guest) => guest.response === "accept"));
       hasLoadedOnce.current = true;
     } catch (error) {
-      log(`Error loading next event: ${error}`, "error");
+      logError("Error loading next event", error);
     } finally {
       setLoading(false);
     }

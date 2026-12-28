@@ -8,7 +8,7 @@ import { textFormatter } from "@/design-system/tokens/fonts";
 import i18n from "@/locale/i18n";
 import { Event } from "@/types/Event";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -249,7 +249,7 @@ export async function createNotificationForEvent(event: Event) {
         );
       }
     } catch (error) {
-      log(`Error scheduling ${reminder.type} reminder: ${error}`, "info");
+      logError(`Error scheduling ${reminder.type} reminder`, error);
     }
   }
 }

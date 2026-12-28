@@ -16,7 +16,7 @@ import {
   getSelectedBackground,
   saveBackgroundSelection
 } from "@/services/photo-booth/backgrounds";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { PhotoBoothBackgroundContext } from "./PhotoBoothBackgroundContext";
 
@@ -40,7 +40,7 @@ export function PhotoBoothBackgroundProvider({
         setSelectedBackground(background);
         setBackgroundMode(background ? mode : "plain");
       } catch (error) {
-        log(`Error loading photo booth background: ${error}`, "error");
+        logError("Error loading photo booth background", error);
       }
     }
     load();

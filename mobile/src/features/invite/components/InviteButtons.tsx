@@ -12,7 +12,7 @@ import { getEventGuestList } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { InviteMenuRow } from "./InviteMenuRow";
 
@@ -35,7 +35,7 @@ export function InviteButtons({
       const guests = await getEventGuestList(event.id);
       setGuestCount(guests.length + 1);
     } catch (error) {
-      log(`Error fetching guest count: ${error}`, "error");
+      logError("Error fetching guest count", error);
     }
   }, [event]);
 

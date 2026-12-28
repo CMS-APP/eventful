@@ -37,7 +37,7 @@ import { PB_CONFIG, PhotoBoothConfig } from "@/types/PhotoBoothConfig";
 import { PollVote } from "@/types/PollVote";
 import { PostLike } from "@/types/PostLike";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { deleteUserGalleryAsync, deleteUserImageAsnyc } from "./storage";
 
@@ -51,7 +51,7 @@ export function convertTimestampsToMillis(user: User) {
     }
     return user;
   } catch (error) {
-    log(`Error converting timestamps to millis: ${error}`, "error");
+    logError("Error converting timestamps to millis", error);
     return user;
   }
 }
@@ -132,7 +132,7 @@ async function deleteUserEvents(userId: string) {
     );
     await Promise.all(eventsDeletePromises);
   } catch (error) {
-    log(`Error deleting user events: ${error}`, "error");
+    logError("Error deleting user events", error);
     throw error;
   }
 }
@@ -157,7 +157,7 @@ async function deleteUserInvites(userId: string) {
       )
     );
   } catch (error) {
-    log(`Error deleting user invites: ${error}`, "error");
+    logError("Error deleting user invites", error);
     throw error;
   }
 }
@@ -234,7 +234,7 @@ async function deleteUserPollVotes(userId: string) {
 
     await Promise.all(deletePromises);
   } catch (error) {
-    log(`Error deleting user poll votes: ${error}`, "error");
+    logError("Error deleting user poll votes", error);
     throw error;
   }
 }
@@ -252,7 +252,7 @@ async function deleteUserPostLikes(userId: string) {
 
     await Promise.all(deletePromises);
   } catch (error) {
-    log(`Error deleting user post likes: ${error}`, "error");
+    logError("Error deleting user post likes", error);
     throw error;
   }
 }
@@ -300,7 +300,7 @@ async function deleteUserPhotoBoothConfig(userId: string) {
   try {
     await deleteDocument(API_COLLECTIONS.PHOTO_BOOTH_CONFIG, userId);
   } catch (error) {
-    log(`Error deleting user photo booth config: ${error}`, "error");
+    logError("Error deleting user photo booth config", error);
     throw error;
   }
 }
@@ -326,7 +326,7 @@ export async function deleteUserData(userId: string): Promise<void> {
     await deleteDocument(...privateUserPath(userId));
     await deleteDocument(API_COLLECTIONS.USER, userId);
   } catch (error) {
-    log(`Error deleting user data: ${error}`, "error");
+    logError("Error deleting user data", error);
     throw error;
   }
 }
@@ -446,7 +446,7 @@ async function removeUserFromAllInvites(senderId: string, userId: string) {
     );
     await Promise.all(deletePromises);
   } catch (error) {
-    log(`Error removing user from all invites: ${error}`, "error");
+    logError("Error removing user from all invites", error);
   }
 }
 
@@ -538,7 +538,7 @@ export async function readFollowNotification(notificationId: string) {
       notificationId
     );
   } catch (error) {
-    log(`Error reading follow notification: ${error}`, "error");
+    logError("Error reading follow notification", error);
   }
 }
 
@@ -550,7 +550,7 @@ export async function readUpdateNotification(notificationId: string) {
       notificationId
     );
   } catch (error) {
-    log(`Error reading update notification: ${error}`, "error");
+    logError("Error reading update notification", error);
   }
 }
 
@@ -638,7 +638,7 @@ export async function cleanupOrphanedData(userId: string) {
       deleteOrphanedNotifications(userId)
     ]);
   } catch (error) {
-    log(`Error cleaning up orphaned data: ${error}`, "error");
+    logError("Error cleaning up orphaned data", error);
   }
 }
 
@@ -745,7 +745,6 @@ export async function removeProfilePictureHash(userId: string) {
 }
 
 export async function removeExpoToken(userId: string) {
-  log("Removing expo token from user", "debug");
   const expoToken = await getExpoToken();
   if (!expoToken) {
     return;

@@ -18,7 +18,7 @@ import {
   getUsersFromFollowing
 } from "@/services/firebase/user";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { ProfileButton } from "../components/ProfileButton";
@@ -46,7 +46,7 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
       }
       setUsers(users);
     } catch (error) {
-      log("Error getting users: " + error, "error");
+      logError("Error getting users", error);
       showErrorToast(t("profile.profileFollowers.errorGettingUsers"));
     } finally {
       setLoading(false);

@@ -14,7 +14,6 @@ import { buildNestedResetState, navigationRef } from "@/app/navigation";
 import { getEventInfo } from "@/services/firebase/event";
 import { getInviteInfo } from "@/services/firebase/invite";
 import { getUserInfo } from "@/services/firebase/user";
-import { log } from "@/utils/logging";
 
 const handledNotificationIds = new Set<string>();
 
@@ -97,7 +96,6 @@ export async function navigateToScreenFromNotification(response: any) {
 
   const { screen, params } = response.notification.request.content.data;
   if (!params || !screen) {
-    log("Notification navigation failed", "warn");
     return;
   }
 
@@ -105,8 +103,6 @@ export async function navigateToScreenFromNotification(response: any) {
     await navigateToNotificationTarget(params, screen);
   } else if (isBootPending()) {
     setPendingDeepLink(() => navigateToNotificationTarget(params, screen));
-  } else {
-    log("Notification navigation discarded: app did not boot to Main", "warn");
   }
 }
 

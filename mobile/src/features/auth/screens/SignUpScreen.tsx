@@ -12,7 +12,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { handleSignUp } from "@/services/firebase/auth";
 import { sendVerificationEmail } from "@/services/firebase/backend";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { emailValid, passwordValid } from "@/utils/validation";
 
@@ -77,16 +77,12 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
         const response = await sendVerificationEmail(user);
         verificationSent = response.ok;
         if (!response.ok) {
-          log(
-            `Verification email failed after sign up (${response.status})`,
-            "error"
+          logError(
+            `Verification email failed after sign up (${response.status})`
           );
         }
       } catch (error) {
-        log(
-          `Error sending verification email after sign up: ${error}`,
-          "error"
-        );
+        logError("Error sending verification email after sign up", error);
       }
 
       if (verificationSent) {
@@ -103,7 +99,7 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
 
       navigation.replace("SignIn", { email: trimmedEmail, password });
     } catch (error) {
-      log(`Error Signing Up: ${error}`, "error");
+      logError("Error Signing Up", error);
       showErrorToast(t("auth.signUp.errorSigningUp"));
       Alert.alert(t("common.error"), t("auth.shared.unexpectedError"));
     } finally {

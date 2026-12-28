@@ -19,7 +19,7 @@ import { UserState } from "@/store/UserSlice";
 import { User } from "@/types/User";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { isValidUserId } from "@/utils/userId";
 
@@ -48,7 +48,7 @@ export function FollowButton({
       setStatus(isFollowingMe ? "followBack" : "follow");
       onFollowingChange?.(false);
     } catch {
-      log("Failed to unfollow user", "error");
+      logError("Failed to unfollow user");
       showErrorToast(t("components.followButton.failedToUnfollow"));
     }
   }, [userId, user.uid, isFollowingMe, onFollowingChange, t]);

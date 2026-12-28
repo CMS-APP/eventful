@@ -11,7 +11,7 @@ import { openSubscriptionManagement } from "@/app/update";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
 import { savePrivateUserData } from "@/services/firebase/user";
 import { UserState, setEmailNotifications } from "@/store/UserSlice";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { ChangeNameModal } from "./ChangeNameModal";
@@ -47,7 +47,7 @@ export function AccountSettings() {
       dispatch(setEmailNotifications(newValue));
       trackSettingsNotificationsToggled("email", newValue);
     } catch (error) {
-      log(`Error Updating Email Notifications: ${error}`, "error");
+      logError("Error Updating Email Notifications", error);
       showErrorToast(
         t("settings.accountSettings.errorUpdatingEmailNotifications")
       );
@@ -78,7 +78,7 @@ export function AccountSettings() {
     try {
       await restorePermissions();
     } catch (error) {
-      log(`Error Restoring Purchases: ${error}`, "error");
+      logError("Error Restoring Purchases", error);
       showErrorToast(t("settings.accountSettings.errorRestoringPurchases"));
     } finally {
       setIsRestoring(false);
@@ -89,7 +89,7 @@ export function AccountSettings() {
     try {
       await openSubscriptionManagement();
     } catch (error) {
-      log(`Error Opening Settings: ${error}`, "error");
+      logError("Error Opening Settings", error);
       showErrorToast(t("settings.accountSettings.errorOpeningSettings"));
     }
   }, [t]);

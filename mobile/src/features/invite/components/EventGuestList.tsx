@@ -14,7 +14,7 @@ import { padding } from "@/design-system/tokens/padding";
 import { responseLabel } from "@/features/invite/responseLabels";
 import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 interface EventGuestListProps {
   event: Event;
@@ -42,7 +42,7 @@ export function EventGuestList({ event }: EventGuestListProps) {
       const guests = await getEventGuestList(event.id);
       setGuests(guests);
     } catch (error) {
-      log(`Error fetching guest list: ${error}`, "error");
+      logError("Error fetching guest list", error);
     }
   }, [event.id]);
 

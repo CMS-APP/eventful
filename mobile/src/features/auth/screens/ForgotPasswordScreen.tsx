@@ -11,7 +11,7 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { forgotPassword } from "@/services/firebase/backend";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { emailValid } from "@/utils/validation";
 
@@ -50,7 +50,7 @@ export function ForgotPasswordScreen({
       }
       return true;
     } catch (error) {
-      log(`Error requesting password reset: ${error}`, "error");
+      logError("Error requesting password reset", error);
       showErrorToast(t("auth.forgotPassword.errorSendingResetLink"));
       Alert.alert(t("common.error"), t("auth.shared.unexpectedError"));
       return false;

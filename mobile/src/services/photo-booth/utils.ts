@@ -1,7 +1,7 @@
 import * as Crypto from "expo-crypto";
 
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export function getPhotoIdSplit(photo: GalleryPhoto) {
   const photoId = photo.photoId;
@@ -20,7 +20,7 @@ export function checkIfPhotoExistsInLocalEvent(
 export async function convertEventTitleToHash(eventTitle: string) {
   try {
     if (!eventTitle || typeof eventTitle !== "string") {
-      log("Event title must be a non-empty string", "error");
+      logError("Event title must be a non-empty string");
       return "";
     }
 
@@ -39,7 +39,7 @@ export async function convertEventTitleToHash(eventTitle: string) {
 
     return shortHash;
   } catch (error) {
-    log(`PhotoBooth: Error converting event title to hash: ${error}`, "error");
+    logError("PhotoBooth: Error converting event title to hash", error);
     throw error;
   }
 }

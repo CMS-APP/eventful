@@ -2,7 +2,7 @@ import { Linking, Platform } from "react-native";
 
 import i18n from "@/locale/i18n";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 const GOOGLE_MAPS_IOS_SCHEME = "comgooglemaps://";
@@ -22,7 +22,7 @@ async function openGoogleMaps(query: string) {
 function openOrShowError(action: () => Promise<void>) {
   action().catch((error) => {
     showErrorToast(i18n.t("services.maps.openError"));
-    log("Error Opening Maps: " + error, "error");
+    logError("Error Opening Maps", error);
   });
 }
 
@@ -56,6 +56,6 @@ export async function openInMaps(address: string) {
     );
   } catch (error) {
     showErrorToast(i18n.t("services.maps.openError"));
-    log("Error Opening Maps: " + error, "error");
+    logError("Error Opening Maps", error);
   }
 }

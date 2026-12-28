@@ -4,7 +4,7 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
 
 import { getData, saveData } from "@/services/local/async";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
 export type PhotoBoothBackground = {
@@ -105,7 +105,7 @@ export async function saveBackgroundSelection(
     await AsyncStorage.setItem(BACKGROUND_MODE_KEY, mode);
     if (id) await AsyncStorage.setItem(SELECTED_BACKGROUND_KEY, id);
   } catch (error) {
-    log(`Error saving photo booth background: ${error}`, "error");
+    logError("Error saving photo booth background", error);
   }
 }
 

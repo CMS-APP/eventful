@@ -22,7 +22,7 @@ import { UserState } from "@/store/UserSlice";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { formatDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { SectionButton } from "../components/edit/SectionButton";
@@ -57,7 +57,7 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
       const { upcomingEvents } = await getEventsFromDatabase(userId);
       await createNotificationsForEvents(upcomingEvents);
     } catch (error) {
-      log(`Error Deleting Event: ${error}`, "error");
+      logError("Error Deleting Event", error);
       showErrorToast(t("events.eventEdit.errorDeleting"));
     }
   }

@@ -12,7 +12,7 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { TextButton } from "@/design-system/components/buttons/TextButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 interface PaywallButtonsProps {
@@ -41,7 +41,7 @@ export function PaywallButtons({
     try {
       await restorePermissions();
     } catch (error) {
-      log(`Error Restoring Purchases: ${error}`, "error");
+      logError("Error Restoring Purchases", error);
       showErrorToast(t("settings.accountSettings.errorRestoringPurchases"));
     }
   }

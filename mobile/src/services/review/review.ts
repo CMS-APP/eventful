@@ -1,7 +1,7 @@
 import * as StoreReview from "expo-store-review";
 
 import { getData, saveData } from "@/services/local/async";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 const PROMPT_HISTORY_KEY = "device:reviewPromptHistory";
 const PROMPT_CHANCE = 0.25;
@@ -35,10 +35,10 @@ export async function maybeRequestReview(chance = PROMPT_CHANCE) {
           Date.now()
         ]);
       } catch (error) {
-        log(`Error requesting review: ${error}`, "error");
+        logError("Error requesting review", error);
       }
     }, PROMPT_DELAY_MS);
   } catch (error) {
-    log(`Error checking review prompt: ${error}`, "error");
+    logError("Error checking review prompt", error);
   }
 }

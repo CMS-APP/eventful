@@ -24,7 +24,7 @@ import {
 } from "@/services/local/cache";
 import { UserState, setProfilePictureHash } from "@/store/UserSlice";
 import { User } from "@/types/User";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { isValidUserId } from "@/utils/userId";
 
@@ -82,7 +82,7 @@ export function AccountPictureCameraModal({
 
       navigation.goBack();
     } catch (error) {
-      log(`Error Saving Photo: ${error}`, "error");
+      logError("Error Saving Photo", error);
       showErrorToast(t("account.accountPictureCameraModal.errorSavingPhoto"));
     } finally {
       setIsLoading(false);

@@ -10,7 +10,7 @@ import {
   getCacheSize
 } from "@/services/local/cache";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function useDataActions() {
@@ -33,7 +33,7 @@ export function useDataActions() {
         i18n.t("settings.dataActions.cacheCleared")
       );
     } catch {
-      log("Error Clearing Cache", "error");
+      logError("Error Clearing Cache");
       showErrorToast(i18n.t("settings.dataActions.errorClearingCache"));
     } finally {
       setClearingCache(false);

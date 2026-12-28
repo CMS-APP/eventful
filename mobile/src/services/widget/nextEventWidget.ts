@@ -9,7 +9,7 @@ import { getInviteFromDatabase } from "@/services/firebase/invite";
 import { getUserInfo } from "@/services/firebase/user";
 import { userStore } from "@/store/UserSlice";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 const WIDGET_KIND = "EventfulWidget";
 const STORAGE_KEY = "nextEvent";
@@ -58,6 +58,6 @@ export async function syncNextEventWidget(userId?: string) {
 
     ExtensionStorage.reloadWidget(WIDGET_KIND);
   } catch (error) {
-    log(`Error syncing next event widget: ${error}`, "error");
+    logError("Error syncing next event widget", error);
   }
 }

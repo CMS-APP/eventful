@@ -25,7 +25,7 @@ import {
   isOutOfStorageError,
   saveIndividualPhoto
 } from "@/services/photo-booth/photos";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { PhotoBoothResultsButton } from "./PhotoBoothResultsButton";
@@ -95,7 +95,7 @@ export function PhotoBoothResultsButtons({
       );
     } catch (error) {
       if (isOutOfStorageError(error)) {
-        log("Error saving photo: device is out of storage", "error");
+        logError("Error saving photo: device is out of storage");
         showErrorToast(t("photoBooth.resultsButtons.outOfStorage"));
       } else {
         Alert.alert(
@@ -125,7 +125,8 @@ export function PhotoBoothResultsButtons({
 
       await sharePhoto(capturedUri);
       trackPhotoBoothPhotoShared();
-    } catch {
+    } catch (error) {
+      logError("Error sharing photo", error);
       Alert.alert(
         t("common.error"),
         t("photoBooth.resultsButtons.failedToSharePhoto")

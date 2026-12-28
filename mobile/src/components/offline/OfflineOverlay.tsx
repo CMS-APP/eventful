@@ -21,7 +21,7 @@ import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
 import { UserState } from "@/store/UserSlice";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 import { OfflineGlow } from "./OfflineGlow";
 
@@ -43,7 +43,7 @@ export function OfflineOverlay() {
   const tryAgain = () => {
     haptics.soft();
     reloadAppAsync("Reload from offline screen").catch((error) =>
-      log(`Error reloading app: ${error}`, "error")
+      logError("Error reloading app", error)
     );
   };
 

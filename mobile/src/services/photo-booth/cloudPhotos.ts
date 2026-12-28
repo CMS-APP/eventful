@@ -17,7 +17,7 @@ import { deleteDocument } from "@/services/api/delete";
 import { getDocumentsByQuery } from "@/services/api/get";
 import { GalleryEvent, GalleryPhoto } from "@/types/photoBoothGallery";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { generateUUID } from "@/utils/uuid";
 
 import { getPhotosDataLocally } from "./localPhotos";
@@ -32,7 +32,7 @@ async function getCloudPhotos(userId: string) {
 
     return photos;
   } catch (error) {
-    log(`Error getting cloud photos: ${error}`, "error");
+    logError("Error getting cloud photos", error);
     return [];
   }
 }
@@ -225,7 +225,7 @@ export async function uploadPhotosToCloud(
       onPhotoSettled?.(photo, result);
       return result;
     } catch (error) {
-      log(`Error uploading photo ${photo.photoId}: ${error}`, "error");
+      logError(`Error uploading photo ${photo.photoId}`, error);
       onPhotoSettled?.(photo, null);
       throw error;
     }

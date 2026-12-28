@@ -30,7 +30,7 @@ import {
   setUsernameUpdateDate
 } from "@/store/UserSlice";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { checkValue as checkValueUtil } from "@/utils/validation";
 
@@ -235,7 +235,7 @@ export function ChangeNameModal({
         )
       );
     } catch (error) {
-      log(`Error Changing Name: ${error}`, "error");
+      logError("Error Changing Name", error);
       showErrorToast(t("settings.changeNameModal.errorChangingName"));
     }
   }, [

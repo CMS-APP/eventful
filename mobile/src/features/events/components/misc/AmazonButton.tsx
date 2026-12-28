@@ -22,7 +22,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
 import { trackEventAmazonLinkOpened } from "@/services/analytics/events";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 const AMAZON_LABEL_KEYS = {
   Food: {
@@ -59,7 +59,7 @@ export function AmazonButton({ type }: AmazonButtonProps) {
     try {
       await Linking.openURL(link);
     } catch (error) {
-      log(`Error opening Amazon link: ${error}`, "error");
+      logError("Error opening Amazon link", error);
       navigation.navigate("WebView", { title: "Amazon", uri: link });
     }
   };

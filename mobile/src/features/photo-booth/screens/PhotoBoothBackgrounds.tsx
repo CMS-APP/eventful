@@ -33,7 +33,7 @@ import {
   getBackgroundUri,
   getBackgrounds
 } from "@/services/photo-booth/backgrounds";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 import { CheckBadge } from "../components/customise/CheckBadge";
@@ -99,7 +99,7 @@ export function PhotoBoothBackgrounds() {
       try {
         setBackgrounds(await getBackgrounds());
       } catch (error) {
-        log(`Error loading photo booth backgrounds: ${error}`, "error");
+        logError("Error loading photo booth backgrounds", error);
       }
     }
     load();
@@ -127,7 +127,7 @@ export function PhotoBoothBackgrounds() {
       setBackgrounds((previous) => [background, ...previous]);
       setPickedId(background.id);
     } catch (error) {
-      log(`Error adding photo booth background: ${error}`, "error");
+      logError("Error adding photo booth background", error);
       showErrorToast(t("photoBooth.backgrounds.addError"));
     } finally {
       setAdding(false);
@@ -142,7 +142,7 @@ export function PhotoBoothBackgrounds() {
       );
       setPickedId((previous) => (previous === background.id ? null : previous));
     } catch (error) {
-      log(`Error deleting photo booth background: ${error}`, "error");
+      logError("Error deleting photo booth background", error);
       showErrorToast(t("photoBooth.backgrounds.deleteError"));
     }
   }

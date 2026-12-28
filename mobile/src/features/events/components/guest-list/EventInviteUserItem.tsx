@@ -30,7 +30,7 @@ import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 const inviteTypeColors: Record<string, string> = {
@@ -75,7 +75,7 @@ export function EventInviteUserItem({
       try {
         await removeGuestFromEvent(event, user.uid);
       } catch (error) {
-        log(`Error Removing User: ${error}`, "error");
+        logError("Error Removing User", error);
         showErrorToast(t("events.removeUser.error"));
       }
     } else if (invite.type === "link") {

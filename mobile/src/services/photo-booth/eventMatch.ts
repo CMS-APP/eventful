@@ -1,7 +1,7 @@
 import { getEventsFromDatabase } from "@/services/firebase/event";
 import { Event } from "@/types/Event";
 import { parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 const MATCH_WINDOW_MS = 12 * 60 * 60 * 1000;
 
@@ -29,10 +29,7 @@ export async function findHostedEventForNow(
 
     return candidates[0].event;
   } catch (error) {
-    log(
-      `Error matching hosted event for photo booth session: ${error}`,
-      "error"
-    );
+    logError("Error matching hosted event for photo booth session", error);
     return null;
   }
 }

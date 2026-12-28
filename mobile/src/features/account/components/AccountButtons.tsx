@@ -24,7 +24,7 @@ import { handleSignOut } from "@/services/firebase/auth";
 import { UserState, clearStorage } from "@/store/UserSlice";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { haptics } from "@/utils/haptics";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 export function AccountButtons() {
@@ -48,7 +48,7 @@ export function AccountButtons() {
       await handleSignOut();
       signOutNavigation();
     } catch (error) {
-      log(`Error Signing Out: ${error}`, "error");
+      logError("Error Signing Out", error);
       showErrorToast(t("account.accountButtons.errorSigningOut"));
     } finally {
       setSigningOut(false);

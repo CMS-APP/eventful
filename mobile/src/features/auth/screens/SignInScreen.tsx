@@ -21,7 +21,7 @@ import { SIGN_IN_ERROR_DETAILS } from "@/features/auth/signInErrors";
 import { handleSignIn } from "@/services/firebase/auth";
 import { sendVerificationEmail } from "@/services/firebase/backend";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { emailValid } from "@/utils/validation";
 
@@ -98,7 +98,7 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
           }
         }
       } catch (error) {
-        log(`Error Sending Email: ${error}`, "error");
+        logError("Error Sending Email", error);
         showErrorToast(t("auth.signIn.errorSendingEmail"));
         Alert.alert(t("common.error"), t("auth.signIn.verificationEmailError"));
       }
@@ -161,7 +161,7 @@ export function SignInScreen({ navigation, route }: SignInScreenProps) {
           if (detail) {
             setErrors({ [detail.field]: t(detail.messageKey) });
           } else {
-            log(`Error Logging In: ${error}`, "error");
+            logError("Error Logging In", error);
             showErrorToast(t("auth.signIn.errorLoggingIn"));
           }
         }

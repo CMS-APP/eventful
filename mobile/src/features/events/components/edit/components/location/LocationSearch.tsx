@@ -36,7 +36,7 @@ import {
 } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { EventAddress } from "@/types/EventAddress";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 import { generateUUID } from "@/utils/uuid";
 
@@ -133,7 +133,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
           }
         } catch (error) {
           if (!cancelled) {
-            log("Error Loading Locations " + error, "error");
+            logError("Error Loading Locations", error);
             showErrorToast(i18n.t("events.location.errorLoadingLocations"));
           }
         } finally {
@@ -160,7 +160,8 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
   ): string {
     try {
       return formatAddress(nextCountryCode, nextCountryName, nextValues);
-    } catch {
+    } catch (error) {
+      logError("Error formatting address", error);
       return [...Object.values(nextValues), nextCountryName]
         .filter(Boolean)
         .join(", ");
@@ -304,7 +305,7 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
 
       sessionTokenRef.current = generateUUID();
     } catch (error) {
-      log(`Error Loading Location Details: ${error}`, "error");
+      logError("Error Loading Location Details", error);
       showErrorToast(t("events.location.errorLoadingLocationDetails"));
     } finally {
       setLoading(false);

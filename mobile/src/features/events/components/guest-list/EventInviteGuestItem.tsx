@@ -22,7 +22,7 @@ import { deleteUpdateNotification } from "@/services/firebase/notifications";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { showOptionsAlert } from "@/utils/alertModal";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
 interface EventInviteGuestItemProps {
@@ -53,7 +53,7 @@ export function EventInviteGuestItem({
       await deleteUpdateNotification(userId, guestId, event.id);
       refreshInvites();
     } catch (error) {
-      log(`Error Removing User: ${error}`, "error");
+      logError("Error Removing User", error);
       showErrorToast(t("events.removeUser.error"));
     } finally {
       setProcessing(false);
@@ -91,7 +91,7 @@ export function EventInviteGuestItem({
       refreshInvites();
     } catch (error) {
       setInvited(false);
-      log(`Error Inviting User: ${error}`, "error");
+      logError("Error Inviting User", error);
       showErrorToast(t("invite.eventCard.inviteError"));
     } finally {
       setProcessing(false);

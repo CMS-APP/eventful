@@ -7,30 +7,26 @@ import { createNotificationForEvent } from "@/services/pushNotifications";
 import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { isActiveEvent, parseDatabaseDate } from "@/utils/date";
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 import { isValidUserId } from "@/utils/userId";
 
 import { deleteDocument } from "../api/delete";
 
 export async function getEventInfo(event: Event): Promise<Event | null> {
-  log("Getting event info from database", "debug");
   const eventData = await getDocument(API_COLLECTIONS.EVENT, event.id || "");
   return (eventData as Event) || null;
 }
 
 export async function createEventInDatabase(data: Event) {
-  log("Creating event in database", "debug");
   await setDocument(data, API_COLLECTIONS.EVENT, data.id);
   await createNotificationForEvent(data);
 }
 
 export async function updateEventInDatabase(event: Partial<Event>) {
-  log("Updating event in database", "debug");
   await updateDocument(event, API_COLLECTIONS.EVENT, event?.id || "");
 }
 
 export async function deleteEventFromDatabase(eventId: string) {
-  log("Deleting event from database", "debug");
   await deleteDocument(API_COLLECTIONS.EVENT, eventId);
 }
 
@@ -61,7 +57,7 @@ export async function getEventsFromDatabase(userId: string) {
 
     return { upcomingEvents, pastEvents };
   } catch (error) {
-    log(`Error getting events: ${error}`, "error");
+    logError("Error getting events", error);
     return { upcomingEvents: [], pastEvents: [] };
   }
 }
@@ -159,8 +155,7 @@ async function getInvitedEvent(eventId: string): Promise<Event | null> {
     return (
       ((await getDocument(API_COLLECTIONS.EVENT, eventId)) as Event) ?? null
     );
-  } catch (error) {
-    log(`Skipping invited event ${eventId}: ${error}`, "warn");
+  } catch {
     return null;
   }
 }
@@ -201,7 +196,7 @@ export async function getSortedInvites(userId: string) {
 
     return { upcomingEvents, pastEvents };
   } catch (error) {
-    log(`Error getting sorted invites: ${error}`, "error");
+    logError("Error getting sorted invites", error);
     return { upcomingEvents: [], pastEvents: [] };
   }
 }

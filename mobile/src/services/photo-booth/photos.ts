@@ -1,7 +1,7 @@
 import { PhotoResult } from "expo-camera";
 import * as MediaLibrary from "expo-media-library/legacy";
 
-import { log } from "@/utils/logging";
+import { logError } from "@/utils/logging";
 
 export function isOutOfStorageError(error: unknown): boolean {
   return String(error).includes("PHPhotosErrorDomain error 3305");
@@ -9,7 +9,6 @@ export function isOutOfStorageError(error: unknown): boolean {
 
 export async function saveIndividualPhoto(photo: PhotoResult): Promise<void> {
   if (!photo.uri) {
-    log("No URI found for photo", "warn");
     return;
   }
 
@@ -17,9 +16,9 @@ export async function saveIndividualPhoto(photo: PhotoResult): Promise<void> {
     await MediaLibrary.createAssetAsync(photo.uri);
   } catch (error) {
     if (isOutOfStorageError(error)) {
-      log("Error saving photo: device is out of storage", "error");
+      logError("Error saving photo: device is out of storage");
     } else {
-      log("Error saving photo: " + error, "error");
+      logError("Error saving photo", error);
     }
     throw error;
   }
