@@ -48,13 +48,7 @@ export default ({ config }: ConfigContext) => {
           category: ["BROWSABLE", "DEFAULT"]
         }
       ],
-      permissions: [
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.ACCESS_MEDIA_LOCATION",
-        "android.permission.CAMERA",
-        "com.google.android.gms.permission.AD_ID"
-      ],
+      permissions: ["com.google.android.gms.permission.AD_ID"],
       googleServicesFile: IS_DEV
         ? "./firebase/google-services-dev.json"
         : "./firebase/google-services.json"
