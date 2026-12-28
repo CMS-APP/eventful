@@ -16,10 +16,7 @@ export function useSyncEventWidget(userId: string | null | undefined) {
     const subscription = AppState.addEventListener(
       "change",
       (nextAppState: AppStateStatus) => {
-        const wasActive = appState.current === "active";
-        const isActive = nextAppState === "active";
-
-        if (wasActive !== isActive) {
+        if (appState.current === "active" && nextAppState !== "active") {
           syncNextEventWidget();
         }
         appState.current = nextAppState;
