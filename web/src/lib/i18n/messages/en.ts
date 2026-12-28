@@ -131,7 +131,9 @@ export const en = {
       locationLabel: "Location",
       noAddress: "No address yet",
       sentBy: "This invite was sent to you by {{hostName}} through Eventful",
-      hostFallback: "The host"
+      hostFallback: "The host",
+      invalidTitle: "This invite link is no longer valid",
+      invalidMessage: "Ask the host to send you a new link."
     },
     guests: {
       label: "Guest list",

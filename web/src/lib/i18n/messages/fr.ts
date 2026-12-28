@@ -139,7 +139,9 @@ export const fr: Messages = {
       noAddress: "Pas encore d'adresse",
       sentBy:
         "Cette invitation vous a été envoyée par {{hostName}} via Eventful",
-      hostFallback: "L'hôte"
+      hostFallback: "L'hôte",
+      invalidTitle: "Ce lien d'invitation n'est plus valide",
+      invalidMessage: "Demandez à l'hôte de vous envoyer un nouveau lien."
     },
     guests: {
       label: "Liste des invités",

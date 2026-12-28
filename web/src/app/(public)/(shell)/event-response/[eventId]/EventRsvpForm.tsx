@@ -79,17 +79,16 @@ export function EventRsvpForm({
 
     setIsLoading(true);
 
-    const recaptchaToken = await recaptchaRef.current.executeAsync();
-    recaptchaRef.current.reset();
-    if (!recaptchaToken) {
-      setFormMessage({ type: "error", text: t("rsvp.form.recaptchaFailed") });
-      setIsLoading(false);
-      return;
-    }
-
-    const deviceId = getOrCreateDeviceId();
-
     try {
+      const recaptchaToken = await recaptchaRef.current.executeAsync();
+      recaptchaRef.current.reset();
+      if (!recaptchaToken) {
+        setFormMessage({ type: "error", text: t("rsvp.form.recaptchaFailed") });
+        return;
+      }
+
+      const deviceId = getOrCreateDeviceId();
+
       const res = await fetch(`${BACKEND_URL}/respondToEvent`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -115,7 +114,6 @@ export function EventRsvpForm({
               })
             : t("rsvp.form.genericError");
         setFormMessage({ type: "error", text });
-        setIsLoading(false);
         return;
       }
 
@@ -138,9 +136,9 @@ export function EventRsvpForm({
         type: "error",
         text: t("rsvp.form.genericError")
       });
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }
 
   const canSubmit = !!response && !!name;

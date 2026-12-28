@@ -52,9 +52,30 @@ export function EventResponseClient({
     }
   }
 
+  const hasLink = link !== null;
+
   useEffect(() => {
-    fetchGuestList(eventId);
-  }, [eventId]);
+    if (hasLink) fetchGuestList(eventId);
+  }, [eventId, hasLink]);
+
+  if (!hasLink) {
+    return (
+      <main className="event-response-page">
+        <div className="event-response-shell">
+          <div className="event-response-card">
+            <div className="event-response-panel event-response-panel--rsvp">
+              <h2 className="event-response-question">
+                {t("rsvp.invite.invalidTitle")}
+              </h2>
+              <p className="event-response-subtitle">
+                {t("rsvp.invite.invalidMessage")}
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   const { dateLabel: eventDateLabel, timeLabel: eventTimeLabel } = eventDateTime
     ? formatEventDateTime(eventDateTime, language)
