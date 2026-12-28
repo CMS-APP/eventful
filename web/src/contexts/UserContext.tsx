@@ -41,9 +41,11 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         if (firebaseUser) {
           setUser(firebaseUser);
           try {
-            const data = await getUserData(firebaseUser);
+            const [data, isAdmin] = await Promise.all([
+              getUserData(firebaseUser),
+              checkAdmin(firebaseUser)
+            ]);
             setUserData(data);
-            const isAdmin = await checkAdmin(firebaseUser);
             setIsAdmin(isAdmin);
           } catch (error) {
             console.error("Error fetching user data:", error);
@@ -52,6 +54,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         } else {
           setUser(null);
           setUserData(null);
+          setIsAdmin(false);
         }
         setLoading(false);
       }

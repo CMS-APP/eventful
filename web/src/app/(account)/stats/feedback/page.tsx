@@ -14,8 +14,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Loading } from "@/components/Loading";
+import { useUser } from "@/contexts/UserContext";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
-import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
 import {
   type FeedbackItem,
   deleteFeedback,
@@ -26,7 +26,7 @@ import { formatDateTime } from "@/lib/dates";
 import "./feedback.css";
 
 export default function FeedbackPage() {
-  const { loading, isAdmin, checkingAdmin } = useAdminGuard();
+  const { loading, isAdmin } = useUser();
   const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([]);
   const [loadingFeedback, setLoadingFeedback] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export default function FeedbackPage() {
   }
 
   useEffect(() => {
-    if (!isAdmin || checkingAdmin) return;
+    if (!isAdmin || loading) return;
     async function fetchFeedback() {
       setLoadingFeedback(true);
       try {
@@ -59,9 +59,9 @@ export default function FeedbackPage() {
       }
     }
     fetchFeedback();
-  }, [isAdmin, checkingAdmin]);
+  }, [isAdmin, loading]);
 
-  if (loading || checkingAdmin) {
+  if (loading) {
     return <Loading />;
   }
 

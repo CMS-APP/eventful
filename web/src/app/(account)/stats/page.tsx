@@ -11,11 +11,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 
 import { Loading } from "@/components/Loading";
+import { useUser } from "@/contexts/UserContext";
 import { RetentionChart } from "@/features/stats/components/RetentionChart";
 import { TrendChart } from "@/features/stats/components/TrendChart";
 import { UnauthorizedAccess } from "@/features/stats/components/UnauthorizedAccess";
 import { CHART_COLOR } from "@/features/stats/constants";
-import { useAdminGuard } from "@/features/stats/hooks/useAdminGuard";
 import {
   type DailyUserStat,
   getDailyUserStats,
@@ -34,7 +34,7 @@ const REVENUE_HISTORY_DAYS = 90;
 const DAILY_USER_HISTORY_DAYS = 90;
 
 export default function Stats() {
-  const { user, loading, isAdmin, checkingAdmin } = useAdminGuard();
+  const { user, loading, isAdmin } = useUser();
   const [revenueHistory, setRevenueHistory] = useState<RevenueCatDailyStat[]>(
     []
   );
@@ -46,7 +46,7 @@ export default function Stats() {
   const [realtimeUsers, setRealtimeUsers] = useState<number | null>(null);
 
   useEffect(() => {
-    if (checkingAdmin || !isAdmin || !user) return;
+    if (loading || !isAdmin || !user) return;
 
     async function getRevenue() {
       try {
@@ -100,9 +100,9 @@ export default function Stats() {
 
     const realtimeInterval = setInterval(getRealtimeUsers, 60_000);
     return () => clearInterval(realtimeInterval);
-  }, [isAdmin, checkingAdmin, user]);
+  }, [isAdmin, loading, user]);
 
-  if (loading || checkingAdmin) {
+  if (loading) {
     return <Loading />;
   }
 
