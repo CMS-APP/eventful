@@ -119,7 +119,7 @@ export function PhotoBoothLivePreview({
           style={styles.shutterRing}
         >
           <View style={styles.shutter}>
-            <FontAwesome5 name="camera" size={22} color={colors.black} />
+            <FontAwesome5 name="camera" size={22} color={colors.white} />
           </View>
         </TouchableOpacity>
         <Text type="body" color={colors.white} style={styles.openLabel}>

@@ -55,7 +55,7 @@ export function SubscriptionButton({
 
       {yearly && (
         <View style={styles.badge}>
-          <Text type="footnote" color={colors.primaryDark}>
+          <Text type="footnote" color={colors.white}>
             {subscription.description}
           </Text>
         </View>
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderColor: colors.lightGray,
     borderRadius: 20,
-    borderWidth: 1,
+    borderWidth: 2,
     flexDirection: "row",
     gap: 14,
     minHeight: 76,
@@ -90,8 +90,7 @@ const styles = StyleSheet.create({
   },
   cardSelected: {
     backgroundColor: colors.primaryTint + "1A",
-    borderColor: colors.primary,
-    borderWidth: 2
+    borderColor: colors.primary
   },
   info: {
     flex: 1,

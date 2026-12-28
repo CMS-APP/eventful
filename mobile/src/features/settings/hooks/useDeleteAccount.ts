@@ -17,6 +17,7 @@ import { Alert, Platform, StatusBar } from "react-native";
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
+import { storeSignOut } from "@/app/init/store";
 import { AllStackParamList, navigationRef } from "@/app/navigation";
 import {
   getAppleCredentialForReauthentication,
@@ -98,6 +99,7 @@ export function useDeleteAccount() {
       }
 
       await deleteUser(user);
+      await storeSignOut();
       trackAuthAccountDeleted();
       signOutNavigation();
 

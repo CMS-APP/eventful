@@ -7,6 +7,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { usePaymentProvider } from "@/app/context/payment/PaymentContext";
 import { AppStackParamList } from "@/app/navigation";
+import { openSubscriptionManagement } from "@/app/update";
 import { Button } from "@/design-system/components/buttons/Button";
 import { TextButton } from "@/design-system/components/buttons/TextButton";
 import { Text } from "@/design-system/components/text/Text";
@@ -27,7 +28,8 @@ export function PaywallButtons({
 }: PaywallButtonsProps) {
   const { t } = useTranslation();
   const navigation = useNavigation<StackNavigationProp<AppStackParamList>>();
-  const { restorePermissions } = usePaymentProvider();
+  const { restorePermissions, user } = usePaymentProvider();
+  const hasActiveSubscription = (user?.activeSubscriptions?.length ?? 0) > 0;
 
   const subscribeText = isSubscribing
     ? t("paywall.paywallButtons.openingStore")
@@ -50,7 +52,7 @@ export function PaywallButtons({
         text={subscribeText}
         onPress={subscribeToProduct}
         color={colors.secondary}
-        textColor={colors.primaryDark}
+        textColor={colors.white}
         leadingIcon="lock"
         disabled={isSubscribing}
         loading={isSubscribing}
@@ -69,9 +71,15 @@ export function PaywallButtons({
           type="body"
           onPress={restore}
         />
-        <Text type="body" color={colors.primaryTint2}>
-          ·
-        </Text>
+        {hasActiveSubscription && (
+          <TextButton
+            text={t("paywall.paywallScreen.manageSubscription")}
+            textColor={colors.primary}
+            textAlign="center"
+            type="body"
+            onPress={openSubscriptionManagement}
+          />
+        )}
         <TextButton
           text={t("auth.legal.privacyPolicy")}
           textColor={colors.primary}
@@ -84,9 +92,6 @@ export function PaywallButtons({
             })
           }
         />
-        <Text type="body" color={colors.primaryTint2}>
-          ·
-        </Text>
         <TextButton
           text={t("auth.legal.termsOfService")}
           textColor={colors.primary}

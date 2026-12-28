@@ -51,7 +51,7 @@ export function ItineraryItem({
           </Text>
           {isOverlap && (
             <View style={styles.badgeWarn}>
-              <Text style={styles.badgeWarnText}>
+              <Text color={colors.white} style={styles.badgeWarnText}>
                 {t("events.itinerary.overlaps")}
               </Text>
             </View>

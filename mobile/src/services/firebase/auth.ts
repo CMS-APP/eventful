@@ -11,6 +11,7 @@ import { Platform } from "react-native";
 
 import { setBadgeCountAsync } from "expo-notifications";
 
+import { storeSignOut } from "@/app/init/store";
 import i18n from "@/locale/i18n";
 import {
   trackAuthSignIn,
@@ -56,6 +57,8 @@ export async function handleSignOut() {
   } catch (error) {
     log(`Error signing out from Google Sign-In: ${error}`, "error");
   }
+
+  await storeSignOut();
 
   trackAuthSignOut();
   setAnalyticsUserId(null);

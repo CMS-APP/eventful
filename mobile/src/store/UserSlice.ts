@@ -61,7 +61,7 @@ const userSlice = createSlice({
     profilePictureHash: "",
     usernameCreateDate: null,
     usernameUpdateDate: null,
-    premium: __DEV__,
+    premium: false,
     photoBooth: false,
     photoBoothLocked: false,
     pushNotifications: false,
@@ -108,7 +108,7 @@ const userSlice = createSlice({
       state.username = "";
       state.profilePictureHash = "";
       state.usernameUpdateDate = null;
-      state.premium = __DEV__;
+      state.premium = false;
       state.photoBooth = false;
       state.photoBoothLocked = false;
       state.pushNotifications = false;

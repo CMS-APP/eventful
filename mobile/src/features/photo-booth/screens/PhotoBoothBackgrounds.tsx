@@ -256,7 +256,7 @@ export function PhotoBoothBackgrounds() {
                     <View style={styles.lowResBadge}>
                       <Text
                         type="footnote"
-                        color={colors.primaryDark}
+                        color={colors.white}
                         style={styles.lowResText}
                       >
                         {t("photoBooth.backgrounds.lowRes")}

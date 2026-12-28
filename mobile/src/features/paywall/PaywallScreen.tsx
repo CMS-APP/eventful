@@ -16,10 +16,8 @@ import {
   subscribeToProduct
 } from "@/app/context/payment/payments";
 import { AppStackParamList } from "@/app/navigation";
-import { openSubscriptionManagement } from "@/app/update";
 import { Screen } from "@/components/screen/Screen";
 import { StackHeader } from "@/components/screen/StackHeader";
-import { TextButton } from "@/design-system/components/buttons/TextButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import {
@@ -52,9 +50,7 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
   const type = route.params?.type || "Photo Booth";
   const requestedPlan: PlanType = type === "Premium" ? "premium" : "photoBooth";
   const [loading, setLoading] = useState(false);
-  const { products, purchasePackage, user } = usePaymentProvider();
-
-  const hasActiveSubscription = (user?.activeSubscriptions?.length ?? 0) > 0;
+  const { products, purchasePackage } = usePaymentProvider();
 
   useEffect(() => {
     trackPaywallViewed(type);
@@ -194,16 +190,6 @@ export function PaywallScreen({ navigation, route }: PaywallScreenProps) {
             />
           ))}
         </View>
-
-        {hasActiveSubscription && (
-          <TextButton
-            text={t("paywall.paywallScreen.manageSubscription")}
-            textColor={colors.primaryTint}
-            textAlign="center"
-            type="body"
-            onPress={openSubscriptionManagement}
-          />
-        )}
       </View>
     </Screen>
   );

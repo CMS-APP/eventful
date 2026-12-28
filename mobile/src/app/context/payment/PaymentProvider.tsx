@@ -70,7 +70,7 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
         }
       } else {
         dispatch(setPhotoBooth(false));
-        dispatch(setPremium(__DEV__));
+        dispatch(setPremium(false));
       }
     },
     [dispatch]
@@ -91,7 +91,9 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
       Purchases.addCustomerInfoUpdateListener((customerInfo) =>
         updateUserInfo(customerInfo)
       );
-      getProducts();
+      getProducts().catch((error) =>
+        log(`Error loading products: ${error}`, "error")
+      );
       setIsReady(true);
     } catch {
       log("Error initializing Purchases", "error");
