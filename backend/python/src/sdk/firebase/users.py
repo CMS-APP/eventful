@@ -77,17 +77,18 @@ def _today_user_stats(db) -> dict:
 def daily_user_stats(days: int = 90) -> list[dict]:
     db = firestore.client()
 
+    latest = db.collection(TOTAL_USER_STATS_COLLECTION).order_by("date", direction="DESCENDING")
     total_snapshots = []
-    for doc in db.collection(TOTAL_USER_STATS_COLLECTION).stream():
+    for doc in latest.limit(days).stream():
         snapshot = doc.to_dict() or {}
         if isinstance(snapshot.get("date"), str) and isinstance(snapshot.get("totalUsers"), int):
             total_snapshots.append(snapshot)
-    total_snapshots.sort(key=lambda snapshot: snapshot["date"], reverse=True)
-    total_snapshots = total_snapshots[:days]
-    total_snapshots.sort(key=lambda snapshot: snapshot["date"])
+    total_snapshots.reverse()
 
     dau_by_date = {}
-    for doc in db.collection("activeUserStats").stream():
+    oldest = total_snapshots[0]["date"] if total_snapshots else ""
+    since_oldest = FieldFilter("date", ">=", oldest)
+    for doc in db.collection("activeUserStats").where(filter=since_oldest).stream():
         snapshot = doc.to_dict() or {}
         date = snapshot.get("date")
         dau = snapshot.get("dau")
