@@ -80,9 +80,7 @@ def daily_user_stats(days: int = 90) -> list[dict]:
     total_snapshots = []
     for doc in db.collection(TOTAL_USER_STATS_COLLECTION).stream():
         snapshot = doc.to_dict() or {}
-        if isinstance(snapshot.get("date"), str) and isinstance(
-            snapshot.get("totalUsers"), int
-        ):
+        if isinstance(snapshot.get("date"), str) and isinstance(snapshot.get("totalUsers"), int):
             total_snapshots.append(snapshot)
     total_snapshots.sort(key=lambda snapshot: snapshot["date"], reverse=True)
     total_snapshots = total_snapshots[:days]
@@ -116,7 +114,7 @@ def daily_user_stats(days: int = 90) -> list[dict]:
 
 def verify_token(token):
     result = auth.verify_id_token(token)
-    return result.get("uid")
+    return result.get("uid") if result.get("email_verified") else None
 
 
 def get_request_uid(req) -> str | None:
