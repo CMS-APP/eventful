@@ -70,40 +70,56 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
     }
   }
 
+  async function addImageToZip(zip: JSZip, image: GalleryImage) {
+    try {
+      const response = await fetch(image.url);
+      if (!response.ok) return false;
+      zip.file(image.name, await response.blob());
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function downloadAllImages(images: GalleryImage[]) {
-    console.log("Downloading all images:", images);
     setIsDownloadingAll(true);
     setDownloadProgress(0);
 
-    const zip = new JSZip();
-    const totalImages = images.length;
-    const BATCH_SIZE = 6;
-    let completed = 0;
+    try {
+      const zip = new JSZip();
+      const BATCH_SIZE = 6;
+      let completed = 0;
+      let added = 0;
 
-    for (let i = 0; i < images.length; i += BATCH_SIZE) {
-      const batch = images.slice(i, i + BATCH_SIZE);
-      await Promise.all(
-        batch.map(async (image) => {
-          const response = await fetch(image.url);
-          const blob = await response.blob();
-          zip.file(image.name, blob);
+      for (let i = 0; i < images.length; i += BATCH_SIZE) {
+        const batch = images.slice(i, i + BATCH_SIZE);
+        await Promise.all(
+          batch.map(async (image) => {
+            if (await addImageToZip(zip, image)) added += 1;
+            completed += 1;
+            setDownloadProgress((completed / images.length) * 100);
+          })
+        );
+      }
 
-          completed += 1;
-          setDownloadProgress((completed / totalImages) * 100);
-        })
-      );
+      if (added === 0) {
+        alert(t("gallery.downloadFailed"));
+        return;
+      }
+
+      const content = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gallery.zip";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      alert(t("gallery.downloadFailed"));
+    } finally {
+      setIsDownloadingAll(false);
+      setDownloadProgress(0);
     }
-
-    const content = await zip.generateAsync({ type: "blob" });
-    const url = URL.createObjectURL(content);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "gallery.zip";
-    a.click();
-
-    URL.revokeObjectURL(url);
-    setIsDownloadingAll(false);
-    setDownloadProgress(0);
   }
 
   async function shareGallery() {
