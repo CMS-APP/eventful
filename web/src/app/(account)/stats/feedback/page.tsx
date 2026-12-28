@@ -22,31 +22,24 @@ import {
   getAllFeedback
 } from "@/features/stats/services/database";
 import { formatDateTime } from "@/lib/dates";
-import { useT } from "@/lib/i18n/I18nProvider";
 
 import "./feedback.css";
 
-const FEEDBACK_TYPE_KEYS: Record<string, string> = {
-  "New Feature": "stats.feedback.typeNewFeature",
-  "Bug Report": "stats.feedback.typeBugReport"
-};
-
 export default function FeedbackPage() {
   const { loading, isAdmin, checkingAdmin } = useAdminGuard();
-  const { t, language } = useT();
   const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([]);
   const [loadingFeedback, setLoadingFeedback] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function handleDelete(id: string) {
-    if (!confirm(t("stats.feedback.deleteConfirm"))) return;
+    if (!confirm("Delete this feedback? This cannot be undone.")) return;
     setDeletingId(id);
     try {
       await deleteFeedback(id);
       setFeedbackList((prev) => prev.filter((item) => item.id !== id));
     } catch (error) {
       console.error("Error deleting feedback:", error);
-      alert(t("stats.feedback.deleteFailed"));
+      alert("Failed to delete feedback. Please try again.");
     } finally {
       setDeletingId(null);
     }
@@ -73,27 +66,22 @@ export default function FeedbackPage() {
   }
 
   if (!isAdmin) {
-    return (
-      <UnauthorizedAccess
-        title={t("stats.common.adminRequiredTitle")}
-        message={t("stats.common.adminRequiredMessage")}
-      />
-    );
+    return <UnauthorizedAccess />;
   }
 
   return (
     <>
-      {loadingFeedback && <Loading message={t("stats.feedback.loading")} />}
+      {loadingFeedback && <Loading message="Loading feedback..." />}
       <main className="flex flex-1 flex-col p-4 md:p-10">
         <div className="feedback-page-container">
           <div className="feedback-page-header">
             <Link href="/stats" className="feedback-back-link">
               <FontAwesomeIcon icon={faArrowLeft} />
-              <span>{t("stats.common.backToAdmin")}</span>
+              <span>Back to Admin Panel</span>
             </Link>
-            <h1>{t("stats.feedback.title")}</h1>
+            <h1>App Feedback</h1>
             <p className="feedback-page-subtitle">
-              {t("stats.feedback.subtitle")}
+              All feedback submitted by users
             </p>
           </div>
 
@@ -104,7 +92,7 @@ export default function FeedbackPage() {
                   icon={faCommentDots}
                   className="feedback-empty-icon"
                 />
-                <p>{t("stats.feedback.empty")}</p>
+                <p>No feedback yet.</p>
               </div>
             ) : (
               <div className="feedback-list">
@@ -113,7 +101,7 @@ export default function FeedbackPage() {
                     <div className="feedback-card-meta">
                       <span className="feedback-meta-item">
                         <FontAwesomeIcon icon={faUser} />
-                        {item.username || t("stats.feedback.anonymous")}
+                        {item.username || "Anonymous"}
                       </span>
                       <span className="feedback-meta-item">
                         <FontAwesomeIcon icon={faEnvelope} />
@@ -121,22 +109,20 @@ export default function FeedbackPage() {
                       </span>
                       <span className="feedback-meta-item">
                         <FontAwesomeIcon icon={faTag} />
-                        {FEEDBACK_TYPE_KEYS[item.type]
-                          ? t(FEEDBACK_TYPE_KEYS[item.type])
-                          : item.type}
+                        {item.type}
                       </span>
                       <time
                         className="feedback-meta-item feedback-date"
                         dateTime={item.timestamp}
                       >
-                        {formatDateTime(item.timestamp, language)}
+                        {formatDateTime(item.timestamp)}
                       </time>
                       <button
                         type="button"
                         className="feedback-delete-btn"
                         onClick={() => handleDelete(item.id)}
                         disabled={deletingId === item.id}
-                        title={t("stats.feedback.deleteTitle")}
+                        title="Delete feedback"
                       >
                         {deletingId === item.id ? (
                           <span className="feedback-delete-spinner" />

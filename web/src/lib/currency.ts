@@ -1,11 +1,7 @@
-import { localeFor } from "@/lib/dates";
-import { DEFAULT_LANGUAGE, type Language } from "@/lib/i18n/config";
+const LOCALE = "en-GB";
 
-export function formatCurrency(
-  value: number,
-  language: Language = DEFAULT_LANGUAGE
-): string {
-  return value.toLocaleString(localeFor(language), {
+export function formatCurrency(value: number): string {
+  return value.toLocaleString(LOCALE, {
     style: "currency",
     currency: "GBP",
     currencyDisplay: "narrowSymbol",
@@ -13,19 +9,15 @@ export function formatCurrency(
   });
 }
 
-export function formatNumber(
-  value: number,
-  language: Language = DEFAULT_LANGUAGE
-): string {
-  return value.toLocaleString(localeFor(language));
+export function formatNumber(value: number): string {
+  return value.toLocaleString(LOCALE);
 }
 
 export function formatPercent(
   value: number,
-  language: Language = DEFAULT_LANGUAGE,
   maximumFractionDigits = 1
 ): string {
-  return (value / 100).toLocaleString(localeFor(language), {
+  return (value / 100).toLocaleString(LOCALE, {
     style: "percent",
     maximumFractionDigits
   });

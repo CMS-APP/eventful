@@ -22,7 +22,6 @@ import {
   getRealtimeActiveUsers
 } from "@/lib/analytics";
 import { formatCurrency, formatNumber } from "@/lib/currency";
-import { useT } from "@/lib/i18n/I18nProvider";
 import { type RetentionStats, getRetentionStats } from "@/lib/retention";
 import {
   type RevenueCatDailyStat,
@@ -36,7 +35,6 @@ const DAILY_USER_HISTORY_DAYS = 90;
 
 export default function Stats() {
   const { user, loading, isAdmin, checkingAdmin } = useAdminGuard();
-  const { t, language } = useT();
   const [revenueHistory, setRevenueHistory] = useState<RevenueCatDailyStat[]>(
     []
   );
@@ -109,20 +107,17 @@ export default function Stats() {
   }
 
   if (!isAdmin) {
-    return (
-      <UnauthorizedAccess
-        title={t("stats.common.adminRequiredTitle")}
-        message={t("stats.common.adminRequiredMessage")}
-      />
-    );
+    return <UnauthorizedAccess />;
   }
 
   return (
     <main className="flex flex-1 flex-col p-4 md:p-10">
       <div className="stats-container">
         <div className="stats-header">
-          <h1>{t("stats.overview.title")}</h1>
-          <p className="stats-subtitle">{t("stats.overview.subtitle")}</p>
+          <h1>App Statistics</h1>
+          <p className="stats-subtitle">
+            Retention, growth, money and features
+          </p>
         </div>
 
         <div className="charts-section">
@@ -130,63 +125,61 @@ export default function Stats() {
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faCoins} />
-                {t("stats.overview.mrrTrend")}
+                MRR · last 90 days
               </h2>
               <TrendChart
                 history={revenueHistory}
                 metric="mrr"
                 color={CHART_COLOR}
-                formatValue={(value) => formatCurrency(value, language)}
-                emptyMessage={t("stats.overview.noSubscriptionData")}
+                formatValue={formatCurrency}
+                emptyMessage="No subscription data yet from RevenueCat for this range."
                 loading={loadingRevenue}
               />
             </section>
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faUserPlus} />
-                {t("stats.overview.newUsersPerDay")}
+                New users per day · last 90 days
               </h2>
               <TrendChart
                 history={dailyUsers}
                 metric="newUsers"
                 color={CHART_COLOR}
-                formatValue={(value) => formatNumber(value, language)}
-                emptyMessage={t("stats.overview.noDailyUserData")}
+                formatValue={formatNumber}
+                emptyMessage="No daily user data yet from Firebase Analytics."
                 loading={loadingDailyUsers}
               />
             </section>
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faUsers} />
-                {t("stats.overview.dailyActiveUsers")}
+                Daily active users · last 90 days
               </h2>
               {realtimeUsers !== null && (
                 <p
                   className={`chart-card-realtime${realtimeUsers > 0 ? " is-active" : ""}`}
                 >
                   <span className="chart-card-realtime-dot" aria-hidden />
-                  {t("stats.overview.onlineLast30Mins", {
-                    value: formatNumber(realtimeUsers, language)
-                  })}
+                  {formatNumber(realtimeUsers)} online in the last 30 mins
                 </p>
               )}
               <TrendChart
                 history={dailyUsers}
                 metric="activeUsers"
                 color={CHART_COLOR}
-                formatValue={(value) => formatNumber(value, language)}
-                emptyMessage={t("stats.overview.noDailyUserData")}
+                formatValue={formatNumber}
+                emptyMessage="No daily user data yet from Firebase Analytics."
                 loading={loadingDailyUsers}
               />
             </section>
             <section className="chart-card">
               <h2 className="chart-card-title">
                 <FontAwesomeIcon icon={faChartLine} />
-                {t("stats.overview.retentionChart")}
+                Retention
               </h2>
               <RetentionChart
                 cohorts={retention?.cohorts ?? []}
-                emptyMessage={t("stats.overview.noRetentionData")}
+                emptyMessage="No retention stats saved yet."
                 loading={loadingRetention}
               />
             </section>

@@ -5,42 +5,25 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { Button } from "@/components/Button";
 import "@/components/EmptyState.css";
-import { useT } from "@/lib/i18n/I18nProvider";
 
-interface UnauthorizedAccessProps {
-  title?: string;
-  message?: string;
-  showBackButton?: boolean;
-}
-
-export function UnauthorizedAccess({
-  title,
-  message,
-  showBackButton = true
-}: UnauthorizedAccessProps) {
-  const { t } = useT();
-
+export function UnauthorizedAccess() {
   return (
     <main className="empty-state">
-      <p className="empty-state-eyebrow">{t("stats.unauthorized.eyebrow")}</p>
+      <p className="empty-state-eyebrow">Restricted</p>
       <FontAwesomeIcon icon={faLock} className="empty-state-icon" />
-      <h1 className="empty-state-title">
-        {title ?? t("stats.unauthorized.title")}
-      </h1>
+      <h1 className="empty-state-title">Admin Access Required</h1>
       <p className="empty-state-text">
-        {message ?? t("stats.unauthorized.message")}
+        This page is restricted to administrators only. Please contact an
+        administrator if you believe you should have access.
       </p>
-
-      {showBackButton && (
-        <div className="empty-state-actions">
-          <Button
-            className="empty-state-primary"
-            onClick={() => (window.location.href = "/account")}
-          >
-            {t("stats.unauthorized.back")}
-          </Button>
-        </div>
-      )}
+      <div className="empty-state-actions">
+        <Button
+          className="empty-state-primary"
+          onClick={() => (window.location.href = "/account")}
+        >
+          Go back to account
+        </Button>
+      </div>
     </main>
   );
 }

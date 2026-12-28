@@ -12,7 +12,6 @@ import {
 
 import { CHART_COLOR } from "@/features/stats/constants";
 import { formatPercent } from "@/lib/currency";
-import { useT } from "@/lib/i18n/I18nProvider";
 import type { RetentionCohort } from "@/lib/retention";
 
 const AXIS_TICK = { fontSize: 11, fill: "rgba(255, 255, 255, 0.55)" };
@@ -33,13 +32,11 @@ export function RetentionChart({
   emptyMessage: string;
   loading: boolean;
 }) {
-  const { t, language } = useT();
-
   if (loading) {
     return (
       <div className="chart-card-loading" role="status" aria-live="polite">
         <span className="chart-card-spinner" aria-hidden />
-        <span>{t("common.loading")}</span>
+        <span>Loading...</span>
       </div>
     );
   }
@@ -79,9 +76,7 @@ export function RetentionChart({
           />
           <YAxis
             domain={[0, "auto"]}
-            tickFormatter={(value) =>
-              formatPercent(Number(value) * 100, language)
-            }
+            tickFormatter={(value) => formatPercent(Number(value) * 100)}
             tick={AXIS_TICK}
             axisLine={false}
             tickLine={false}
@@ -89,7 +84,7 @@ export function RetentionChart({
           />
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
-            formatter={(value) => formatPercent(Number(value) * 100, language)}
+            formatter={(value) => formatPercent(Number(value) * 100)}
             labelFormatter={(period) => String(period)}
           />
           <Line

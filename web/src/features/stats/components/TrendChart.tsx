@@ -11,7 +11,6 @@ import {
 } from "recharts";
 
 import { formatShortUtcDate } from "@/lib/dates";
-import { useT } from "@/lib/i18n/I18nProvider";
 
 const AXIS_TICK = { fontSize: 11, fill: "rgba(255, 255, 255, 0.55)" };
 const TOOLTIP_STYLE = {
@@ -45,13 +44,11 @@ export function TrendChart<T extends { date: string }>({
   formatSecondaryValue?: (value: number) => string;
   startAtZero?: boolean;
 }) {
-  const { t, language } = useT();
-
   if (loading) {
     return (
       <div className="chart-card-loading" role="status" aria-live="polite">
         <span className="chart-card-spinner" aria-hidden />
-        <span>{t("common.loading")}</span>
+        <span>Loading...</span>
       </div>
     );
   }
@@ -77,7 +74,7 @@ export function TrendChart<T extends { date: string }>({
 
     return (
       <div style={{ ...TOOLTIP_STYLE, padding: "8px 12px" }}>
-        <div>{formatShortUtcDate(String(label), language)}</div>
+        <div>{formatShortUtcDate(String(label))}</div>
         <div>{formatValue(Number(point[metric]) || 0)}</div>
         {secondaryMetric && point[secondaryMetric] != null && (
           <div style={{ opacity: 0.75 }}>
@@ -108,7 +105,7 @@ export function TrendChart<T extends { date: string }>({
             />
             <XAxis
               dataKey="date"
-              tickFormatter={(date) => formatShortUtcDate(date, language)}
+              tickFormatter={(date) => formatShortUtcDate(date)}
               tick={AXIS_TICK}
               axisLine={false}
               tickLine={false}
