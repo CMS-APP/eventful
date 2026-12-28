@@ -24,5 +24,9 @@ def get(*path: str):
     return doc(*path).get()
 
 
+def bulk_writer():
+    return firestore.client().bulk_writer()
+
+
 def get_many(name: str, ids: list[str]):
     return firestore.client().get_all([doc(name, id) for id in ids]) if ids else []

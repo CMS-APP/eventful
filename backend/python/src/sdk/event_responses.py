@@ -1,8 +1,8 @@
 from datetime import datetime, timezone
 
-from firebase_admin import firestore
 from google.cloud.firestore import Query
 
+from src.sdk.firebase.firestore import bulk_writer, collection, get, query
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
 from src.templates.messages import new_event_response_message
@@ -17,26 +17,16 @@ class CooldownActive(Exception):
         super().__init__(f"Cooldown active for {remaining_seconds}s")
 
 
-def _find_existing_response(db, event_id, email, device_id):
-    emailSnap = None
-    if email:
-        emailSnap = list(
-            db.collection("eventResponses")
-            .where("email", "==", email)
-            .where("eventId", "==", event_id)
-            .order_by("responseTimestamp", direction=Query.DESCENDING)
-            .limit(1)
-            .stream()
-        )
-
-    deviceSnap = list(
-        db.collection("eventResponses")
-        .where("deviceId", "==", device_id)
-        .where("eventId", "==", event_id)
-        .order_by("responseTimestamp", direction=Query.DESCENDING)
-        .limit(1)
-        .stream()
+def _latest_response(**filters):
+    latest = query("eventResponses", **filters).order_by(
+        "responseTimestamp", direction=Query.DESCENDING
     )
+    return list(latest.limit(1).stream())
+
+
+def _find_existing_response(event_id, email, device_id):
+    emailSnap = _latest_response(email=email, eventId=event_id) if email else None
+    deviceSnap = _latest_response(deviceId=device_id, eventId=event_id)
     return emailSnap, deviceSnap
 
 
@@ -50,9 +40,8 @@ def record_event_response(
     *, event_id, event_name, host_id, user_response, name, email, device_id
 ) -> str:
     responderLabel = f"{name} ({email})" if email else name
-    db = firestore.client()
 
-    emailSnap, deviceSnap = _find_existing_response(db, event_id, email, device_id)
+    emailSnap, deviceSnap = _find_existing_response(event_id, email, device_id)
     eResp = emailSnap[0].to_dict() if emailSnap else None
     dResp = deviceSnap[0].to_dict() if deviceSnap else None
 
@@ -80,7 +69,7 @@ def record_event_response(
         return "updated"
 
     now = datetime.now(timezone.utc)
-    dof = db.collection("eventResponses").document()
+    dof = collection("eventResponses").document()
     dof.set(
         {
             "id": dof.id,
@@ -107,17 +96,16 @@ def is_event_link_open(link: dict) -> bool:
 
 
 def get_event_link(event_id: str) -> dict | None:
-    if not (link := firestore.client().collection("eventLinks").document(event_id).get()).exists:
+    if not (link := get("eventLinks", event_id)).exists:
         return None
     return link.to_dict() or {}
 
 
 def delete_event_link_and_responses(event_id: str) -> int:
-    db = firestore.client()
-    writer = db.bulk_writer()
-    responses = list(db.collection("eventResponses").where("eventId", "==", event_id).stream())
-    for doc in responses:
-        writer.delete(doc.reference)
-    writer.delete(db.collection("eventLinks").document(event_id))
+    writer = bulk_writer()
+    responses = list(query("eventResponses", eventId=event_id).stream())
+    for snap in responses:
+        writer.delete(snap.reference)
+    writer.delete(collection("eventLinks").document(event_id))
     writer.close()
     return len(responses)

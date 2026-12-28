@@ -1,7 +1,7 @@
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
-from firebase_admin import firestore
+from src.sdk.firebase.firestore import collection, get
 
 RETENTION_STATS_COLLECTION = "retentionStats"
 LATEST_RETENTION_DOC = "latest"
@@ -22,14 +22,14 @@ def _month_key(index: int) -> str:
 def _read_signups() -> dict[str, datetime]:
     return {
         doc.id: datetime.fromtimestamp(doc.create_time.timestamp(), tz=timezone.utc)
-        for doc in firestore.client().collection("user").select([]).stream()
+        for doc in collection("user").select([]).stream()
         if doc.create_time
     }
 
 
 def _event_dates_by_host() -> dict[str, list[datetime]]:
     eventsByHost = defaultdict(list)
-    for doc in firestore.client().collection("event").select(["userId"]).stream():
+    for doc in collection("event").select(["userId"]).stream():
         if (hostId := (doc.to_dict() or {}).get("userId")) and doc.create_time:
             eventsByHost[hostId].append(
                 datetime.fromtimestamp(doc.create_time.timestamp(), tz=timezone.utc)
@@ -135,9 +135,9 @@ def compute_retention_stats(now: datetime | None = None) -> dict:
 
 
 def save_retention_stats(stats: dict) -> None:
-    collection = firestore.client().collection(RETENTION_STATS_COLLECTION)
-    collection.document(stats["generatedAt"][:10]).set(stats)
-    collection.document(LATEST_RETENTION_DOC).set(stats)
+    stats_collection = collection(RETENTION_STATS_COLLECTION)
+    stats_collection.document(stats["generatedAt"][:10]).set(stats)
+    stats_collection.document(LATEST_RETENTION_DOC).set(stats)
 
 
 def snapshot_retention_stats() -> None:
@@ -145,10 +145,5 @@ def snapshot_retention_stats() -> None:
 
 
 def latest_retention_stats() -> dict | None:
-    doc = (
-        firestore.client()
-        .collection(RETENTION_STATS_COLLECTION)
-        .document(LATEST_RETENTION_DOC)
-        .get()
-    )
-    return doc.to_dict() if doc.exists else None
+    snap = get(RETENTION_STATS_COLLECTION, LATEST_RETENTION_DOC)
+    return snap.to_dict() if snap.exists else None
