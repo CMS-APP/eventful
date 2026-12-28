@@ -4,7 +4,10 @@ import { getServerT } from "@/lib/i18n/server";
 import { NO_INDEX } from "@/lib/seo";
 import { checkEventLink } from "@/services/firebase/firebaseFunctions";
 
-import { EventResponseClient } from "./EventResponseClient";
+import {
+  type EventLinkDetails,
+  EventResponseClient
+} from "./EventResponseClient";
 import { LEGACY_EVENT_NAME, cleanLinkText } from "./linkText";
 
 export async function generateMetadata({
@@ -42,5 +45,15 @@ export default async function EventResponsePage({
   params: Promise<{ eventId: string }>;
 }) {
   const { eventId } = await params;
-  return <EventResponseClient eventId={eventId} />;
+  const data = await checkEventLink(eventId);
+  const link: EventLinkDetails | null = data
+    ? {
+        hostId: data.userId ?? "",
+        hostName: data.hostName ?? "",
+        eventName: data.eventName,
+        address: data.address,
+        dateTime: data.dateTime ? { seconds: data.dateTime.seconds } : null
+      }
+    : null;
+  return <EventResponseClient eventId={eventId} link={link} />;
 }

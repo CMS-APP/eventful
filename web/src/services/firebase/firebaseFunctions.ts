@@ -8,14 +8,7 @@ export async function checkEventLink(eventLinkId: string) {
     const docRef = doc(FIRESTORE_DB, "eventLinks", eventLinkId);
     const docSnap = await getDoc(docRef);
 
-    if (docSnap.exists()) {
-      console.log("FirebaseFunctions: Event Link Found", "debug");
-      console.log(docSnap.data());
-      return docSnap.data();
-    } else {
-      console.log("FirebaseFunctions: Event Link Not Found", "debug");
-      return null;
-    }
+    return docSnap.exists() ? docSnap.data() : null;
   } catch (error) {
     console.log(
       "FirebaseFunctions: Error getting event link details: " + error,

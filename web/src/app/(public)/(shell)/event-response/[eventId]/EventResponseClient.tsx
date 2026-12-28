@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { BACKEND_URL } from "@/lib/backendUrl";
 import { formatEventDateTime } from "@/lib/dates";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { checkEventLink } from "@/services/firebase/firebaseFunctions";
 
 import { EventGuest } from "./EventGuestList";
 import { EventInvitePanel } from "./EventInvitePanel";
@@ -17,15 +16,27 @@ import {
 } from "./linkText";
 import "./page.css";
 
-export function EventResponseClient({ eventId }: { eventId: string }) {
+export type EventLinkDetails = {
+  hostId: string;
+  hostName: string;
+  eventName?: string;
+  address?: string;
+  dateTime: { seconds: number } | null;
+};
+
+export function EventResponseClient({
+  eventId,
+  link
+}: {
+  eventId: string;
+  link: EventLinkDetails | null;
+}) {
   const { t, language } = useT();
-  const [hostId, setHostId] = useState("");
-  const [hostName, setHostName] = useState("");
-  const [eventName, setEventName] = useState("");
-  const [eventAddress, setEventAddress] = useState("");
-  const [eventDateTime, setEventDateTime] = useState<{
-    seconds: number;
-  } | null>(null);
+  const hostId = link?.hostId ?? "";
+  const hostName = link?.hostName ?? "";
+  const eventName = cleanLinkText(link?.eventName, LEGACY_EVENT_NAME);
+  const eventAddress = cleanLinkText(link?.address, LEGACY_NO_ADDRESS);
+  const eventDateTime = link?.dateTime ?? null;
   const [guests, setGuests] = useState<EventGuest[]>([]);
 
   async function fetchGuestList(id: string) {
@@ -42,23 +53,6 @@ export function EventResponseClient({ eventId }: { eventId: string }) {
   }
 
   useEffect(() => {
-    async function checkLink(id: string) {
-      const data = await checkEventLink(id);
-
-      if (!data) {
-        console.warn("Invalid event link");
-        return;
-      }
-
-      setHostId(data.userId);
-      setHostName(data.hostName);
-      setEventName(cleanLinkText(data.eventName, LEGACY_EVENT_NAME));
-      setEventAddress(cleanLinkText(data.address, LEGACY_NO_ADDRESS));
-
-      setEventDateTime(data.dateTime ?? null);
-    }
-
-    checkLink(eventId);
     fetchGuestList(eventId);
   }, [eventId]);
 
