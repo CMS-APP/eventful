@@ -87,10 +87,6 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
     try {
       const customerInfo = await Purchases.getCustomerInfo();
       await updateUserInfo(customerInfo);
-
-      Purchases.addCustomerInfoUpdateListener((customerInfo) =>
-        updateUserInfo(customerInfo)
-      );
       getProducts().catch((error) =>
         log(`Error loading products: ${error}`, "error")
       );
@@ -106,8 +102,14 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
     if (!userId) {
       return;
     }
+    const listener = (customerInfo: CustomerInfo) =>
+      updateUserInfo(customerInfo);
+    Purchases.addCustomerInfoUpdateListener(listener);
     void Promise.resolve().then(() => init());
-  }, [userId, init]);
+    return () => {
+      Purchases.removeCustomerInfoUpdateListener(listener);
+    };
+  }, [userId, init, updateUserInfo]);
 
   const restorePermissions = useCallback(async () => {
     const customer = await Purchases.restorePurchases();
