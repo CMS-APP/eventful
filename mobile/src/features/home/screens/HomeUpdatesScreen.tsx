@@ -26,7 +26,7 @@ export function HomeUpdatesScreen({
   route
 }: HomeUpdatesScreenProps) {
   const { t } = useTranslation();
-  const { updates } = route.params || [];
+  const { updates } = route.params;
 
   const markUpdatesAsRead = useCallback(async () => {
     const unread = updates.filter((update) => !update.read);

@@ -26,7 +26,7 @@ export function HomeFollowsScreen({
   route
 }: HomeFollowsScreenProps) {
   const { t } = useTranslation();
-  const { follows } = route.params || [];
+  const { follows } = route.params;
 
   const markFollowsAsRead = useCallback(async () => {
     const unread = follows.filter((notification) => !notification.read);
