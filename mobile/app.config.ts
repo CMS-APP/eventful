@@ -32,7 +32,7 @@ export default ({ config }: ConfigContext) => {
     android: {
       package: bundleId,
       icon: "./src/assets/logos/eventful-logo-android.png",
-      versionCode: 403,
+      versionCode: 404,
       softwareKeyboardLayoutMode: "pan",
       intentFilters: [
         {
@@ -62,7 +62,7 @@ export default ({ config }: ConfigContext) => {
     ios: {
       bundleIdentifier: bundleId,
       icon: "./src/assets/logos/eventful-logo.png",
-      buildNumber: "403",
+      buildNumber: "404",
       supportsTablet: true,
       appleTeamId: "4LMZHG2P3T",
       associatedDomains: ["applinks:app.eventfulapp.com"],
