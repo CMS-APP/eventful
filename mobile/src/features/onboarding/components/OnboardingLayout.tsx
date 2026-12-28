@@ -90,7 +90,9 @@ export function OnboardingLayout({
         <ScrollView
           contentContainerStyle={[
             styles.sheetContent,
-            { paddingBottom: footer ? 40 : 56 + insets.bottom }
+            footer
+              ? styles.sheetContentWithFooter
+              : { paddingBottom: 56 + insets.bottom }
           ]}
           automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
@@ -148,6 +150,9 @@ const styles = StyleSheet.create({
     gap: 20,
     paddingHorizontal: 24,
     paddingTop: 32
+  },
+  sheetContentWithFooter: {
+    paddingBottom: 40
   },
   sheetExpanded: {
     flex: 1
