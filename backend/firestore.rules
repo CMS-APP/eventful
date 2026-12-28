@@ -36,7 +36,8 @@ service cloud.firestore {
     match /event/{eventId} {
       allow read: if owns("userId") || isInvited() || isAdmin();
       allow create: if willOwn("userId");
-      allow update, delete: if owns("userId");
+      allow update: if owns("userId") && willOwn("userId");
+      allow delete: if owns("userId");
     }
 
     match /eventLinks/{eventLinkId} {
@@ -93,7 +94,9 @@ service cloud.firestore {
       allow read: if isValidUser();
       allow create: if willOwn("userId") &&
         voteId == request.resource.data.pollId + "_" + request.auth.uid;
-      allow update, delete: if owns("userID") || owns("userId");
+      allow update: if owns("userId") &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["option"]);
+      allow delete: if owns("userId");
     }
 
     match /following/{userId=**} {
