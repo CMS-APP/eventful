@@ -405,34 +405,42 @@ export async function getInvitedGuests(event: Event, userId: string) {
 }
 
 export async function getInvitationsForUser(userId: string) {
-  const invites = (await getDocumentsByQuery(
-    [where("recipient", "==", userId)],
-    API_COLLECTIONS.INVITE
-  )) as Invite[];
+  try {
+    const invites = (await getDocumentsByQuery(
+      [where("recipient", "==", userId)],
+      API_COLLECTIONS.INVITE
+    )) as Invite[];
 
-  const eventPromises = invites.map(async (invite: Invite) => {
-    const event = await getDocument(API_COLLECTIONS.EVENT, invite.eventId);
-    if (!event || !isActiveEvent(event as Event)) {
-      return null;
-    }
+    const eventPromises = invites.map(async (invite: Invite) => {
+      const event = await getDocument(API_COLLECTIONS.EVENT, invite.eventId);
+      if (!event || !isActiveEvent(event as Event)) {
+        return null;
+      }
 
-    return { invite, event: event as Event };
-  });
+      return { invite, event: event as Event };
+    });
 
-  const results = await Promise.all(eventPromises);
-  const validResults = results.filter(
-    (result): result is { invite: Invite; event: Event } => result !== null
-  );
+    const results = await Promise.all(eventPromises);
+    const validResults = results.filter(
+      (result): result is { invite: Invite; event: Event } => result !== null
+    );
 
-  const events: Invites = { respond: [], noRespond: [] };
+    const events: Invites = { respond: [], noRespond: [] };
 
-  validResults.forEach(({ invite, event }) => {
-    if (invite.response === "pending" || invite.response === "maybe") {
-      events.noRespond.push({ invite, event });
-    } else if (invite.response === "accept" || invite.response === "decline") {
-      events.respond.push({ invite, event });
-    }
-  });
+    validResults.forEach(({ invite, event }) => {
+      if (invite.response === "pending" || invite.response === "maybe") {
+        events.noRespond.push({ invite, event });
+      } else if (
+        invite.response === "accept" ||
+        invite.response === "decline"
+      ) {
+        events.respond.push({ invite, event });
+      }
+    });
 
-  return events;
+    return events;
+  } catch (error) {
+    log(`Error getting invitations for user: ${error}`, "error");
+    return { respond: [], noRespond: [] };
+  }
 }

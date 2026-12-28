@@ -170,35 +170,40 @@ export async function getSortedInvites(userId: string) {
     return { upcomingEvents: [], pastEvents: [] };
   }
 
-  const invites = (await getDocumentsByQuery(
-    [where("recipient", "==", userId)],
-    API_COLLECTIONS.INVITE
-  )) as Invite[];
+  try {
+    const invites = (await getDocumentsByQuery(
+      [where("recipient", "==", userId)],
+      API_COLLECTIONS.INVITE
+    )) as Invite[];
 
-  const upcomingEvents: Event[] = [];
-  const pastEvents: Event[] = [];
+    const upcomingEvents: Event[] = [];
+    const pastEvents: Event[] = [];
 
-  const eventPromises = invites.map(async (invite: Invite) => {
-    const event = await getInvitedEvent(invite.eventId);
-    if (event) {
-      if (isActiveEvent(event)) {
-        upcomingEvents.push(event);
-      } else {
-        pastEvents.push(event);
+    const eventPromises = invites.map(async (invite: Invite) => {
+      const event = await getInvitedEvent(invite.eventId);
+      if (event) {
+        if (isActiveEvent(event)) {
+          upcomingEvents.push(event);
+        } else {
+          pastEvents.push(event);
+        }
       }
-    }
-  });
+    });
 
-  await Promise.all(eventPromises);
+    await Promise.all(eventPromises);
 
-  upcomingEvents.sort((a: Event, b: Event) => {
-    return parseDatabaseDate(a.date) - parseDatabaseDate(b.date);
-  });
-  pastEvents.sort((a: Event, b: Event) => {
-    return parseDatabaseDate(b.date) - parseDatabaseDate(a.date);
-  });
+    upcomingEvents.sort((a: Event, b: Event) => {
+      return parseDatabaseDate(a.date) - parseDatabaseDate(b.date);
+    });
+    pastEvents.sort((a: Event, b: Event) => {
+      return parseDatabaseDate(b.date) - parseDatabaseDate(a.date);
+    });
 
-  return { upcomingEvents, pastEvents };
+    return { upcomingEvents, pastEvents };
+  } catch (error) {
+    log(`Error getting sorted invites: ${error}`, "error");
+    return { upcomingEvents: [], pastEvents: [] };
+  }
 }
 
 async function getDeclinedEvents(userId: string) {
