@@ -2,7 +2,7 @@ from firebase_functions import options
 from firebase_functions.options import set_global_options
 from firebase_functions.params import SecretParam
 
-set_global_options(max_instances=10, region="europe-west2")
+set_global_options(max_instances=100, cpu=1, concurrency=20, region="europe-west2")
 
 CORS = options.CorsOptions(
     cors_origins=["https://app.eventfulapp.com", "http://localhost:3000"],
