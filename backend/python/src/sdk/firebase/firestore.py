@@ -12,6 +12,10 @@ def query(name: str, **queries):
     return ref
 
 
+def count(ref) -> int:
+    return ref.count().get()[0][0].value
+
+
 def doc(*path: str):
     return firestore.client().document(*path)
 

@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
 
-from src.sdk.firebase.firestore import doc, get, query
+from google.cloud.firestore_v1.base_query import FieldFilter
+
+from src.sdk.firebase.firestore import count, doc, get, query
 from src.sdk.firebase.users import get_user_info
 from src.sdk.integrations.expo_push import send_expo_notifications
 from src.templates.messages import push_message
@@ -8,13 +10,12 @@ from src.utils.language import resolve_language
 
 
 def count_unread_notifications(userId):
-    docs = query("notifications", userId=userId).stream()
-    return sum(1 for doc in docs if (doc.to_dict() or {}).get("read") is False)
+    return count(query("notifications", userId=userId, read=False))
 
 
 def count_pending_invites(userId):
-    docs = query("invite", recipient=userId).stream()
-    return sum(1 for doc in docs if (doc.to_dict() or {}).get("response") in ("pending", "maybe"))
+    pending = FieldFilter("response", "in", ["pending", "maybe"])
+    return count(query("invite", recipient=userId).where(filter=pending))
 
 
 def recompute_unread_badge(userId):
