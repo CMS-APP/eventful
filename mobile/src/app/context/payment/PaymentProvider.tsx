@@ -60,18 +60,10 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
     async (customerInfo: CustomerInfo) => {
       setUser(customerInfo);
 
-      if (customerInfo.activeSubscriptions.length > 0) {
-        if (checkIfPhotoBoothSubscription(customerInfo)) {
-          dispatch(setPhotoBooth(true));
-        }
-        if (checkIfPremiumSubscription(customerInfo)) {
-          dispatch(setPremium(true));
-          dispatch(setPhotoBooth(false));
-        }
-      } else {
-        dispatch(setPhotoBooth(false));
-        dispatch(setPremium(false));
-      }
+      const premium = checkIfPremiumSubscription(customerInfo);
+      const photoBooth = checkIfPhotoBoothSubscription(customerInfo);
+      dispatch(setPremium(premium));
+      dispatch(setPhotoBooth(!premium && photoBooth));
     },
     [dispatch]
   );
