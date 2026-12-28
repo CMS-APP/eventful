@@ -1,5 +1,8 @@
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import {
+  SafeAreaProvider,
+  initialWindowMetrics
+} from "react-native-safe-area-context";
 import { Provider } from "react-redux";
 
 import React from "react";
@@ -19,7 +22,7 @@ import { userStore } from "@/store/UserSlice";
 export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
     <ErrorBoundary>
-      <SafeAreaProvider>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <Provider store={userStore}>
           <NetworkProvider>
             <ToastProvider>

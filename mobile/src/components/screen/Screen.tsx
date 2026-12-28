@@ -1,11 +1,8 @@
-import {
-  SafeAreaView,
-  useSafeAreaInsets
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import React, { useContext } from "react";
 
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 
 import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
 
@@ -22,6 +19,15 @@ type ScreenProps = {
   handleScroll?: (event: any) => void;
   children?: React.ReactNode;
 };
+
+function isIOSModal(header: React.ReactNode) {
+  return (
+    Platform.OS === "ios" &&
+    React.isValidElement<{ modal?: boolean }>(header) &&
+    header.type === StackHeader &&
+    !!header.props.modal
+  );
+}
 
 function getHeaderPadding(header: React.ReactNode) {
   if (!React.isValidElement(header)) return 0;
@@ -45,7 +51,10 @@ export function Screen({
 
   const containerStyle = {
     backgroundColor: header ? colors.primary : colors.white,
-    marginBottom: tabBarHeight
+    marginBottom: tabBarHeight,
+    paddingTop: isIOSModal(header) ? 0 : insets.top,
+    paddingLeft: insets.left,
+    paddingRight: insets.right
   };
 
   const contentContainerStyle = {
@@ -54,10 +63,7 @@ export function Screen({
   };
 
   return (
-    <SafeAreaView
-      edges={["top", "left", "right"]}
-      style={[styles.container, containerStyle]}
-    >
+    <View style={[styles.container, containerStyle]}>
       {header}
       <View style={styles.content}>
         {fixed && <View style={{ paddingTop: headerPadding }}>{fixed}</View>}
@@ -75,7 +81,7 @@ export function Screen({
           </View>
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 

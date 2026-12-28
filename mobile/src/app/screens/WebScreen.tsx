@@ -1,7 +1,7 @@
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import WebView from "react-native-webview";
 
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
 
@@ -10,12 +10,23 @@ import { colors } from "@/design-system/tokens/colors";
 
 export function WebScreen({ route }: { route: RouteProp<any, any> }) {
   const { title, uri } = route.params as { title: string; uri: string };
+  const insets = useSafeAreaInsets();
+  const topInset = Platform.OS === "ios" ? 0 : insets.top;
 
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: topInset,
+          paddingLeft: insets.left,
+          paddingRight: insets.right
+        }
+      ]}
+    >
       <StackHeader modal title={title} />
       <WebView source={{ uri: uri }} style={styles.webView} />
-    </SafeAreaView>
+    </View>
   );
 }
 
