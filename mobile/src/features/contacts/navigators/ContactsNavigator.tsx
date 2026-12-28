@@ -10,9 +10,9 @@ import { ContactsInvitationScreen } from "../screens/ContactsInvitationScreen";
 import { ContactsScreen } from "../screens/ContactsScreen";
 import { ContactsSearchScreen } from "../screens/ContactsSearchScreen";
 
-export function ContactsNavigator() {
-  const Stack = createNativeStackNavigator<ContactsStackParamList>();
+const Stack = createNativeStackNavigator<ContactsStackParamList>();
 
+export function ContactsNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="ContactsHome" component={ContactsScreen} />

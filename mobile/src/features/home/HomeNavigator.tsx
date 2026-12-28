@@ -12,9 +12,9 @@ import { HomeFollowsScreen } from "./screens/HomeFollowsScreen";
 import { HomeScreen } from "./screens/HomeScreen";
 import { HomeUpdatesScreen } from "./screens/HomeUpdatesScreen";
 
-export function HomeNavigator() {
-  const Stack = createNativeStackNavigator<HomeStackParamList>();
+const Stack = createNativeStackNavigator<HomeStackParamList>();
 
+export function HomeNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{

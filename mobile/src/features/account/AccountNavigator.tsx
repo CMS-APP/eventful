@@ -7,9 +7,9 @@ import { SettingsScreen } from "../settings/screens/SettingsScreen";
 import { AccountPictureCameraScreen } from "./screens/AccountPictureCameraScreen";
 import { AccountScreen } from "./screens/AccountScreen";
 
-export function AccountNavigator() {
-  const Stack = createNativeStackNavigator<AccountStackParamList>();
+const Stack = createNativeStackNavigator<AccountStackParamList>();
 
+export function AccountNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="AccountView" component={AccountScreen} />

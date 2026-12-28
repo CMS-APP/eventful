@@ -6,9 +6,9 @@ import { ProfileFollowersScreen } from "./screens/ProfileFollowersScreen";
 import { ProfileInviteScreen } from "./screens/ProfileInviteScreen";
 import { ProfileScreen } from "./screens/ProfileScreen";
 
-export function ProfileNavigator() {
-  const Stack = createNativeStackNavigator<ProfileStackParamList>();
+const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
+export function ProfileNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{

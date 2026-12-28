@@ -6,9 +6,9 @@ import { OnboardingNameInputScreen } from "./screens/OnboardingNameInputScreen";
 import { OnboardingNotificationsScreen } from "./screens/OnboardingNotificationsScreen";
 import { OnboardingWelcomeScreen } from "./screens/OnboardingWelcomeScreen";
 
-export function OnboardingNavigator() {
-  const Stack = createNativeStackNavigator<OnboardingStackParamList>();
+const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 
+export function OnboardingNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{

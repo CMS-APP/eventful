@@ -18,9 +18,9 @@ import { EventOutfitScreenEdit } from "./screens/EventOutfitScreenEdit";
 import { EventSectionScreen } from "./screens/EventSectionScreen";
 import { EventsScreen } from "./screens/EventsScreen";
 
-export function EventsNavigator() {
-  const Stack = createNativeStackNavigator<EventsStackParamList>();
+const Stack = createNativeStackNavigator<EventsStackParamList>();
 
+export function EventsNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="EventsList" component={EventsScreen} />

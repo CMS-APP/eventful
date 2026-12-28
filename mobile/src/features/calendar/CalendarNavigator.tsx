@@ -6,9 +6,9 @@ import { accountNavigatorGestureOptions } from "@/features/account/accountNaviga
 import { AccountNavigator } from "../account/AccountNavigator";
 import { CalendarScreen } from "./screens/CalendarScreen";
 
-export function CalendarNavigator() {
-  const Stack = createNativeStackNavigator<CalendarStackParamList>();
+const Stack = createNativeStackNavigator<CalendarStackParamList>();
 
+export function CalendarNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="CalendarView" component={CalendarScreen} />

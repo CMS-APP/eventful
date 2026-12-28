@@ -12,8 +12,9 @@ import { EventInviteHomeScreen } from "./screens/EventInviteHomeScreen";
 import { EventInviteItineraryScreen } from "./screens/EventInviteItineraryScreen";
 import { EventInviteMusicScreen } from "./screens/EventInviteMusicScreen";
 
+const Stack = createNativeStackNavigator<EventInviteStackParamList>();
+
 export function EventInviteNavigator() {
-  const Stack = createNativeStackNavigator<EventInviteStackParamList>();
   const route = useRoute<RouteProp<AppStackParamList, "EventInvite">>();
   const initialParams = route.params;
 
