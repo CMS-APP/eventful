@@ -1,9 +1,4 @@
-import {
-  User,
-  deleteUser,
-  signInWithEmailAndPassword,
-  signOut
-} from "firebase/auth";
+import { User, signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 
 import { BACKEND_URL } from "@/lib/backendUrl";
@@ -17,15 +12,6 @@ export async function getUserData(user: User) {
   } catch (error) {
     console.error("Error getting user data:", error);
     return null;
-  }
-}
-
-export async function deleteUserAccount(user: User, password: string) {
-  try {
-    await signInWithEmailAndPassword(FIREBASE_AUTH, user.email ?? "", password);
-    await deleteUser(user);
-  } catch (error) {
-    throw new Error("Error deleting user data: " + error);
   }
 }
 

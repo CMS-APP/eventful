@@ -8,14 +8,8 @@ export const en = {
     username: "Username",
     notSet: "Not set",
     dangerZone: "Danger Zone",
-    deleteAccount: "Delete Account",
-    deleteDescription:
-      "This action cannot be undone. Please enter your password to confirm that you want to permanently delete your account and all associated data.",
-    passwordRequired: "Please enter your password to confirm account deletion.",
-    incorrectPassword: "Incorrect password. Please try again.",
-    passwordLabel: "Password",
-    passwordPlaceholder: "Enter your password",
-    cancel: "Cancel"
+    deleteInApp:
+      "To delete your account and all of your data, open the Eventful app and go to Settings > Delete Account."
   },
   common: {
     loading: "Loading...",

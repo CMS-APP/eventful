@@ -10,15 +10,8 @@ export const de: Messages = {
     username: "Benutzername",
     notSet: "Nicht festgelegt",
     dangerZone: "Gefahrenbereich",
-    deleteAccount: "Konto löschen",
-    deleteDescription:
-      "Diese Aktion kann nicht rückgängig gemacht werden. Gib dein Passwort ein, um zu bestätigen, dass du dein Konto und alle zugehörigen Daten dauerhaft löschen möchtest.",
-    passwordRequired:
-      "Bitte gib dein Passwort ein, um das Löschen des Kontos zu bestätigen.",
-    incorrectPassword: "Falsches Passwort. Bitte versuche es erneut.",
-    passwordLabel: "Passwort",
-    passwordPlaceholder: "Gib dein Passwort ein",
-    cancel: "Abbrechen"
+    deleteInApp:
+      "Um dein Konto und alle deine Daten zu löschen, öffne die Eventful-App und gehe zu Einstellungen > Konto löschen."
   },
   common: {
     loading: "Wird geladen...",

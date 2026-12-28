@@ -92,12 +92,6 @@
   font-family: var(--font-playfair-display);
 }
 
-.profile-buttons-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-
 @media (max-width: 768px) {
   .profile-container {
     padding: 10px;
@@ -109,10 +103,6 @@
   }
 
   .profile-info-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-buttons-grid {
     grid-template-columns: 1fr;
   }
 }

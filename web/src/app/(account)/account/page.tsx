@@ -1,35 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
-import { Button } from "@/components/Button";
 import { useUser } from "@/contexts/UserContext";
-import { DeleteAccountModal } from "@/features/account/components/DeleteAccountModal";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { deleteUserAccount } from "@/services/firebase/user";
 
 import "./page.css";
 
 export default function Home() {
   const { t } = useT();
   const { user, userData } = useUser();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [password, setPassword] = useState("");
-
-  function closeDeleteModal() {
-    setIsModalOpen(false);
-    setPassword("");
-  }
-
-  async function passwordInputAccountDeletion() {
-    if (!user || !user.email) {
-      throw new Error("No user found");
-    }
-
-    await deleteUserAccount(user, password);
-    closeDeleteModal();
-  }
-
   const email = user?.email ?? "";
   const name = userData?.name ?? "";
   const username = userData?.username ?? "";
@@ -80,22 +58,10 @@ export default function Home() {
               <h2 className="profile-section-title">
                 {t("account.dangerZone")}
               </h2>
-              <div className="profile-buttons-grid">
-                <Button variant="danger" onClick={() => setIsModalOpen(true)}>
-                  {t("account.deleteAccount")}
-                </Button>
-              </div>
+              <p className="profile-subtitle">{t("account.deleteInApp")}</p>
             </div>
           </div>
         </div>
-
-        <DeleteAccountModal
-          isOpen={isModalOpen}
-          password={password}
-          setPassword={setPassword}
-          onClose={closeDeleteModal}
-          onDelete={passwordInputAccountDeletion}
-        />
       </main>
     </>
   );
