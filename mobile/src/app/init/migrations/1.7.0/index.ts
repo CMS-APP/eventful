@@ -7,6 +7,10 @@ import { parseDatabaseDate } from "@/utils/date";
 export async function convertPhotoDataToGalleryPhotoData(userId: string) {
   const photoData = await getPhotosDataLocally();
 
+  if (!photoData.some((photo: any) => photo.id)) {
+    return;
+  }
+
   const newPhotoData: GalleryPhoto[] = [];
   for (const photo of photoData) {
     if (photo.id) {

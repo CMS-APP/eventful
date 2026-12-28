@@ -11,7 +11,7 @@ import { useBoot } from "@/app/context/loading/BootContext";
 import { checkAuth } from "@/app/init/auth";
 import { getDeviceInfo } from "@/app/init/device";
 import { FIREBASE_AUTH } from "@/app/init/firebase";
-import { appDatabaseUpdate } from "@/app/init/migration";
+import { runLocalMigrations } from "@/app/init/migration";
 import { resolveBootDeepLink } from "@/app/init/pendingDeepLink";
 import { hasPhotoBoothAccess, storeInit } from "@/app/init/store";
 import { navigationRef } from "@/app/navigation";
@@ -120,7 +120,9 @@ async function runDataInit(
   }
 
   nextStep?.();
-  const finalData = online ? await appDatabaseUpdate(userDetails) : userDetails;
+  if (online) {
+    await runLocalMigrations(user.uid);
+  }
 
   nextStep?.();
   const deviceInfo = getDeviceInfo();
@@ -129,7 +131,7 @@ async function runDataInit(
     lastLaunchedAt: serverTimestamp()
   }).catch((error) => log(`Error saving device info: ${error}`, "error"));
   const finalDataWithDeviceInfo: User = {
-    ...finalData,
+    ...userDetails,
     ...(deviceInfo as Partial<User>)
   };
 

@@ -28,7 +28,6 @@ export interface User {
   region?: string;
   locale?: string;
   language?: SupportedLanguage;
-  databaseUpdate?: string;
   lastLaunchedAt?: Timestamp | FieldValue;
   profilePictureHash?: string;
   appleOnboardingName?: {

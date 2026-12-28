@@ -125,21 +125,6 @@ export async function getInviteFromDatabase(
   }
 }
 
-export async function getSenderInvitesFromDatabase(
-  userId: string
-): Promise<Invite[]> {
-  try {
-    const invites = await getDocumentsByQuery(
-      [where("sender", "==", userId)],
-      API_COLLECTIONS.INVITE
-    );
-    return invites as Invite[];
-  } catch (error) {
-    log(`Error getting sender invites: ${error}`, "error");
-    return [];
-  }
-}
-
 export async function removeGuestFromEvent(event: Event, guestId: string) {
   const invites = (await getDocumentsByQuery(
     [
