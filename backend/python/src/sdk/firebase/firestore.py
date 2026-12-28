@@ -22,3 +22,7 @@ def doc(*path: str):
 
 def get(*path: str):
     return doc(*path).get()
+
+
+def get_many(name: str, ids: list[str]):
+    return firestore.client().get_all([doc(name, id) for id in ids]) if ids else []

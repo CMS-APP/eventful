@@ -1,5 +1,5 @@
 from src.sdk.event_responses import is_event_link_open
-from src.sdk.firebase.firestore import get, query
+from src.sdk.firebase.firestore import get, get_many, query
 
 RESPONSE_ORDER = {"accept": 0, "maybe": 1, "decline": 2}
 
@@ -31,11 +31,14 @@ def _link_response_guests(event_id: str) -> list[dict]:
 def _build_guest_list(event_id: str, event: dict) -> list[dict]:
     guests: list[dict] = []
 
-    for inviteDoc in query("invite", eventId=event_id).stream():
-        invite = inviteDoc.to_dict() or {}
-        if not (recipient := invite.get("recipient")):
-            continue
-        if not (name := (get("user", recipient).to_dict() or {}).get("name")):
+    inviteDocs = query("invite", eventId=event_id).stream()
+    invites = [invite for snap in inviteDocs if (invite := snap.to_dict() or {}).get("recipient")]
+    users = get_many("user", list({invite["recipient"] for invite in invites}))
+    names = {snap.id: (snap.to_dict() or {}).get("name") for snap in users}
+
+    for invite in invites:
+        recipient = invite["recipient"]
+        if not (name := names.get(recipient)):
             continue
         response = _normalize_response(invite.get("response"))
         guests.append({"uid": recipient, "name": name, "response": response})
