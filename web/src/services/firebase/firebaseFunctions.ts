@@ -10,10 +10,7 @@ export async function checkEventLink(eventLinkId: string) {
 
     return docSnap.exists() ? docSnap.data() : null;
   } catch (error) {
-    console.log(
-      "FirebaseFunctions: Error getting event link details: " + error,
-      "error"
-    );
+    console.error("Error getting event link details:", error);
     return null;
   }
 }
@@ -39,9 +36,6 @@ export async function getGalleryImages(userId: string, eventId: string) {
     });
 
     const images = await Promise.all(imagePromises);
-    console.log(
-      `Found ${images.length} images in gallery for user ${userId}, event ${eventId}`
-    );
 
     return images;
   } catch (error) {

@@ -4,7 +4,7 @@ import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import {
   AuthFormMessage,
@@ -17,14 +17,6 @@ import { BACKEND_URL } from "@/lib/backendUrl";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 
-declare global {
-  interface Window {
-    grecaptcha: {
-      reset: () => void;
-    };
-  }
-}
-
 const FORGOT_PASSWORD_URL = `${BACKEND_URL}/forgotPassword`;
 
 export default function ForgotPassword() {
@@ -36,6 +28,7 @@ export default function ForgotPassword() {
     type: ""
   });
   const [recaptchaToken, setRecaptchaToken] = useState("");
+  const recaptchaRef = useRef<ReCAPTCHA | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,9 +75,7 @@ export default function ForgotPassword() {
       setEmail("");
       setRecaptchaToken("");
 
-      if (window.grecaptcha) {
-        window.grecaptcha.reset();
-      }
+      recaptchaRef.current?.reset();
     } catch (error: unknown) {
       console.error("Error sending password reset email:", error);
 
@@ -141,6 +132,7 @@ export default function ForgotPassword() {
         />
 
         <ReCAPTCHA
+          ref={recaptchaRef}
           sitekey={RECAPTCHA_SITE_KEY}
           onChange={handleRecaptchaChange}
           size="normal"

@@ -11,7 +11,6 @@ import { FIREBASE_AUTH, FIRESTORE_DB } from "@/services/firebase/firebase";
 
 export async function getUserData(user: User) {
   try {
-    console.log("getUserData: Getting user data for user: " + user.uid);
     const userDoc = doc(FIRESTORE_DB, "user", user.uid);
     const userSnap = await getDoc(userDoc);
     return userSnap?.data() ?? null;

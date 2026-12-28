@@ -39,7 +39,6 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
     const parsed = parseGalleryId(galleryId);
 
     if (!parsed) {
-      console.log("Invalid gallery link");
       setError("gallery.invalidLink");
       setIsLoading(false);
       return;
@@ -60,8 +59,6 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
 
       setGalleryImages(images);
       setGalleryInfo(info);
-
-      console.log("Gallery loaded successfully:", images);
     } catch (error) {
       console.error("Error loading gallery:", error);
       setError("gallery.loadFailed");
