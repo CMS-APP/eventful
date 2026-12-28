@@ -59,10 +59,11 @@ One Python Cloud Functions codebase (`backend/python/`), plus a Hosting rewrite 
 
 ```bash
 cd backend
-npm run deploy            # functions:python + hosting + firestore:rules
+npm run deploy            # functions:python + hosting + firestore:rules + firestore:indexes
 npm run deploy:python
 npm run deploy:hosting
 npm run deploy:rules
+npm run deploy:indexes    # firestore.indexes.json
 firebase deploy --only storage   # Storage rules (not part of npm run deploy)
 ./dev.sh                  # local IPython shell against PRODUCTION Firebase — real writes, be careful
 ```
@@ -91,11 +92,11 @@ Firestore access goes through the helpers in `src/sdk/firebase/firestore.py` (`g
 
 Feature-first under `mobile/src/features/<feature>/{screens,components,hooks,...}` (e.g. `auth`, `events`, `photo-booth`, `calendar`, `contacts`, `invite`, `onboarding`, `profile`, `settings`). Cross-feature code lives in:
 
-- `src/services/firebase/` — one file per domain (`firebaseAuth.ts`, `firebaseEventFunctions.ts`, `firebaseInviteFunctions.ts`, `firebaseStorage.ts`, `firebaseListeners.ts`, etc.) — all direct Firestore/Auth/Storage access should go through these, not ad hoc calls in components.
-- `src/services/api/` — calls out to the backend HTTP gateway (`create.ts`, `get.ts`, `update.ts`, `delete.ts`, `constants.ts`).
+- `src/services/firebase/` — one file per domain (`auth.ts`, `event.ts`, `invite.ts`, `user.ts`, `storage.ts`, `listeners.ts`, `notifications.ts`, `inspiration.ts`) — all direct Firestore/Auth/Storage access should go through these, not ad hoc calls in components. `backend.ts` holds the calls to the backend HTTP gateway.
+- `src/services/api/` — generic Firestore document helpers (`create.ts`, `get.ts`, `update.ts`, `delete.ts`) and collection names (`constants.ts`), used by the `services/firebase/` files.
 - `src/store/` — Redux Toolkit (currently just `UserSlice.ts`).
-- `src/providers/` — app-wide React context providers (auth/loading modals, notifications, payments/RevenueCat) composed in `AppProvider.tsx`.
-- `src/config/` — third-party SDK config (Sentry, RevenueCat, social auth).
+- `src/app/context/` — app-wide React context providers (loading/boot, toast, alert modal, network, payments/RevenueCat, photo-booth upload, error) composed in `AppProvider.tsx`.
+- `src/app/init/` — startup and third-party SDK setup (Firebase, Sentry, RevenueCat in `store.ts`, Google sign-in, notifications, data migrations).
 
 Path alias `@/*` → `src/*` (configured in both `tsconfig.json` and `babel.config.cts` via `module-resolver`). Import order is enforced by `@trivago/prettier-plugin-sort-imports` per the root `.prettierrc.json` (react → react-native → @react-navigation → @expo/expo → `@/*` → relative).
 
@@ -105,14 +106,14 @@ Native config (bundle IDs, permissions, plugins, fonts, Firebase config files) i
 
 Next.js App Router with route groups under `web/src/app/`:
 
-- `(public)/(shell)` and `(public)/(headerless)` — public pages with/without the shared header layout.
-- `(account)/` — authenticated account area (`account/`, `stats/` admin dashboard with `feedback`, `subscribers`, `users` sub-pages, `forgot-password/`, `verify-email/`).
-- `api/` — route handlers (`download-image`, `subscriptions`).
+- `(public)/(shell)` — public pages with the shared header: `event-response/[eventId]` (RSVP via share link), `gallery/[galleryId]`, `privacy`, `terms`.
+- `(public)/(headerless)` — `privacy-headerless`, `terms-headerless` (embedded in the mobile app's WebView).
+- `(account)/` — account area: sign in at `/` (`page.tsx`), `account/`, `stats/` admin dashboard with a `feedback` sub-page, `forgot-password/`, `reset-password/`, `verify-email/`.
 
-Firebase Admin access is centralized in `src/lib/firebase-admin.ts`; subscription/RevenueCat logic in `src/lib/subscriptions.ts`. Client-side Firebase Functions calls go through `src/services/FirebaseFunctions.js`. `next.config.ts` defines permanent redirects that send several routes (`/features`, `/contact`, `/blog`, `/about`, etc.) out to the separate marketing site at `eventfulapp.com`, and legacy `/app` and `/home` paths into the current app routes — check there before adding new top-level routes to avoid collisions.
+There are no API route handlers; the web app has no server-side Firebase Admin. Firebase client access goes through `src/services/firebase/` (`firebase.ts`, `user.ts`, `oauth.ts`, `firebaseFunctions.ts`), and the admin stats are fetched from the backend gateway via `src/lib/analytics.ts`, `retention.ts` and `subscriptions.ts`. Translations live in `src/lib/i18n/`: `src/middleware.ts` picks the language (`?lang=`, cookie, then `Accept-Language`) and the root layout renders with it. `next.config.ts` only redirects the legacy `/about/privacy*` paths.
 
 ## Cross-cutting notes
 
 - All three apps talk to the **same** Firebase project (`eventful-23690`); there's no per-app staging project, so backend changes affect mobile and web simultaneously. `./dev.sh`'s IPython shell hits production data directly.
-- CORS/allowed origins for backend functions are restricted to `eventfulapp.com` (and `localhost:3000` for a couple of auth endpoints) — check `backend/firebase.json` and the relevant `onRequest`/`cors_origins` config when adding a new caller.
+- CORS for all backend HTTP functions allows exactly `https://app.eventfulapp.com` and `http://localhost:3000` (`CORS` in `backend/python/src/config.py`) — add an origin there when a new website needs to call the backend. The mobile app isn't affected by CORS.
 - `backend/.agents/skills/` contains Firebase-specific Claude skills (auth, Firestore, security rules, hosting, Crashlytics, Remote Config, Data Connect, App Hosting) — consult these for Firebase-specific implementation details before improvising.
