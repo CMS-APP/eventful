@@ -4,10 +4,6 @@ import { Event } from "@/types/Event";
 export function parseDatabaseDate(date: any) {
   if (!date) return null;
 
-  if (typeof date === "string") {
-    return new Date(date);
-  }
-
   if (date.toDate) {
     return date.toDate();
   }

@@ -249,10 +249,6 @@ export async function getRSVPAppUsers(event: Event): Promise<UserInvite[]> {
 
     const refactoredInvites = await Promise.all(
       invites.map(async (invite: Invite) => {
-        if (invite.response === "pending") {
-          invite.response = "maybe";
-        }
-
         invite.type = "app";
         const userDetails = await getUserInfo(invite.recipient);
 
@@ -413,7 +409,7 @@ export async function getInvitationsForUser(userId: string) {
     const events: Invites = { respond: [], noRespond: [] };
 
     validResults.forEach(({ invite, event }) => {
-      if (invite.response === "pending" || invite.response === "maybe") {
+      if (invite.response === "maybe") {
         events.noRespond.push({ invite, event });
       } else if (
         invite.response === "accept" ||

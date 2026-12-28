@@ -80,11 +80,7 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
             <FontAwesome5
               name={"question"}
               size={16}
-              color={
-                response === "maybe" || response === "pending"
-                  ? colors.secondary
-                  : colors.gray
-              }
+              color={response === "maybe" ? colors.secondary : colors.gray}
             />
             <FontAwesome5
               name={"times"}

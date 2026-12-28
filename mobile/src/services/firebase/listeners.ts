@@ -37,10 +37,7 @@ export function getInvitationsFromDatabaseSnapshot(
               const eventData = event.data() as Event;
 
               if (isActiveEvent(eventData)) {
-                if (
-                  invite.response === "pending" ||
-                  invite.response === "maybe"
-                ) {
+                if (invite.response === "maybe") {
                   events.noRespond.push({ invite, event: eventData });
                 } else if (
                   invite.response === "accept" ||

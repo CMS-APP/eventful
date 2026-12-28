@@ -24,11 +24,7 @@ export function InviteEventCardResponse({
       <FontAwesome5
         name={"question"}
         size={24}
-        color={
-          response === "maybe" || response === "pending"
-            ? colors.secondary
-            : colors.gray
-        }
+        color={response === "maybe" ? colors.secondary : colors.gray}
       />
       <FontAwesome5
         name={"times"}

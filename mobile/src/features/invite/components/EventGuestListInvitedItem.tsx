@@ -30,7 +30,7 @@ export function EventGuestListInvitedItem({
 }: EventGuestListInvitedItemProps) {
   const { t } = useTranslation();
   const name = user.name;
-  const response = invite.response === "pending" ? "maybe" : invite.response;
+  const response = invite.response;
   const [userImage, setUserImage] = useState<string | null>(null);
   const navigation =
     useNavigation<NativeStackNavigationProp<EventInviteStackParamList>>();
