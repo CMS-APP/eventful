@@ -102,8 +102,8 @@ def record_event_response(
 
 def is_event_link_open(link: dict) -> bool:
     dateTime = link.get("dateTime")
-    isExpired = dateTime is not None and dateTime <= datetime.now(timezone.utc)
-    return bool(link.get("enabled")) and not isExpired
+    isOpen = isinstance(dateTime, datetime) and dateTime > datetime.now(timezone.utc)
+    return bool(link.get("enabled")) and isOpen
 
 
 def get_event_link(event_id: str) -> dict | None:
