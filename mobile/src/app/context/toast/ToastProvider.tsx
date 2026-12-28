@@ -2,6 +2,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState
 } from "react";
@@ -34,6 +35,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const value = useMemo(() => ({ showToast }), [showToast]);
+
   useEffect(() => {
     setGlobalToastFunction(showToast);
   }, [showToast]);
@@ -48,7 +51,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <ToastContext.Provider value={{ showToast }}>
+    <ToastContext.Provider value={value}>
       {children}
       <Toast message={message} type={type} visible={visible} />
     </ToastContext.Provider>

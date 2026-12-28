@@ -4,7 +4,7 @@ import Purchases, {
 } from "react-native-purchases";
 import { useDispatch, useSelector } from "react-redux";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Alert } from "react-native";
 
@@ -149,13 +149,10 @@ export function PaymentProvider({ children }: { children: React.ReactNode }) {
     [dispatch]
   );
 
-  const value = {
-    restorePermissions,
-    user,
-    products,
-    purchasePackage,
-    isReady
-  };
+  const value = useMemo(
+    () => ({ restorePermissions, user, products, purchasePackage, isReady }),
+    [restorePermissions, user, products, purchasePackage, isReady]
+  );
 
   return (
     <PaymentContext.Provider value={value}>{children}</PaymentContext.Provider>

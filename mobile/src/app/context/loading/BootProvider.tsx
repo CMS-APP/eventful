@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
 import { BootContext } from "@/app/context/loading/BootContext";
 
@@ -24,32 +24,30 @@ const initialState = {
 export const BootProvider = ({ children }: { children: React.ReactNode }) => {
   const [loadingState, setLoadingState] = useState(initialState);
 
-  const startLoading = () => {
+  const startLoading = useCallback(() => {
     setLoadingState({
       progress: 0,
       currentStep: steps[0],
       totalSteps: TOTAL_STEPS
     });
-  };
+  }, []);
 
-  const nextStep = () => {
+  const nextStep = useCallback(() => {
     setLoadingState((prev) => ({
       ...prev,
       progress: prev.progress + 1,
       currentStep: steps[prev.progress + 1] || prev.currentStep
     }));
-  };
+  }, []);
 
-  const stopLoading = () => {
+  const stopLoading = useCallback(() => {
     setLoadingState(initialState);
-  };
+  }, []);
 
-  const value = {
-    ...loadingState,
-    startLoading,
-    nextStep,
-    stopLoading
-  };
+  const value = useMemo(
+    () => ({ ...loadingState, startLoading, nextStep, stopLoading }),
+    [loadingState, startLoading, nextStep, stopLoading]
+  );
 
   return <BootContext.Provider value={value}>{children}</BootContext.Provider>;
 };
