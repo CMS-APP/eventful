@@ -5,6 +5,7 @@ import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 
 import { APP_STORE_LINK, GOOGLE_PLAY_LINK } from "@/lib/appLinks";
+import { getRequestLanguage } from "@/lib/i18n/server";
 
 import "./design-system.css";
 import "./globals.css";
@@ -89,13 +90,14 @@ const STRUCTURED_DATA = {
   ]
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const language = await getRequestLanguage();
   return (
-    <html lang="en">
+    <html lang={language}>
       <body
         className={`${poppinsBold.variable} ${poppinsMedium.variable} ${poppinsRegular.variable} ${playfairDisplay.variable} antialiased`}
       >
@@ -105,7 +107,7 @@ export default function RootLayout({
             __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c")
           }}
         />
-        <Providers>{children}</Providers>
+        <Providers language={language}>{children}</Providers>
         <SpeedInsights />
         <Analytics />
       </body>

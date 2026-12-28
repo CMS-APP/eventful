@@ -1,12 +1,19 @@
 "use client";
 
 import { UserProvider } from "@/contexts/UserContext";
-import { BrowserLanguageProvider } from "@/lib/i18n/BrowserLanguageProvider";
+import { I18nProvider } from "@/lib/i18n/I18nProvider";
+import type { Language } from "@/lib/i18n/config";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  language,
+  children
+}: {
+  language: Language;
+  children: React.ReactNode;
+}) {
   return (
-    <BrowserLanguageProvider>
+    <I18nProvider language={language}>
       <UserProvider>{children}</UserProvider>
-    </BrowserLanguageProvider>
+    </I18nProvider>
   );
 }
