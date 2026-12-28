@@ -7,16 +7,16 @@ const nextConfig: NextConfig = {
       {
         source: "/about/privacy-headerless",
         destination: "/privacy-headerless",
-        permanent: true,
-      },
+        permanent: true
+      }
     ];
   },
   async headers() {
     return [
       {
         source: "/.well-known/apple-app-site-association",
-        headers: [{ key: "Content-Type", value: "application/json" }],
-      },
+        headers: [{ key: "Content-Type", value: "application/json" }]
+      }
     ];
   },
   images: {
@@ -24,10 +24,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",
-        pathname: "/**",
-      },
-    ],
-  },
+        pathname: "/v0/b/eventful-23690.firebasestorage.app/**"
+      }
+    ]
+  }
 };
 
 export default nextConfig;
