@@ -5,7 +5,7 @@ export const DAY_MS = 24 * HOUR_MS;
 export function readLocalCache<T>(key: string, ttlMs: number): T | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(key);
+    const raw = window.sessionStorage.getItem(key);
     if (!raw) return null;
     const { timestamp, data } = JSON.parse(raw) as {
       timestamp: number;
@@ -21,7 +21,7 @@ export function readLocalCache<T>(key: string, ttlMs: number): T | null {
 export function writeLocalCache<T>(key: string, data: T): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(
+    window.sessionStorage.setItem(
       key,
       JSON.stringify({ timestamp: Date.now(), data })
     );
