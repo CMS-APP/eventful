@@ -48,6 +48,7 @@ export function OnboardingNameInputScreen({
   const [usernameValid, setUsernameValid] = useState<boolean | null>(null);
   const [helperText, setHelperText] = useState("");
   const [editable, setEditable] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -56,6 +57,8 @@ export function OnboardingNameInputScreen({
   }
 
   const handleNext = useCallback(async () => {
+    if (submitting) return;
+    setSubmitting(true);
     try {
       const first = firstName.trim();
       const last = lastName.trim();
@@ -96,8 +99,20 @@ export function OnboardingNameInputScreen({
     } catch (error) {
       log(`Error Creating Account: ${error}`, "error");
       showErrorToast(t("onboarding.nameInput.errorCreatingAccount"));
+    } finally {
+      setSubmitting(false);
     }
-  }, [firstName, lastName, username, userId, dispatch, navigation, email, t]);
+  }, [
+    submitting,
+    firstName,
+    lastName,
+    username,
+    userId,
+    dispatch,
+    navigation,
+    email,
+    t
+  ]);
 
   const [prevUsername, setPrevUsername] = useState(username);
   if (username !== prevUsername) {
@@ -212,6 +227,8 @@ export function OnboardingNameInputScreen({
         textColor={colors.white}
         onPress={handleNext}
         leadingIcon="arrow-right"
+        loading={submitting}
+        disabled={submitting}
       />
     </OnboardingLayout>
   );
