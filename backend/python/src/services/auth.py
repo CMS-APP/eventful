@@ -16,19 +16,12 @@ from src.utils.https import format_request, require_method, response
 def handle_send_verification_email_request(body, mjApiKey, mjSecret):
     try:
         send_email_verification(mjApiKey, mjSecret, body["email"], body.get("language"))
-    except UserNotFound:
-        return response("User not found", 400)
-    except EmailAlreadyVerified:
-        return response("Email already verified", 400)
-    except UserDisabled:
-        return response("User is disabled", 400)
+    except (UserNotFound, EmailAlreadyVerified, UserDisabled):
+        pass
     except TooManyAttempts:
         return response("Too many attempts. Please try again later.", 429)
-    except Exception as exc:
-        print(f"Error generating verification link: {exc}")
-        return response("Internal error generating verification link.", 500)
 
-    return response("Verification Email Sent", 200)
+    return response("If this email needs verifying, a verification link has been sent.", 200)
 
 
 def handle_forgot_password_request(req, recaptchaSecret, mjApiKey, mjSecret):
