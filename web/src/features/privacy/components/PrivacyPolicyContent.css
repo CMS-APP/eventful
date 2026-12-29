@@ -6,8 +6,15 @@
 .privacy-content p,
 .privacy-content a,
 .privacy-content span,
-.privacy-content li {
+.privacy-content li,
+.privacy-content strong {
   color: var(--color-white) !important;
+}
+
+.privacy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .privacy-content a {
@@ -19,5 +26,22 @@
 }
 
 .privacy-content h3 {
-  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.privacy-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.privacy-content li {
+  font-family: var(--font-poppins-regular);
+}
+
+.privacy-content strong {
+  font-family: var(--font-poppins-bold);
 }
