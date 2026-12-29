@@ -12,6 +12,7 @@ import { Screen } from "@/components/screen/Screen";
 import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Input } from "@/design-system/components/inputs/Input";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { colors } from "@/design-system/tokens/colors";
 import { createPostInDatabase } from "@/services/firebase/inspiration";
 import { UserState } from "@/store/UserSlice";
@@ -100,7 +101,7 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
 
         <UploadPhoto photos={photos} setPhotos={setPhotos} />
 
-        <View style={styles.divider} />
+        <Divider style={styles.divider} />
 
         <Button
           text={t("inspiration.createPost.submitButton")}
@@ -121,8 +122,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24
   },
   divider: {
-    backgroundColor: colors.gray,
-    height: 0.5,
     marginVertical: 12
   }
 });

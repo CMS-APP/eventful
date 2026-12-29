@@ -9,6 +9,7 @@ import { useNavigation } from "@react-navigation/native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { PhotoBoothStackNavigation } from "@/app/navigation";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -101,7 +102,7 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
           })}
         </Text>
 
-        <View style={styles.divider} />
+        <Divider />
 
         <View style={styles.bottomRow}>
           <View style={styles.pillRow}>
@@ -142,11 +143,6 @@ const styles = StyleSheet.create({
     ...card.small,
     gap: 8,
     padding: 16
-  },
-  divider: {
-    backgroundColor: colors.lightGray,
-    height: 1,
-    width: "100%"
   },
   pill: {
     alignItems: "center",

@@ -110,7 +110,7 @@ export function ContactsSearch({
     return (
       <View style={styles.searchContainerWrapper}>
         {renderSearch(false)}
-        {showSeparator && <Divider color={colors.lightGray} />}
+        {showSeparator && <Divider />}
       </View>
     );
   }, [renderSearch, showSeparator]);
@@ -126,7 +126,7 @@ export function ContactsSearch({
             {renderSearch(true)}
           </TouchableOpacity>
         </View>
-        {showSeparator && <Divider color={colors.lightGray} />}
+        {showSeparator && <Divider />}
       </View>
     );
   }, [buttonAction, renderSearch, showSeparator]);

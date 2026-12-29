@@ -7,6 +7,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { PremiumLock } from "@/components/premium/PremiumLock";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -116,7 +117,7 @@ export function BudgetOverviewCard({
           ))}
         </View>
 
-        <View style={styles.divider} />
+        <Divider />
 
         <View style={styles.statsRow}>
           <TouchableOpacity
@@ -168,11 +169,6 @@ const styles = StyleSheet.create({
     ...card.medium,
     gap: 16,
     padding: 20
-  },
-  divider: {
-    backgroundColor: colors.lightGray,
-    height: 1,
-    width: "100%"
   },
   dot: {
     borderRadius: 4,

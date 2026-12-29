@@ -11,6 +11,7 @@ import { FontAwesome6 } from "@expo/vector-icons";
 
 import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -134,7 +135,7 @@ export function EventInviteHomeScreen({
             )}
           </Text>
 
-          <View style={styles.divider} />
+          <Divider />
 
           {event.multiDate && event.endDate ? (
             <View style={styles.dateContainer}>
@@ -180,7 +181,7 @@ export function EventInviteHomeScreen({
                 </View>
               )}
 
-              {duration && <View style={styles.divider} />}
+              {duration && <Divider />}
             </View>
           ) : (
             <InviteDateView date={event.date} />
@@ -219,7 +220,7 @@ export function EventInviteHomeScreen({
             </Text>
           )}
 
-          <View style={[styles.divider, styles.rsvpDivider]} />
+          <Divider style={styles.rsvpDivider} />
 
           <View style={styles.rsvpSection}>
             <Text type="header" style={styles.rsvpText} center>
@@ -311,10 +312,6 @@ const styles = StyleSheet.create({
   },
   dateRow: {
     flexDirection: "row"
-  },
-  divider: {
-    backgroundColor: colors.lightGray,
-    height: 1
   },
   durationPill: {
     alignItems: "center",

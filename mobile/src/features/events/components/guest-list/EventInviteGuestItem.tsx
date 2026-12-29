@@ -9,6 +9,7 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AccountStackParamList } from "@/app/navigation";
+import { FollowButton } from "@/components/views/FollowButton";
 import { Button } from "@/design-system/components/buttons/Button";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -19,6 +20,7 @@ import { InviteGuest } from "@/features/events/hooks/useEventInviteFollowing";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { removeGuestFromEvent, sendInvite } from "@/services/firebase/invite";
 import { deleteUpdateNotification } from "@/services/firebase/notifications";
+import { FollowState } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { showOptionsAlert } from "@/utils/alertModal";
@@ -29,12 +31,14 @@ interface EventInviteGuestItemProps {
   guest: InviteGuest;
   event: Event;
   refreshInvites: () => void;
+  followState?: FollowState;
 }
 
 export function EventInviteGuestItem({
   guest,
   event,
-  refreshInvites
+  refreshInvites,
+  followState
 }: EventInviteGuestItemProps) {
   const { t } = useTranslation();
   const { user } = guest;
@@ -44,6 +48,7 @@ export function EventInviteGuestItem({
     useNavigation() as StackNavigationProp<AccountStackParamList>;
   const [invited, setInvited] = useState(guest.invited);
   const [processing, setProcessing] = useState(false);
+  const [following, setFollowing] = useState(followState?.isFollowing ?? true);
 
   const removeUserFromEvent = useCallback(async () => {
     setProcessing(true);
@@ -123,16 +128,24 @@ export function EventInviteGuestItem({
             </Text>
           </View>
 
-          <Button
-            text={t(invited ? "common.remove" : "events.inviteGuests.invite")}
-            leadingIcon={invited ? "user-times" : "user-plus"}
-            onPress={inviteUser}
-            color={invited ? colors.primaryTint : colors.secondary}
-            textColor={colors.white}
-            size="small"
-            disabled={processing}
-            loading={processing}
-          />
+          {following ? (
+            <Button
+              text={t(invited ? "common.remove" : "events.inviteGuests.invite")}
+              leadingIcon={invited ? "user-times" : "user-plus"}
+              onPress={inviteUser}
+              color={invited ? colors.primaryTint : colors.secondary}
+              textColor={colors.white}
+              size="small"
+              disabled={processing}
+              loading={processing}
+            />
+          ) : (
+            <FollowButton
+              user={user}
+              initialState={followState}
+              onFollowingChange={setFollowing}
+            />
+          )}
         </View>
       </View>
     </TouchableOpacity>

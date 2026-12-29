@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
 
+import { Fragment } from "react";
+
 import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
@@ -25,17 +28,21 @@ export function PhotoBoothPaywallFeatures() {
   return (
     <View style={styles.container}>
       {FEATURES.map((feature, index) => (
-        <View
-          key={feature.labelKey}
-          style={[styles.row, index > 0 && styles.rowDivider]}
-        >
-          <View style={styles.iconContainer}>
-            <FontAwesome5 name={feature.icon} size={18} color={colors.white} />
+        <Fragment key={feature.labelKey}>
+          {index > 0 && <Divider />}
+          <View style={styles.row}>
+            <View style={styles.iconContainer}>
+              <FontAwesome5
+                name={feature.icon}
+                size={18}
+                color={colors.white}
+              />
+            </View>
+            <Text type="subHeader" color={colors.black}>
+              {t(feature.labelKey)}
+            </Text>
           </View>
-          <Text type="subHeader" color={colors.black}>
-            {t(feature.labelKey)}
-          </Text>
-        </View>
+        </Fragment>
       ))}
     </View>
   );
@@ -62,9 +69,5 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 16,
     paddingVertical: 14
-  },
-  rowDivider: {
-    borderTopColor: colors.lightGray,
-    borderTopWidth: 1
   }
 });

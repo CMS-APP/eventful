@@ -1,7 +1,9 @@
+import { Fragment } from "react";
+
 import { StyleSheet, View } from "react-native";
 
+import { Divider } from "@/design-system/components/layout/Divider";
 import { card } from "@/design-system/tokens/card";
-import { colors } from "@/design-system/tokens/colors";
 
 import { EventListItem } from "./EventListItem";
 
@@ -29,17 +31,20 @@ export function EventListEdit({
   return (
     <View style={styles.container}>
       {itemList.map((item, index) => (
-        <View key={index} style={[styles.row, index > 0 && styles.rowDivider]}>
-          <EventListItem
-            item={item}
-            index={index}
-            removeItem={removeItem}
-            completeItem={completeItem}
-            onPrevTextChange={onPrevTextChange}
-            itemTextFinish={itemTextFinish}
-            completeList={completeList}
-          />
-        </View>
+        <Fragment key={index}>
+          {index > 0 && <Divider />}
+          <View style={styles.row}>
+            <EventListItem
+              item={item}
+              index={index}
+              removeItem={removeItem}
+              completeItem={completeItem}
+              onPrevTextChange={onPrevTextChange}
+              itemTextFinish={itemTextFinish}
+              completeList={completeList}
+            />
+          </View>
+        </Fragment>
       ))}
     </View>
   );
@@ -52,9 +57,5 @@ const styles = StyleSheet.create({
   },
   row: {
     paddingVertical: 14
-  },
-  rowDivider: {
-    borderTopColor: colors.lightGray,
-    borderTopWidth: 1
   }
 });

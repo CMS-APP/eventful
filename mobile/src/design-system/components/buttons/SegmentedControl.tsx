@@ -1,8 +1,10 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useMemo } from "react";
 
-import { Animated, StyleSheet, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
+import { SlidingUnderline } from "@/design-system/components/buttons/SlidingUnderline";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -31,7 +33,6 @@ export const SegmentedControl = memo(function SegmentedControl({
   disabled = false,
   onChange = () => {}
 }: SegmentedControlProps) {
-  const animationRef = useRef(new Animated.Value(0));
   const width = useAppDimensions().screenWidth;
   const selectionCount = selections.length || 1;
 
@@ -51,16 +52,6 @@ export const SegmentedControl = memo(function SegmentedControl({
     },
     [onChange, setSelectedButton]
   );
-
-  useEffect(() => {
-    if (selectedButton && selectedButtonIndex >= 0) {
-      Animated.timing(animationRef.current, {
-        toValue: selectedButtonIndex * (width / selectionCount),
-        duration: 200,
-        useNativeDriver: false
-      }).start();
-    }
-  }, [selectedButton, selectedButtonIndex, selectionCount, width]);
 
   return (
     <View style={[styles.container, disabled && styles.disabled]}>
@@ -96,33 +87,21 @@ export const SegmentedControl = memo(function SegmentedControl({
       </View>
 
       <View style={styles.animatedLineContainer}>
-        <Animated.View
-          style={[
-            styles.animatedLine,
-            {
-              backgroundColor: pressColor,
-              transform: [{ translateX: animationRef.current }],
-              width: width / selectionCount
-            }
-          ]}
+        <SlidingUnderline
+          index={selectedButtonIndex}
+          count={selectionCount}
+          width={width}
+          color={pressColor}
         />
-        <View style={styles.bottomLine} />
+        <Divider />
       </View>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  animatedLine: {
-    height: 2
-  },
   animatedLineContainer: {
     marginTop: 6,
-    width: "100%"
-  },
-  bottomLine: {
-    backgroundColor: colors.lightGray,
-    height: 1,
     width: "100%"
   },
   button: {

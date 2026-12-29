@@ -17,6 +17,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { AllStackParamList, navigationRef } from "@/app/navigation";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -149,39 +150,42 @@ function AccountRow({
   loading
 }: AccountRowProps) {
   return (
-    <TouchableOpacity
-      onPress={() => {
-        haptics.soft();
-        onPress();
-      }}
-      disabled={loading}
-      style={[styles.row, divider && styles.divider]}
-    >
-      <View style={[styles.iconTile, { backgroundColor: tint }]}>
-        {loading ? (
-          <ActivityIndicator size="small" color={iconColor} />
-        ) : (
-          <FontAwesome5 name={icon} size={16} color={iconColor} />
-        )}
-      </View>
-      <View style={styles.rowText}>
-        <Text
-          type="body"
-          color={destructive ? colors.red : colors.black}
-          style={styles.rowTitle}
-        >
-          {title}
-        </Text>
-        {subtitle && (
-          <Text type="footnote" color={colors.primaryTint3}>
-            {subtitle}
+    <>
+      <TouchableOpacity
+        onPress={() => {
+          haptics.soft();
+          onPress();
+        }}
+        disabled={loading}
+        style={styles.row}
+      >
+        <View style={[styles.iconTile, { backgroundColor: tint }]}>
+          {loading ? (
+            <ActivityIndicator size="small" color={iconColor} />
+          ) : (
+            <FontAwesome5 name={icon} size={16} color={iconColor} />
+          )}
+        </View>
+        <View style={styles.rowText}>
+          <Text
+            type="body"
+            color={destructive ? colors.red : colors.black}
+            style={styles.rowTitle}
+          >
+            {title}
           </Text>
+          {subtitle && (
+            <Text type="footnote" color={colors.primaryTint3}>
+              {subtitle}
+            </Text>
+          )}
+        </View>
+        {!destructive && (
+          <FontAwesome5 name="chevron-right" size={12} color={colors.gray} />
         )}
-      </View>
-      {!destructive && (
-        <FontAwesome5 name="chevron-right" size={12} color={colors.gray} />
-      )}
-    </TouchableOpacity>
+      </TouchableOpacity>
+      {divider && <Divider />}
+    </>
   );
 }
 
@@ -189,10 +193,6 @@ const styles = StyleSheet.create({
   card: {
     ...card.medium,
     paddingHorizontal: 16
-  },
-  divider: {
-    borderBottomColor: colors.lightGray,
-    borderBottomWidth: 0.5
   },
   iconTile: {
     alignItems: "center",

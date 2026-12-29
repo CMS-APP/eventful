@@ -1,10 +1,18 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { useState } from "react";
+
+import {
+  type LayoutChangeEvent,
+  StyleSheet,
+  TouchableOpacity,
+  View
+} from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { IconButton } from "@/design-system/components/buttons/IconButton";
+import { SlidingUnderline } from "@/design-system/components/buttons/SlidingUnderline";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -12,17 +20,73 @@ import { haptics } from "@/utils/haptics";
 
 import { RootHeaderArcs } from "./RootHeaderArcs";
 
-type StackHeaderTabs = {
+type StackHeaderTabsProps = {
   options: { label: string; value: string }[];
   selected: string;
   onSelect: (value: string) => void;
 };
 
+const UNDERLINE_WIDTH_RATIO = 0.6;
+
+function StackHeaderTabs({
+  options,
+  selected,
+  onSelect
+}: StackHeaderTabsProps) {
+  const [rowWidth, setRowWidth] = useState(0);
+  const selectedIndex = options.findIndex(
+    (option) => option.value === selected
+  );
+
+  return (
+    <View
+      style={styles.tabs}
+      onLayout={(event: LayoutChangeEvent) =>
+        setRowWidth(event.nativeEvent.layout.width)
+      }
+    >
+      {options.map((option) => {
+        const isSelected = option.value === selected;
+        return (
+          <TouchableOpacity
+            key={option.value}
+            style={styles.tab}
+            hitSlop={getHitSlop("small")}
+            onPress={() => {
+              haptics.soft();
+              onSelect(option.value);
+            }}
+          >
+            <Text
+              type="body"
+              color={isSelected ? colors.secondary : colors.primaryTint2}
+              style={isSelected && styles.tabSelected}
+            >
+              {option.label}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+
+      {rowWidth > 0 && (
+        <SlidingUnderline
+          index={selectedIndex}
+          count={options.length}
+          width={rowWidth}
+          color={colors.secondary}
+          widthRatio={UNDERLINE_WIDTH_RATIO}
+          style={styles.underline}
+        />
+      )}
+    </View>
+  );
+}
+
 export type StackHeaderProps = {
   title: string;
   icon?: keyof typeof FontAwesome5.glyphMap;
   onBack?: () => void;
-  tabs?: StackHeaderTabs;
+  tabs?: StackHeaderTabsProps;
   modal?: boolean;
 };
 
@@ -62,35 +126,7 @@ export function StackHeader({
         <View style={styles.spacer} />
       </View>
 
-      {tabs && (
-        <View style={styles.tabs}>
-          {tabs.options.map((option) => {
-            const selected = option.value === tabs.selected;
-            return (
-              <TouchableOpacity
-                key={option.value}
-                style={styles.tab}
-                hitSlop={getHitSlop("small")}
-                onPress={() => {
-                  haptics.soft();
-                  tabs.onSelect(option.value);
-                }}
-              >
-                <Text
-                  type="body"
-                  color={selected ? colors.secondary : colors.primaryTint2}
-                  style={selected && styles.tabSelected}
-                >
-                  {option.label}
-                </Text>
-                <View
-                  style={[styles.underline, selected && styles.underlineOn]}
-                />
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      )}
+      {tabs && <StackHeaderTabs {...tabs} />}
     </View>
   );
 }
@@ -117,7 +153,7 @@ const styles = StyleSheet.create({
   tab: {
     alignItems: "center",
     flex: 1,
-    gap: 8,
+    paddingBottom: 10,
     paddingTop: 6
   },
   tabSelected: {
@@ -138,12 +174,9 @@ const styles = StyleSheet.create({
     gap: 8
   },
   underline: {
-    backgroundColor: colors.transparent,
     borderRadius: 1,
-    height: 2,
-    width: "60%"
-  },
-  underlineOn: {
-    backgroundColor: colors.secondary
+    bottom: 12,
+    left: 0,
+    position: "absolute"
   }
 });

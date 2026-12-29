@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { Event } from "@/types/Event";
@@ -95,7 +96,7 @@ export function ItineraryList({
           return (
             <View key={`${b.key}-${index}`} style={styles.dayHeader}>
               <Text style={dayHeaderTextStyle}>{formatDate(b.day)}</Text>
-              <View style={styles.dayHeaderLine} />
+              <Divider style={styles.dayHeaderLine} />
             </View>
           );
         }
@@ -184,9 +185,7 @@ const styles = StyleSheet.create({
     marginTop: 12
   },
   dayHeaderLine: {
-    backgroundColor: colors.lightGray,
-    flex: 1,
-    height: 1
+    flex: 1
   },
   dayHeaderText: {
     color: colors.white,

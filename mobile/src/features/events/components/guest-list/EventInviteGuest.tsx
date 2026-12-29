@@ -1,23 +1,16 @@
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator } from "react-native-paper";
-
-import { useCallback } from "react";
 
 import { StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import {
-  AllStackParamList,
-  EventsStackParamList,
-  MainStackParamList
-} from "@/app/navigation";
+import { EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
+import { UserRowSkeletonList } from "@/components/views/UserRowSkeleton";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
@@ -27,26 +20,25 @@ import { useEventInviteFollowing } from "../../hooks/useEventInviteFollowing";
 import { EventInviteGuestItem } from "./EventInviteGuestItem";
 
 interface EventInviteGuestProps {
-  navigation: StackNavigationProp<AllStackParamList>;
   route: RouteProp<EventsStackParamList, "EventInviteGuest">;
 }
 
-export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
+export function EventInviteGuest({ route }: EventInviteGuestProps) {
   const { t } = useTranslation();
   const event = route.params.event;
 
-  const { guests, loading, search, setSearch, refreshInvites } =
-    useEventInviteFollowing(event);
-
-  const handleIconRightAction = useCallback(() => {
-    (navigation as StackNavigationProp<MainStackParamList>).navigate(
-      "Contacts",
-      {
-        screen: "ContactSearch",
-        params: { open: true }
-      }
-    );
-  }, [navigation]);
+  const {
+    guests,
+    otherUsers,
+    loading,
+    searching,
+    search,
+    setSearch,
+    refreshInvites
+  } = useEventInviteFollowing(event);
+  const hasSearch = search.trim() !== "";
+  const noResults =
+    !loading && !searching && guests.length === 0 && otherUsers.length === 0;
 
   return (
     <Screen
@@ -55,10 +47,6 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
           title={t("events.inviteGuests.title")}
           icon="user-plus"
           back={true}
-          action={{
-            icon: "search",
-            onPress: handleIconRightAction
-          }}
         />
       }
     >
@@ -72,15 +60,9 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
         <Divider />
 
         <View style={styles.contentContainer}>
-          {loading && (
-            <ActivityIndicator
-              size="large"
-              color={colors.secondary}
-              style={styles.loader}
-            />
-          )}
+          {loading && <UserRowSkeletonList pictureSize={36} />}
 
-          {!loading && guests.length === 0 && search.trim() !== "" && (
+          {noResults && hasSearch && (
             <View style={styles.noResultsContainer}>
               <FontAwesome5 name="search" size={24} color={colors.darkGray} />
               <Text type="body" style={styles.noResultsText}>
@@ -89,7 +71,7 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
             </View>
           )}
 
-          {!loading && guests.length === 0 && search.trim() === "" && (
+          {noResults && !hasSearch && (
             <EmptyStateContainer
               title={t("events.inviteGuests.emptyTitle")}
               description={t("events.inviteGuests.emptyDescription")}
@@ -97,7 +79,7 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
             />
           )}
 
-          {!loading && guests.length > 0 && (
+          {!loading && (guests.length > 0 || otherUsers.length > 0) && (
             <View style={styles.usersContainer}>
               {guests.map((guest) => (
                 <EventInviteGuestItem
@@ -107,7 +89,20 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
                   refreshInvites={refreshInvites}
                 />
               ))}
+              {otherUsers.map(({ user, followState }) => (
+                <EventInviteGuestItem
+                  key={user.uid}
+                  guest={{ user, invited: false, inviteId: null }}
+                  event={event}
+                  refreshInvites={refreshInvites}
+                  followState={followState}
+                />
+              ))}
             </View>
+          )}
+
+          {!loading && searching && (
+            <UserRowSkeletonList count={3} pictureSize={36} />
           )}
         </View>
       </View>
@@ -121,10 +116,8 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     alignItems: "center",
+    gap: 12,
     marginHorizontal: 16
-  },
-  loader: {
-    marginTop: 24
   },
   noResultsContainer: {
     alignItems: "center",
