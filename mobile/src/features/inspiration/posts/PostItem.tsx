@@ -20,6 +20,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { shadows } from "@/design-system/tokens/shadows";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { trackPostLiked } from "@/services/analytics/events";
 import {
@@ -225,6 +226,7 @@ const styles = StyleSheet.create({
   },
   likeButton: {
     ...card.medium,
+    ...shadows.small,
     alignItems: "center",
     flexDirection: "row",
     gap: 6,
@@ -242,8 +244,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     gap: 12,
     padding: 16,
-    shadowOpacity: 0.1,
-    shadowRadius: 4
+    ...shadows.medium
   },
   timeText: {
     color: colors.gray

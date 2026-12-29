@@ -5,19 +5,19 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { haptics } from "@/utils/haptics";
 
-type IconButtonV2Props = {
+type IconButtonProps = {
   icon: string;
   color: string;
   size?: "small" | "medium" | "large";
   onPress: () => void;
 };
 
-export function IconButtonV2({
+export function IconButton({
   icon,
   color,
   size = "medium",
   onPress
-}: IconButtonV2Props) {
+}: IconButtonProps) {
   const hitSlop = getHitSlop(size);
 
   const sizeMap = {

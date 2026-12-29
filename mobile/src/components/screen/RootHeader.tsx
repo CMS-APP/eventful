@@ -6,8 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import FontAwesome5 from "@expo/vector-icons/build/FontAwesome5";
 
-import { Button } from "@/design-system/components/buttons/Button";
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { AccountButton } from "@/features/account/components/AccountButton";
@@ -16,8 +15,7 @@ import { FootNote } from "./FootNote";
 import { RootHeaderArcs } from "./RootHeaderArcs";
 
 type RootHeaderAction = {
-  label: string;
-  icon: keyof typeof FontAwesome5.glyphMap;
+  icon: string;
   onPress: () => void;
 };
 
@@ -59,7 +57,7 @@ export function RootHeader({
         <View style={styles.titleBlock}>
           <View style={styles.titleRow}>
             {back && (
-              <IconButtonV2
+              <IconButton
                 icon="arrow-left"
                 color={colors.white}
                 onPress={backPress}
@@ -87,7 +85,11 @@ export function RootHeader({
           )}
         </View>
 
-        {accountButton && <AccountButton />}
+        {accountButton && (
+          <View style={styles.accountButton}>
+            <AccountButton />
+          </View>
+        )}
         {rightButton}
       </View>
 
@@ -101,13 +103,11 @@ export function RootHeader({
 
       {action && (
         <View style={styles.action}>
-          <Button
-            text={action.label}
-            leadingIcon={action.icon}
-            onPress={action.onPress}
+          <IconButton
+            icon={action.icon}
             color={colors.primary}
-            textColor={colors.white}
-            size="small"
+            size="large"
+            onPress={action.onPress}
           />
         </View>
       )}
@@ -116,11 +116,16 @@ export function RootHeader({
 }
 
 const styles = StyleSheet.create({
+  accountButton: {
+    marginRight: -4
+  },
   action: {
-    marginTop: 8,
+    alignItems: "center",
+    marginTop: 16,
     position: "absolute",
-    right: 24,
-    top: "100%"
+    right: 12,
+    top: "100%",
+    width: 50
   },
   container: {
     position: "relative",

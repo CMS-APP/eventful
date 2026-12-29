@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     gap: 10
   },
   item: {
-    ...shadows.lightShadow,
+    ...shadows.small,
     alignItems: "center",
     backgroundColor: colors.white,
     borderColor: colors.lightGray,

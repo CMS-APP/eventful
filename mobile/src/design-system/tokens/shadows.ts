@@ -1,16 +1,13 @@
-import { colors } from "./colors";
+const SHADOW_COLOR = "rgba(0, 0, 0, 0.12)";
 
 export const shadows = {
-  mediumShadow: {
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8
+  small: {
+    boxShadow: `0 0 8px ${SHADOW_COLOR}`
   },
-  lightShadow: {
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4
+  medium: {
+    boxShadow: `0 0 16px ${SHADOW_COLOR}`
+  },
+  large: {
+    boxShadow: `0 0 24px ${SHADOW_COLOR}`
   }
 };

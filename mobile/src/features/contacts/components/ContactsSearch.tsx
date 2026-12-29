@@ -139,7 +139,8 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: "poppinsMediumItalic",
     fontSize: textStyles.body.fontSize,
-    letterSpacing: 1
+    letterSpacing: 1,
+    textTransform: "none"
   },
   searchContainer: {
     ...card.small,
@@ -168,6 +169,7 @@ const styles = StyleSheet.create({
     fontSize: textStyles.body.fontSize,
     letterSpacing: 1,
     minHeight: 44,
+    paddingHorizontal: 0,
     paddingVertical: 0,
     textAlignVertical: "center"
   }

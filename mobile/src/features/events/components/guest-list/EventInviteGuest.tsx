@@ -56,7 +56,6 @@ export function EventInviteGuest({ navigation, route }: EventInviteGuestProps) {
           icon="user-plus"
           back={true}
           action={{
-            label: t("common.search"),
             icon: "search",
             onPress: handleIconRightAction
           }}

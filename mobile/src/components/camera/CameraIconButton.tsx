@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 12,
     width: 60,
-    ...shadows.mediumShadow
+    ...shadows.small
   },
   disabled: {
     opacity: 0.5

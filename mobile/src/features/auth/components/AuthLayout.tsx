@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     right: 24
   },
   logo: {
-    ...shadows.mediumShadow,
+    ...shadows.small,
     borderRadius: 15,
     height: 64,
     width: 64

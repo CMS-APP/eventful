@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator } from "react-native-paper";
+import { useSelector } from "react-redux";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -11,12 +11,16 @@ import { ContactsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
+import { UserRowSkeletonList } from "@/components/views/UserRowSkeleton";
 import { Text } from "@/design-system/components/text/Text";
-import { colors } from "@/design-system/tokens/colors";
 import { ProfileButton } from "@/features/profile/components/ProfileButton";
 import { trackContactsSearchPerformed } from "@/services/analytics/events";
 import { userSearch } from "@/services/firebase/backend";
-import { User } from "@/types/User";
+import {
+  UserWithFollowState,
+  getUsersWithFollowState
+} from "@/services/firebase/user";
+import { UserState } from "@/store/UserSlice";
 import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
@@ -29,7 +33,8 @@ interface ContactsSearchScreenProps {
 export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
-  const [users, setUsers] = useState<User[]>([]);
+  const userId = useSelector((state: UserState) => state.uid);
+  const [users, setUsers] = useState<UserWithFollowState[]>([]);
   const [loading, setLoading] = useState(false);
   const textInputRef = useRef<TextInput>(null);
 
@@ -44,7 +49,7 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
   async function getUsers() {
     try {
       const users = await userSearch(search);
-      setUsers(users);
+      setUsers(await getUsersWithFollowState(userId, users));
       trackContactsSearchPerformed();
     } catch (error) {
       logError("Error Loading Users", error);
@@ -95,15 +100,16 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
       />
       <View style={styles.usersContainer}>
         {loading ? (
-          <View style={styles.loadingContainer}>
-            <Text type="body">{t("contacts.search.searching")}</Text>
-            <ActivityIndicator size="small" color={colors.secondary} />
-          </View>
+          <UserRowSkeletonList />
         ) : search.trim() ? (
           <View style={styles.usersList}>
             {users.length > 0 &&
-              users.map((user: User) => (
-                <ProfileButton key={user.uid} uid={user.uid} />
+              users.map(({ user, followState }) => (
+                <ProfileButton
+                  key={user.uid}
+                  user={user}
+                  followState={followState}
+                />
               ))}
             {users.length === 0 && (
               <View style={styles.noUsersContainer}>
@@ -129,10 +135,6 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
-    alignItems: "center",
-    gap: 12
-  },
   noUsersContainer: {
     alignItems: "center",
     marginTop: 12

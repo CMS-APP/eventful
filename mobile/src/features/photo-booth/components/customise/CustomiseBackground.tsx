@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     gap: 10
   },
   item: {
-    ...shadows.lightShadow,
+    ...shadows.small,
     alignItems: "center",
     backgroundColor: colors.white,
     borderColor: colors.lightGray,
@@ -172,8 +172,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primaryTint2,
     borderStyle: "dashed",
     borderWidth: 2,
-    elevation: 0,
-    shadowOpacity: 0
+    boxShadow: []
   },
   uploadLabel: {
     fontFamily: "poppinsMedium"

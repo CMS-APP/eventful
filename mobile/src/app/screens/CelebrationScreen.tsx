@@ -14,6 +14,7 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { Confetti } from "@/design-system/components/feedback/Confetti";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { shadows } from "@/design-system/tokens/shadows";
 import { haptics } from "@/utils/haptics";
 
 import { AllStackParamList } from "../navigation";
@@ -124,11 +125,8 @@ const styles = StyleSheet.create({
   },
   confettiContainer: {
     borderRadius: 50,
-    marginBottom: 20,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.25,
-    shadowRadius: 12
+    ...shadows.large,
+    marginBottom: 20
   },
   confettiImage: {
     borderRadius: 50

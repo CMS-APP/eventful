@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   bubble: {
-    ...shadows.mediumShadow,
+    ...shadows.medium,
     backgroundColor: colors.darkGray,
     borderRadius: 10,
     padding: 12,

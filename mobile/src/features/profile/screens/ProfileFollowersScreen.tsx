@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator } from "react-native-paper";
+import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
 
@@ -11,13 +11,15 @@ import { ProfileStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
-import { colors } from "@/design-system/tokens/colors";
+import { UserRowSkeletonList } from "@/components/views/UserRowSkeleton";
 import {
+  UserWithFollowState,
   getUserFollowers,
   getUserFollowing,
-  getUsersFromFollowing
+  getUsersFromFollowing,
+  getUsersWithFollowState
 } from "@/services/firebase/user";
-import { User } from "@/types/User";
+import { UserState } from "@/store/UserSlice";
 import { logError } from "@/utils/logging";
 import { showErrorToast } from "@/utils/toast";
 
@@ -30,28 +32,25 @@ interface ProfileFollowersScreenProps {
 export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
   const { t } = useTranslation();
   const { user, type } = route.params;
-  const [users, setUsers] = useState<User[]>([]);
+  const userId = useSelector((state: UserState) => state.uid);
+  const [rows, setRows] = useState<UserWithFollowState[]>([]);
   const [loading, setLoading] = useState(true);
 
   const getUsers = useCallback(async () => {
     try {
-      setLoading(true);
-      let users: User[] = [];
-      if (type === "Followers") {
-        const followers = await getUserFollowers(user.uid);
-        users = await getUsersFromFollowing(followers, type);
-      } else if (type === "Following") {
-        const following = await getUserFollowing(user.uid);
-        users = await getUsersFromFollowing(following, type);
-      }
-      setUsers(users);
+      const follows =
+        type === "Followers"
+          ? await getUserFollowers(user.uid)
+          : await getUserFollowing(user.uid);
+      const users = await getUsersFromFollowing(follows, type);
+      setRows(await getUsersWithFollowState(userId, users));
     } catch (error) {
       logError("Error getting users", error);
       showErrorToast(t("profile.profileFollowers.errorGettingUsers"));
     } finally {
       setLoading(false);
     }
-  }, [user.uid, type, t]);
+  }, [user.uid, userId, type, t]);
 
   useFocusEffect(
     useCallback(() => {
@@ -66,9 +65,7 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
           title={
             type === "Followers"
               ? t("profile.shared.followers")
-              : type === "Following"
-                ? t("profile.shared.following")
-                : ""
+              : t("profile.shared.following")
           }
           subTitle={user.name}
           icon="user"
@@ -78,13 +75,17 @@ export function ProfileFollowersScreen({ route }: ProfileFollowersScreenProps) {
     >
       <View style={styles.usersContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color={colors.secondary} />
+          <UserRowSkeletonList />
         ) : (
           <>
-            {users.length > 0 ? (
+            {rows.length > 0 ? (
               <>
-                {users.map((user) => (
-                  <ProfileButton key={user.uid} uid={user.uid} />
+                {rows.map((row) => (
+                  <ProfileButton
+                    key={row.user.uid}
+                    user={row.user}
+                    followState={row.followState}
+                  />
                 ))}
               </>
             ) : (

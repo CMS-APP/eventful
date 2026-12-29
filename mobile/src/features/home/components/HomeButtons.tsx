@@ -13,6 +13,7 @@ import {
   MainStackParamList
 } from "@/app/navigation";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { UserState } from "@/store/UserSlice";
 
 import { HomeNotificationButtons } from "./HomeNotificationButtons";
@@ -146,8 +147,8 @@ const styles = StyleSheet.create({
   },
   buttonsContainer: {
     backgroundColor: colors.white,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40,
+    borderBottomLeftRadius: radius.headerCurve,
+    borderBottomRightRadius: radius.headerCurve,
     flex: 1,
     paddingBottom: 24,
     paddingHorizontal: 24

@@ -11,7 +11,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
 import { Text } from "@/design-system/components/text/Text";
@@ -204,7 +204,7 @@ export function EventInviteGuestManualScreen({
           </View>
 
           <View style={styles.addButton}>
-            <IconButtonV2
+            <IconButton
               icon="plus"
               size="large"
               color={colors.secondary}

@@ -165,7 +165,7 @@ export type PhotoBoothStackParamList = {
 export type ProfileStackParamList = {
   ProfileView: { user: User };
   ProfileInvite: { user: User };
-  ProfileFollowers: { user: User; type: string | null };
+  ProfileFollowers: { user: User; type: "Followers" | "Following" };
 };
 
 export type EventInviteStackParamList = {

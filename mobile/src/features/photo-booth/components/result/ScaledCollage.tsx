@@ -3,7 +3,7 @@ import { type ReactNode, type RefObject, useCallback, useState } from "react";
 import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
 
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
-import { colors } from "@/design-system/tokens/colors";
+import { shadows } from "@/design-system/tokens/shadows";
 
 import {
   COLLAGE_BASE_WIDTH,
@@ -81,10 +81,7 @@ const styles = StyleSheet.create({
   },
   container: {
     alignSelf: "center",
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6
+    ...shadows.large
   },
   hidden: {
     opacity: 0

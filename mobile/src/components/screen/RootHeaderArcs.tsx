@@ -1,17 +1,15 @@
 import { StyleSheet } from "react-native";
 
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 
 import { Arc } from "./Arc";
-
-const ARC_SIZE = 48;
-const ARC_COLOR = colors.primary;
 
 export function RootHeaderArcs() {
   return (
     <Arc
-      size={ARC_SIZE}
-      color={ARC_COLOR}
+      size={radius.headerCurve}
+      color={colors.primary}
       variant="topLeft"
       style={styles.arc}
     />

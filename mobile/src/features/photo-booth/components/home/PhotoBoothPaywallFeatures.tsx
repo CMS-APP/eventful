@@ -6,6 +6,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { shadows } from "@/design-system/tokens/shadows";
 
 interface PhotoBoothPaywallFeature {
   icon: keyof typeof FontAwesome5.glyphMap;
@@ -44,11 +45,8 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.white,
     borderRadius: 20,
+    ...shadows.large,
     paddingHorizontal: 16,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
     width: "100%"
   },
   iconContainer: {

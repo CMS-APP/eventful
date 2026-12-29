@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     paddingTop: 120
   },
   iconCircle: {
-    ...shadows.mediumShadow,
+    ...shadows.medium,
     alignItems: "center",
     backgroundColor: colors.white,
     borderRadius: 44,

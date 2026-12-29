@@ -9,7 +9,7 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { HomeStackParamList } from "@/app/navigation";
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getPostsFromDatabase } from "@/services/firebase/inspiration";
@@ -47,7 +47,7 @@ export function PostsView({ isAdmin }: PostsViewProps) {
       <View style={styles.header}>
         <Text type="header">{t("inspiration.posts.title")}</Text>
         {isAdmin && (
-          <IconButtonV2
+          <IconButton
             icon="plus"
             onPress={() => navigation.navigate("CreatePost")}
             color={colors.black}

@@ -101,7 +101,6 @@ export function EventEditScreen({ navigation, route }: EventEditScreenProps) {
           icon="book"
           back={true}
           action={{
-            label: t("common.delete"),
             icon: "trash",
             onPress: deleteEventAlert
           }}

@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     width: THUMBNAIL_WIDTH
   },
   item: {
-    ...shadows.lightShadow,
+    ...shadows.small,
     alignItems: "center",
     backgroundColor: colors.white,
     borderColor: colors.lightGray,

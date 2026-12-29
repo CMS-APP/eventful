@@ -412,6 +412,41 @@ export async function isFollowingUser(userId: string, followUserId: string) {
   return following?.status === "active";
 }
 
+export type FollowState = {
+  isFollowing: boolean;
+  isFollowingMe: boolean;
+};
+
+export async function getFollowState(
+  userId: string,
+  otherUserId: string
+): Promise<FollowState> {
+  const [isFollowing, isFollowingMe] = await Promise.all([
+    isFollowingUser(userId, otherUserId),
+    isFollowingUser(otherUserId, userId)
+  ]);
+  return { isFollowing, isFollowingMe };
+}
+
+export type UserWithFollowState = {
+  user: User;
+  followState: FollowState;
+};
+
+export async function getUsersWithFollowState(
+  userId: string | null,
+  users: User[]
+): Promise<UserWithFollowState[]> {
+  return Promise.all(
+    users.map(async (user) => ({
+      user,
+      followState: userId
+        ? await getFollowState(userId, user.uid)
+        : { isFollowing: false, isFollowingMe: false }
+    }))
+  );
+}
+
 export async function unFollowUser(userId: string, followUserId: string) {
   const following = await getDocument(
     API_COLLECTIONS.FOLLOWING,

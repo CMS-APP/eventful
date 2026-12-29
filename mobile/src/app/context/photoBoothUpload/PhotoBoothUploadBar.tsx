@@ -17,6 +17,7 @@ import { toastColors, toastIcons } from "@/app/context/toast/const";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { shadows } from "@/design-system/tokens/shadows";
 import { useTabBarHeight } from "@/features/main/components/TabBar";
 import { UploadQueueItem } from "@/types/PhotoBoothUpload";
 
@@ -122,15 +123,12 @@ const styles = StyleSheet.create({
     borderColor: colors.lightGray,
     borderRadius: 16,
     borderWidth: 1,
+    ...shadows.medium,
     flexDirection: "row",
     gap: 10,
     maxWidth: "90%",
     paddingHorizontal: 14,
-    paddingVertical: 10,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8
+    paddingVertical: 10
   },
   icon: {
     alignItems: "center",

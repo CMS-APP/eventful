@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 import { StyleSheet, View } from "react-native";
 
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
 import { Input } from "@/design-system/components/inputs/Input";
 import { colors } from "@/design-system/tokens/colors";
@@ -156,7 +156,7 @@ export function EventToDoShoppingEdit({
           />
 
           <View style={styles.addButton}>
-            <IconButtonV2
+            <IconButton
               icon="plus"
               size="large"
               color={colors.primary}

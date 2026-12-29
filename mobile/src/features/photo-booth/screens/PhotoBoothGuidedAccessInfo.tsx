@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     width: "100%"
   },
   imageShadow: {
-    ...shadows.mediumShadow,
+    ...shadows.large,
     backgroundColor: colors.white,
     borderRadius: 10
   },

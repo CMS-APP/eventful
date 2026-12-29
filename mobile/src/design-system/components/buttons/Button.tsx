@@ -109,13 +109,7 @@ export function Button({
   const containerStyle = [
     styles.container,
     style,
-    fullWidth && styles.fullWidth,
-    color === colors.white && {
-      ...shadows.lightShadow,
-      backgroundColor: colors.white,
-      borderRadius: buttonStyle.borderRadius,
-      elevation: 8
-    }
+    fullWidth && styles.fullWidth
   ];
   let iconSize = iconSizes[size];
 
@@ -137,6 +131,7 @@ export function Button({
       <View
         style={[
           styles.button,
+          color !== colors.transparent && shadows.small,
           {
             backgroundColor: color,
             ...buttonStyle,

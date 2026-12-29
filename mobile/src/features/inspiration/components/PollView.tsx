@@ -10,7 +10,7 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { HomeStackParamList } from "@/app/navigation";
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -73,7 +73,7 @@ export function PollView({ isAdmin }: PollViewProps) {
           {t("inspiration.poll.title")}
         </Text>
         {isAdmin && (
-          <IconButtonV2
+          <IconButton
             icon="plus"
             onPress={() => navigation.navigate("CreatePoll")}
             color={colors.black}

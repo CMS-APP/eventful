@@ -4,7 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -40,7 +40,7 @@ export function StackHeader({
       <RootHeaderArcs />
 
       <View style={[styles.headerRow, modal && styles.headerRowModal]}>
-        <IconButtonV2
+        <IconButton
           icon="arrow-left"
           color={colors.white}
           onPress={onBack ?? navigation.goBack}

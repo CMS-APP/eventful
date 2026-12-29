@@ -4,6 +4,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
+import { shadows } from "@/design-system/tokens/shadows";
 
 import { RAISED_CIRCLE_SIZE, RAISED_CIRCLE_TOP_OFFSET } from "./TabBarBorder";
 
@@ -47,6 +48,7 @@ const styles = StyleSheet.create({
   },
   raisedCircle: {
     ...card.medium,
+    ...shadows.small,
     alignItems: "center",
     alignSelf: "center",
     borderRadius: RAISED_CIRCLE_SIZE / 2,

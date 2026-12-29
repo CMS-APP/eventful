@@ -148,7 +148,6 @@ const styles = StyleSheet.create({
   eventContainer: {
     ...card.medium,
     alignItems: "center",
-    elevation: 2,
     flexDirection: "row",
     gap: 16,
     padding: 16

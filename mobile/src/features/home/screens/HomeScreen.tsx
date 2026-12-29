@@ -16,6 +16,7 @@ import { useNetwork } from "@/app/context/network/NetworkContext";
 import { AllStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
+import { colors } from "@/design-system/tokens/colors";
 import { PollView } from "@/features/inspiration/components/PollView";
 import { PostsView } from "@/features/inspiration/posts/PostsView";
 import { isUserAdmin } from "@/services/firebase/backend";
@@ -66,21 +67,33 @@ export function HomeScreen(_: HomeScreenProps) {
       handleScroll={handleScroll}
     >
       <View style={styles.container}>
+        <View style={styles.bottomOverscroll} />
+
         <HomeButtons scrollY={scrollY} />
-      </View>
 
-      <HomeNextEvent event={null} />
+        <HomeNextEvent event={null} />
 
-      <View style={styles.feedContainer}>
-        <PollView isAdmin={isAdmin} />
-        <PostsView isAdmin={isAdmin} />
+        <View style={styles.feedContainer}>
+          <PollView isAdmin={isAdmin} />
+          <PostsView isAdmin={isAdmin} />
+        </View>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {},
+  bottomOverscroll: {
+    backgroundColor: colors.lightGray,
+    height: 1000,
+    left: 0,
+    position: "absolute",
+    right: 0,
+    top: "100%"
+  },
+  container: {
+    backgroundColor: colors.lightGray
+  },
   feedContainer: {
     gap: 12,
     marginHorizontal: 24,

@@ -11,8 +11,9 @@ import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
 import { trackUserFollowed } from "@/services/analytics/events";
 import {
+  FollowState,
   followUser,
-  isFollowingUser,
+  getFollowState,
   unFollowUser
 } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
@@ -25,20 +26,31 @@ import { isValidUserId } from "@/utils/userId";
 
 type FollowStatus = "follow" | "followBack" | "following";
 
+function toStatus({ isFollowing, isFollowingMe }: FollowState): FollowStatus {
+  if (isFollowing) return "following";
+  return isFollowingMe ? "followBack" : "follow";
+}
+
 interface FollowButtonProps {
   user: User;
   flex?: number | undefined;
+  initialState?: FollowState;
   onFollowingChange?: (isFollowing: boolean) => void;
 }
 
 export function FollowButton({
   user,
   flex = undefined,
+  initialState,
   onFollowingChange
 }: FollowButtonProps) {
   const { t } = useTranslation();
-  const [status, setStatus] = useState<FollowStatus>("follow");
-  const [isFollowingMe, setIsFollowingMe] = useState(false);
+  const [status, setStatus] = useState<FollowStatus>(
+    initialState ? toStatus(initialState) : "follow"
+  );
+  const [isFollowingMe, setIsFollowingMe] = useState(
+    initialState?.isFollowingMe ?? false
+  );
   const userId = useSelector((state: UserState) => state.uid);
 
   const handleUnfollow = useCallback(async () => {
@@ -71,16 +83,11 @@ export function FollowButton({
   const fetchData = useCallback(async () => {
     if (!isValidUserId(userId)) return;
 
-    const [isFollowing, followingMe] = await Promise.all([
-      isFollowingUser(userId, user.uid),
-      isFollowingUser(user.uid, userId)
-    ]);
+    const state = await getFollowState(userId, user.uid);
 
-    setIsFollowingMe(followingMe);
-    setStatus(
-      isFollowing ? "following" : followingMe ? "followBack" : "follow"
-    );
-    onFollowingChange?.(isFollowing);
+    setIsFollowingMe(state.isFollowingMe);
+    setStatus(toStatus(state));
+    onFollowingChange?.(state.isFollowing);
   }, [userId, user.uid, onFollowingChange]);
 
   useFocusEffect(

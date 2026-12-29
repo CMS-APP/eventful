@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase"
   },
   tile: {
-    ...shadows.lightShadow,
+    ...shadows.small,
     alignItems: "center",
     backgroundColor: colors.white,
     borderColor: colors.lightGray,

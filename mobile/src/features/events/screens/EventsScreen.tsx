@@ -48,8 +48,7 @@ export function EventsScreen({ navigation, route }: EventsScreenProps) {
           icon="book"
           accountButton={true}
           action={{
-            label: t("events.eventsList.newEvent"),
-            icon: "plus",
+            icon: "calendar-plus",
             onPress: newEventAction
           }}
         />

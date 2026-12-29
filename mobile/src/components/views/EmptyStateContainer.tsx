@@ -38,7 +38,7 @@ export function EmptyStateContainer({
 
 const styles = StyleSheet.create({
   container: {
-    ...shadows.lightShadow,
+    ...shadows.medium,
     alignItems: "center",
     borderRadius: 16,
     borderWidth: 1,

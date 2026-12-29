@@ -2,7 +2,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -61,7 +61,7 @@ export function CalendarHeader({
       </View>
 
       <View style={styles.flex}>
-        <IconButtonV2
+        <IconButton
           icon="arrows-rotate"
           onPress={refresh}
           color={colors.primary}

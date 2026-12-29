@@ -10,9 +10,12 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { PhotoBoothStackNavigation } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
-import { IconButtonV2 } from "@/design-system/components/buttons/IconButtonV2";
+import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { colors } from "@/design-system/tokens/colors";
-import { PhotoBoothHomeBlur } from "@/features/photo-booth/components/home/PhotoBoothHomeBlur";
+import {
+  PhotoBoothHomeBlur,
+  PhotoBoothHomePaywall
+} from "@/features/photo-booth/components/home/PhotoBoothHomePaywall";
 import { PhotoBoothLatestShots } from "@/features/photo-booth/components/home/PhotoBoothLatestShots";
 import { PhotoBoothLivePreview } from "@/features/photo-booth/components/home/PhotoBoothLivePreview";
 import { PhotoBoothManageTiles } from "@/features/photo-booth/components/home/PhotoBoothManageTiles";
@@ -90,7 +93,7 @@ export function PhotoBoothHome() {
             subTitle={t("photoBooth.home.subtitle")}
             icon="camera"
             rightButton={
-              <IconButtonV2
+              <IconButton
                 icon={locked ? "lock" : "unlock"}
                 color={colors.white}
                 size="large"
@@ -99,27 +102,47 @@ export function PhotoBoothHome() {
             }
           />
         }
+        fixed={
+          !hasAccess && (
+            <View style={styles.container} pointerEvents="none">
+              <PhotoBoothLivePreview enabled={false} onOpen={handleOpen} />
+
+              <PhotoBoothLatestShots
+                shots={[]}
+                locked={false}
+                onGalleryPress={handleGalleryPress}
+                onShotPress={() => {}}
+              />
+
+              <PhotoBoothManageTiles disabled={false} />
+
+              <PhotoBoothHomeBlur />
+            </View>
+          )
+        }
       >
-        <View
-          style={styles.container}
-          pointerEvents={hasAccess ? "auto" : "none"}
-        >
-          <PhotoBoothLivePreview enabled={hasAccess} onOpen={handleOpen} />
+        {hasAccess && (
+          <View style={styles.container}>
+            <PhotoBoothLivePreview enabled={hasAccess} onOpen={handleOpen} />
 
-          <PhotoBoothLatestShots
-            shots={shots}
-            locked={locked}
-            onGalleryPress={handleGalleryPress}
-            onShotPress={(photo) =>
-              navigation.navigate("PhotoBoothPhoto", { photo, shareOnly: true })
-            }
-          />
+            <PhotoBoothLatestShots
+              shots={shots}
+              locked={locked}
+              onGalleryPress={handleGalleryPress}
+              onShotPress={(photo) =>
+                navigation.navigate("PhotoBoothPhoto", {
+                  photo,
+                  shareOnly: true
+                })
+              }
+            />
 
-          <PhotoBoothManageTiles disabled={locked} />
-        </View>
+            <PhotoBoothManageTiles disabled={locked} />
+          </View>
+        )}
       </Screen>
 
-      {!hasAccess && <PhotoBoothHomeBlur />}
+      {!hasAccess && <PhotoBoothHomePaywall />}
     </View>
   );
 }

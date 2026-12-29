@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     marginTop: 4
   },
   sheet: {
-    ...shadows.mediumShadow,
+    ...shadows.large,
     backgroundColor: colors.primary,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,

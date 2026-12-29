@@ -1,3 +1,8 @@
+import Animated, {
+  useAnimatedKeyboard,
+  useAnimatedStyle
+} from "react-native-reanimated";
+
 import React from "react";
 
 import {
@@ -25,6 +30,11 @@ export function ModalView({
   backgroundColor = colors.white,
   borderColor = colors.lightGray + "40"
 }: ModalViewProps) {
+  const keyboard = useAnimatedKeyboard();
+  const keyboardStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: -keyboard.height.value / 2 }]
+  }));
+
   return (
     <Modal
       animationType="fade"
@@ -36,9 +46,15 @@ export function ModalView({
         <TouchableWithoutFeedback onPress={() => setShow(false)}>
           <View style={styles.overlayTouchable} />
         </TouchableWithoutFeedback>
-        <View style={[styles.modalContent, { backgroundColor, borderColor }]}>
+        <Animated.View
+          style={[
+            styles.modalContent,
+            { backgroundColor, borderColor },
+            keyboardStyle
+          ]}
+        >
           {children}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
