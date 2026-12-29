@@ -6,14 +6,18 @@ const PHOTO_BOOTH_PRODUCTS = {
   PHOTO_BOOTH_MONTHLY_ANDROID:
     "photo_booth_monthly_subscription:photo-booth-monthly-subscription",
   PHOTO_BOOTH_YEARLY_ANDROID:
-    "photo_booth_yearly_subscription:photo-booth-yearly-sub"
+    "photo_booth_yearly_subscription:photo-booth-yearly-sub",
+  PHOTO_BOOTH_MONTHLY_TEST: "photo_booth_monthly_subscription",
+  PHOTO_BOOTH_YEARLY_TEST: "photo_booth_yearly_subscription"
 } as const;
 
 const PREMIUM_PRODUCTS = {
   PREMIUM_MONTHLY_IOS: "premium_monthly_sub",
   PREMIUM_YEARLY_IOS: "premium_yearly_sub",
   PREMIUM_MONTHLY_ANDROID: "premium_monthly_sub:premium-monthly-sub",
-  PREMIUM_YEARLY_ANDROID: "premium_yearly_sub:premium-yearly-sub"
+  PREMIUM_YEARLY_ANDROID: "premium_yearly_sub:premium-yearly-sub",
+  PREMIUM_MONTHLY_TEST: "premium_monthly_sub",
+  PREMIUM_YEARLY_TEST: "premium_yearly_sub"
 } as const;
 
 export const SubscriptionTypes = {

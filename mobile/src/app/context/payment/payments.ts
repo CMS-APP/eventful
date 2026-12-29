@@ -13,11 +13,15 @@ import { SubscriptionTypes } from "./const";
 
 export type PlanType = "photoBooth" | "premium";
 
+type ProductStore = Platform["OS"] | "test";
+
+const PRODUCT_STORE: ProductStore = __DEV__ ? "test" : Platform.OS;
+
 function getSubscriptionProduct(
   products: PurchasesStoreProduct[],
   type: "photo_booth" | "premium",
   period: "monthly" | "yearly",
-  platform: Platform["OS"]
+  platform: ProductStore
 ): Subscription | null {
   const key = type + "_" + period + "_" + platform;
   const value =
@@ -52,7 +56,7 @@ function getSubscriptionProduct(
 function getYearlyDiscountDescription(
   products: PurchasesStoreProduct[],
   type: "photo_booth" | "premium",
-  platform: Platform["OS"]
+  platform: ProductStore
 ): string {
   const monthlyKey = (
     type +
@@ -89,19 +93,19 @@ export function getPhotoBoothProducts(
     products,
     "photo_booth",
     "monthly",
-    Platform.OS
+    PRODUCT_STORE
   );
   const yearly = getSubscriptionProduct(
     products,
     "photo_booth",
     "yearly",
-    Platform.OS
+    PRODUCT_STORE
   );
   if (monthly && yearly) {
     yearly.description = getYearlyDiscountDescription(
       products,
       "photo_booth",
-      Platform.OS
+      PRODUCT_STORE
     );
     return [yearly, monthly];
   }
@@ -115,19 +119,19 @@ export function getPremiumProducts(
     products,
     "premium",
     "monthly",
-    Platform.OS
+    PRODUCT_STORE
   );
   const yearly = getSubscriptionProduct(
     products,
     "premium",
     "yearly",
-    Platform.OS
+    PRODUCT_STORE
   );
   if (monthly && yearly) {
     yearly.description = getYearlyDiscountDescription(
       products,
       "premium",
-      Platform.OS
+      PRODUCT_STORE
     );
     return [yearly, monthly];
   }
