@@ -188,6 +188,7 @@ export function useDeleteAccount() {
         { text: i18n.t("common.cancel"), style: "cancel" },
         {
           text: i18n.t("common.continue"),
+          style: "destructive",
           onPress: () => void reauthAndDelete(method)
         }
       ]

@@ -1,7 +1,10 @@
+import { useTranslation } from "react-i18next";
+
 import { Fragment } from "react";
 
 import { StyleSheet, View } from "react-native";
 
+import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { card } from "@/design-system/tokens/card";
 
@@ -24,8 +27,16 @@ export function EventListEdit({
   onPrevTextChange,
   itemTextFinish
 }: EventListEditProps) {
+  const { t } = useTranslation();
+
   if (itemList.length === 0) {
-    return null;
+    return (
+      <EmptyStateContainer
+        icon="list"
+        title={t("events.toDoShopping.emptyTitle")}
+        description={t("events.toDoShopping.emptyDescription")}
+      />
+    );
   }
 
   return (

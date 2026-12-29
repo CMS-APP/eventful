@@ -2,13 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useEffect, useState } from "react";
 
-import {
-  ActivityIndicator,
-  Alert,
-  StyleSheet,
-  TouchableOpacity,
-  View
-} from "react-native";
+import { Alert, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 
@@ -22,9 +16,11 @@ import type { PhotoBoothStackNavigation } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
 import { StackHeader } from "@/components/screen/StackHeader";
 import { Button } from "@/design-system/components/buttons/Button";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { radius } from "@/design-system/tokens/radius";
 import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import {
   MAX_BACKGROUNDS,
@@ -214,13 +210,7 @@ export function PhotoBoothBackgrounds() {
             hitSlop={getHitSlop("xSmall")}
             style={[styles.addTile, { width: tileWidth }]}
           >
-            <View style={styles.addIcon}>
-              {adding ? (
-                <ActivityIndicator size="small" color={colors.white} />
-              ) : (
-                <FontAwesome5 name="plus" size={16} color={colors.white} />
-              )}
-            </View>
+            <IconTile icon="plus" iconSize={16} loading={adding} />
             <Text
               type="footnote"
               color={colors.primary}
@@ -290,14 +280,6 @@ export function PhotoBoothBackgrounds() {
 }
 
 const styles = StyleSheet.create({
-  addIcon: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 20,
-    height: 40,
-    justifyContent: "center",
-    width: 40
-  },
   addLabel: {
     fontFamily: "poppinsMedium",
     fontSize: 9
@@ -347,11 +329,11 @@ const styles = StyleSheet.create({
   },
   lowResBadge: {
     backgroundColor: colors.secondary,
-    borderRadius: 10,
+    borderRadius: radius.pill,
     bottom: 8,
     left: 8,
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     position: "absolute"
   },
   lowResText: {

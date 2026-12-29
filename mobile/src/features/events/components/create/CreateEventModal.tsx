@@ -53,7 +53,7 @@ export function CreateEventModal({
     try {
       const event: Event = {
         ...draftEvent,
-        name: eventName,
+        name: eventName.trim(),
         userId
       };
 
@@ -75,6 +75,7 @@ export function CreateEventModal({
   if (showModal !== prevShowModal) {
     setPrevShowModal(showModal);
     if (showModal) {
+      setEventName("");
       setDraftEvent(NewEvent(getDefaultEventDate(), userId, ""));
     }
   }
@@ -101,11 +102,10 @@ export function CreateEventModal({
       </Text>
 
       <Input
-        placeholder={t("events.createEvent.namePlaceholder")}
+        placeholder={t("events.createEvent.nameHint")}
+        label={t("events.createEvent.namePlaceholder")}
         value={eventName}
         onChangeText={setEventName}
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <EventDateTimeRangeEditor
@@ -118,6 +118,7 @@ export function CreateEventModal({
       <Button
         text={t("events.createEvent.createButton")}
         onPress={createEvent}
+        disabled={eventName.trim().length === 0}
         color={colors.primary}
         textColor={colors.white}
         leadingIcon="plus"

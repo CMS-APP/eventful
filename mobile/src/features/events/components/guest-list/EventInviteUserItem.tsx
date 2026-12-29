@@ -144,13 +144,13 @@ export function EventInviteUserItem({
       });
 
       allOptions.push({
-        text: t("events.removeUser.title"),
+        text: t("events.inviteUserItem.removeGuest"),
         style: "destructive",
         onPress: deleteGuest
       });
 
       showOptionsAlert(
-        t("events.inviteUserItem.userOptionsTitle"),
+        t("events.inviteUserItem.guestOptionsTitle"),
         t("events.inviteUserItem.selectOption"),
         allOptions
       );
@@ -174,12 +174,23 @@ export function EventInviteUserItem({
             <Text type="subHeader" style={styles.userName}>
               {user.name}
             </Text>
-            <Text type="body" color={colors.gray} style={styles.userName}>
-              {invite.type &&
-                t(`events.inviteUserItem.inviteType.${invite.type}`, {
-                  defaultValue: invite.type
-                })}
-            </Text>
+            {appUser && user.username ? (
+              <Text
+                type="body"
+                italic
+                color={colors.gray}
+                style={[styles.userName, styles.username]}
+              >
+                @{user.username}
+              </Text>
+            ) : (
+              <Text type="body" color={colors.gray} style={styles.userName}>
+                {invite.type &&
+                  t(`events.inviteUserItem.inviteType.${invite.type}`, {
+                    defaultValue: invite.type
+                  })}
+              </Text>
+            )}
           </View>
         </View>
       </TouchableOpacity>
@@ -225,5 +236,8 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     gap: 12
+  },
+  username: {
+    textTransform: "none"
   }
 });

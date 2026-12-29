@@ -2,9 +2,8 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { StyleSheet, View } from "react-native";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
 import { TextButton } from "@/design-system/components/buttons/TextButton";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 
@@ -24,9 +23,14 @@ export function ResetLinkSent({
   const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <View style={styles.iconContainer}>
-        <FontAwesome5 name="envelope" size={28} color={colors.primary} />
-      </View>
+      <IconTile
+        icon="envelope"
+        size={72}
+        iconSize={28}
+        shape="square"
+        backgroundColor={colors.primaryTint + "33"}
+        iconColor={colors.primary}
+      />
       <Text type="header" color={colors.black} center>
         {t("auth.resetLinkSent.title")}
       </Text>
@@ -73,13 +77,5 @@ const styles = StyleSheet.create({
   },
   email: {
     textTransform: "none"
-  },
-  iconContainer: {
-    alignItems: "center",
-    backgroundColor: colors.primaryTint + "33",
-    borderRadius: 24,
-    height: 72,
-    justifyContent: "center",
-    width: 72
   }
 });

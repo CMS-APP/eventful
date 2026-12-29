@@ -1,4 +1,4 @@
-import { Alert, Platform } from "react-native";
+import { Linking, Platform } from "react-native";
 
 import Constants from "expo-constants";
 import * as Device from "expo-device";
@@ -7,6 +7,7 @@ import * as Notifications from "expo-notifications";
 import { textFormatter } from "@/design-system/tokens/fonts";
 import i18n from "@/locale/i18n";
 import { Event } from "@/types/Event";
+import { showOptionsAlert } from "@/utils/alertModal";
 import { parseDatabaseDate } from "@/utils/date";
 import { logError } from "@/utils/logging";
 
@@ -60,9 +61,16 @@ export async function registerForPushNotificationsAsync() {
     finalStatus = status;
   }
   if (finalStatus !== "granted") {
-    Alert.alert(
+    showOptionsAlert(
       i18n.t("services.pushNotifications.permissionDeniedTitle"),
-      i18n.t("services.pushNotifications.permissionDeniedMessage")
+      i18n.t("services.pushNotifications.permissionDeniedMessage"),
+      [
+        { text: i18n.t("common.cancel"), style: "cancel" },
+        {
+          text: i18n.t("services.pushNotifications.openSettings"),
+          onPress: () => Linking.openSettings()
+        }
+      ]
     );
     return null;
   } else {

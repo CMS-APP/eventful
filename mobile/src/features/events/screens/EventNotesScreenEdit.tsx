@@ -8,7 +8,6 @@ import { EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
-import { colors } from "@/design-system/tokens/colors";
 
 import { useEventEditor } from "../hooks/useEventEditor";
 
@@ -32,13 +31,12 @@ export function EventNotesScreenEdit({ route }: EventNotesScreenEditProps) {
     >
       <View style={styles.container}>
         <Input
-          placeholder={t("events.notesScreen.title")}
+          placeholder={t("events.notesScreen.hint")}
+          label={t("events.notesScreen.title")}
           value={event.notes ?? ""}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, notes: text ?? "" }))
           }
-          backgroundColor={colors.white}
-          textColor={colors.black}
           multilineProps={{ numberOfLines: 10, height: 300 }}
         />
       </View>

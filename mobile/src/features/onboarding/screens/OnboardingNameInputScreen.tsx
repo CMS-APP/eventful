@@ -127,22 +127,31 @@ export function OnboardingNameInputScreen({
   useEffect(() => {
     const { valid } = checkUsernameValid(username);
     if (!valid) return;
+    let cancelled = false;
 
     (async () => {
       try {
-        if (await checkUsernameExists(username.trim().toLowerCase())) {
-          setUsernameValid(false);
-          setHelperText(t("onboarding.nameInput.usernameExists"));
-        } else {
-          setUsernameValid(true);
-          setHelperText(t("onboarding.nameInput.usernameAvailable"));
-        }
+        const exists = await checkUsernameExists(username.trim().toLowerCase());
+        if (cancelled) return;
+        setUsernameValid(!exists);
+        setHelperText(
+          t(
+            exists
+              ? "onboarding.nameInput.usernameExists"
+              : "onboarding.nameInput.usernameAvailable"
+          )
+        );
       } catch (error) {
+        if (cancelled) return;
         logError("Username validation failed", error);
         setUsernameValid(false);
         setHelperText(t("onboarding.nameInput.usernameValidationFailed"));
       }
     })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [username, t]);
 
   useEffect(() => {

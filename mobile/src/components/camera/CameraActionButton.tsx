@@ -1,9 +1,10 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
+
+import { cameraButtonStyles } from "./cameraButtonStyles";
 
 interface CameraActionButtonProps {
   label: string;
@@ -22,7 +23,12 @@ export function CameraActionButton({
       disabled={disabled}
       hitSlop={getHitSlop("small")}
     >
-      <View style={[styles.button, disabled && styles.disabled]}>
+      <View
+        style={[
+          cameraButtonStyles.button,
+          disabled && cameraButtonStyles.disabled
+        ]}
+      >
         <Text type="subHeader" color={colors.white}>
           {label}
         </Text>
@@ -30,20 +36,3 @@ export function CameraActionButton({
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    alignItems: "center",
-    backgroundColor: colors.black,
-    borderColor: colors.buttonBorder,
-    borderRadius: 12,
-    borderWidth: 0.5,
-    justifyContent: "center",
-    minHeight: 50,
-    padding: 12,
-    ...shadows.small
-  },
-  disabled: {
-    opacity: 0.5
-  }
-});

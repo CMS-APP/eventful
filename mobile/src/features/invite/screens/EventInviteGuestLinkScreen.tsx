@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 import { useEffect, useMemo, useState } from "react";
 
-import { Alert, Clipboard, StyleSheet, View } from "react-native";
+import { Clipboard, StyleSheet, View } from "react-native";
 
 import { RouteProp } from "@react-navigation/native";
 
@@ -36,6 +36,7 @@ import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { UserInvite } from "@/types/UserInvite";
 import { logError } from "@/utils/logging";
+import { showSuccessToast } from "@/utils/toast";
 
 interface EventInviteGuestLinkScreenProps {
   route: RouteProp<EventsStackParamList, "EventInviteGuestLink">;
@@ -101,11 +102,8 @@ export function EventInviteGuestLinkScreen({
     Clipboard.setString(url);
     trackInviteLinkCopied();
 
-    Alert.alert(
-      t("invite.guestLink.copiedTitle"),
-      t("invite.guestLink.copiedMessage"),
-      [{ text: t("common.ok"), onPress: () => maybeRequestReview() }]
-    );
+    showSuccessToast(t("invite.guestLink.copiedMessage"));
+    maybeRequestReview();
   }
 
   async function handleSwitchChange() {
@@ -209,10 +207,10 @@ export function EventInviteGuestLinkScreen({
             >
               <Button
                 size="small"
-                color={colors.secondary}
+                color={enableLinkInvite ? colors.primary : colors.lightGray}
                 text={t("invite.guestLink.copyLink")}
                 onPress={copyUrlToClipboard}
-                textColor={colors.white}
+                textColor={enableLinkInvite ? colors.white : colors.darkGray}
                 disabled={!enableLinkInvite}
                 leadingIcon={"copy"}
               />

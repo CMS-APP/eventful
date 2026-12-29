@@ -11,6 +11,7 @@ import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Button } from "@/design-system/components/buttons/Button";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { shadows } from "@/design-system/tokens/shadows";
 
 const IMAGES = [
@@ -160,12 +161,12 @@ const styles = StyleSheet.create({
     width: "100%"
   },
   imageShadow: {
+    borderRadius: radius.small,
     ...shadows.large,
-    backgroundColor: colors.white,
-    borderRadius: 10
+    backgroundColor: colors.white
   },
   imageWrapper: {
-    borderRadius: 10,
+    borderRadius: radius.small,
     flex: 1,
     overflow: "hidden",
     position: "relative"

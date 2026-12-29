@@ -12,7 +12,6 @@ import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { UserRowSkeletonList } from "@/components/views/UserRowSkeleton";
-import { Text } from "@/design-system/components/text/Text";
 import { ProfileButton } from "@/features/profile/components/ProfileButton";
 import { trackContactsSearchPerformed } from "@/services/analytics/events";
 import { userSearch } from "@/services/firebase/backend";
@@ -112,14 +111,11 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
                 />
               ))}
             {users.length === 0 && (
-              <View style={styles.noUsersContainer}>
-                <Text type="subHeader">
-                  {t("contacts.search.noResultsTitle")}
-                </Text>
-                <Text type="body">
-                  {t("contacts.search.noResultsDescription")}
-                </Text>
-              </View>
+              <EmptyStateContainer
+                icon="search"
+                title={t("contacts.search.noResultsTitle")}
+                description={t("contacts.search.noResultsDescription")}
+              />
             )}
           </View>
         ) : (
@@ -135,10 +131,6 @@ export function ContactsSearchScreen({ route }: ContactsSearchScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  noUsersContainer: {
-    alignItems: "center",
-    marginTop: 12
-  },
   usersContainer: {
     marginTop: 12,
     paddingHorizontal: 16

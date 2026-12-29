@@ -8,7 +8,6 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { AuthStackParamList } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
-import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { forgotPassword } from "@/services/firebase/backend";
 import { logError } from "@/utils/logging";
@@ -80,7 +79,7 @@ export function ForgotPasswordScreen({
   return (
     <AuthLayout
       title={t("auth.forgotPassword.title")}
-      subtitle={t("auth.shared.tagline")}
+      subtitle={sent ? undefined : t("auth.forgotPassword.instructions")}
       onBack={navigation.goBack}
       footer={
         <Button
@@ -106,10 +105,6 @@ export function ForgotPasswordScreen({
         />
       ) : (
         <>
-          <Text type="body" color={colors.darkGray} center>
-            {t("auth.forgotPassword.instructions")}
-          </Text>
-
           <AuthInput
             label={t("auth.shared.emailLabel")}
             placeholder={t("auth.shared.emailPlaceholder")}

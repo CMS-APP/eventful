@@ -11,7 +11,7 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
-import { FontAwesome6 } from "@expo/vector-icons";
+import { FontAwesome5, FontAwesome6 } from "@expo/vector-icons";
 
 import { AppStackParamList } from "@/app/navigation";
 import { Tooltip } from "@/design-system/components/overlays/Tooltip";
@@ -94,7 +94,7 @@ export function AmazonButton({ type }: AmazonButtonProps) {
         <Tooltip text={t("events.amazonButton.commissionTooltip")}>
           <FontAwesome6 name="circle-info" size={14} color={colors.gray} />
         </Tooltip>
-        <FontAwesome6 name="chevron-right" size={16} color={colors.gray} />
+        <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
       </View>
     </TouchableOpacity>
   );

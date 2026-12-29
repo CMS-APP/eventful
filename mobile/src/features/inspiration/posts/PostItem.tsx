@@ -20,7 +20,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
+import { radius } from "@/design-system/tokens/radius";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { trackPostLiked } from "@/services/analytics/events";
 import {
@@ -182,7 +182,7 @@ export function PostItem({ post }: { post: Post }) {
           <Text type="subHeader" style={styles.titleText}>
             {post.title}
           </Text>
-          <Text type="body" style={styles.descriptionText}>
+          <Text type="paragraph" style={styles.descriptionText}>
             {post.description}
           </Text>
         </View>
@@ -225,9 +225,9 @@ const styles = StyleSheet.create({
     gap: 12
   },
   likeButton: {
-    ...card.medium,
-    ...shadows.small,
+    ...card.small,
     alignItems: "center",
+    borderRadius: radius.pill,
     flexDirection: "row",
     gap: 6,
     paddingHorizontal: 12,
@@ -240,11 +240,9 @@ const styles = StyleSheet.create({
     color: colors.white
   },
   postItem: {
-    backgroundColor: colors.white,
-    borderRadius: 16,
+    ...card.medium,
     gap: 12,
-    padding: 16,
-    ...shadows.medium
+    padding: 20
   },
   timeText: {
     color: colors.gray

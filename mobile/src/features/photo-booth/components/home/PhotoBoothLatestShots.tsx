@@ -31,7 +31,7 @@ export function PhotoBoothLatestShots({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text type="body" color={colors.primary} style={styles.uppercase}>
+        <Text type="body" color={colors.primary}>
           {t("photoBooth.latestShots.title")}
         </Text>
         <TouchableOpacity
@@ -44,7 +44,7 @@ export function PhotoBoothLatestShots({
           <Text
             type="caption"
             color={colors.white}
-            style={[styles.uppercase, styles.galleryText]}
+            style={styles.galleryText}
           >
             {t("photoBooth.home.gallery")}
           </Text>
@@ -75,11 +75,7 @@ export function PhotoBoothLatestShots({
         </ScrollView>
       ) : (
         <View style={styles.empty}>
-          <Text
-            type="caption"
-            color={colors.primaryTint}
-            style={styles.uppercase}
-          >
+          <Text type="caption" color={colors.primaryTint}>
             {t("photoBooth.home.noSessionsYet")}
           </Text>
         </View>
@@ -133,9 +129,5 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 98,
     width: 74
-  },
-  uppercase: {
-    letterSpacing: 1,
-    textTransform: "uppercase"
   }
 });

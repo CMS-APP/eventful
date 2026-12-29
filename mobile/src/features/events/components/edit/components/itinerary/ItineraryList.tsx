@@ -6,6 +6,7 @@ import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { Event } from "@/types/Event";
 import { Itinerary } from "@/types/Itinerary";
 import {
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.primaryTint3,
-    borderRadius: 14,
+    borderRadius: radius.small,
     flex: 1,
     padding: 14
   },

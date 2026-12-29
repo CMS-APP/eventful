@@ -67,19 +67,17 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
     >
       <View style={styles.contentContainer}>
         <Input
-          placeholder={t("inspiration.createPoll.titlePlaceholder")}
+          placeholder={t("inspiration.createPoll.titleHint")}
+          label={t("inspiration.createPoll.titlePlaceholder")}
           value={pollTitle}
           onChangeText={setPollTitle}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
 
         <Input
-          placeholder={t("inspiration.createPoll.subtitlePlaceholder")}
+          placeholder={t("inspiration.createPoll.subtitleHint")}
+          label={t("inspiration.createPoll.subtitlePlaceholder")}
           value={pollSubtitle}
           onChangeText={setPollSubtitle}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
 
         <Text type="subHeader">
@@ -120,12 +118,11 @@ export function CreatePollScreen({ navigation }: CreatePollScreenProps) {
         <Divider />
 
         <Input
-          placeholder={t("inspiration.createPoll.newOptionPlaceholder")}
+          placeholder={t("inspiration.createPoll.newOptionHint")}
+          label={t("inspiration.createPoll.newOptionPlaceholder")}
           value={pollOption}
           onChangeText={setPollOption}
           onSubmitEditing={addPollOption}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
 
         <Button

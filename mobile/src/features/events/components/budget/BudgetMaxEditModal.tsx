@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 
-import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/design-system/components/buttons/Button";
 import { Input } from "@/design-system/components/inputs/Input";
@@ -45,20 +44,17 @@ export function BudgetMaxEditModal({
 
   return (
     <ModalView show={visible} setShow={setVisible}>
-      <View style={styles.headerContainer}>
-        <Text type="header" color={colors.black}>
-          {t("events.budgetMaxEdit.title")}
-        </Text>
-      </View>
+      <Text type="header" color={colors.black}>
+        {t("events.budgetMaxEdit.title")}
+      </Text>
 
       <Input
-        placeholder={t("events.budgetMaxEdit.amountPlaceholder", {
+        placeholder={t("events.budgetMaxEdit.amountHint")}
+        label={t("events.budgetMaxEdit.amountPlaceholder", {
           currency: getCurrencySymbolForDevice()
         })}
         value={amountText}
         onChangeText={setAmountText}
-        backgroundColor={colors.lightGray}
-        textColor={colors.black}
         keyboardType="decimal-pad"
       />
 
@@ -73,8 +69,3 @@ export function BudgetMaxEditModal({
   );
 }
 
-const styles = StyleSheet.create({
-  headerContainer: {
-    alignItems: "center"
-  }
-});

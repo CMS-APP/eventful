@@ -28,7 +28,11 @@ def _link_response_guests(event_id: str) -> list[dict]:
     return guests
 
 
-def _build_guest_list(event_id: str, event: dict) -> list[dict]:
+def _first_name(name: str) -> str:
+    return name.split()[0] if name.split() else name
+
+
+def _build_guest_list(event_id: str, event: dict, public: bool = False) -> list[dict]:
     guests: list[dict] = []
 
     inviteDocs = query("invite", eventId=event_id).stream()
@@ -41,12 +45,20 @@ def _build_guest_list(event_id: str, event: dict) -> list[dict]:
         if not (name := names.get(recipient)):
             continue
         response = _normalize_response(invite.get("response"))
-        guests.append({"uid": recipient, "name": name, "response": response})
+        if public:
+            guests.append({"name": _first_name(name), "response": response})
+        else:
+            guests.append({"uid": recipient, "name": name, "response": response})
 
     for guest in event.get("guestList") or []:
         if not (name := guest.get("name")):
             continue
-        guests.append({"name": name, "response": _normalize_response(guest.get("response"))})
+        guests.append(
+            {
+                "name": _first_name(name) if public else name,
+                "response": _normalize_response(guest.get("response")),
+            }
+        )
 
     guests.extend(_link_response_guests(event_id))
     guests.sort(key=lambda guest: RESPONSE_ORDER.get(guest["response"], 1))
@@ -72,6 +84,5 @@ def get_public_event_guest_list(event_id: str) -> list[dict]:
     if not is_event_link_open(linkSnap.to_dict() or {}):
         raise GuestListError("Event not found", 404)
 
-    guests = _link_response_guests(event_id)
-    guests.sort(key=lambda guest: RESPONSE_ORDER.get(guest["response"], 1))
-    return guests
+    event = (eventSnap.to_dict() or {}) if (eventSnap := get("event", event_id)).exists else {}
+    return _build_guest_list(event_id, event, public=True)

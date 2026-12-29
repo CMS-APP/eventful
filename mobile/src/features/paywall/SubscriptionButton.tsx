@@ -4,6 +4,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { Subscription } from "@/types/Subscription";
 import { haptics } from "@/utils/haptics";
 
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
   badge: {
     alignItems: "center",
     backgroundColor: colors.secondary,
-    borderRadius: 10,
+    borderRadius: radius.pill,
     height: 20,
     justifyContent: "center",
     paddingHorizontal: 10,

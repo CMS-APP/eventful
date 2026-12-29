@@ -50,9 +50,8 @@ export function SectionButton({
 
 const styles = StyleSheet.create({
   button: {
-    ...card.small,
+    ...card.tile,
     alignItems: "center",
-    borderRadius: 16,
     justifyContent: "center",
     paddingVertical: 24
   },

@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 
 interface BadgeProps {
   count: number;
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
   badge: {
     alignItems: "center",
     backgroundColor: colors.primary,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     justifyContent: "center",
     paddingHorizontal: 6,
     position: "absolute"

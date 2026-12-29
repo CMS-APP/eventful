@@ -96,7 +96,7 @@ export function BudgetItemModal({
           )}
         </Text>
 
-        <View style={styles.flex}>
+        <View>
           {isEditing && (
             <TouchableOpacity
               onPress={handleDelete}
@@ -109,31 +109,28 @@ export function BudgetItemModal({
       </View>
 
       <Input
-        placeholder={t("events.budgetItemModal.namePlaceholder", { category })}
+        placeholder={t("events.budgetItemModal.nameHint")}
+        label={t("events.budgetItemModal.namePlaceholder", { category })}
         value={name}
         onChangeText={setName}
-        backgroundColor={colors.lightGray}
-        textColor={colors.black}
       />
 
       <View style={styles.row}>
         <Input
-          placeholder={t("events.budgetItemModal.costPlaceholder", {
+          placeholder={t("events.budgetItemModal.costHint")}
+          label={t("events.budgetItemModal.costPlaceholder", {
             currency
           })}
           value={costText}
           onChangeText={setCostText}
-          backgroundColor={colors.lightGray}
-          textColor={colors.black}
           keyboardType="decimal-pad"
           flex
         />
         <Input
-          placeholder={t("events.budgetItemModal.quantityPlaceholder")}
+          placeholder={t("events.budgetItemModal.quantityHint")}
+          label={t("events.budgetItemModal.quantityPlaceholder")}
           value={quantityText}
           onChangeText={setQuantityText}
-          backgroundColor={colors.lightGray}
-          textColor={colors.black}
           keyboardType="number-pad"
           flex
         />
@@ -165,12 +162,10 @@ export function BudgetItemModal({
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    alignItems: "flex-end",
-    flex: 1
-  },
   headerContainer: {
-    flexDirection: "row"
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   row: {
     flexDirection: "row",

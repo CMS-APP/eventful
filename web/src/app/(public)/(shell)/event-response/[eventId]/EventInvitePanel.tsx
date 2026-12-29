@@ -1,12 +1,14 @@
 "use client";
 
-import { faApple, faGooglePlay } from "@fortawesome/free-brands-svg-icons";
-import { faCalendar, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCalendar,
+  faLocationDot,
+  faSignsPost
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { useState } from "react";
 
-import { APP_STORE_LINK, GOOGLE_PLAY_LINK } from "@/lib/appLinks";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 import { EventGuest, EventGuestList } from "./EventGuestList";
@@ -16,7 +18,9 @@ interface EventInvitePanelProps {
   hostName: string;
   eventDateLabel: string;
   eventTimeLabel: string;
+  eventEndLabel: { dateLabel: string; timeLabel: string } | null;
   eventAddress: string;
+  eventDirections: string;
   guests: EventGuest[];
 }
 
@@ -25,7 +29,9 @@ export function EventInvitePanel({
   hostName,
   eventDateLabel,
   eventTimeLabel,
+  eventEndLabel,
   eventAddress,
+  eventDirections,
   guests
 }: EventInvitePanelProps) {
   const { t } = useT();
@@ -54,6 +60,14 @@ export function EventInvitePanel({
           {eventTimeLabel && (
             <p className="event-response-detail-sub">{eventTimeLabel}</p>
           )}
+          {eventEndLabel && (
+            <p className="event-response-detail-sub">
+              {t("rsvp.invite.until", {
+                date: eventEndLabel.dateLabel,
+                time: eventEndLabel.timeLabel
+              })}
+            </p>
+          )}
         </div>
       </div>
 
@@ -66,48 +80,34 @@ export function EventInvitePanel({
           <p className="event-response-detail-label">
             {t("rsvp.invite.locationLabel")}
           </p>
-          <p className="event-response-detail-value">
+          <p className="event-response-detail-value event-response-detail-value--multiline">
             {eventAddress || t("rsvp.invite.noAddress")}
           </p>
         </div>
       </div>
+
+      {eventDirections && (
+        <div className="event-response-detail">
+          <FontAwesomeIcon
+            icon={faSignsPost}
+            className="event-response-detail-icon"
+          />
+          <div>
+            <p className="event-response-detail-label">
+              {t("rsvp.invite.directionsLabel")}
+            </p>
+            <p className="event-response-detail-value event-response-detail-value--multiline">
+              {eventDirections}
+            </p>
+          </div>
+        </div>
+      )}
 
       <EventGuestList
         guests={guests}
         expanded={showGuestList}
         onToggle={() => setShowGuestList((current) => !current)}
       />
-
-      <div className="event-response-install">
-        <div className="event-response-install-text">
-          <p className="event-response-install-title">
-            {t("common.installTitle")}
-          </p>
-          <p className="event-response-install-subtitle">
-            {t("common.installSubtitle")}
-          </p>
-        </div>
-        <div className="event-response-install-links">
-          <a
-            href={APP_STORE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="event-response-install-link"
-          >
-            <FontAwesomeIcon icon={faApple} />
-            App Store
-          </a>
-          <a
-            href={GOOGLE_PLAY_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="event-response-install-link"
-          >
-            <FontAwesomeIcon icon={faGooglePlay} />
-            Google Play
-          </a>
-        </div>
-      </div>
     </div>
   );
 }

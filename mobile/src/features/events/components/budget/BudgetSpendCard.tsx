@@ -64,13 +64,15 @@ export function BudgetSpendCard({
             type="caption"
             color={summary.overBudget ? colors.tertiary : colors.gray}
           >
-            {t("events.budgetSpend.leftOverall", {
-              amount: formatCurrency(
-                summary.overBudget
-                  ? -Math.abs(summary.remaining)
-                  : Math.abs(summary.remaining)
-              )
-            })}
+            {summary.budgetMaximum > 0
+              ? t("events.budgetSpend.leftOverall", {
+                  amount: formatCurrency(
+                    summary.overBudget
+                      ? -Math.abs(summary.remaining)
+                      : Math.abs(summary.remaining)
+                  )
+                })
+              : t("events.budgetSpend.noBudget")}
           </Text>
         </View>
       </View>

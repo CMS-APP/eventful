@@ -97,9 +97,11 @@ export function BudgetOverviewCard({
             {formatCurrency(summary.totalSpent)}
           </Text>
           <Text type="body" color={colors.gray} style={styles.spentOfText}>
-            {t("events.budgetOverview.ofBudget", {
-              amount: formatCurrency(summary.budgetMaximum)
-            })}
+            {summary.budgetMaximum > 0
+              ? t("events.budgetOverview.ofBudget", {
+                  amount: formatCurrency(summary.budgetMaximum)
+                })
+              : t("events.budgetOverview.noBudget")}
           </Text>
         </View>
 
@@ -144,11 +146,13 @@ export function BudgetOverviewCard({
               type="subHeader"
               color={summary.overBudget ? colors.tertiary : colors.black}
             >
-              {formatCurrency(
-                summary.overBudget
-                  ? -Math.abs(summary.remaining)
-                  : Math.abs(summary.remaining)
-              )}
+              {summary.budgetMaximum > 0
+                ? formatCurrency(
+                    summary.overBudget
+                      ? -Math.abs(summary.remaining)
+                      : Math.abs(summary.remaining)
+                  )
+                : t("events.budgetOverview.notSet")}
             </Text>
           </View>
         </View>

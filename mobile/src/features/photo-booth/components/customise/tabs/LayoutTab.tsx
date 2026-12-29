@@ -78,10 +78,10 @@ const styles = StyleSheet.create({
   filtersRow: {
     gap: 10,
     paddingHorizontal: 24,
-    paddingVertical: 8
+    paddingVertical: 16
   },
   filtersScroll: {
     marginHorizontal: -24,
-    marginVertical: -8
+    marginVertical: -16
   }
 });

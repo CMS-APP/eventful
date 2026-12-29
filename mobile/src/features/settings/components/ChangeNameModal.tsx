@@ -31,7 +31,7 @@ import {
 } from "@/store/UserSlice";
 import { parseDatabaseDate } from "@/utils/date";
 import { logError } from "@/utils/logging";
-import { showErrorToast } from "@/utils/toast";
+import { showErrorToast, showSuccessToast } from "@/utils/toast";
 import { checkValue as checkValueUtil } from "@/utils/validation";
 
 interface ChangeNameModalProps {
@@ -80,57 +80,71 @@ export function ChangeNameModal({
     return await checkUsernameExists(username.toLowerCase());
   }, []);
 
-  const checkNames = useCallback(async () => {
-    if (type === "name") {
-      const firstNameCheck = checkValueUtil(newName, "first name");
-      const lastNameCheck = checkValueUtil(newSecondName, "last name");
+  const checkNames = useCallback(
+    async (isCancelled: () => boolean) => {
+      if (type === "name") {
+        const firstNameCheck = checkValueUtil(newName, "first name");
+        const lastNameCheck = checkValueUtil(newSecondName, "last name");
 
-      if (firstNameCheck?.valid === null && lastNameCheck?.valid === null) {
-        setUsernameExists(null);
-        setHelperText("");
-      } else if (!firstNameCheck?.valid || !lastNameCheck?.valid) {
-        setUsernameExists(true);
-        setHelperText(firstNameCheck?.message || lastNameCheck?.message || "");
-      } else {
-        setUsernameExists(false);
-        setHelperText("");
-      }
-    } else if (type === "username") {
-      if (newName.toLowerCase() === username.toLowerCase()) {
-        setUsernameExists(null);
-        setHelperText("");
-        return;
-      }
-
-      const usernameCheck = checkValueUtil(newName, "username");
-      if (usernameCheck?.valid === null) {
-        setUsernameExists(true);
-        setHelperText(t("settings.changeNameModal.usernameRequired"));
-      } else if (!usernameCheck?.valid) {
-        setUsernameExists(true);
-        setHelperText(usernameCheck?.message || "");
-      } else {
-        try {
-          if (await usernameExistsFunc(newName)) {
-            setUsernameExists(true);
-            setHelperText(t("settings.changeNameModal.usernameExists"));
-          } else {
-            setUsernameExists(false);
-            setHelperText(t("settings.changeNameModal.usernameAvailable"));
-          }
-        } catch {
-          Sentry.captureMessage("Username validation failed", "error");
+        if (firstNameCheck?.valid === null && lastNameCheck?.valid === null) {
+          setUsernameExists(null);
+          setHelperText("");
+        } else if (!firstNameCheck?.valid || !lastNameCheck?.valid) {
           setUsernameExists(true);
-          setHelperText(t("settings.changeNameModal.usernameValidationFailed"));
+          setHelperText(
+            firstNameCheck?.message || lastNameCheck?.message || ""
+          );
+        } else {
+          setUsernameExists(false);
+          setHelperText("");
+        }
+      } else if (type === "username") {
+        if (newName.toLowerCase() === username.toLowerCase()) {
+          setUsernameExists(null);
+          setHelperText("");
+          return;
+        }
+
+        const usernameCheck = checkValueUtil(newName, "username");
+        if (usernameCheck?.valid === null) {
+          setUsernameExists(true);
+          setHelperText(t("settings.changeNameModal.usernameRequired"));
+        } else if (!usernameCheck?.valid) {
+          setUsernameExists(true);
+          setHelperText(usernameCheck?.message || "");
+        } else {
+          try {
+            const exists = await usernameExistsFunc(newName);
+            if (isCancelled()) return;
+            if (exists) {
+              setUsernameExists(true);
+              setHelperText(t("settings.changeNameModal.usernameExists"));
+            } else {
+              setUsernameExists(false);
+              setHelperText(t("settings.changeNameModal.usernameAvailable"));
+            }
+          } catch {
+            if (isCancelled()) return;
+            Sentry.captureMessage("Username validation failed", "error");
+            setUsernameExists(true);
+            setHelperText(
+              t("settings.changeNameModal.usernameValidationFailed")
+            );
+          }
         }
       }
-    }
-  }, [newName, newSecondName, type, username, usernameExistsFunc, t]);
+    },
+    [newName, newSecondName, type, username, usernameExistsFunc, t]
+  );
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
-      await checkNames();
+      await checkNames(() => cancelled);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [newName, newSecondName, type, checkNames]);
 
   const changeName = useCallback(async () => {
@@ -226,8 +240,7 @@ export function ChangeNameModal({
       setNewName("");
       setNewSecondName("");
       setUsernameExists(null);
-      Alert.alert(
-        t("common.success"),
+      showSuccessToast(
         t(
           type === "name"
             ? "settings.changeNameModal.nameUpdated"
@@ -267,35 +280,33 @@ export function ChangeNameModal({
       </Text>
 
       <Input
-        placeholder={t(
+        label={t(
           type === "name"
             ? "settings.changeNameModal.firstNamePlaceholder"
             : "settings.changeNameModal.usernamePlaceholder"
+        )}
+        placeholder={t(
+          type === "name"
+            ? "settings.changeNameModal.firstNameHint"
+            : "settings.changeNameModal.usernameHint"
         )}
         onChangeText={(text) => setNewName(text)}
         value={newName}
         autoCapitalize={type === "username" ? "none" : "sentences"}
         autoCorrect={type !== "username"}
         textContentType={type === "username" ? "username" : "givenName"}
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       {type === "username" ? null : (
         <Input
-          placeholder={t(
-            type === "name"
-              ? "settings.changeNameModal.lastNamePlaceholder"
-              : "settings.changeNameModal.usernamePlaceholder"
-          )}
+          label={t("settings.changeNameModal.lastNamePlaceholder")}
+          placeholder={t("settings.changeNameModal.lastNameHint")}
           onChangeText={(text) => setNewSecondName(text)}
           value={newSecondName}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
       )}
 
-      {type === "username" && (
+      {type === "username" && helperText.length > 0 && (
         <View style={[padding.largeWidget, styles.usernameContainer]}>
           <Text
             type="body"
@@ -303,13 +314,11 @@ export function ChangeNameModal({
             style={styles.usernameHelperText}
             color={usernameExists ? colors.red : colors.primaryTint}
           >
-            {helperText.length > 0 && (
-              <FontAwesome5
-                name={usernameExists ? "times" : "check"}
-                size={12}
-                color={usernameExists ? colors.red : colors.primaryTint}
-              />
-            )}{" "}
+            <FontAwesome5
+              name={usernameExists ? "times" : "check"}
+              size={12}
+              color={usernameExists ? colors.red : colors.primaryTint}
+            />{" "}
             {helperText}
           </Text>
         </View>
@@ -325,14 +334,6 @@ export function ChangeNameModal({
         textColor={colors.white}
         onPress={changeName}
         leadingIcon="check"
-      />
-
-      <Button
-        text={t("common.cancel")}
-        color={colors.white}
-        textColor={colors.black}
-        onPress={() => setPresentModal(false)}
-        leadingIcon="times"
       />
     </ModalView>
   );

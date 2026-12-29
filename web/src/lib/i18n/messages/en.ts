@@ -123,6 +123,8 @@ export const en = {
       eventFallback: "Event",
       dateLabel: "Date",
       locationLabel: "Location",
+      directionsLabel: "Directions",
+      until: "Until {{date}}, {{time}}",
       noAddress: "No address yet",
       sentBy: "This invite was sent to you by {{hostName}} through Eventful",
       hostFallback: "The host",
@@ -153,6 +155,9 @@ export const en = {
       emailInvalid: "Please enter a valid email.",
       responseRequired: "Please select a response.",
       recaptchaFailed: "reCAPTCHA failed. Please try again.",
+      recaptchaNotice: "Protected by reCAPTCHA. Google's {{privacy}} and {{terms}} apply.",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
       genericError:
         "Something went wrong sending your reply. Please try again.",
       cooldown:

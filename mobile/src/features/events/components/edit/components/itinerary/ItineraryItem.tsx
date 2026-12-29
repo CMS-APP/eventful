@@ -5,6 +5,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { radius } from "@/design-system/tokens/radius";
 import { Itinerary } from "@/types/Itinerary";
 
 export type ItineraryTheme = "dark" | "light";
@@ -60,7 +61,7 @@ export function ItineraryItem({
 
         <Text style={metaStyle}>
           {durationLabel}
-          {!!location && `  •  ${location}`}
+          {!!location && `, ${location}`}
         </Text>
 
         {!!notes && (
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.primaryTint3,
-    borderRadius: 14,
+    borderRadius: radius.small,
     minHeight: 86,
     padding: 14
   },

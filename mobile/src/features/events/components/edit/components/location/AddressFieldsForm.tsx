@@ -34,20 +34,18 @@ export function AddressFieldsForm({
       {fields.map((field) => (
         <Input
           key={field.key}
-          placeholder={field.label}
+          label={field.label}
+          placeholder=""
           value={values[field.key] ?? ""}
           onChangeText={(text) => onFieldChange(field.key, text)}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
       ))}
 
       <Input
-        placeholder={t("events.location.countryPlaceholder")}
+        label={t("events.location.countryPlaceholder")}
+        placeholder=""
         value={countryName}
         onChangeText={onCountryNameChange}
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <View style={styles.clearAddressButton}>

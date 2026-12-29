@@ -10,6 +10,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 
 import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
+import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Screen } from "@/components/screen/Screen";
 import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
@@ -194,12 +195,11 @@ export function EventInviteGuestManualScreen({
         <View style={styles.inputContainer}>
           <View style={styles.inputContainerInner}>
             <Input
-              placeholder={t("invite.guestManual.namePlaceholder")}
+              placeholder={t("invite.guestManual.nameHint")}
+              label={t("invite.guestManual.namePlaceholder")}
               onChangeText={setNewGuest}
               onSubmitEditing={handleAddGuest}
               value={newGuest}
-              backgroundColor={colors.white}
-              textColor={colors.black}
             />
           </View>
 
@@ -207,7 +207,7 @@ export function EventInviteGuestManualScreen({
             <IconButton
               icon="plus"
               size="large"
-              color={colors.secondary}
+              color={colors.primary}
               onPress={handleAddGuest}
             />
           </View>
@@ -232,6 +232,13 @@ export function EventInviteGuestManualScreen({
       />
 
       <View style={styles.userListContainer}>
+        {sortedGuestList.length === 0 && (
+          <EmptyStateContainer
+            icon="user-plus"
+            title={t("invite.guestManual.emptyTitle")}
+            description={t("invite.guestManual.emptyDescription")}
+          />
+        )}
         {sortedGuestList.map((user: UserInvite, index: number) => {
           return (
             <EventInviteUserItem

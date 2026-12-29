@@ -16,6 +16,8 @@ import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { ContactIcon } from "@/features/home/components/ContactIcon";
+import { useAcceptedGuests } from "@/features/invite/hooks/useAcceptedGuests";
 import { getUserInfo } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
 import { EventInvite } from "@/types/EventInvite";
@@ -34,6 +36,7 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
   const response = invite.response;
   const userId = useSelector((state: UserState) => state.uid);
   const navigation = useNavigation() as StackNavigationProp<AppStackParamList>;
+  const accepted = useAcceptedGuests(event?.id);
 
   const viewEvent = useCallback(async () => {
     if (!event) {
@@ -58,9 +61,9 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
     return null;
   }
 
-  let invitedList = event.invited.filter((uid: string) => uid !== userId);
-  const invitedPics = invitedList.slice(0, 4);
-  const remainder = invitedList.length - invitedPics.length;
+  const goingList = accepted.filter((guest) => guest.uid !== userId);
+  const goingPics = goingList.slice(0, 4);
+  const remainder = goingList.length - goingPics.length;
 
   const date = parseDatabaseDate(event.date);
 
@@ -97,13 +100,18 @@ export function ContactInviteItem({ eventInvite }: ContactInviteItemProps) {
           <Text type="body">{dateString}</Text>
         </View>
 
-        {invitedPics.length > 0 && (
+        {goingPics.length > 0 && (
           <View>
             <Text type="body">{t("contacts.inviteItem.going")}</Text>
             <View style={styles.invitedPicsRow}>
-              {invitedPics.map((user: string, index: number) => {
-                return <UserPicture uid={user} key={user} size={30} />;
-              })}
+              {goingPics.map((guest, index) => (
+                <ContactIcon
+                  key={guest.uid ?? `${guest.name}-${index}`}
+                  user={{ uid: guest.uid ?? "", name: guest.name } as User}
+                  type={guest.uid ? "app" : "manual"}
+                  size={30}
+                />
+              ))}
 
               {remainder > 0 && (
                 <View style={styles.remainderContainer}>
@@ -145,7 +153,7 @@ const styles = StyleSheet.create({
   remainderContainer: {
     alignItems: "center",
     backgroundColor: colors.primaryTint,
-    borderRadius: 12,
+    borderRadius: 15,
     height: 30,
     justifyContent: "center",
     width: 30

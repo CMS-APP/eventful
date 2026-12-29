@@ -13,6 +13,7 @@ import { Image } from "expo-image";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { usePhotoBoothPermissions } from "@/features/photo-booth/context/permissions/PhotoBoothPermissionsContext";
 import { usePhotoBoothSession } from "@/features/photo-booth/context/session/PhotoBoothSessionContext";
@@ -90,7 +91,7 @@ export function PhotoBoothLivePreview({
               }
             ]}
           />
-          <Text type="caption" color={colors.white} style={styles.statusText}>
+          <Text type="caption" color={colors.white}>
             {getStatusLabel()}
           </Text>
         </View>
@@ -104,7 +105,7 @@ export function PhotoBoothLivePreview({
             style={styles.permissionButton}
           >
             <FontAwesome5 name="video" size={12} color={colors.black} />
-            <Text type="caption" color={colors.black} style={styles.statusText}>
+            <Text type="caption" color={colors.black}>
               {t("photoBooth.livePreview.enableCamera")}
             </Text>
           </TouchableOpacity>
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.black,
-    borderRadius: 24,
+    borderRadius: radius.large,
     height: CARD_HEIGHT,
     overflow: "hidden"
   },
@@ -171,9 +172,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   openLabel: {
-    fontFamily: "poppinsMedium",
-    letterSpacing: 1,
-    textTransform: "uppercase"
+    fontFamily: "poppinsMedium"
   },
   permissionButton: {
     alignItems: "center",
@@ -231,10 +230,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 0,
     top: 22
-  },
-  statusText: {
-    letterSpacing: 1,
-    textTransform: "uppercase"
   },
   topLeft: {
     borderLeftWidth: CORNER_BORDER,

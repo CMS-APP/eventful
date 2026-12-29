@@ -93,7 +93,6 @@ export function SettingsCard({ rows }: SettingsCardProps) {
 const styles = StyleSheet.create({
   container: {
     ...card.medium,
-    borderRadius: 20,
     paddingHorizontal: 16,
     width: "100%"
   },

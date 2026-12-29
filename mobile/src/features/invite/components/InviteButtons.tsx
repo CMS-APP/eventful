@@ -8,13 +8,12 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { EventInviteStackParamList } from "@/app/navigation";
+import { MenuRow } from "@/components/views/MenuRow";
 import { getEventGuestList } from "@/services/firebase/backend";
 import { Event } from "@/types/Event";
 import { Invite } from "@/types/Invite";
 import { User } from "@/types/User";
 import { logError } from "@/utils/logging";
-
-import { InviteMenuRow } from "./InviteMenuRow";
 
 export function InviteButtons({
   event,
@@ -51,24 +50,24 @@ export function InviteButtons({
 
   return (
     <View style={styles.container}>
-      <InviteMenuRow
-        text={t("invite.buttons.attendees", { count: guestCount })}
+      <MenuRow
+        label={t("invite.buttons.attendees", { count: guestCount })}
         icon="user"
         onPress={() =>
           navigation.navigate("EventInviteGuests", { invite, event, host })
         }
       />
 
-      <InviteMenuRow
-        text={t("invite.buttons.activities", { count: getActivityCount() })}
+      <MenuRow
+        label={t("invite.buttons.activities", { count: getActivityCount() })}
         icon="calendar"
         onPress={() =>
           navigation.navigate("EventInviteItinerary", { invite, event, host })
         }
       />
 
-      <InviteMenuRow
-        text={t("invite.buttons.music")}
+      <MenuRow
+        label={t("invite.buttons.music")}
         icon="play-circle"
         onPress={() =>
           navigation.navigate("EventInviteMusic", { invite, event, host })

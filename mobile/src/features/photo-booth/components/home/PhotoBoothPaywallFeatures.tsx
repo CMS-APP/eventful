@@ -6,8 +6,10 @@ import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
 
@@ -31,13 +33,7 @@ export function PhotoBoothPaywallFeatures() {
         <Fragment key={feature.labelKey}>
           {index > 0 && <Divider />}
           <View style={styles.row}>
-            <View style={styles.iconContainer}>
-              <FontAwesome5
-                name={feature.icon}
-                size={18}
-                color={colors.white}
-              />
-            </View>
+            <IconTile icon={feature.icon} shape="square" iconSize={18} />
             <Text type="subHeader" color={colors.black}>
               {t(feature.labelKey)}
             </Text>
@@ -50,19 +46,10 @@ export function PhotoBoothPaywallFeatures() {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.white,
-    borderRadius: 20,
+    ...card.medium,
     ...shadows.large,
     paddingHorizontal: 16,
     width: "100%"
-  },
-  iconContainer: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    height: 40,
-    justifyContent: "center",
-    width: 40
   },
   row: {
     alignItems: "center",

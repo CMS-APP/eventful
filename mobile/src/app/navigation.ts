@@ -96,7 +96,7 @@ export type ContactsStackParamList = {
 export type EventsStackParamList = {
   EventsList: { newEvent?: boolean };
   Events: { screen: string; params: { event: Event } } | undefined;
-  EventEdit: { event: Event };
+  EventEdit: { event: Event; returnTo?: "Calendar" };
   EventEditSection: { event: Event; section: string; initialTab?: string };
   EventEditFood: { event: Event };
   EventEditDrink: { event: Event };
@@ -133,7 +133,9 @@ export type MainStackParamList = {
   Contacts:
     { screen: string; params: { open: boolean } | undefined } | undefined;
   PhotoBooth: undefined;
-  Events: { screen: string; params: { event: Event | null } } | undefined;
+  Events:
+    | { screen: string; params: { event: Event | null; returnTo?: "Calendar" } }
+    | undefined;
   Calendar: undefined;
 };
 

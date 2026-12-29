@@ -10,9 +10,9 @@ import { Image } from "expo-image";
 
 import type { PhotoBoothStackNavigation } from "@/app/navigation";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
 import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { getBackgroundUri } from "@/services/photo-booth/backgrounds";
@@ -132,12 +132,8 @@ const styles = StyleSheet.create({
     gap: 10
   },
   item: {
-    ...shadows.small,
+    ...card.tile,
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 16,
-    borderWidth: 0.5,
     flex: 1,
     flexDirection: "row",
     gap: 12,
@@ -145,9 +141,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14
   },
   label: {
-    fontSize: 10,
-    letterSpacing: 1,
-    textTransform: "uppercase"
+    fontSize: 10
   },
   labels: {
     flexShrink: 1,

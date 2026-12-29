@@ -98,7 +98,7 @@ export function AccountPictureCameraModal({
       borderColor={colors.lightGray + "40"}
     >
       <View style={styles.container}>
-        <Text type="header" color={colors.black}>
+        <Text type="header" color={colors.black} style={styles.title}>
           {t("account.accountPictureCameraModal.title")}
         </Text>
         {photo && (
@@ -124,14 +124,6 @@ export function AccountPictureCameraModal({
               textColor={colors.white}
               leadingIcon="check"
             />
-
-            <Button
-              text={t("common.cancel")}
-              onPress={() => setPresentModal(false)}
-              color={colors.lightGray}
-              textColor={colors.black}
-              leadingIcon={"times"}
-            />
           </>
         )}
       </View>
@@ -156,5 +148,8 @@ const styles = StyleSheet.create({
   loadingContainer: {
     alignItems: "center",
     gap: 12
+  },
+  title: {
+    alignSelf: "stretch"
   }
 });

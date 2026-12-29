@@ -9,6 +9,7 @@ import { useNavigation } from "@react-navigation/native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { PhotoBoothStackNavigation } from "@/app/navigation";
+import { Pill } from "@/design-system/components/feedback/Pill";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -23,6 +24,12 @@ interface GalleryEventListItemProps {
 }
 
 type PillVariant = "outline" | "cloud" | "phone";
+
+const PILL_BACKGROUND: Record<PillVariant, string> = {
+  outline: colors.transparent,
+  cloud: colors.primary,
+  phone: colors.secondaryTint
+};
 
 const PILL_TEXT_COLOR: Record<PillVariant, string> = {
   outline: colors.primary,
@@ -39,21 +46,14 @@ function CountPill({
   label: string;
   variant: PillVariant;
 }) {
-  const textColor = PILL_TEXT_COLOR[variant];
-  const variantStyle =
-    variant === "outline"
-      ? styles.pillOutline
-      : variant === "cloud"
-        ? styles.pillCloud
-        : styles.pillPhone;
-
   return (
-    <View style={[styles.pill, variantStyle]}>
-      <FontAwesome5 name={icon} size={12} color={textColor} />
-      <Text type="caption" color={textColor}>
-        {label}
-      </Text>
-    </View>
+    <Pill
+      icon={icon}
+      label={label}
+      color={PILL_TEXT_COLOR[variant]}
+      backgroundColor={PILL_BACKGROUND[variant]}
+      borderColor={variant === "outline" ? colors.primary : undefined}
+    />
   );
 }
 
@@ -75,6 +75,16 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
     return latest > 0 ? new Date(latest) : null;
   }, [event]);
 
+  const firstDateLabel = formatDate(date);
+  const lastDateLabel = lastPhotoDate ? formatDate(lastPhotoDate) : "";
+  const dateLabel =
+    lastDateLabel && lastDateLabel !== firstDateLabel
+      ? t("photoBooth.galleryEventListItem.dateRange", {
+          start: firstDateLabel,
+          end: lastDateLabel
+        })
+      : firstDateLabel;
+
   const handlePress = useCallback(() => {
     navigation.navigate("PhotoBoothEventGallery", { event });
   }, [navigation, event]);
@@ -83,8 +93,8 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
     <TouchableOpacity onPress={handlePress} hitSlop={getHitSlop("medium")}>
       <View style={styles.container}>
         <View style={styles.topRow}>
-          <Text type="subHeader" color={colors.black}>
-            {lastPhotoDate ? formatDate(lastPhotoDate) : eventTitle}
+          <Text type="subHeader" color={colors.black} style={styles.title}>
+            {eventTitle}
           </Text>
 
           <CountPill
@@ -96,11 +106,11 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
           />
         </View>
 
-        <Text type="caption" color={colors.gray}>
-          {t("photoBooth.galleryEventListItem.eventDate", {
-            date: formatDate(date)
-          })}
-        </Text>
+        {dateLabel !== eventTitle && (
+          <Text type="caption" color={colors.gray}>
+            {dateLabel}
+          </Text>
+        )}
 
         <Divider />
 
@@ -126,7 +136,7 @@ export function GalleryEventListItem({ event }: GalleryEventListItemProps) {
             )}
           </View>
 
-          <FontAwesome5 name="chevron-right" size={16} color={colors.gray} />
+          <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
         </View>
       </View>
     </TouchableOpacity>
@@ -144,30 +154,14 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 16
   },
-  pill: {
-    alignItems: "center",
-    borderRadius: 20,
-    flexDirection: "row",
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 6
-  },
-  pillCloud: {
-    backgroundColor: colors.primary
-  },
-  pillOutline: {
-    backgroundColor: colors.transparent,
-    borderColor: colors.primary,
-    borderWidth: 1
-  },
-  pillPhone: {
-    backgroundColor: colors.secondaryTint
-  },
   pillRow: {
     flex: 1,
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8
+  },
+  title: {
+    flexShrink: 1
   },
   topRow: {
     alignItems: "center",

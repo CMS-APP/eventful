@@ -57,7 +57,7 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
             name: user.firstName ?? user.name
           })}
         </Text>
-        {!loading && (
+        {!loading && events.length > 0 && (
           <Text type="caption" color={colors.primaryTint3}>
             {events.length}
           </Text>
@@ -75,7 +75,9 @@ export function ProfileInvites({ user }: ProfileInvitesProps) {
       ) : (
         <EmptyStateContainer
           title={t("profile.profileInvites.emptyTitle")}
-          description={t("profile.profileInvites.emptyDescription")}
+          description={t("profile.profileInvites.emptyDescription", {
+            name: user.firstName ?? user.name
+          })}
           icon="calendar"
         />
       )}

@@ -8,7 +8,6 @@ import { SwitchButton } from "@/design-system/components/buttons/SwitchButton";
 import { SwitchButtonGroup } from "@/design-system/components/buttons/SwitchButtonGroup";
 import { Input } from "@/design-system/components/inputs/Input";
 import { Text } from "@/design-system/components/text/Text";
-import { colors } from "@/design-system/tokens/colors";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { trackPhotoBoothCustomised } from "@/services/analytics/events";
 
@@ -83,12 +82,11 @@ export function SettingsTab() {
       <Text type="subHeader">{t("common.settings")}</Text>
 
       <Input
-        placeholder={t("photoBooth.settingsTab.timerDurationPlaceholder")}
+        placeholder={t("photoBooth.settingsTab.timerDurationHint")}
+        label={t("photoBooth.settingsTab.timerDurationPlaceholder")}
         value={timerDurationLocal.toString()}
         onChangeText={(text) => setTimerDurationLocal(text)}
         keyboardType="number-pad"
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <SwitchButtonGroup>

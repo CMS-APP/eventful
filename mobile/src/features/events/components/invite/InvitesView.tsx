@@ -45,12 +45,12 @@ export function InvitesView({
 
 const styles = StyleSheet.create({
   emptyStateContainer: {
-    marginHorizontal: 12,
-    marginVertical: 12
+    marginHorizontal: 16,
+    marginVertical: 16
   },
   eventsContainer: {
     gap: 12,
-    marginHorizontal: 12,
-    marginVertical: 12
+    marginHorizontal: 16,
+    marginVertical: 16
   }
 });

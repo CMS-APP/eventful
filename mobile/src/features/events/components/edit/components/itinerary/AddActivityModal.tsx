@@ -102,8 +102,6 @@ export function AddActivityModal({
       borderColor={colors.lightGray + "40"}
     >
       <View style={styles.headerContainer}>
-        <View style={styles.flex} />
-
         <Text type="header" color={colors.black}>
           {t(
             isEditing
@@ -112,7 +110,7 @@ export function AddActivityModal({
           )}
         </Text>
 
-        <View style={styles.flex}>
+        <View>
           {isEditing && (
             <TouchableOpacity
               onPress={handleDelete}
@@ -130,19 +128,17 @@ export function AddActivityModal({
         showsVerticalScrollIndicator={false}
       >
         <Input
-          placeholder={t("events.itinerary.activityNamePlaceholder")}
+          placeholder={t("events.itinerary.activityNameHint")}
+          label={t("events.itinerary.activityNamePlaceholder")}
           value={name}
           onChangeText={setName}
-          backgroundColor={colors.lightGray}
-          textColor={colors.black}
         />
 
         <Input
-          placeholder={t("events.itinerary.locationPlaceholder")}
+          placeholder={t("events.itinerary.locationHint")}
+          label={t("events.itinerary.locationPlaceholder")}
           value={location}
           onChangeText={setLocation}
-          backgroundColor={colors.lightGray}
-          textColor={colors.black}
         />
 
         <AddActivityDate
@@ -154,11 +150,10 @@ export function AddActivityModal({
         />
 
         <Input
-          placeholder={t("events.itinerary.notesPlaceholder")}
+          placeholder={t("events.itinerary.notesHint")}
+          label={t("events.itinerary.notesPlaceholder")}
           value={notes}
           onChangeText={setNotes}
-          backgroundColor={colors.lightGray}
-          textColor={colors.black}
           multilineProps={{ numberOfLines: 10, height: 100 }}
         />
 
@@ -182,12 +177,9 @@ const styles = StyleSheet.create({
   content: {
     gap: 12
   },
-  flex: {
-    alignItems: "flex-end",
-    flex: 1
-  },
   headerContainer: {
     alignItems: "center",
-    flexDirection: "row"
+    flexDirection: "row",
+    justifyContent: "space-between"
   }
 });

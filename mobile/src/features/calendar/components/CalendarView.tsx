@@ -8,6 +8,7 @@ import { Alert, StyleSheet, View } from "react-native";
 import { StackActions } from "@react-navigation/native";
 
 import { buildNestedResetState, navigationRef } from "@/app/navigation";
+import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import {
   calculateEventActiveDays,
@@ -180,15 +181,10 @@ export function CalendarView({
     }
   }
 
-  function refresh() {
-    setCurrentMonth(new Date().getMonth());
-    setCurrentYear(new Date().getFullYear());
-  }
 
   return (
     <View style={styles.container}>
       <CalendarHeader
-        refresh={refresh}
         currentMonth={currentMonth}
         currentYear={currentYear}
         monthChange={monthChange}
@@ -212,6 +208,21 @@ export function CalendarView({
           </View>
         ))}
       </View>
+
+      <View style={styles.legend}>
+        <View style={styles.legendItem}>
+          <View style={[styles.legendDot, styles.legendDotOwn]} />
+          <Text type="caption" color={colors.gray}>
+            {t("calendar.calendar.legendOwn")}
+          </Text>
+        </View>
+        <View style={styles.legendItem}>
+          <View style={[styles.legendDot, styles.legendDotInvited]} />
+          <Text type="caption" color={colors.gray}>
+            {t("calendar.calendar.legendInvited")}
+          </Text>
+        </View>
+      </View>
     </View>
   );
 }
@@ -225,6 +236,27 @@ const styles = StyleSheet.create({
   daysContainer: {
     alignItems: "center",
     paddingHorizontal: 12
+  },
+  legend: {
+    flexDirection: "row",
+    gap: 16,
+    marginTop: 4
+  },
+  legendDot: {
+    borderRadius: 4,
+    height: 8,
+    width: 8
+  },
+  legendDotInvited: {
+    backgroundColor: colors.primaryTint
+  },
+  legendDotOwn: {
+    backgroundColor: colors.primary
+  },
+  legendItem: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 6
   },
   weekRow: {
     flexDirection: "row",

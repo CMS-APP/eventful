@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
 import { usePhotoBoothSettings } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 
 import { CheckBadge } from "./CheckBadge";
@@ -66,12 +66,8 @@ const styles = StyleSheet.create({
     gap: 10
   },
   item: {
-    ...shadows.small,
+    ...card.tile,
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 16,
-    borderWidth: 0.5,
     flex: 1,
     gap: 6,
     paddingHorizontal: 4,
@@ -79,8 +75,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 9,
-    letterSpacing: 1,
-    textAlign: "center",
-    textTransform: "uppercase"
+    textAlign: "center"
   }
 });

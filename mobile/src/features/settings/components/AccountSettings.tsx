@@ -8,6 +8,7 @@ import { StyleSheet, View } from "react-native";
 import { usePaymentProvider } from "@/app/context/payment/PaymentContext";
 import { usePushNotificationsToggle } from "@/app/hooks/usePushNotificationsToggle";
 import { openSubscriptionManagement } from "@/app/update";
+import { SectionHeader } from "@/components/views/SectionHeader";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
 import { savePrivateUserData } from "@/services/firebase/user";
 import { UserState, setEmailNotifications } from "@/store/UserSlice";
@@ -16,7 +17,6 @@ import { showErrorToast } from "@/utils/toast";
 
 import { ChangeNameModal } from "./ChangeNameModal";
 import { SettingsCard, SettingsCardRow } from "./SettingsCard";
-import { SettingsSectionHeader } from "./SettingsSectionHeader";
 
 export function AccountSettings() {
   const { t } = useTranslation();
@@ -125,9 +125,7 @@ export function AccountSettings() {
       />
 
       <View style={styles.section}>
-        <SettingsSectionHeader
-          title={t("settings.accountSettings.accountSection")}
-        />
+        <SectionHeader title={t("settings.accountSettings.accountSection")} />
         <SettingsCard
           rows={[
             {
@@ -147,7 +145,7 @@ export function AccountSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader
+        <SectionHeader
           title={t("settings.accountSettings.notificationsSection")}
         />
         <SettingsCard
@@ -173,7 +171,7 @@ export function AccountSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader
+        <SectionHeader
           title={t("settings.accountSettings.subscriptionSection")}
         />
         <SettingsCard rows={subscriptionRows} />

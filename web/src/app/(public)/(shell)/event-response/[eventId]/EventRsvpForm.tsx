@@ -9,7 +9,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import ReCAPTCHA from "react-google-recaptcha";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
@@ -51,6 +51,17 @@ export function EventRsvpForm({
     text: string;
   } | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA | null>(null);
+
+  useEffect(() => {
+    async function warmUpBackend() {
+      try {
+        await fetch(`${BACKEND_URL}/respondToEvent`, { mode: "no-cors" });
+      } catch {
+        return;
+      }
+    }
+    warmUpBackend();
+  }, []);
 
   function handleResponse(type: string) {
     setResponse((current) => (current === type ? null : type));
@@ -212,6 +223,33 @@ export function EventRsvpForm({
         {isLoading ? t("rsvp.form.sending") : t("rsvp.form.reply")}
       </Button>
       <p className="event-response-footnote">{t("rsvp.form.footnote")}</p>
+      <p className="event-response-recaptcha">
+        {t("rsvp.form.recaptchaNotice")
+          .split(/(\{\{privacy\}\}|\{\{terms\}\})/)
+          .map((part, index) =>
+            part === "{{privacy}}" ? (
+              <a
+                key={index}
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("rsvp.form.privacyPolicy")}
+              </a>
+            ) : part === "{{terms}}" ? (
+              <a
+                key={index}
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("rsvp.form.termsOfService")}
+              </a>
+            ) : (
+              part
+            )
+          )}
+      </p>
 
       <ReCAPTCHA
         ref={recaptchaRef}

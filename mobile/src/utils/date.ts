@@ -13,12 +13,13 @@ export function parseDatabaseDate(date: any) {
 
 export function formatDate(date: any) {
   if (!date) return "";
-  const newDate = parseDatabaseDate(date);
-  const options = {
+  const newDate: Date = parseDatabaseDate(date);
+  const options: Intl.DateTimeFormatOptions = {
     weekday: "short",
-    day: "2-digit",
-    month: "2-digit",
-    year: "2-digit"
+    day: "numeric",
+    month: "short",
+    year:
+      newDate.getFullYear() === new Date().getFullYear() ? undefined : "numeric"
   };
 
   return newDate
@@ -54,13 +55,7 @@ export function getWeekdayNamesFromMonday(style: "short" | "long") {
 }
 
 export function formatDateTime(date: Date) {
-  return date.toLocaleString(getFormattingLocale(), {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+  return `${formatDate(date)}, ${formatTime(date)}`;
 }
 
 export function getMonthLength(date: Date) {
@@ -192,10 +187,6 @@ function startOfDay(d: Date): Date {
   const next = new Date(d);
   next.setHours(0, 0, 0, 0);
   return next;
-}
-
-export function endOfDay(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
 }
 
 export function addDays(d: Date, days: number): Date {

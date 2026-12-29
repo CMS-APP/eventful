@@ -80,19 +80,17 @@ export function CreatePostScreen({ navigation }: CreatePostScreenProps) {
     >
       <View style={styles.contentContainer}>
         <Input
-          placeholder={t("inspiration.createPost.titlePlaceholder")}
+          placeholder={t("inspiration.createPost.titleHint")}
+          label={t("inspiration.createPost.titlePlaceholder")}
           value={postTitle}
           onChangeText={setPostTitle}
-          backgroundColor={colors.white}
-          textColor={colors.black}
         />
 
         <Input
-          placeholder={t("inspiration.createPost.descriptionPlaceholder")}
+          placeholder={t("inspiration.createPost.descriptionHint")}
+          label={t("inspiration.createPost.descriptionPlaceholder")}
           value={postDescription}
           onChangeText={setPostDescription}
-          backgroundColor={colors.white}
-          textColor={colors.black}
           multilineProps={{
             numberOfLines: 10,
             height: 200

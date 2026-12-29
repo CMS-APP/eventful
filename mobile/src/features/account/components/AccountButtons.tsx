@@ -3,13 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { useState } from "react";
 
-import {
-  ActivityIndicator,
-  StatusBar,
-  StyleSheet,
-  TouchableOpacity,
-  View
-} from "react-native";
+import { StatusBar, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -17,6 +11,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { AllStackParamList, navigationRef } from "@/app/navigation";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -63,7 +58,6 @@ export function AccountButtons() {
       [
         {
           text: t("common.yes"),
-          style: "destructive",
           onPress: signOut
         },
         {
@@ -114,8 +108,8 @@ export function AccountButtons() {
       <View style={styles.card}>
         <AccountRow
           icon="sign-out-alt"
-          iconColor={colors.red}
-          tint={colors.red + "14"}
+          iconColor={colors.tertiary}
+          tint={colors.tertiary + "14"}
           title={t("account.accountButtons.signOut")}
           destructive
           onPress={signOutAlert}
@@ -159,17 +153,18 @@ function AccountRow({
         disabled={loading}
         style={styles.row}
       >
-        <View style={[styles.iconTile, { backgroundColor: tint }]}>
-          {loading ? (
-            <ActivityIndicator size="small" color={iconColor} />
-          ) : (
-            <FontAwesome5 name={icon} size={16} color={iconColor} />
-          )}
-        </View>
+        <IconTile
+          icon={icon}
+          shape="square"
+          iconSize={16}
+          backgroundColor={tint}
+          iconColor={iconColor}
+          loading={loading}
+        />
         <View style={styles.rowText}>
           <Text
             type="body"
-            color={destructive ? colors.red : colors.black}
+            color={destructive ? colors.tertiary : colors.black}
             style={styles.rowTitle}
           >
             {title}
@@ -181,7 +176,7 @@ function AccountRow({
           )}
         </View>
         {!destructive && (
-          <FontAwesome5 name="chevron-right" size={12} color={colors.gray} />
+          <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
         )}
       </TouchableOpacity>
       {divider && <Divider />}
@@ -193,13 +188,6 @@ const styles = StyleSheet.create({
   card: {
     ...card.medium,
     paddingHorizontal: 16
-  },
-  iconTile: {
-    alignItems: "center",
-    borderRadius: 12,
-    height: 40,
-    justifyContent: "center",
-    width: 40
   },
   row: {
     alignItems: "center",

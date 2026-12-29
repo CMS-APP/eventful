@@ -3,7 +3,6 @@ import { Itinerary } from "@/types/Itinerary";
 import {
   addDays,
   addMinutes,
-  endOfDay,
   minutesBetween,
   parseDatabaseDate,
   sameDay
@@ -66,9 +65,8 @@ export function buildItineraryTimelineBlocks(params: {
   const addGapChunks = (from: Date, to: Date) => {
     let cur = from;
     while (cur < to) {
-      const chunkEnd = new Date(
-        Math.min(endOfDay(cur).getTime(), to.getTime())
-      );
+      const nextDay = addDays(cur, 1);
+      const chunkEnd = new Date(Math.min(nextDay.getTime(), to.getTime()));
       pushDayHeader(cur);
       if (minutesBetween(cur, chunkEnd) >= MIN_GAP_MINUTES) {
         blocks.push({
@@ -78,7 +76,7 @@ export function buildItineraryTimelineBlocks(params: {
           key: `free-${cur.toISOString()}-${chunkEnd.toISOString()}`
         });
       }
-      cur = addDays(cur, 1);
+      cur = nextDay;
     }
   };
 

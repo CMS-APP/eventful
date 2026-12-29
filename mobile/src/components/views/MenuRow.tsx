@@ -1,42 +1,38 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 
-interface EventInviteMoreRowProps {
+interface MenuRowProps {
   icon: keyof typeof FontAwesome5.glyphMap;
   label: string;
-  count: number;
+  value?: string | number;
   onPress: () => void;
 }
 
-export function EventInviteMoreRow({
-  icon,
-  label,
-  count,
-  onPress
-}: EventInviteMoreRowProps) {
+export function MenuRow({ icon, label, value, onPress }: MenuRowProps) {
   return (
     <TouchableOpacity
       style={styles.container}
       onPress={onPress}
       hitSlop={getHitSlop("small")}
     >
-      <View style={styles.iconCircle}>
-        <FontAwesome5 name={icon} size={16} color={colors.white} />
-      </View>
+      <IconTile icon={icon} />
 
       <Text type="subHeader" color={colors.black} style={styles.label}>
         {label}
       </Text>
 
-      <Text type="body" color={colors.gray}>
-        {count}
-      </Text>
+      {value !== undefined && (
+        <Text type="body" color={colors.gray}>
+          {value}
+        </Text>
+      )}
 
       <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
     </TouchableOpacity>
@@ -49,18 +45,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     gap: 16,
-    padding: 8
-  },
-  iconCircle: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 20,
-    height: 40,
-    justifyContent: "center",
-    width: 40
+    padding: 12
   },
   label: {
-    flex: 1,
-    textAlign: "left"
+    flex: 1
   }
 });

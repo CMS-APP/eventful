@@ -1,7 +1,13 @@
 import { Platform } from "react-native";
 
 export type TextType =
-  "title" | "header" | "subHeader" | "body" | "caption" | "footnote";
+  | "title"
+  | "header"
+  | "subHeader"
+  | "body"
+  | "paragraph"
+  | "caption"
+  | "footnote";
 
 export type TextStyle = {
   fontFamily: string;
@@ -37,6 +43,11 @@ const defaultText: Record<TextType, TextStyle> = {
     textTransform: "uppercase",
     fontSize: 12,
     letterSpacing: 1
+  },
+  paragraph: {
+    fontFamily: "poppinsRegular",
+    fontSize: 14,
+    lineHeight: 20
   },
   caption: {
     fontFamily: "poppinsRegular",

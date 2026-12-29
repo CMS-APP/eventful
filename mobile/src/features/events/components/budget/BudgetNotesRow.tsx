@@ -45,7 +45,7 @@ export function BudgetNotesRow({ event }: BudgetNotesRowProps) {
           </Text>
         </View>
 
-        <FontAwesome5 name="chevron-right" size={16} color={colors.gray} />
+        <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
       </View>
     </TouchableOpacity>
   );

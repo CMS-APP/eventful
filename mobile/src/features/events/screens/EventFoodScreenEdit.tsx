@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
 
@@ -10,9 +9,7 @@ import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
-import { colors } from "@/design-system/tokens/colors";
 import { AmazonButton } from "@/features/events/components/misc/AmazonButton";
-import { UserState } from "@/store/UserSlice";
 
 import { EventBudgetCategoryEdit } from "../components/budget/EventBudgetCategoryEdit";
 import { useEventEditor } from "../hooks/useEventEditor";
@@ -28,7 +25,6 @@ export function EventFoodScreenEdit({
 }: EventFoodScreenEditProps) {
   const { t } = useTranslation();
   const { event, setEvent } = useEventEditor(route.params.event);
-  const premium = useSelector((state: UserState) => state.premium);
 
   return (
     <Screen
@@ -49,17 +45,12 @@ export function EventFoodScreenEdit({
         />
 
         <Input
-          placeholder={
-            premium
-              ? t("events.categoryNotes.foodPlaceholder")
-              : t("events.budgetCategories.food")
-          }
+          label={t("events.categoryNotes.foodPlaceholder")}
+          placeholder={t("events.categoryNotes.foodHint")}
           value={event.food}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, food: text ?? "" }))
           }
-          backgroundColor={colors.white}
-          textColor={colors.black}
           multilineProps={{
             numberOfLines: 10,
             height: 100

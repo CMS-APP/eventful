@@ -49,7 +49,7 @@ def sync_follower(user_a: str, user_b: str, data: dict | None) -> None:
         notification = {
             "type": "follow",
             "title": name,
-            "body": f"({username}) started following you.",
+            "body": f"@{username} started following you.",
             "params": {"name": name, "username": username},
             "timestamp": now,
             "userId": user_b,

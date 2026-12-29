@@ -3,22 +3,20 @@ import { useSelector } from "react-redux";
 
 import { useCallback, useState } from "react";
 
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-
-import { FontAwesome5 } from "@expo/vector-icons";
 
 import * as Application from "expo-application";
 
 import { AccountStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
 import { StackHeader } from "@/components/screen/StackHeader";
+import { ProfileCard } from "@/components/views/ProfileCard";
+import { Pill } from "@/design-system/components/feedback/Pill";
 import { Text } from "@/design-system/components/text/Text";
-import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
-import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { getUserFollowers, getUserFollowing } from "@/services/firebase/user";
 import { UserState } from "@/store/UserSlice";
 import { haptics } from "@/utils/haptics";
@@ -67,70 +65,29 @@ export function AccountScreen() {
     });
   }
 
-  function renderStat(
-    type: ContactSection,
-    label: string,
-    count: number,
-    divider?: boolean
-  ) {
-    return (
-      <TouchableOpacity
-        onPress={() => goToContactSection(type)}
-        hitSlop={getHitSlop("small")}
-        style={[styles.stat, divider && styles.statDivider]}
-      >
-        <Text type="header" color={colors.primary}>
-          {count}
-        </Text>
-        <Text type="caption" color={colors.primaryTint3}>
-          {label}
-        </Text>
-      </TouchableOpacity>
-    );
-  }
-
   return (
     <Screen header={<StackHeader title={t("account.accountScreen.title")} />}>
       <View style={styles.container}>
-        <View style={styles.profileCard}>
-          <AccountPicture />
-
-          <View style={styles.identity}>
-            <Text type="header" color={colors.black} center>
-              {name}
-            </Text>
-            <Text
-              type="body"
-              italic
-              color={colors.primaryTint3}
-              style={styles.noTransform}
-            >
-              @{username}
-            </Text>
-            <Text type="caption" italic style={styles.email}>
-              {email}
-            </Text>
-          </View>
-
-          <View style={[styles.planPill, paid && styles.planPillPaid]}>
-            {paid && (
-              <FontAwesome5 name="crown" size={10} color={colors.secondary} />
-            )}
-            <Text type="caption" color={colors.darkGray}>
-              {planName}
-            </Text>
-          </View>
-
-          <View style={styles.stats}>
-            {renderStat("Followers", t("profile.shared.followers"), followers)}
-            {renderStat(
-              "Following",
-              t("profile.shared.following"),
-              following,
-              true
-            )}
-          </View>
-        </View>
+        <ProfileCard
+          picture={<AccountPicture />}
+          name={name}
+          username={username}
+          email={email}
+          badge={
+            <Pill
+              icon={paid ? "crown" : undefined}
+              label={planName}
+              backgroundColor={
+                paid ? colors.secondary + "33" : colors.lightGray
+              }
+              color={colors.darkGray}
+            />
+          }
+          followers={followers}
+          following={following}
+          onFollowersPress={() => goToContactSection("Followers")}
+          onFollowingPress={() => goToContactSection("Following")}
+        />
 
         <AccountButtons />
 
@@ -149,53 +106,5 @@ const styles = StyleSheet.create({
   container: {
     gap: 16,
     paddingHorizontal: 24
-  },
-  email: {
-    color: colors.gray,
-    textTransform: "none"
-  },
-  identity: {
-    alignItems: "center",
-    gap: 4
-  },
-  noTransform: {
-    textTransform: "none"
-  },
-  planPill: {
-    alignItems: "center",
-    backgroundColor: colors.lightGray,
-    borderRadius: 13,
-    flexDirection: "row",
-    gap: 6,
-    height: 26,
-    paddingHorizontal: 12
-  },
-  planPillPaid: {
-    backgroundColor: colors.secondary + "33"
-  },
-  profileCard: {
-    ...card.medium,
-    alignItems: "center",
-    borderRadius: 24,
-    gap: 14,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-    paddingTop: 24
-  },
-  stat: {
-    alignItems: "center",
-    flex: 1,
-    gap: 2
-  },
-  statDivider: {
-    borderLeftColor: colors.lightGray,
-    borderLeftWidth: 1
-  },
-  stats: {
-    alignSelf: "stretch",
-    borderTopColor: colors.lightGray,
-    borderTopWidth: 1,
-    flexDirection: "row",
-    paddingTop: 14
   }
 });

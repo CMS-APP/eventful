@@ -124,6 +124,10 @@
   font-size: 16px;
 }
 
+.event-response-detail-value--multiline {
+  white-space: pre-line;
+}
+
 .event-response-detail-sub {
   margin: 2px 0 0;
   color: rgba(255, 255, 255, 0.65);
@@ -250,7 +254,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: auto;
+  width: 100%;
   padding: 18px 20px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
@@ -416,4 +420,21 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: center;
+}
+
+.event-response-recaptcha {
+  margin: 8px 0 0;
+  color: var(--color-gray-500);
+  font-family: var(--font-poppins-regular);
+  font-size: 11px;
+  text-align: center;
+}
+
+.event-response-recaptcha a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
 }

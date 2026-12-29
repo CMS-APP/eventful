@@ -104,19 +104,19 @@ export function PhotoBoothHome() {
         }
         fixed={
           !hasAccess && (
-            <View style={styles.container} pointerEvents="none">
-              <PhotoBoothLivePreview enabled={false} onOpen={handleOpen} />
+            <View pointerEvents="none">
+              <PhotoBoothHomeBlur>
+                <PhotoBoothLivePreview enabled={false} onOpen={handleOpen} />
 
-              <PhotoBoothLatestShots
-                shots={[]}
-                locked={false}
-                onGalleryPress={handleGalleryPress}
-                onShotPress={() => {}}
-              />
+                <PhotoBoothLatestShots
+                  shots={[]}
+                  locked={false}
+                  onGalleryPress={handleGalleryPress}
+                  onShotPress={() => {}}
+                />
 
-              <PhotoBoothManageTiles disabled={false} />
-
-              <PhotoBoothHomeBlur />
+                <PhotoBoothManageTiles disabled={false} />
+              </PhotoBoothHomeBlur>
             </View>
           )
         }

@@ -99,12 +99,11 @@ export function AddActivityDate({
       )}
 
       <Input
-        placeholder={t("events.itinerary.durationPlaceholder")}
+        placeholder={t("events.itinerary.durationHint")}
+        label={t("events.itinerary.durationPlaceholder")}
         value={durationMinutesText}
         onChangeText={setDurationMinutesText}
         keyboardType="number-pad"
-        backgroundColor={colors.lightGray}
-        textColor={colors.black}
       />
 
       <Text type="footnote" style={styles.endTimeText}>

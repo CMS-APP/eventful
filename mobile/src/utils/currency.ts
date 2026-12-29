@@ -25,6 +25,12 @@ const currencyFormatter = new Intl.NumberFormat(getFormattingLocale(), {
 
 const inputFormatter = new Intl.NumberFormat(getFormattingLocale(), {
   useGrouping: false,
+  maximumFractionDigits: 0
+});
+
+const decimalInputFormatter = new Intl.NumberFormat(getFormattingLocale(), {
+  useGrouping: false,
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2
 });
 
@@ -71,5 +77,7 @@ export function parseAmount(text: string): number | null {
 }
 
 export function formatAmountForInput(value: number) {
-  return inputFormatter.format(value);
+  return Number.isInteger(value)
+    ? inputFormatter.format(value)
+    : decimalInputFormatter.format(value);
 }

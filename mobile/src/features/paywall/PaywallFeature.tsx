@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 
@@ -13,9 +14,13 @@ interface PaywallFeatureProps {
 export function PaywallFeature({ icon, description }: PaywallFeatureProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.iconTile}>
-        <FontAwesome5 name={icon} size={16} color={colors.primary} />
-      </View>
+      <IconTile
+        icon={icon}
+        shape="square"
+        iconSize={16}
+        backgroundColor={colors.primaryTint + "26"}
+        iconColor={colors.primary}
+      />
       <Text type="body" color={colors.black} style={styles.description}>
         {description}
       </Text>
@@ -36,13 +41,5 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
     lineHeight: 18,
     textTransform: "none"
-  },
-  iconTile: {
-    alignItems: "center",
-    backgroundColor: colors.primaryTint + "26",
-    borderRadius: 12,
-    height: 40,
-    justifyContent: "center",
-    width: 40
   }
 });

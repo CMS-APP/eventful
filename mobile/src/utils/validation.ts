@@ -204,5 +204,9 @@ export function getInitials(firstName: string, lastName: string, name: string) {
   if (firstName && lastName) {
     return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
   }
-  return name ? name.charAt(0).toUpperCase() : "?";
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  const first = words[0].charAt(0);
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
+  return `${first}${last}`.toUpperCase();
 }

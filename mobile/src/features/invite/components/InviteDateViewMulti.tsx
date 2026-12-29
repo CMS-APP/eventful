@@ -41,7 +41,7 @@ export function InviteDateViewMulti({
         {day}
       </Text>
       <Text type="caption" color={colors.black} center>
-        {dayName} · {time}
+        {dayName}, {time}
       </Text>
     </View>
   );

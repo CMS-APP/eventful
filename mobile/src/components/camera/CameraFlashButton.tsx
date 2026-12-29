@@ -4,7 +4,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
+
+import { cameraButtonStyles } from "./cameraButtonStyles";
 
 interface CameraFlashButtonProps {
   enabled: boolean;
@@ -23,7 +24,13 @@ export function CameraFlashButton({
       hitSlop={getHitSlop("small")}
       disabled={disabled}
     >
-      <View style={[styles.button, disabled && styles.disabled]}>
+      <View
+        style={[
+          cameraButtonStyles.button,
+          cameraButtonStyles.square,
+          disabled && cameraButtonStyles.disabled
+        ]}
+      >
         <View style={styles.iconWrap}>
           <FontAwesome5 name="bolt" size={20} color={colors.white} />
           {!enabled ? <View style={styles.slash} /> : null}
@@ -34,21 +41,6 @@ export function CameraFlashButton({
 }
 
 const styles = StyleSheet.create({
-  button: {
-    alignItems: "center",
-    backgroundColor: colors.black,
-    borderColor: colors.buttonBorder,
-    borderRadius: 12,
-    borderWidth: 0.5,
-    height: 50,
-    justifyContent: "center",
-    padding: 12,
-    width: 60,
-    ...shadows.small
-  },
-  disabled: {
-    opacity: 0.5
-  },
   iconWrap: {
     alignItems: "center",
     height: 20,

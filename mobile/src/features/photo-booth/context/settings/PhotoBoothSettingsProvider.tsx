@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { FIREBASE_AUTH } from "@/app/init/firebase";
 import type { PhotoBoothSettingsValue } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import { PhotoBoothSettingsContext } from "@/features/photo-booth/context/settings/PhotoBoothSettingsContext";
 import i18n from "@/locale/i18n";
@@ -131,6 +132,7 @@ export function PhotoBoothSettingsProvider({
       const appliedConfig = applyConfigWithDefaults(fetchedConfig, premium);
       setConfig(appliedConfig);
     } catch (error) {
+      if (FIREBASE_AUTH.currentUser?.uid !== userId) return;
       logError("Error Loading Settings", error);
       showErrorToast(
         i18n.t("photoBooth.settingsProvider.errorLoadingSettings")

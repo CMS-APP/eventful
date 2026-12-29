@@ -1,7 +1,5 @@
 import { useCallback, useState } from "react";
 
-import { Alert } from "react-native";
-
 import { useFocusEffect } from "@react-navigation/native";
 
 import i18n from "@/locale/i18n";
@@ -11,7 +9,7 @@ import {
 } from "@/services/local/cache";
 import { showOptionsAlert } from "@/utils/alertModal";
 import { logError } from "@/utils/logging";
-import { showErrorToast } from "@/utils/toast";
+import { showErrorToast, showSuccessToast } from "@/utils/toast";
 
 export function useDataActions() {
   const [clearingCache, setClearingCache] = useState(false);
@@ -28,10 +26,7 @@ export function useDataActions() {
       setClearingCache(true);
       await clearImageCache();
       setCacheSize(getCacheSize());
-      Alert.alert(
-        i18n.t("common.success"),
-        i18n.t("settings.dataActions.cacheCleared")
-      );
+      showSuccessToast(i18n.t("settings.dataActions.cacheCleared"));
     } catch {
       logError("Error Clearing Cache");
       showErrorToast(i18n.t("settings.dataActions.errorClearingCache"));
@@ -48,7 +43,6 @@ export function useDataActions() {
         { text: i18n.t("common.cancel"), style: "cancel" },
         {
           text: i18n.t("common.yes"),
-          style: "destructive",
           onPress: handleClearCache
         }
       ]

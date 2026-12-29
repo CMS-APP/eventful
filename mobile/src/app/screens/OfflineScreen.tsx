@@ -9,6 +9,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useNetwork } from "@/app/context/network/NetworkContext";
 import { OfflineGlow } from "@/components/offline/OfflineGlow";
 import { Button } from "@/design-system/components/buttons/Button";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
@@ -36,9 +37,13 @@ export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
       <OfflineGlow />
 
       <View style={styles.content}>
-        <View style={styles.iconCircle}>
+        <IconTile
+          size={88}
+          backgroundColor={colors.white}
+          style={styles.iconCircle}
+        >
           <MaterialIcons name="wifi-off" size={40} color={colors.primary} />
-        </View>
+        </IconTile>
 
         <Text type="title" color={colors.primary} style={styles.title}>
           {t("app.offlineScreen.title")}
@@ -79,13 +84,7 @@ const styles = StyleSheet.create({
     paddingTop: 120
   },
   iconCircle: {
-    ...shadows.medium,
-    alignItems: "center",
-    backgroundColor: colors.white,
-    borderRadius: 44,
-    height: 88,
-    justifyContent: "center",
-    width: 88
+    ...shadows.medium
   },
   message: {
     lineHeight: 20,

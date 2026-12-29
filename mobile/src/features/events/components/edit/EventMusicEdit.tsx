@@ -5,7 +5,6 @@ import { useCallback } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { Input } from "@/design-system/components/inputs/Input";
-import { colors } from "@/design-system/tokens/colors";
 import { Event } from "@/types/Event";
 
 interface EventMusicEditProps {
@@ -28,11 +27,10 @@ export function EventMusicEdit({ event, setEvent }: EventMusicEditProps) {
   return (
     <View style={styles.container}>
       <Input
+        label={t("events.sections.music")}
         placeholder={t("events.musicEdit.placeholder")}
         value={event.music}
         onChangeText={setEventMusic}
-        backgroundColor={colors.white}
-        textColor={colors.black}
         multilineProps={{ numberOfLines: 10, height: 100 }}
       />
     </View>

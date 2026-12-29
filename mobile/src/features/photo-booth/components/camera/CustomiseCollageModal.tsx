@@ -25,7 +25,7 @@ export function CustomiseCollageModal({
       borderColor={colors.lightGray + "40"}
     >
       <View style={styles.container}>
-        <Text type="header" color={colors.black}>
+        <Text type="header" color={colors.black} style={styles.title}>
           {t("photoBooth.customiseCollageModal.title")}
         </Text>
 
@@ -56,5 +56,8 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     gap: 12
+  },
+  title: {
+    alignSelf: "stretch"
   }
 });

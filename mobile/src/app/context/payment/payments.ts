@@ -164,7 +164,7 @@ export async function subscribeToProduct(
     return;
   }
 
-  navigation.navigate("Celebration", {
+  navigation.replace("Celebration", {
     type: plan
   });
 }

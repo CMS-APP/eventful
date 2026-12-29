@@ -60,7 +60,7 @@ export function EventItem({ index, event }: EventItemProps) {
       setTimeout(() => {
         navigationEvents.navigate("Events", {
           screen: "EventEdit",
-          params: { event }
+          params: { event, returnTo: "Calendar" }
         });
       }, 100);
     } else if (event.userId !== userId && isActiveEvent(event)) {

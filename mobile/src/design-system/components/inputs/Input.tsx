@@ -20,12 +20,9 @@ import { textStyles } from "../../tokens/text";
 
 interface InputProps {
   placeholder: string;
+  label?: string;
   value: string;
   onChangeText: (text: string) => void;
-  backgroundColor?: string;
-  textColor?: string;
-  titleColor?: string | null;
-  dark?: boolean;
   multilineProps?: {
     numberOfLines?: number;
     height?: number;
@@ -44,12 +41,9 @@ interface InputProps {
 
 export function Input({
   placeholder,
+  label,
   value,
   onChangeText,
-  backgroundColor = colors.primaryTint3,
-  textColor = colors.white,
-  titleColor = null,
-  dark = false,
   multilineProps,
   keyboardType = "default",
   autoCapitalize,
@@ -73,25 +67,11 @@ export function Input({
     textContentType ??
     (password ? "password" : isEmailInput ? "emailAddress" : undefined);
 
-  const inputContainerStyle = {
-    ...styles.inputContainer,
-    ...(!dark && card.small),
-    backgroundColor: backgroundColor
-  };
-
   const inputStyle = {
     ...styles.input,
-    backgroundColor: backgroundColor,
     height: multilineProps?.height,
-    color: textColor,
     textAlignVertical: multilineProps ? ("top" as const) : undefined
   };
-
-  const titleTextColor = titleColor
-    ? titleColor
-    : dark
-      ? colors.white
-      : colors.black;
 
   return (
     <View
@@ -101,11 +81,11 @@ export function Input({
         !editable && styles.noEditable
       ]}
     >
-      <Text type="body" color={titleTextColor}>
-        {placeholder}
+      <Text type="body" color={colors.black}>
+        {label ?? placeholder}
       </Text>
 
-      <View style={inputContainerStyle}>
+      <View style={styles.inputContainer}>
         <View style={styles.inputContainerInner}>
           <TextInput
             multiline={!!multilineProps}
@@ -154,6 +134,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   input: {
+    color: colors.black,
     flex: 1,
     fontFamily: "poppinsMediumItalic",
     fontSize: textStyles.body.fontSize,
@@ -162,7 +143,7 @@ const styles = StyleSheet.create({
     textTransform: "none"
   },
   inputContainer: {
-    borderRadius: 12,
+    ...card.small,
     paddingHorizontal: 12
   },
   inputContainerInner: {

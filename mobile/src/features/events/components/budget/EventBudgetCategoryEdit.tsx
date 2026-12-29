@@ -11,7 +11,9 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { AppStackParamList } from "@/app/navigation";
 import { PremiumLock } from "@/components/premium/PremiumLock";
 import { Button } from "@/design-system/components/buttons/Button";
+import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import {
   BudgetCategoryField,
@@ -151,6 +153,8 @@ export function EventBudgetCategoryEdit({
               </Text>
             </View>
 
+            <Divider />
+
             {items.map((item, index) => (
               <BudgetItemRow
                 key={`${item.item}-${index}`}
@@ -161,6 +165,8 @@ export function EventBudgetCategoryEdit({
                 onPaywallPress={handlePaywallPress}
               />
             ))}
+
+            <Divider />
 
             <View style={styles.totalRow}>
               <Text type="subHeader" color={colors.black}>
@@ -203,26 +209,19 @@ const styles = StyleSheet.create({
     flex: 1
   },
   listCard: {
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 20,
-    borderWidth: 1,
+    ...card.medium,
     gap: 4,
     padding: 20
   },
   listHeaderRow: {
-    borderBottomColor: colors.lightGray,
-    borderBottomWidth: 1,
     flexDirection: "row",
+    gap: 12,
     justifyContent: "space-between",
-    paddingBottom: 8
+    paddingBottom: 4
   },
   totalRow: {
-    borderTopColor: colors.lightGray,
-    borderTopWidth: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 8,
-    paddingTop: 12
+    paddingTop: 8
   }
 });

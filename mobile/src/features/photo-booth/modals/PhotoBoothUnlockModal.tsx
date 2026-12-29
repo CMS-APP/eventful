@@ -73,13 +73,12 @@ export function PhotoBoothUnlockModal({
       </Text>
 
       <Input
-        placeholder={t("photoBooth.unlockModal.enterPinPlaceholder")}
+        placeholder={t("photoBooth.unlockModal.enterPinHint")}
+        label={t("photoBooth.unlockModal.enterPinPlaceholder")}
         value={input}
         onChangeText={setInput}
         keyboardType="number-pad"
         password
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <Button
@@ -88,14 +87,6 @@ export function PhotoBoothUnlockModal({
         onPress={unlockButtonAction}
         color={colors.primary}
         textColor={colors.white}
-      />
-
-      <Button
-        text={t("common.cancel")}
-        onPress={() => setPresentModal(false)}
-        color={colors.white}
-        textColor={colors.black}
-        leadingIcon={"times"}
       />
     </ModalView>
   );

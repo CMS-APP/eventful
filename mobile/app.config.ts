@@ -86,7 +86,21 @@ export default ({ config }: ConfigContext) => {
       "@react-native-firebase/auth",
       "@react-native-firebase/crashlytics",
       "@react-native-google-signin/google-signin",
-      "@react-native-community/datetimepicker",
+      [
+        "@react-native-community/datetimepicker",
+        {
+          android: {
+            datePicker: {
+              colorAccent: { light: "#0A3B2E" },
+              colorControlActivated: { light: "#0A3B2E" }
+            },
+            timePicker: {
+              headerBackground: { light: "#0A3B2E" },
+              numbersSelectorColor: { light: "#0A3B2E" }
+            }
+          }
+        }
+      ],
       "expo-image",
       "expo-splash-screen",
       "expo-status-bar",
@@ -169,7 +183,16 @@ export default ({ config }: ConfigContext) => {
         }
       ],
       "@bacons/apple-targets",
-      "./plugins/withBoringSSLHeaderFix"
+      "./plugins/withBoringSSLHeaderFix",
+      ["./plugins/withAndroidAccentColor", { color: "#0A3B2E" }],
+      [
+        "./plugins/withAndroidSplash",
+        {
+          backgroundColor: "#0a3b2e",
+          image: "./src/assets/logos/eventful-logo-android.png",
+          imageWidth: 200
+        }
+      ]
     ],
     extra: {
       appVariant: IS_DEV ? "development" : "production",

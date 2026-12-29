@@ -14,6 +14,7 @@ import { getHitSlop } from "@/design-system/tokens/hitSlop";
 interface CustomiseTextRowProps {
   title: string;
   setTitle: (title: string) => void;
+  label: string;
   placeholder: string;
   handleTitleFontPress: () => void;
   onFontSizeChange: (size: number) => void;
@@ -25,6 +26,7 @@ interface CustomiseTextRowProps {
 export function CustomiseTextRow({
   title,
   setTitle,
+  label,
   placeholder,
   handleTitleFontPress,
   onFontSizeChange,
@@ -45,11 +47,10 @@ export function CustomiseTextRow({
       <View style={styles.topRow}>
         <View style={styles.inputContainer}>
           <Input
+            label={label}
             placeholder={placeholder}
             value={title}
             onChangeText={setTitle}
-            backgroundColor={colors.white}
-            textColor={colors.black}
           />
         </View>
         <View style={styles.fontContainer}>

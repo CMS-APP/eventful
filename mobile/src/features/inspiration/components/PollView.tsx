@@ -10,6 +10,7 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { HomeStackParamList } from "@/app/navigation";
+import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { IconButton } from "@/design-system/components/buttons/IconButton";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -66,6 +67,10 @@ export function PollView({ isAdmin }: PollViewProps) {
 
   if (!isAdmin && !hasPoll) return null;
 
+  if (!loading && !hasPoll && !isAdmin) {
+    return null;
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -85,6 +90,14 @@ export function PollView({ isAdmin }: PollViewProps) {
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.secondary} />
         </View>
+      )}
+
+      {!loading && !hasPoll && (
+        <EmptyStateContainer
+          icon="poll"
+          title={t("inspiration.poll.emptyTitle")}
+          description={t("inspiration.poll.emptyDescription")}
+        />
       )}
 
       {!loading && hasPoll && (
@@ -124,9 +137,8 @@ const styles = StyleSheet.create({
     gap: 12
   },
   contentContainer: {
-    ...card.medium,
-    borderRadius: 16,
-    padding: 16
+    padding: 20,
+    ...card.medium
   },
   header: {
     alignItems: "center",

@@ -309,16 +309,16 @@
     },
     "profileInvites": {
       "invitesFrom": "Einladungen von {{name}}",
-      "emptyTitle": "Keine Einladungen gefunden",
-      "emptyDescription": "Bitte deine Freunde, dich einzuladen!"
+      "emptyTitle": "Noch keine Einladungen",
+      "emptyDescription": "{{name}} hat dich noch zu nichts eingeladen."
     },
     "profileInvite": {
       "emptyTitle": "Keine Events gefunden",
-      "emptyDescription": "Erstelle ein neues Event, um Leute einzuladen"
+      "emptyDescription": "Erstelle ein Event, um Leute einzuladen."
     },
     "profileFollowers": {
       "emptyTitle": "Keine Nutzer gefunden",
-      "emptyDescription": "Keine Nutzer gefunden",
+      "emptyDescription": "Noch niemand hier.",
       "errorGettingUsers": "Fehler beim Laden der Nutzer"
     }
   },
@@ -343,8 +343,11 @@
       "changeNameButton": "Namen ändern",
       "changeUsernameButton": "Benutzernamen ändern",
       "firstNamePlaceholder": "Vorname",
+      "firstNameHint": "z. B. Alex",
       "lastNamePlaceholder": "Nachname",
+      "lastNameHint": "z. B. Müller",
       "usernamePlaceholder": "Benutzername",
+      "usernameHint": "z. B. alex_mueller",
       "usernameRequired": "Benutzername ist erforderlich",
       "usernameExists": "Dieser Benutzername ist bereits vergeben",
       "usernameAvailable": "Benutzername verfügbar",
@@ -377,7 +380,8 @@
       "appVersion": "Eventful {{version}} ({{build}})"
     },
     "settingsPasswordModal": {
-      "passwordPlaceholder": "Passwort"
+      "passwordPlaceholder": "Passwort",
+      "passwordHint": "Dein aktuelles Passwort"
     },
     "dataActions": {
       "cacheCleared": "Der Cache wurde geleert.",
@@ -398,6 +402,7 @@
       "typeNewFeature": "Neue Funktion",
       "typeBugReport": "Fehler melden",
       "bugPlaceholder": "Was ist schiefgelaufen?",
+      "detailsLabel": "Details",
       "featurePlaceholder": "Was würdest du dir wünschen?",
       "sendFeedback": "Feedback senden",
       "noInputTitle": "Kein Text eingegeben",
@@ -415,21 +420,23 @@
     },
     "eventsList": {
       "emptyTitle": "Keine Events gefunden",
-      "emptyDescription": "Erstelle ein neues Event mit dem Button unten",
+      "emptyDescription": "Erstelle ein Event mit dem Button unten.",
       "newEvent": "Neues Event"
     },
     "invitesView": {
       "emptyTitle": "Keine Einladungen",
-      "emptyDescription": "Bitte deine Freunde, dich einzuladen!"
+      "emptyDescription": "Wenn Freunde dich zu einem Event einladen, erscheint es hier."
     },
     "createEvent": {
       "title": "Neues Event erstellen",
       "namePlaceholder": "Eventname",
+      "nameHint": "z. B. Sams 30. Geburtstag",
       "createButton": "Event erstellen",
       "errorCreating": "Fehler beim Erstellen des Events"
     },
     "eventEdit": {
       "headerFallbackTitle": "Event",
+      "dateRange": "{{start}} - {{end}}",
       "notFound": "Event nicht gefunden",
       "deleteTitle": "Event löschen",
       "deleteMessage": "Möchtest du dieses Event wirklich löschen?",
@@ -450,19 +457,24 @@
     },
     "eventDetails": {
       "namePlaceholder": "Eventname",
-      "themePlaceholder": "Motto"
+      "nameHint": "z. B. Sams 30. Geburtstag",
+      "themePlaceholder": "Motto",
+      "themeHint": "z. B. Disco, Maskenball, Gartenparty"
     },
     "dateTimeEditor": {
       "dateLabel": "Datum",
+      "startsLabel": "Beginn",
+      "endsLabel": "Ende",
       "multiDayTitle": "Mehrtägiges Event?",
       "multiDaySubtitle": "Füge ein Enddatum und eine Endzeit hinzu",
       "saveChanges": "Änderungen speichern"
     },
     "musicEdit": {
-      "placeholder": "Musik"
+      "placeholder": "Playlist-Links, Lieblingssongs, DJ- oder Band-Infos..."
     },
     "notesScreen": {
-      "title": "Notizen"
+      "title": "Notizen",
+      "hint": "Alles, was du nicht vergessen willst..."
     },
     "budgetNotesRow": {
       "label": "Notizen"
@@ -475,9 +487,13 @@
     },
     "categoryNotes": {
       "foodPlaceholder": "Notizen zum Essen",
+      "foodHint": "Ernährungswünsche, Menüideen, wer was mitbringt...",
       "drinkPlaceholder": "Notizen zu Getränken",
+      "drinkHint": "Getränkeliste, Mixer, wer was mitbringt...",
       "decorPlaceholder": "Notizen zur Deko",
-      "outfitPlaceholder": "Notizen zum Outfit"
+      "decorHint": "Farben, Deko, Aufbauideen...",
+      "outfitPlaceholder": "Notizen zum Outfit",
+      "outfitHint": "Dresscode, Outfit-Ideen..."
     },
     "amazonButton": {
       "shopFood": "Essen kaufen",
@@ -495,11 +511,14 @@
       "itemCount_other": "{{count}} ARTIKEL",
       "ofBudget": "VON {{amount}}",
       "budgetLabel": "BUDGET",
-      "leftLabel": "ÜBRIG"
+      "leftLabel": "ÜBRIG",
+      "noBudget": "KEIN BUDGET FESTGELEGT",
+      "notSet": "NICHT FESTGELEGT"
     },
     "budgetMaxEdit": {
       "title": "Budget bearbeiten",
-      "amountPlaceholder": "Budget ({{currency}})"
+      "amountPlaceholder": "Budget ({{currency}})",
+      "amountHint": "z. B. 500"
     },
     "budgetCategoryGrid": {
       "itemCount_one": "{{count}} ARTIKEL",
@@ -509,6 +528,7 @@
       "categorySpend": "AUSGABEN {{category}}",
       "percentOfEvent": "{{percent}} % DES EVENTS",
       "leftOverall": "{{amount}} INSGESAMT ÜBRIG",
+      "noBudget": "KEIN BUDGET FESTGELEGT",
       "otherEssentials": "ANDERE BASICS",
       "unspent": "NICHT AUSGEGEBEN"
     },
@@ -528,16 +548,19 @@
       "editTitle": "{{category}}-Artikel bearbeiten",
       "addTitle": "{{category}}-Artikel hinzufügen",
       "namePlaceholder": "{{category}}-Artikel",
+      "nameHint": "Was ist es?",
       "costPlaceholder": "Kosten ({{currency}})",
+      "costHint": "0,00",
       "quantityPlaceholder": "Menge",
+      "quantityHint": "1",
       "perItemBreakdown": "{{total}} / {{quantity}} = {{each}} pro Stück",
       "saveChanges": "Änderungen speichern"
     },
     "inviteGuests": {
       "title": "Gäste einladen",
       "noUsersFound": "Keine Nutzer gefunden",
-      "emptyTitle": "Keine Gäste gefunden",
-      "emptyDescription": "Folge ein paar Leuten, damit du sie zu deinen Events einladen kannst ...",
+      "emptyTitle": "Noch keine Gäste",
+      "emptyDescription": "Suche oben nach Freunden, um ihnen zu folgen und sie einzuladen.",
       "invite": "Einladen"
     },
     "removeUser": {
@@ -546,7 +569,8 @@
       "error": "Fehler beim Entfernen des Nutzers"
     },
     "inviteUserItem": {
-      "userOptionsTitle": "Nutzeroptionen",
+      "removeGuest": "Gast entfernen",
+      "guestOptionsTitle": "Gastoptionen",
       "selectOption": "Wähle eine Option",
       "inviteType": {
         "app": "Freund in der App",
@@ -577,7 +601,9 @@
       "searchLabel": "Ortssuche",
       "searchPlaceholder": "Nach Adresse oder Location suchen ...",
       "addressPlaceholder": "Adresse",
+      "addressHint": "Suche nach einem Ort oder einer Adresse",
       "directionsPlaceholder": "Wegbeschreibung / Weitere Infos",
+      "directionsHint": "z. B. Hinten parken, oben klingeln",
       "errorLoadingLocations": "Fehler beim Laden der Orte",
       "errorLoadingLocationDetails": "Fehler beim Laden der Ortsdetails",
       "countryPlaceholder": "Land",
@@ -617,12 +643,16 @@
       "addActivity": "Aktivität hinzufügen",
       "editActivity": "Aktivität bearbeiten",
       "activityNamePlaceholder": "Name der Aktivität",
+      "activityNameHint": "z. B. Reden",
       "locationPlaceholder": "Ort",
+      "locationHint": "z. B. Garten",
       "notesPlaceholder": "Notizen",
+      "notesHint": "Was die Gäste wissen sollten",
       "saveChanges": "Änderungen speichern",
       "startBeforeEventWarning": "Achtung: Die Aktivität beginnt vor dem Event",
       "durationPlaceholder": "Dauer (Minuten)",
-      "endsAt": "Endet um {{time}} • {{duration}}",
+      "durationHint": "z. B. 60",
+      "endsAt": "Endet um {{time}}, {{duration}}",
       "durationDays": "{{days}} T",
       "durationHours": "{{hours}} Std.",
       "durationMinutes": "{{minutes}} Min.",
@@ -649,8 +679,12 @@
       "toDoListTab": "To-do-Liste",
       "shoppingListTab": "Einkaufsliste",
       "newToDoPlaceholder": "Neue Aufgabe",
+      "newToDoHint": "z. B. Torte bestellen",
       "newShoppingPlaceholder": "Neuer Einkaufsartikel",
-      "progress": "{{done}} von {{total}} erledigt"
+      "newShoppingHint": "z. B. Luftballons",
+      "progress": "{{done}} von {{total}} erledigt",
+      "emptyTitle": "Noch nichts hier",
+      "emptyDescription": "Füge oben deinen ersten Eintrag hinzu."
     },
     "timeline": {
       "planEvent": "Event planen",
@@ -694,7 +728,7 @@
     "livePreview": {
       "live": "Live",
       "ready": "Bereit",
-      "locked": "Gesperrt · nur Gäste",
+      "locked": "Gesperrt, nur Gäste",
       "enableCamera": "Kamera aktivieren"
     },
     "paywallFeatures": {
@@ -714,11 +748,13 @@
     "lockModal": {
       "title": "Fotobox sperren",
       "pinPlaceholder": "PIN",
+      "pinHint": "Wähle eine PIN",
       "lock": "Sperren"
     },
     "unlockModal": {
       "unlock": "Entsperren",
       "enterPinPlaceholder": "PIN eingeben",
+      "enterPinHint": "Gib deine PIN ein",
       "incorrectPin": "Falsche PIN."
     },
     "guidedAccessInfo": {
@@ -792,7 +828,7 @@
     "galleryEventListItem": {
       "photoCount_one": "{{count}} Foto",
       "photoCount_other": "{{count}} Fotos",
-      "eventDate": "Event {{date}}",
+      "dateRange": "{{start}} - {{end}}",
       "cloudCount": "{{number}} Cloud",
       "phoneCount": "{{number}} Handy"
     },
@@ -810,10 +846,10 @@
       "syncPhotos_one": "{{count}} Foto hochladen",
       "syncPhotos_other": "{{count}} Fotos hochladen",
       "syncCaption": "Gäste können alle Fotos über einen Link ansehen und herunterladen",
-      "downloadProgress": "{{pending}} von {{total}} herunterladen",
+      "downloadTitle": "Auf diesem Handy speichern",
+      "downloadProgress": "{{pending}} von {{total}} Fotos nur in der Cloud",
       "downloading": "Wird heruntergeladen...",
       "connectToDownload": "Verbinde dich mit dem Internet, um herunterzuladen",
-      "tapToDownload": "Tippen zum Herunterladen",
       "downloadPhotos_one": "{{count}} Foto herunterladen",
       "downloadPhotos_other": "{{count}} Fotos herunterladen",
       "downloadCaption": "Speichert die Cloud-Fotos auf diesem Gerät",
@@ -833,7 +869,9 @@
     },
     "customiseText": {
       "titlePlaceholder": "Titel",
+      "titleHint": "z. B. Sams 30.",
       "subtitlePlaceholder": "Untertitel",
+      "subtitleHint": "z. B. 30. Dezember 2026",
       "selectFont": "Schriftart wählen"
     },
     "customiseTextRow": {
@@ -843,7 +881,7 @@
     "template": {
       "photo": "Foto {{number}}",
       "yourText": "Dein Text",
-      "sizeLabel": "{{size}} · Eventful-Vorlage",
+      "sizeLabel": "{{size}}, Eventful-Vorlage",
       "shareTitle": "Hintergrundvorlage teilen",
       "shareMessage": "Gestalte auf dieser Vorlage einen Hintergrund und lade ihn dann in der Eventful-Fotobox hoch.",
       "filename": "Eventful-Hintergrundvorlage",
@@ -858,7 +896,7 @@
     "backgrounds": {
       "title": "Hintergründe",
       "uploadAt": "Bilder hochladen in",
-      "saved": "Gespeichert · {{count}} von {{max}}",
+      "saved": "Gespeichert: {{count}} von {{max}}",
       "addPhoto": "Foto hinzufügen",
       "lowRes": "Niedrige Aufl.",
       "useBackground": "Hintergrund verwenden",
@@ -882,6 +920,7 @@
     },
     "settingsTab": {
       "timerDurationPlaceholder": "Foto-Timer-Dauer (Sekunden)",
+      "timerDurationHint": "z. B. 3",
       "autoSave": "Automatisch speichern",
       "autoSaveSubtitle": "Speichert jede Collage in deiner Galerie",
       "saveIndividualPhotos": "Einzelfotos speichern",
@@ -984,7 +1023,9 @@
       "confirmMessage": "Das ist für alle Nutzer sichtbar",
       "title": "Beitrag erstellen",
       "titlePlaceholder": "Titel des Beitrags",
+      "titleHint": "Gib deinem Beitrag einen Titel",
       "descriptionPlaceholder": "Beschreibung des Beitrags",
+      "descriptionHint": "Teile deine Ideen und Tipps...",
       "submitButton": "Neuen Beitrag erstellen",
       "error": "Fehler beim Erstellen des Beitrags"
     },
@@ -993,16 +1034,21 @@
       "confirmMessage": "Damit wird deine aktuelle Umfrage ersetzt",
       "title": "Umfrage erstellen",
       "titlePlaceholder": "Titel der Umfrage",
+      "titleHint": "Was möchtest du fragen?",
       "subtitlePlaceholder": "Untertitel der Umfrage",
+      "subtitleHint": "Füge etwas Kontext hinzu",
       "optionsHeader": "Antwortoptionen",
       "optionLabel": "Option {{number}}",
       "newOptionPlaceholder": "Neue Option",
+      "newOptionHint": "Gib eine Option ein",
       "addOption": "Option hinzufügen",
       "submitButton": "Neue Umfrage erstellen"
     },
     "poll": {
       "title": "Umfrage",
-      "totalVotes": "Stimmen gesamt: {{count}}"
+      "totalVotes": "Stimmen gesamt: {{count}}",
+      "emptyTitle": "Keine Umfrage aktiv",
+      "emptyDescription": "Tippe auf +, um eine zu erstellen."
     },
     "pollOption": {
       "votes": "Stimmen: {{count}}",
@@ -1039,13 +1085,18 @@
       "pending": "vielleicht"
     },
     "home": {
+      "responseToast": {
+        "accept": "Du bist bei {{eventName}} dabei!",
+        "maybe": "Als vielleicht für {{eventName}} markiert",
+        "decline": "Du hast {{eventName}} abgesagt"
+      },
       "youAreInvitedTo": "Einladung von",
       "hostPossessive": "{{name}}",
       "durationDays_one": "{{count}} Tag",
       "durationDays_other": "{{count}} Tage",
       "durationNights_one": "{{count}} Nacht",
       "durationNights_other": "{{count}} Nächte",
-      "durationSummary": "{{days}} · {{nights}} · {{year}}",
+      "durationSummary": "{{days}}, {{nights}}, {{year}}",
       "theme": "Motto: {{theme}}",
       "rsvp": "Zusage",
       "accept": "Zusagen",
@@ -1059,17 +1110,17 @@
     },
     "buttons": {
       "attendees": "Gäste: {{count}}",
-      "activities": "Aktivitäten: {{count}}",
+      "activities": "Ablauf: {{count}}",
       "music": "Musik"
     },
     "guests": {
       "title": "Gäste",
-      "host": "Gastgeber:"
+      "host": "Gastgeber"
     },
     "guestList": {
-      "invitedGuests": "Eingeladene Gäste:",
+      "invitedGuests": "Eingeladene Gäste",
       "emptyTitle": "Keine weiteren Gäste",
-      "emptyDescription": "Zu diesem Event wurden keine weiteren Gäste eingeladen"
+      "emptyDescription": "Zu diesem Event wurden noch keine weiteren Gäste eingeladen."
     },
     "itinerary": {
       "title": "Ablauf"
@@ -1077,13 +1128,12 @@
     "music": {
       "title": "Musik",
       "empty": "Noch keine Musik",
-      "emptyDescription": "Der Gastgeber hat noch keine Musik hinzugefügt"
+      "emptyDescription": "Der Gastgeber hat noch keine Musik hinzugefügt."
     },
     "guestLink": {
       "title": "Per Link einladen",
       "subtitle": "Jeder mit dem Link kann zu- oder absagen",
       "copyLink": "Link kopieren",
-      "copiedTitle": "Link kopiert",
       "copiedMessage": "Der Event-Link wurde in deine Zwischenablage kopiert."
     },
     "linkDisclaimer": {
@@ -1093,7 +1143,10 @@
     "guestManual": {
       "title": "Manuelle Gäste",
       "namePlaceholder": "Name des neuen Gasts",
-      "caption": "Manuelle Gäste erhalten keine Benachrichtigung. Du legst ihre Antwort fest."
+      "nameHint": "z. B. Alex Müller",
+      "caption": "Manuelle Gäste erhalten keine Benachrichtigung. Du legst ihre Antwort fest.",
+      "emptyTitle": "Noch keine Gäste hier",
+      "emptyDescription": "Füge oben Gäste hinzu, die Eventful nicht nutzen."
     },
     "eventCard": {
       "inviteTitle": "Zum Event einladen",
@@ -1105,12 +1158,14 @@
   },
   "calendar": {
     "calendar": {
-      "title": "Kalender"
+      "title": "Kalender",
+      "legendOwn": "Gastgeber",
+      "legendInvited": "Eingeladen"
     },
     "eventsView": {
       "header": "Events",
       "emptyTitle": "Keine Events gefunden",
-      "emptyDescription": "Erstelle ein neues Event im Bereich Events"
+      "emptyDescription": "Erstelle ein Event im Tab „Events“."
     },
     "shared": {
       "eventFallback": "Event",
@@ -1139,7 +1194,7 @@
       "noResultsTitle": "Keine Nutzer gefunden",
       "noResultsDescription": "Versuch es mit einem anderen Namen",
       "emptyTitle": "Keine Nutzer gefunden",
-      "emptyDescription": "Bitte gib einen Suchbegriff ein",
+      "emptyDescription": "Suche nach Name oder Benutzername.",
       "loadUsersError": "Fehler beim Laden der Nutzer",
       "placeholder": "Nutzer suchen…"
     },
@@ -1149,7 +1204,7 @@
     },
     "inviteInfo": {
       "emptyTitle": "Keine Einladungen",
-      "emptyDescription": "Keine Einladungen gefunden",
+      "emptyDescription": "Wenn Freunde dich zu einem Event einladen, erscheint es hier.",
       "viewAll": "Alle Einladungen ansehen"
     },
     "suggestedFollows": {
@@ -1159,8 +1214,9 @@
   "services": {
     "pushNotifications": {
       "androidChannelName": "Benachrichtigungen",
-      "permissionDeniedTitle": "Anfrage fehlgeschlagen",
-      "permissionDeniedMessage": "Bitte aktiviere Push-Benachrichtigungen in deinen Einstellungen.",
+      "permissionDeniedTitle": "Benachrichtigungen sind aus",
+      "permissionDeniedMessage": "Aktiviere Benachrichtigungen für Eventful in den Einstellungen deines Handys.",
+      "openSettings": "Einstellungen öffnen",
       "oneWeekTitle": "{{eventName}} in einer Woche",
       "toDoRemaining": "Offene To-dos: {{count}}",
       "shoppingRemaining": "Offene Einkaufslisten-Einträge: {{count}}",
@@ -1174,7 +1230,7 @@
       "eventInviteTitle": "Event-Einladung",
       "invitedYouBody": "{{name}} ({{username}}) hat dich zu einem neuen Event eingeladen",
       "eventFallback": "Event",
-      "startedFollowingBody": "({{username}}) folgt dir jetzt."
+      "startedFollowingBody": "@{{username}} folgt dir jetzt."
     },
     "invite": {
       "alreadyExistsTitle": "Einladung existiert bereits",

@@ -33,9 +33,7 @@ export function PaywallButtons({
 
   const subscribeText = isSubscribing
     ? t("paywall.paywallButtons.openingStore")
-    : [t("paywall.paywallButtons.subscribe"), price]
-        .filter(Boolean)
-        .join(" · ");
+    : [t("paywall.paywallButtons.subscribe"), price].filter(Boolean).join(": ");
 
   async function restore() {
     try {

@@ -38,10 +38,15 @@ export function EventToDoShoppingEdit({
   );
   const listType: ListType =
     selectedButton === "To Do List" ? "toDoList" : "shoppingList";
-  const placeholder = t(
+  const label = t(
     listType === "toDoList"
       ? "events.toDoShopping.newToDoPlaceholder"
       : "events.toDoShopping.newShoppingPlaceholder"
+  );
+  const placeholder = t(
+    listType === "toDoList"
+      ? "events.toDoShopping.newToDoHint"
+      : "events.toDoShopping.newShoppingHint"
   );
 
   const [itemList, setItemList] = useState<string[]>(() =>
@@ -143,15 +148,23 @@ export function EventToDoShoppingEdit({
 
   return (
     <View style={styles.container}>
-      <View style={styles.paddedSection}>
+      <SegmentedControl
+        selections={TO_DO_TABS}
+        labels={TO_DO_TABS.map((tab) => t(TO_DO_TAB_LABEL_KEYS[tab]))}
+        selectedButton={selectedButton}
+        setSelectedButton={setSelectedButton}
+        pressColor={colors.primary}
+        nonPressColor={colors.gray}
+      />
+
+      <View style={[styles.paddedSection, styles.inputSection]}>
         <View style={styles.inputContainer}>
           <Input
+            label={label}
             placeholder={placeholder}
             value={newText}
             onChangeText={setNewText}
             onSubmitEditing={handleAddPress}
-            backgroundColor={colors.white}
-            textColor={colors.black}
             flex
           />
 
@@ -165,15 +178,6 @@ export function EventToDoShoppingEdit({
           </View>
         </View>
       </View>
-
-      <SegmentedControl
-        selections={TO_DO_TABS}
-        labels={TO_DO_TABS.map((tab) => t(TO_DO_TAB_LABEL_KEYS[tab]))}
-        selectedButton={selectedButton}
-        setSelectedButton={setSelectedButton}
-        pressColor={colors.primary}
-        nonPressColor={colors.gray}
-      />
 
       <View style={styles.paddedSection}>
         <EventListProgressBar total={itemList.length} doneCount={doneCount} />
@@ -202,6 +206,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     gap: 12
+  },
+  inputSection: {
+    paddingTop: 16
   },
   paddedSection: {
     gap: 12,

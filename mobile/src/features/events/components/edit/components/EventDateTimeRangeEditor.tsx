@@ -79,7 +79,9 @@ export function EventDateTimeRangeEditor({
       setEvent({
         ...event,
         multiDate: true,
-        endDate: Timestamp.fromDate(startDate)
+        endDate: Timestamp.fromDate(
+          new Date(startDate.getTime() + 24 * 60 * 60 * 1000)
+        )
       });
       return;
     }
@@ -136,7 +138,11 @@ export function EventDateTimeRangeEditor({
   return (
     <View style={styles.container}>
       <Text type="body" color={dark ? colors.white : colors.black}>
-        {t("events.dateTimeEditor.dateLabel")}
+        {t(
+          multiDate
+            ? "events.dateTimeEditor.startsLabel"
+            : "events.dateTimeEditor.dateLabel"
+        )}
       </Text>
 
       <View style={styles.content}>
@@ -171,24 +177,29 @@ export function EventDateTimeRangeEditor({
         </SwitchButtonGroup>
 
         {multiDate && endDate && (
-          <View style={styles.row}>
-            <Button
-              size="small"
-              color={dark ? colors.primaryTint3 : colors.white}
-              textColor={dark ? colors.white : colors.black}
-              text={formatDate(endDate)}
-              onPress={handleEndDatePress}
-              flex={1}
-            />
+          <View style={styles.container}>
+            <Text type="body" color={dark ? colors.white : colors.black}>
+              {t("events.dateTimeEditor.endsLabel")}
+            </Text>
+            <View style={styles.row}>
+              <Button
+                size="small"
+                color={dark ? colors.primaryTint3 : colors.white}
+                textColor={dark ? colors.white : colors.black}
+                text={formatDate(endDate)}
+                onPress={handleEndDatePress}
+                flex={1}
+              />
 
-            <Button
-              size="small"
-              color={dark ? colors.primaryTint3 : colors.white}
-              textColor={dark ? colors.white : colors.black}
-              text={formatTime(endDate)}
-              onPress={handleEndTimePress}
-              flex={1}
-            />
+              <Button
+                size="small"
+                color={dark ? colors.primaryTint3 : colors.white}
+                textColor={dark ? colors.white : colors.black}
+                text={formatTime(endDate)}
+                onPress={handleEndTimePress}
+                flex={1}
+              />
+            </View>
           </View>
         )}
       </View>

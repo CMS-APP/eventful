@@ -1,10 +1,11 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
+
+import { cameraButtonStyles } from "./cameraButtonStyles";
 
 interface CameraIconButtonProps {
   onPress: () => void;
@@ -29,9 +30,10 @@ export function CameraIconButton({
     >
       <View
         style={[
-          styles.button,
+          cameraButtonStyles.button,
+          cameraButtonStyles.square,
           color ? { backgroundColor: color } : null,
-          disabled && styles.disabled
+          disabled && cameraButtonStyles.disabled
         ]}
       >
         <FontAwesome5 name={icon} size={20} color={iconColor} />
@@ -39,21 +41,3 @@ export function CameraIconButton({
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    alignItems: "center",
-    backgroundColor: colors.black,
-    borderColor: colors.buttonBorder,
-    borderRadius: 12,
-    borderWidth: 0.5,
-    height: 50,
-    justifyContent: "center",
-    padding: 12,
-    width: 60,
-    ...shadows.small
-  },
-  disabled: {
-    opacity: 0.5
-  }
-});

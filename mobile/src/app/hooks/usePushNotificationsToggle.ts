@@ -1,6 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+import { AppState } from "react-native";
+
+import * as Notifications from "expo-notifications";
 
 import i18n from "@/locale/i18n";
 import { trackSettingsNotificationsToggled } from "@/services/analytics/events";
@@ -17,9 +21,24 @@ import { showErrorToast } from "@/utils/toast";
 export function usePushNotificationsToggle() {
   const dispatch = useDispatch();
   const userId = useSelector((state: UserState) => state.uid);
-  const pushNotifications = useSelector(
+  const pushEnabled = useSelector(
     (state: UserState) => state.pushNotifications
   );
+  const [osGranted, setOsGranted] = useState(true);
+  const pushNotifications = pushEnabled && osGranted;
+
+  useEffect(() => {
+    async function checkPermission() {
+      const { status } = await Notifications.getPermissionsAsync();
+      setOsGranted(status === "granted");
+    }
+
+    checkPermission();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") checkPermission();
+    });
+    return () => subscription.remove();
+  }, []);
 
   const togglePushNotifications = useCallback(async () => {
     try {
@@ -37,6 +56,7 @@ export function usePushNotificationsToggle() {
       if (!token) {
         return;
       }
+      setOsGranted(true);
 
       await enablePushNotifications(userId, token);
       dispatch(setPushNotifications(true));

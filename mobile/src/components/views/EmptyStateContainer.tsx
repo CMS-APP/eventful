@@ -3,8 +3,8 @@ import { StyleSheet, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
-import { shadows } from "@/design-system/tokens/shadows";
 
 interface EmptyStateContainerProps {
   title: string;
@@ -29,7 +29,7 @@ export function EmptyStateContainer({
       <Text type="subHeader" color={textColor} center>
         {title}
       </Text>
-      <Text type="body" color={textColor} center>
+      <Text type="paragraph" color={textColor} center>
         {description}
       </Text>
     </View>
@@ -38,12 +38,10 @@ export function EmptyStateContainer({
 
 const styles = StyleSheet.create({
   container: {
-    ...shadows.medium,
+    ...card.medium,
     alignItems: "center",
-    borderRadius: 16,
-    borderWidth: 1,
     gap: 4,
     justifyContent: "center",
-    padding: 16
+    padding: 20
   }
 });

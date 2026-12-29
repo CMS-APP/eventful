@@ -66,13 +66,12 @@ export function PhotoBoothLockModal({
       </Text>
 
       <Input
-        placeholder={t("photoBooth.lockModal.pinPlaceholder")}
+        placeholder={t("photoBooth.lockModal.pinHint")}
+        label={t("photoBooth.lockModal.pinPlaceholder")}
         value={input}
         onChangeText={setInput}
         keyboardType="number-pad"
         password
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <Button
@@ -81,14 +80,6 @@ export function PhotoBoothLockModal({
         color={colors.primary}
         leadingIcon="lock"
         textColor={colors.white}
-      />
-
-      <Button
-        text={t("common.cancel")}
-        onPress={() => setPresentModal(false)}
-        color={colors.white}
-        textColor={colors.black}
-        leadingIcon={"times"}
       />
     </ModalView>
   );

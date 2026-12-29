@@ -4,11 +4,10 @@ import { ReactNode, useRef } from "react";
 
 import { Platform, StyleSheet, TouchableOpacity, View } from "react-native";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
 import { BlurTargetView, BlurView } from "expo-blur";
 
 import { Button } from "@/design-system/components/buttons/Button";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
@@ -33,7 +32,11 @@ export function PremiumLock({
 
   return (
     <View>
-      <BlurTargetView ref={targetRef}>{children}</BlurTargetView>
+      {locked ? (
+        <BlurTargetView ref={targetRef}>{children}</BlurTargetView>
+      ) : (
+        children
+      )}
 
       {locked && (
         <>
@@ -55,13 +58,13 @@ export function PremiumLock({
           >
             <View style={styles.block}>
               <View style={styles.titleRow}>
-                <View style={styles.crownCircle}>
-                  <FontAwesome5
-                    name="crown"
-                    size={14}
-                    color={colors.secondary}
-                  />
-                </View>
+                <IconTile
+                  icon="crown"
+                  size={28}
+                  iconSize={14}
+                  backgroundColor={colors.secondaryTint}
+                  iconColor={colors.secondary}
+                />
                 <Text type="subHeader" color={colors.black}>
                   {t("paywall.plans.premium")}
                 </Text>
@@ -99,14 +102,6 @@ const styles = StyleSheet.create({
   blur: {
     ...StyleSheet.absoluteFill,
     overflow: "hidden"
-  },
-  crownCircle: {
-    alignItems: "center",
-    backgroundColor: colors.secondaryTint,
-    borderRadius: 14,
-    height: 28,
-    justifyContent: "center",
-    width: 28
   },
   overlay: {
     ...StyleSheet.absoluteFill,

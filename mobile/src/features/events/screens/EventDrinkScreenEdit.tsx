@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 import { StyleSheet, View } from "react-native";
 
@@ -10,9 +9,7 @@ import { AllStackParamList, EventsStackParamList } from "@/app/navigation";
 import { RootHeader } from "@/components/screen/RootHeader";
 import { Screen } from "@/components/screen/Screen";
 import { Input } from "@/design-system/components/inputs/Input";
-import { colors } from "@/design-system/tokens/colors";
 import { AmazonButton } from "@/features/events/components/misc/AmazonButton";
-import { UserState } from "@/store/UserSlice";
 
 import { EventBudgetCategoryEdit } from "../components/budget/EventBudgetCategoryEdit";
 import { useEventEditor } from "../hooks/useEventEditor";
@@ -24,7 +21,6 @@ interface EventDrinkScreenEditProps {
 
 export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
   const { t } = useTranslation();
-  const premium = useSelector((state: UserState) => state.premium);
   const { event, setEvent } = useEventEditor(route.params.event);
 
   return (
@@ -45,17 +41,12 @@ export function EventDrinkScreenEdit({ route }: EventDrinkScreenEditProps) {
           title="Drink"
         />
         <Input
-          placeholder={
-            premium
-              ? t("events.categoryNotes.drinkPlaceholder")
-              : t("events.budgetCategories.drink")
-          }
+          label={t("events.categoryNotes.drinkPlaceholder")}
+          placeholder={t("events.categoryNotes.drinkHint")}
           value={event.drink}
           onChangeText={(text) =>
             setEvent((prev) => ({ ...prev, drink: text ?? "" }))
           }
-          backgroundColor={colors.white}
-          textColor={colors.black}
           multilineProps={{
             numberOfLines: 10,
             height: 100

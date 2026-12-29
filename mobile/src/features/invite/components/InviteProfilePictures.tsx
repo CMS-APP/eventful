@@ -1,15 +1,13 @@
 import { useTranslation } from "react-i18next";
 
-import { useEffect, useState } from "react";
-
 import { StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
-import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
-import { getUserInfo } from "@/services/firebase/user";
+import { ContactIcon } from "@/features/home/components/ContactIcon";
+import { useAcceptedGuests } from "@/features/invite/hooks/useAcceptedGuests";
 import { Event } from "@/types/Event";
 import { User } from "@/types/User";
 
@@ -17,40 +15,29 @@ interface InviteProfilePicturesProps {
   event: Event;
 }
 
+const MAX_DISPLAY_GUESTS = 4;
+
 export function InviteProfilePictures({ event }: InviteProfilePicturesProps) {
   const { t } = useTranslation();
-  const [users, setUsers] = useState<User[]>([]);
-  const maxDisplayUsers = 4;
-  const [remainder, setRemainder] = useState(0);
+  const accepted = useAcceptedGuests(event.id);
 
-  useEffect(() => {
-    async function fetchInvites() {
-      const userPromises = (event.invited ?? []).map((uid: string) =>
-        getUserInfo(uid)
-      );
-      const users = (await Promise.all(userPromises)).filter(
-        (user): user is User => user !== null
-      );
-
-      if (users.length > maxDisplayUsers) {
-        setUsers(users.slice(0, maxDisplayUsers));
-        setRemainder(users.length - maxDisplayUsers);
-      } else {
-        setUsers(users);
-      }
-    }
-    fetchInvites();
-  }, [event]);
+  const guests = accepted.slice(0, MAX_DISPLAY_GUESTS);
+  const remainder = accepted.length - guests.length;
 
   return (
     <View style={styles.container}>
       <Text type="body">{t("invite.shared.going")}</Text>
       <View style={styles.picturesRow}>
-        {users.map((user: User) => (
-          <ProfilePicture key={user.uid} user={user} size={30} />
+        {guests.map((guest, index) => (
+          <ContactIcon
+            key={guest.uid ?? `${guest.name}-${index}`}
+            user={{ uid: guest.uid ?? "", name: guest.name } as User}
+            type={guest.uid ? "app" : "manual"}
+            size={30}
+          />
         ))}
 
-        {users.length === 0 && (
+        {guests.length === 0 && (
           <View style={styles.placeholderContainer}>
             <FontAwesome5 name="user-plus" size={14} color={colors.white} />
           </View>
@@ -81,7 +68,7 @@ const styles = StyleSheet.create({
   placeholderContainer: {
     alignItems: "center",
     backgroundColor: colors.primaryTint,
-    borderRadius: 30,
+    borderRadius: 15,
     height: 30,
     justifyContent: "center",
     width: 30
@@ -89,7 +76,7 @@ const styles = StyleSheet.create({
   remainderContainer: {
     alignItems: "center",
     backgroundColor: colors.primaryTint,
-    borderRadius: 30,
+    borderRadius: 15,
     height: 30,
     justifyContent: "center",
     width: 30

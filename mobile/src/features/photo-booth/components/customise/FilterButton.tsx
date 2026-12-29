@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
 import { FilterWrapper } from "@/features/photo-booth/components/customise/FilterWrapper";
 import { FILTER_LABEL_KEYS } from "@/features/photo-booth/filters";
 
@@ -69,12 +69,8 @@ const styles = StyleSheet.create({
     width: THUMBNAIL_WIDTH
   },
   item: {
-    ...shadows.small,
+    ...card.tile,
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 16,
-    borderWidth: 0.5,
     gap: 8,
     paddingHorizontal: 6,
     paddingVertical: 12,
@@ -82,10 +78,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 9,
-    letterSpacing: 1,
     lineHeight: 12,
-    textAlign: "center",
-    textTransform: "uppercase"
+    textAlign: "center"
   },
   thumbnail: {
     borderColor: colors.lightGray,

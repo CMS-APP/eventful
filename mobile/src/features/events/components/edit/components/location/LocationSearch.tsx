@@ -351,11 +351,10 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       ) : (
         !query.trim() && (
           <Input
-            placeholder={t("events.location.addressPlaceholder")}
+            placeholder={t("events.location.addressHint")}
+            label={t("events.location.addressPlaceholder")}
             value={manualAddress}
             onChangeText={handleManualAddressChange}
-            backgroundColor={colors.white}
-            textColor={colors.black}
             multilineProps={{
               numberOfLines: 10,
               height: 100
@@ -367,11 +366,10 @@ export function LocationSearch({ event, setEvent }: LocationSearchProps) {
       {addressFields.length > 0 && <Divider />}
 
       <Input
-        placeholder={t("events.location.directionsPlaceholder")}
+        placeholder={t("events.location.directionsHint")}
+        label={t("events.location.directionsPlaceholder")}
         value={directions}
         onChangeText={handleDirectionsChange}
-        backgroundColor={colors.white}
-        textColor={colors.black}
         multilineProps={{
           numberOfLines: 10,
           height: 100

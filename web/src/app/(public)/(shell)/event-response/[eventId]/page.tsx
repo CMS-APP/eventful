@@ -52,7 +52,11 @@ export default async function EventResponsePage({
         hostName: data.hostName ?? "",
         eventName: data.eventName,
         address: data.address,
-        dateTime: data.dateTime ? { seconds: data.dateTime.seconds } : null
+        directions: data.directions,
+        dateTime: data.dateTime ? { seconds: data.dateTime.seconds } : null,
+        endDateTime: data.endDateTime
+          ? { seconds: data.endDateTime.seconds }
+          : null
       }
     : null;
   return <EventResponseClient eventId={eventId} link={link} />;

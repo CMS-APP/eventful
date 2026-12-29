@@ -65,7 +65,8 @@ export function CustomiseText() {
       <CustomiseTextRow
         title={title}
         setTitle={setTitle}
-        placeholder={t("photoBooth.customiseText.titlePlaceholder")}
+        label={t("photoBooth.customiseText.titlePlaceholder")}
+        placeholder={t("photoBooth.customiseText.titleHint")}
         handleTitleFontPress={handleTitleFontPress}
         onFontSizeChange={setCustomTitleFontSize}
         fontStyles={fontStyles}
@@ -76,7 +77,8 @@ export function CustomiseText() {
       <CustomiseTextRow
         title={subTitle}
         setTitle={setSubTitle}
-        placeholder={t("photoBooth.customiseText.subtitlePlaceholder")}
+        label={t("photoBooth.customiseText.subtitlePlaceholder")}
+        placeholder={t("photoBooth.customiseText.subtitleHint")}
         handleTitleFontPress={handleSubTitleFontPress}
         onFontSizeChange={setCustomSubTitleFontSize}
         fontStyles={fontStyles}

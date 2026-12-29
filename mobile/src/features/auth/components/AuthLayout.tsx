@@ -16,6 +16,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { radius } from "@/design-system/tokens/radius";
 import { shadows } from "@/design-system/tokens/shadows";
 
 const HERO_HEIGHT = 300;
@@ -23,7 +24,7 @@ const PANEL_OVERLAP = 40;
 
 interface AuthLayoutProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   onBack?: () => void;
   children: ReactNode;
   footer?: ReactNode;
@@ -72,9 +73,11 @@ export function AuthLayout({
           >
             {title}
           </Text>
-          <Text type="body" color={colors.white} center>
-            {subtitle}
-          </Text>
+          {!!subtitle && (
+            <Text type="body" color={colors.white} center>
+              {subtitle}
+            </Text>
+          )}
         </View>
       </ImageBackground>
 
@@ -134,8 +137,8 @@ const styles = StyleSheet.create({
     right: 24
   },
   logo: {
+    borderRadius: radius.medium,
     ...shadows.small,
-    borderRadius: 15,
     height: 64,
     width: 64
   },

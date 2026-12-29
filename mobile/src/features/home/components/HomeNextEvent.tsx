@@ -21,6 +21,7 @@ import {
   EventsStackParamList,
   MainStackParamList
 } from "@/app/navigation";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
@@ -158,13 +159,11 @@ export function HomeNextEvent({
                 <HomeNextEventPictureRow accepted={accepted} />
               ) : (
                 <View style={styles.addGuestsRow}>
-                  <View style={styles.addGuestsIcon}>
-                    <FontAwesome5
-                      name="user-plus"
-                      size={20}
-                      color={colors.white}
-                    />
-                  </View>
+                  <IconTile
+                    icon="user-plus"
+                    iconSize={20}
+                    backgroundColor={colors.primaryTint}
+                  />
                   <Text type="body" color={colors.black}>
                     {t("home.nextEvent.addGuests")}
                   </Text>
@@ -193,14 +192,6 @@ export function HomeNextEvent({
 }
 
 const styles = StyleSheet.create({
-  addGuestsIcon: {
-    alignItems: "center",
-    backgroundColor: colors.primaryTint,
-    borderRadius: 24,
-    height: 40,
-    justifyContent: "center",
-    width: 40
-  },
   addGuestsRow: {
     alignItems: "center",
     flexDirection: "row",

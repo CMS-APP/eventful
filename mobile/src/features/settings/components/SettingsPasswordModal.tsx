@@ -37,31 +37,22 @@ export function SettingsPasswordModal({
 
       <View style={styles.container}>
         <Input
-          placeholder={t("settings.settingsPasswordModal.passwordPlaceholder")}
+          placeholder={t("settings.settingsPasswordModal.passwordHint")}
+          label={t("settings.settingsPasswordModal.passwordPlaceholder")}
           value={inputText}
           onChangeText={setInputText}
-          backgroundColor={colors.white}
-          textColor={colors.black}
           password
         />
 
         <Button
           text={t("common.delete")}
-          color={colors.primary}
+          color={colors.tertiary}
           textColor={colors.white}
           onPress={() => {
             setPresentPasswordModal(false);
             submitFunction();
           }}
           leadingIcon="trash-alt"
-        />
-
-        <Button
-          text={t("common.cancel")}
-          color={colors.lightGray}
-          textColor={colors.black}
-          onPress={() => setPresentPasswordModal(false)}
-          leadingIcon="times"
         />
       </View>
     </ModalView>

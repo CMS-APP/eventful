@@ -113,10 +113,8 @@ export function NextEventCountdown({ event }: NextEventCountdownProps) {
 
 const styles = StyleSheet.create({
   countdownContainer: {
-    ...card.small,
+    ...card.medium,
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderRadius: 24,
     flex: 2,
     justifyContent: "center"
   },

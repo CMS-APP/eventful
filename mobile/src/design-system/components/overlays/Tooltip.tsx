@@ -13,6 +13,7 @@ import {
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
+import { radius } from "@/design-system/tokens/radius";
 import { shadows } from "@/design-system/tokens/shadows";
 
 interface TooltipProps {
@@ -72,9 +73,9 @@ const styles = StyleSheet.create({
     flex: 1
   },
   bubble: {
+    borderRadius: radius.small,
     ...shadows.medium,
     backgroundColor: colors.darkGray,
-    borderRadius: 10,
     padding: 12,
     position: "absolute",
     width: TOOLTIP_WIDTH

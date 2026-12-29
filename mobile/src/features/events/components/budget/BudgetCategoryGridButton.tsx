@@ -52,7 +52,7 @@ export function BudgetCategoryGridButton({
       <View style={styles.button}>
         <View style={styles.topRow}>
           <Image source={image} style={styles.image} tintColor={colors.black} />
-          <FontAwesome5 name="chevron-right" size={16} color={colors.gray} />
+          <FontAwesome5 name="chevron-right" size={14} color={colors.gray} />
         </View>
 
         <Text type="body" color={colors.black}>

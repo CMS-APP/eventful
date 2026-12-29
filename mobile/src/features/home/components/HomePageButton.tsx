@@ -65,9 +65,8 @@ export function HomePageButton({
 
 const styles = StyleSheet.create({
   container: {
-    ...card.small,
+    ...card.tile,
     alignItems: "center",
-    borderRadius: 24,
     gap: 12,
     justifyContent: "center",
     paddingVertical: 24

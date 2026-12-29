@@ -15,6 +15,7 @@ import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { padding } from "@/design-system/tokens/padding";
+import { radius } from "@/design-system/tokens/radius";
 import { ProfilePicture } from "@/features/profile/components/ProfilePicture";
 import { getInviteFromDatabase, sendInvite } from "@/services/firebase/invite";
 import { getUserInfo } from "@/services/firebase/user";
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
   invitedBadge: {
     alignSelf: "flex-start",
     backgroundColor: colors.primary,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     marginBottom: 6,
     paddingHorizontal: 12,
     paddingVertical: 6

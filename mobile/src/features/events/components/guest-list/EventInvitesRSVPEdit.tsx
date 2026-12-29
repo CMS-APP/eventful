@@ -9,8 +9,9 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
 import { EventsStackParamList } from "@/app/navigation";
+import { MenuRow } from "@/components/views/MenuRow";
+import { SectionHeader } from "@/components/views/SectionHeader";
 import { SegmentedControl } from "@/design-system/components/buttons/SegmentedControl";
-import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import {
   RSVP_RESPONSES,
@@ -27,7 +28,6 @@ import { Event } from "@/types/Event";
 import { UserInvite } from "@/types/UserInvite";
 import { parseDatabaseDate } from "@/utils/date";
 
-import { EventInviteMoreRow } from "./EventInviteMoreRow";
 import { EventInvitesRSVPUserList } from "./EventInvitesRSVPUserList";
 import { EventInvitesStatsCard } from "./EventInvitesStatsCard";
 
@@ -161,28 +161,29 @@ export function EventInvitesRSVPEdit({
         />
       </View>
 
-      <Text type="caption" color={colors.gray} style={styles.sectionLabel}>
-        {t("events.invitesRsvp.inviteMoreLabel")}
-      </Text>
+      <SectionHeader
+        title={t("events.invitesRsvp.inviteMoreLabel")}
+        style={styles.sectionLabel}
+      />
       <View style={styles.section}>
-        <EventInviteMoreRow
+        <MenuRow
           icon="users"
           label={t("events.invitesRsvp.inAppFriends")}
-          count={appList.length}
+          value={appList.length}
           onPress={openInviteFriends}
         />
 
-        <EventInviteMoreRow
+        <MenuRow
           icon="link"
           label={t("events.invitesRsvp.inviteViaLink")}
-          count={linkList.length}
+          value={linkList.length}
           onPress={openInviteLink}
         />
 
-        <EventInviteMoreRow
+        <MenuRow
           icon="user-plus"
           label={t("events.invitesRsvp.manualGuests")}
-          count={manualList.length}
+          value={manualList.length}
           onPress={openManualGuest}
         />
       </View>

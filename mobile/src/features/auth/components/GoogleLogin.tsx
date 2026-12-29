@@ -80,7 +80,7 @@ export function GoogleLogin() {
         return;
       }
       showErrorToast(t("auth.googleLogin.errorSigningIn"));
-      logError("Error", error);
+      logError("Error Signing In With Google", error);
     } finally {
       setIsSubmitting(false);
     }

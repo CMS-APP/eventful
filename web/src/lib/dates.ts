@@ -55,12 +55,20 @@ export function formatDateTime(
   }
 }
 
+export function browserLocaleFor(language: Language) {
+  if (typeof navigator === "undefined") return localeFor(language);
+  const match = (navigator.languages ?? [navigator.language]).find(
+    (candidate) => candidate.toLowerCase().split("-")[0] === language
+  );
+  return match ?? localeFor(language);
+}
+
 export function formatEventDateTime(
   dateTime: { seconds: number },
-  language: Language = DEFAULT_LANGUAGE
+  language: Language = DEFAULT_LANGUAGE,
+  locale: string = localeFor(language)
 ) {
   const date = new Date(dateTime.seconds * 1000);
-  const locale = localeFor(language);
   const formattedDate = new Intl.DateTimeFormat(locale, {
     weekday: "long",
     day: "numeric",
@@ -68,11 +76,10 @@ export function formatEventDateTime(
     year: "numeric"
   }).format(date);
   const dateLabel =
-    language === "en" ? formattedDate.replace(/,/g, "") : formattedDate;
+    locale === "en-GB" ? formattedDate.replace(/,/g, "") : formattedDate;
   const timeLabel = new Intl.DateTimeFormat(locale, {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23"
+    hour: "numeric",
+    minute: "2-digit"
   }).format(date);
   return { dateLabel, timeLabel };
 }

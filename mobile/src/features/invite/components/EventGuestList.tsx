@@ -8,39 +8,38 @@ import { useFocusEffect } from "@react-navigation/native";
 
 import { EmptyStateContainer } from "@/components/views/EmptyStateContainer";
 import { Text } from "@/design-system/components/text/Text";
-import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
-import { padding } from "@/design-system/tokens/padding";
-import { responseLabel } from "@/features/invite/responseLabels";
 import { EventGuest, getEventGuestList } from "@/services/firebase/backend";
+import { getUserInfo } from "@/services/firebase/user";
 import { Event } from "@/types/Event";
 import { logError } from "@/utils/logging";
+
+import { GuestRow } from "./GuestRow";
 
 interface EventGuestListProps {
   event: Event;
 }
 
-const RESPONSE_COLORS: Record<EventGuest["response"], string> = {
-  accept: colors.primary,
-  maybe: colors.secondary,
-  decline: colors.tertiary
-};
-
-function getInitials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
 export function EventGuestList({ event }: EventGuestListProps) {
   const { t } = useTranslation();
-  const [guests, setGuests] = useState<EventGuest[]>([]);
+  const [guests, setGuests] = useState<(EventGuest & { username?: string })[]>(
+    []
+  );
 
   const fetchData = useCallback(async () => {
     try {
       const guests = await getEventGuestList(event.id);
-      setGuests(guests);
+      const withUsernames = await Promise.all(
+        guests.map(async (guest) =>
+          guest.uid
+            ? {
+                ...guest,
+                username: (await getUserInfo(guest.uid))?.username
+              }
+            : guest
+        )
+      );
+      setGuests(withUsernames);
     } catch (error) {
       logError("Error fetching guest list", error);
     }
@@ -67,60 +66,20 @@ export function EventGuestList({ event }: EventGuestListProps) {
       )}
 
       {guests.map((guest, index) => (
-        <View key={`${guest.name}-${index}`} style={styles.row}>
-          <View style={styles.avatar}>
-            <Text style={styles.initial}>{getInitials(guest.name)}</Text>
-          </View>
-          <Text type="body" style={styles.name}>
-            {guest.name}
-          </Text>
-          <View
-            style={[
-              styles.pill,
-              { backgroundColor: RESPONSE_COLORS[guest.response] }
-            ]}
-          >
-            <Text type="body" color="white" style={styles.pillText}>
-              {responseLabel(t, guest.response)}
-            </Text>
-          </View>
-        </View>
+        <GuestRow
+          key={`${guest.name}-${index}`}
+          name={guest.name}
+          uid={guest.uid}
+          username={guest.username}
+          response={guest.response}
+        />
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  avatar: {
-    alignItems: "center",
-    backgroundColor: colors.primaryTint,
-    borderRadius: 20,
-    height: 40,
-    justifyContent: "center",
-    width: 40
-  },
   container: {
-    gap: 12
-  },
-  initial: {
-    color: colors.white,
-    textAlign: "center"
-  },
-  name: {
-    flex: 1
-  },
-  pill: {
-    ...card.small,
-    ...padding.smallWidget
-  },
-  pillText: {
-    textAlign: "right"
-  },
-  row: {
-    ...card.small,
-    ...padding.mediumWidget,
-    alignItems: "center",
-    flexDirection: "row",
     gap: 12
   }
 });

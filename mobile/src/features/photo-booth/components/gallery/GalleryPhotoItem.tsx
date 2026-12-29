@@ -2,13 +2,11 @@ import { useMemo, useState } from "react";
 
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
 import { ImageBackground } from "expo-image";
 
 import { useAppDimensions } from "@/app/hooks/useAppDimensions";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Skeleton } from "@/design-system/components/feedback/Skeleton";
-import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { GalleryPhoto } from "@/types/photoBoothGallery";
 
@@ -78,27 +76,30 @@ export function GalleryPhotoItem({
           >
             <View style={styles.typeContainer}>
               {!loading && photo.type === "cloud" && (
-                <View style={styles.iconContainer}>
-                  <FontAwesome5 name="cloud" size={16} color={colors.white} />
-                </View>
+                <IconTile icon="cloud" size={30} iconSize={16} shape="square" />
               )}
               {!loading && photo.type === "local" && (
-                <View style={styles.iconContainer}>
-                  <FontAwesome5 name="folder" size={16} color={colors.white} />
-                </View>
+                <IconTile
+                  icon="folder"
+                  size={30}
+                  iconSize={16}
+                  shape="square"
+                />
               )}
               {!loading && photo.type === "both" && (
                 <>
-                  <View style={styles.iconContainer}>
-                    <FontAwesome5 name="cloud" size={16} color={colors.white} />
-                  </View>
-                  <View style={styles.iconContainer}>
-                    <FontAwesome5
-                      name="folder"
-                      size={16}
-                      color={colors.white}
-                    />
-                  </View>
+                  <IconTile
+                    icon="cloud"
+                    size={30}
+                    iconSize={16}
+                    shape="square"
+                  />
+                  <IconTile
+                    icon="folder"
+                    size={30}
+                    iconSize={16}
+                    shape="square"
+                  />
                 </>
               )}
             </View>
@@ -113,15 +114,6 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     width: "100%"
-  },
-  iconContainer: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    height: 30,
-    justifyContent: "center",
-    padding: 4,
-    width: 30
   },
   imageBackground: {
     borderRadius: 12

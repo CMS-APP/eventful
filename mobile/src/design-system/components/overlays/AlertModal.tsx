@@ -55,7 +55,7 @@ export function AlertModal({
             {title}
           </Text>
           {message ? (
-            <Text type="body" color={colors.white} center>
+            <Text type="paragraph" color={colors.white} center>
               {message}
             </Text>
           ) : null}
@@ -67,7 +67,7 @@ export function AlertModal({
                 text={button.text}
                 color={
                   button.style === "destructive"
-                    ? colors.red
+                    ? colors.tertiary
                     : colors.primaryTint
                 }
                 textColor={colors.white}

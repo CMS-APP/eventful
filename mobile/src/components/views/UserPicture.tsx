@@ -6,6 +6,7 @@ import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { getUserInfo } from "@/services/firebase/user";
 import { syncUserPicture } from "@/services/local/cache";
+import { getInitials } from "@/utils/validation";
 
 interface UserPictureProps {
   uid: string;
@@ -37,15 +38,9 @@ export function UserPicture({ uid, size = 50 }: UserPictureProps) {
         return;
       }
 
-      if (user.firstName && user.lastName) {
-        setName(
-          `${user.firstName.charAt(0).toUpperCase()}${user.lastName.charAt(0).toUpperCase()}`
-        );
-      } else if (user.name) {
-        setName(user.name.charAt(0).toUpperCase());
-      } else {
-        setName("?");
-      }
+      setName(
+        getInitials(user.firstName || "", user.lastName || "", user.name || "")
+      );
 
       const imageUri = await syncUserPicture(user, false);
       setImage(imageUri ?? null);

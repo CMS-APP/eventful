@@ -38,14 +38,6 @@ export function LinkInviteDisclaimerModal({
         textColor={colors.white}
         leadingIcon={"check"}
       />
-
-      <Button
-        text={t("common.cancel")}
-        onPress={() => setPresentModal(false)}
-        color={colors.white}
-        textColor={colors.black}
-        leadingIcon={"times"}
-      />
     </ModalView>
   );
 }

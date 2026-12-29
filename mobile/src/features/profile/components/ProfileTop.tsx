@@ -3,20 +3,17 @@ import { useSelector } from "react-redux";
 
 import { useCallback, useEffect, useState } from "react";
 
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
 import { ProfileStackParamList } from "@/app/navigation";
 import { FollowButton } from "@/components/views/FollowButton";
+import { ProfileCard } from "@/components/views/ProfileCard";
 import { Button } from "@/design-system/components/buttons/Button";
-import { Text } from "@/design-system/components/text/Text";
-import { card } from "@/design-system/tokens/card";
+import { Pill } from "@/design-system/components/feedback/Pill";
 import { colors } from "@/design-system/tokens/colors";
-import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import {
   getUserFollowers,
   getUserFollowing,
@@ -66,74 +63,37 @@ export function ProfileTop({ user }: { user: User }) {
     })();
   }, [getUsers, checkIsFollowing]);
 
-  function renderStat(
-    type: "Followers" | "Following",
-    label: string,
-    count: number,
-    divider?: boolean
-  ) {
-    return (
-      <TouchableOpacity
-        style={[styles.stat, divider && styles.statDivider]}
-        onPress={() => navigation.navigate("ProfileFollowers", { user, type })}
-        hitSlop={getHitSlop("small")}
-      >
-        <Text type="header" color={colors.primary}>
-          {count}
-        </Text>
-        <Text type="caption" color={colors.primaryTint3}>
-          {label}
-        </Text>
-      </TouchableOpacity>
-    );
-  }
-
   return (
-    <View style={styles.card}>
-      <ProfilePicture
-        user={user}
-        size={96}
-        borderColor={colors.white}
-        borderWidth={4}
-      />
-
-      <View style={styles.identity}>
-        <Text type="header" color={colors.black} center>
-          {user.name}
-        </Text>
-        <Text
-          type="body"
-          italic
-          color={colors.primaryTint3}
-          style={styles.noTransform}
-        >
-          @{user.username}
-        </Text>
-      </View>
-
-      {followsMe && (
-        <View style={styles.pill}>
-          <FontAwesome5 name="user-check" size={10} color={colors.primary} />
-          <Text type="caption" color={colors.primary}>
-            {t("profile.profileTop.followsYou")}
-          </Text>
-        </View>
-      )}
-
-      <View style={styles.stats}>
-        {renderStat(
-          "Followers",
-          t("profile.shared.followers"),
-          followers.length
-        )}
-        {renderStat(
-          "Following",
-          t("profile.shared.following"),
-          following.length,
-          true
-        )}
-      </View>
-
+    <ProfileCard
+      picture={
+        <ProfilePicture
+          user={user}
+          size={96}
+          borderColor={colors.white}
+          borderWidth={4}
+        />
+      }
+      name={user.name}
+      username={user.username}
+      badge={
+        followsMe && (
+          <Pill
+            icon="user-check"
+            label={t("profile.profileTop.followsYou")}
+            backgroundColor={colors.primaryTint + "33"}
+            color={colors.primary}
+          />
+        )
+      }
+      followers={followers.length}
+      following={following.length}
+      onFollowersPress={() =>
+        navigation.navigate("ProfileFollowers", { user, type: "Followers" })
+      }
+      onFollowingPress={() =>
+        navigation.navigate("ProfileFollowers", { user, type: "Following" })
+      }
+    >
       <View style={styles.buttons}>
         <FollowButton user={user} flex={1} onFollowingChange={setIsFollowing} />
         {isFollowing && (
@@ -150,7 +110,7 @@ export function ProfileTop({ user }: { user: User }) {
           />
         )}
       </View>
-    </View>
+    </ProfileCard>
   );
 }
 
@@ -159,46 +119,5 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     flexDirection: "row",
     gap: 10
-  },
-  card: {
-    ...card.medium,
-    alignItems: "center",
-    borderRadius: 24,
-    gap: 14,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-    paddingTop: 24
-  },
-  identity: {
-    alignItems: "center",
-    gap: 4
-  },
-  noTransform: {
-    textTransform: "none"
-  },
-  pill: {
-    alignItems: "center",
-    backgroundColor: colors.primaryTint + "33",
-    borderRadius: 13,
-    flexDirection: "row",
-    gap: 6,
-    height: 26,
-    paddingHorizontal: 12
-  },
-  stat: {
-    alignItems: "center",
-    flex: 1,
-    gap: 2
-  },
-  statDivider: {
-    borderLeftColor: colors.lightGray,
-    borderLeftWidth: 1
-  },
-  stats: {
-    alignSelf: "stretch",
-    borderTopColor: colors.lightGray,
-    borderTopWidth: 1,
-    flexDirection: "row",
-    paddingTop: 14
   }
 });

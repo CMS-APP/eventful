@@ -6,6 +6,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import { TextButton } from "@/design-system/components/buttons/TextButton";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 import { PlaceSuggestion } from "@/services/firebase/backend";
@@ -89,10 +90,7 @@ const styles = StyleSheet.create({
     gap: 8
   },
   resultsList: {
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 16,
-    borderWidth: 1,
+    ...card.medium,
     gap: 4,
     height: 200,
     paddingVertical: 4

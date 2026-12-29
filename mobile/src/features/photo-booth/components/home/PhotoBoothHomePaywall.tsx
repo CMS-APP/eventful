@@ -1,33 +1,43 @@
 import { useTranslation } from "react-i18next";
 
+import { ReactNode, useRef } from "react";
+
 import { Platform, StyleSheet, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 
-import { FontAwesome5 } from "@expo/vector-icons";
-
-import { BlurView } from "expo-blur";
+import { BlurTargetView, BlurView } from "expo-blur";
 
 import { AppStackParamList } from "@/app/navigation";
 import { Button } from "@/design-system/components/buttons/Button";
+import { IconTile } from "@/design-system/components/feedback/IconTile";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { shadows } from "@/design-system/tokens/shadows";
 
 import { PhotoBoothPaywallFeatures } from "./PhotoBoothPaywallFeatures";
 
-export function PhotoBoothHomeBlur() {
+export function PhotoBoothHomeBlur({ children }: { children: ReactNode }) {
+  const targetRef = useRef<View>(null);
+
   return (
-    <BlurView
-      intensity={40}
-      tint="light"
-      experimentalBlurMethod={
-        Platform.OS === "android" ? "dimezisBlurView" : undefined
-      }
-      style={styles.blur}
-      pointerEvents="none"
-    />
+    <View style={styles.blurContainer}>
+      <BlurTargetView ref={targetRef} style={styles.target}>
+        {children}
+      </BlurTargetView>
+      <BlurView
+        intensity={40}
+        tint="extraLight"
+        blurTarget={targetRef}
+        blurMethod={
+          Platform.OS === "android" ? "dimezisBlurViewSdk31Plus" : undefined
+        }
+        blurReductionFactor={1}
+        style={styles.blur}
+        pointerEvents="none"
+      />
+    </View>
   );
 }
 
@@ -37,9 +47,12 @@ export function PhotoBoothHomePaywall() {
 
   return (
     <View style={styles.content}>
-      <View style={styles.iconCircle}>
-        <FontAwesome5 name="crown" size={26} color={colors.white} />
-      </View>
+      <IconTile
+        icon="crown"
+        size={64}
+        iconSize={26}
+        style={styles.iconCircle}
+      />
 
       <Text type="subHeader" color={colors.black} center>
         {t("photoBooth.home.subscriptionRequired")}
@@ -61,8 +74,10 @@ export function PhotoBoothHomePaywall() {
 
 const styles = StyleSheet.create({
   blur: {
-    ...StyleSheet.absoluteFill,
-    top: -48
+    ...StyleSheet.absoluteFill
+  },
+  blurContainer: {
+    marginTop: -60
   },
   content: {
     ...StyleSheet.absoluteFill,
@@ -72,12 +87,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24
   },
   iconCircle: {
-    alignItems: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 32,
-    ...shadows.small,
-    height: 64,
-    justifyContent: "center",
-    width: 64
+    ...shadows.small
+  },
+  target: {
+    backgroundColor: colors.white,
+    gap: 22,
+    paddingBottom: 24,
+    paddingHorizontal: 24,
+    paddingTop: 84
   }
 });

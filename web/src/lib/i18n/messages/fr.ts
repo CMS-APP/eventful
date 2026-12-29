@@ -129,6 +129,8 @@ export const fr: Messages = {
       eventFallback: "Événement",
       dateLabel: "Date",
       locationLabel: "Lieu",
+      directionsLabel: "Itinéraire",
+      until: "Jusqu'au {{date}}, {{time}}",
       noAddress: "Pas encore d'adresse",
       sentBy:
         "Cette invitation vous a été envoyée par {{hostName}} via Eventful",
@@ -160,6 +162,9 @@ export const fr: Messages = {
       emailInvalid: "Veuillez saisir une adresse e-mail valide.",
       responseRequired: "Veuillez choisir une réponse.",
       recaptchaFailed: "Échec du reCAPTCHA. Veuillez réessayer.",
+      recaptchaNotice: "Protégé par reCAPTCHA. Les {{privacy}} et {{terms}} de Google s'appliquent.",
+      privacyPolicy: "Règles de confidentialité",
+      termsOfService: "Conditions d'utilisation",
       genericError:
         "Un problème est survenu lors de l'envoi de votre réponse. Veuillez réessayer.",
       cooldown:

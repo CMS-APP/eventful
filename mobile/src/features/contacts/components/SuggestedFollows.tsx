@@ -47,6 +47,7 @@ export function SuggestedFollows() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
       >
         {suggestions.map((user) => (
@@ -62,10 +63,13 @@ const styles = StyleSheet.create({
     gap: 16,
     marginTop: 20
   },
+  scroll: {
+    marginVertical: -8
+  },
   scrollContent: {
     gap: 12,
-    paddingBottom: 8,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    paddingVertical: 16
   },
   title: {
     paddingHorizontal: 16

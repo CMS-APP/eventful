@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
 import { User } from "@/types/User";
+import { getInitials } from "@/utils/validation";
 
 import { UserPicture } from "../../../components/views/UserPicture";
 
@@ -21,8 +22,7 @@ export function ContactIcon({
     return <UserPicture uid={user.uid} size={size} />;
   }
 
-  const name = user.name;
-  const nameString = name ? name.charAt(0).toUpperCase() : "E";
+  const nameString = getInitials("", "", user.name);
 
   return (
     <View

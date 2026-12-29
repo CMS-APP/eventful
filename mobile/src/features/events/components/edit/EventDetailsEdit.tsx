@@ -5,7 +5,6 @@ import { useCallback } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { Input } from "@/design-system/components/inputs/Input";
-import { colors } from "@/design-system/tokens/colors";
 import { EventDateTimeRangeEditor } from "@/features/events/components/edit/components/EventDateTimeRangeEditor";
 import { Event } from "@/types/Event";
 
@@ -39,19 +38,17 @@ export function EventDetailsEdit({ event, setEvent }: EventDetailsEditProps) {
   return (
     <View style={styles.container}>
       <Input
-        placeholder={t("events.eventDetails.namePlaceholder")}
+        placeholder={t("events.eventDetails.nameHint")}
+        label={t("events.eventDetails.namePlaceholder")}
         value={event.name}
         onChangeText={(text) => setEventName(text)}
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <Input
-        placeholder={t("events.eventDetails.themePlaceholder")}
+        placeholder={t("events.eventDetails.themeHint")}
+        label={t("events.eventDetails.themePlaceholder")}
         value={event.theme}
         onChangeText={(text) => setEventTheme(text)}
-        backgroundColor={colors.white}
-        textColor={colors.black}
       />
 
       <EventDateTimeRangeEditor

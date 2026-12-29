@@ -8,9 +8,9 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import type { PhotoBoothStackNavigation } from "@/app/navigation";
 import { Text } from "@/design-system/components/text/Text";
+import { card } from "@/design-system/tokens/card";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
-import { shadows } from "@/design-system/tokens/shadows";
 
 type Tile = {
   key: string;
@@ -77,17 +77,11 @@ const styles = StyleSheet.create({
     opacity: 0.4
   },
   label: {
-    fontFamily: "poppinsMedium",
-    letterSpacing: 1,
-    textTransform: "uppercase"
+    fontFamily: "poppinsMedium"
   },
   tile: {
-    ...shadows.small,
+    ...card.tile,
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.lightGray,
-    borderRadius: 16,
-    borderWidth: 0.5,
     flex: 1,
     gap: 8,
     height: 76,

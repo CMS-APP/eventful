@@ -116,7 +116,6 @@ const styles = StyleSheet.create({
   selectedColorBox: {
     ...card.small,
     borderColor: colors.lightGray,
-    borderRadius: 12,
     borderWidth: 2,
     height: 40,
     width: "100%"

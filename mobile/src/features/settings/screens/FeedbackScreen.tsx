@@ -70,6 +70,7 @@ export function FeedbackScreen() {
 
         <View style={styles.field}>
           <Input
+            label={t("settings.feedback.detailsLabel")}
             placeholder={
               type === "Bug Report"
                 ? t("settings.feedback.bugPlaceholder")
@@ -78,8 +79,6 @@ export function FeedbackScreen() {
             value={description}
             onChangeText={setDescription}
             multilineProps={{ numberOfLines: 10, height: 200 }}
-            backgroundColor={colors.white}
-            textColor={colors.black}
           />
 
           <Button

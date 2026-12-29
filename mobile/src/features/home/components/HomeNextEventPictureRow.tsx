@@ -56,12 +56,12 @@ export function HomeNextEventPictureRow({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    gap: 12
+    gap: 6
   },
   remainingContainer: {
     alignItems: "center",
     backgroundColor: colors.primaryTint,
-    borderRadius: 24,
+    borderRadius: 20,
     height: 40,
     justifyContent: "center",
     width: 40

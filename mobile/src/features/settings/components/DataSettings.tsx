@@ -9,15 +9,16 @@ import * as Application from "expo-application";
 
 import { AppStackParamList } from "@/app/navigation";
 import { openAppReview } from "@/app/update";
+import { SectionHeader } from "@/components/views/SectionHeader";
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { PRIVACY_URL, TERMS_URL } from "@/features/auth/legalLinks";
 import { useDataActions } from "@/features/settings/hooks/useDataActions";
 import { useDeleteAccount } from "@/features/settings/hooks/useDeleteAccount";
 import i18n from "@/locale/i18n";
 
 import { SettingsCard } from "./SettingsCard";
 import { SettingsPasswordModal } from "./SettingsPasswordModal";
-import { SettingsSectionHeader } from "./SettingsSectionHeader";
 
 function formatCacheSize(bytes: number): string {
   const megabytes = bytes / (1024 * 1024);
@@ -48,7 +49,14 @@ export function DataSettings() {
   const openPrivacyPolicy = () => {
     navigation.navigate("WebView", {
       title: t("auth.legal.privacyPolicy"),
-      uri: "https://app.eventfulapp.com/about/privacy-headerless"
+      uri: PRIVACY_URL
+    });
+  };
+
+  const openTerms = () => {
+    navigation.navigate("WebView", {
+      title: t("auth.legal.termsOfService"),
+      uri: TERMS_URL
     });
   };
 
@@ -67,7 +75,7 @@ export function DataSettings() {
       />
 
       <View style={styles.section}>
-        <SettingsSectionHeader title={t("settings.dataSettings.dataSection")} />
+        <SectionHeader title={t("settings.dataSettings.dataSection")} />
         <SettingsCard
           rows={[
             {
@@ -83,9 +91,7 @@ export function DataSettings() {
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader
-          title={t("settings.dataSettings.supportSection")}
-        />
+        <SectionHeader title={t("settings.dataSettings.supportSection")} />
         <SettingsCard
           rows={[
             {
@@ -102,13 +108,18 @@ export function DataSettings() {
               icon: "lock",
               label: t("auth.legal.privacyPolicy"),
               onPress: openPrivacyPolicy
+            },
+            {
+              icon: "file-contract",
+              label: t("auth.legal.termsOfService"),
+              onPress: openTerms
             }
           ]}
         />
       </View>
 
       <View style={styles.section}>
-        <SettingsSectionHeader
+        <SectionHeader
           title={t("settings.dataSettings.accountActionsSection")}
         />
         <SettingsCard

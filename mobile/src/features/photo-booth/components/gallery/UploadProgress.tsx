@@ -180,16 +180,14 @@ export function UploadProgress({
               ? ((totalPhotos - photoState.cloud.length) / totalPhotos) * 100
               : 0
           }
-          title={t("photoBooth.uploadProgress.downloadProgress", {
-            pending: photoState.cloud.length,
-            total: totalPhotos
-          })}
+          title={t("photoBooth.uploadProgress.downloadTitle")}
           subtitle={t(
             downloading
               ? "photoBooth.uploadProgress.downloading"
               : !isOnline
                 ? "photoBooth.uploadProgress.connectToDownload"
-                : "photoBooth.uploadProgress.tapToDownload"
+                : "photoBooth.uploadProgress.downloadProgress",
+            { pending: photoState.cloud.length, total: totalPhotos }
           )}
           actionLabel={t("photoBooth.uploadProgress.downloadPhotos", {
             count: photoState.cloud.length
@@ -220,8 +218,8 @@ export function UploadProgress({
 
 const styles = StyleSheet.create({
   container: {
+    gap: 12,
     ...card.small,
-    gap: 16,
     padding: 16
   }
 });

@@ -11,6 +11,7 @@ import { FontAwesome6 } from "@expo/vector-icons";
 
 import { EventInviteStackParamList } from "@/app/navigation";
 import { Screen } from "@/components/screen/Screen";
+import { Pill } from "@/design-system/components/feedback/Pill";
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
@@ -25,7 +26,7 @@ import { maybeRequestReview } from "@/services/review/review";
 import { parseDatabaseDate } from "@/utils/date";
 import { haptics } from "@/utils/haptics";
 import { logError } from "@/utils/logging";
-import { showErrorToast } from "@/utils/toast";
+import { showErrorToast, showSuccessToast } from "@/utils/toast";
 
 import { InviteButtons } from "../components/InviteButtons";
 import { InviteDateView } from "../components/InviteDateView";
@@ -62,6 +63,11 @@ export function EventInviteHomeScreen({
           response: newResponse
         });
         trackInviteResponseChanged(newResponse);
+        showSuccessToast(
+          t(`invite.home.responseToast.${newResponse}`, {
+            eventName: event.name.trim() || t("invite.shared.eventFallback")
+          })
+        );
         if (newResponse === "accept") {
           maybeRequestReview();
         }
@@ -71,7 +77,7 @@ export function EventInviteHomeScreen({
         showErrorToast(t("invite.home.updateResponseError"));
       }
     },
-    [invite, response, t]
+    [invite, response, event.name, t]
   );
 
   const duration =
@@ -165,20 +171,19 @@ export function EventInviteHomeScreen({
               </View>
 
               {duration && (
-                <View style={styles.durationPill}>
-                  <FontAwesome6 name="clock" size={12} color={colors.white} />
-                  <Text type="caption" color={colors.white}>
-                    {t("invite.home.durationSummary", {
-                      days: t("invite.home.durationDays", {
-                        count: duration.days
-                      }),
-                      nights: t("invite.home.durationNights", {
-                        count: duration.nights
-                      }),
-                      year: duration.year
-                    })}
-                  </Text>
-                </View>
+                <Pill
+                  icon="clock"
+                  style={styles.durationPill}
+                  label={t("invite.home.durationSummary", {
+                    days: t("invite.home.durationDays", {
+                      count: duration.days
+                    }),
+                    nights: t("invite.home.durationNights", {
+                      count: duration.nights
+                    }),
+                    year: duration.year
+                  })}
+                />
               )}
 
               {duration && <Divider />}
@@ -314,14 +319,7 @@ const styles = StyleSheet.create({
     flexDirection: "row"
   },
   durationPill: {
-    alignItems: "center",
-    alignSelf: "center",
-    backgroundColor: colors.primary,
-    borderRadius: 20,
-    flexDirection: "row",
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 6
+    alignSelf: "center"
   },
   eventText: {
     marginBottom: 8,

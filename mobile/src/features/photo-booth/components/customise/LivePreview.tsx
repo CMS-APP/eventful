@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "@/design-system/components/text/Text";
 import { colors } from "@/design-system/tokens/colors";
+import { radius } from "@/design-system/tokens/radius";
 import { usePhotoBoothBackground } from "@/features/photo-booth/context/background/PhotoBoothBackgroundContext";
 
 import { formatCollageSize } from "../result/collageScale";
@@ -36,7 +37,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     backgroundColor: colors.lightGray,
-    borderRadius: 24,
+    borderRadius: radius.large,
     height: PREVIEW_HEIGHT,
     paddingBottom: FOOTER_HEIGHT,
     paddingHorizontal: PREVIEW_PADDING,
