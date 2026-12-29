@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Alert, Clipboard, StyleSheet, View } from "react-native";
 
@@ -27,6 +27,7 @@ import {
 } from "@/services/analytics/events";
 import {
   changeEventEnabledStatus,
+  getEventInfo,
   updateEventInDatabase
 } from "@/services/firebase/event";
 import { generateEventLink, getRSVPWebUsers } from "@/services/firebase/invite";
@@ -34,6 +35,7 @@ import { maybeRequestReview } from "@/services/review/review";
 import { UserState } from "@/store/UserSlice";
 import { Event } from "@/types/Event";
 import { UserInvite } from "@/types/UserInvite";
+import { logError } from "@/utils/logging";
 
 interface EventInviteGuestLinkScreenProps {
   route: RouteProp<EventsStackParamList, "EventInviteGuestLink">;
@@ -48,15 +50,8 @@ export function EventInviteGuestLinkScreen({
     ? "https://app.eventfulapp.com/event-response/" + event.id
     : "";
   const [enableLinkInvite, setEnableLinkInvite] = useState<boolean | undefined>(
-    undefined
-  );
-  const [prevEventLinkEnabled, setPrevEventLinkEnabled] = useState(
     event?.eventLinkEnabled
   );
-  if (event?.eventLinkEnabled !== prevEventLinkEnabled) {
-    setPrevEventLinkEnabled(event?.eventLinkEnabled);
-    setEnableLinkInvite(event?.eventLinkEnabled);
-  }
   const [selectedButton, setSelectedButton] = useState("accept");
   const [showDisclaimerModal, setShowDisclaimerModal] = useState(false);
   const [linkList, setLinkList] = useState(route.params?.linkList || []);
@@ -72,6 +67,26 @@ export function EventInviteGuestLinkScreen({
       .charAt(0)
       .toUpperCase() +
     useSelector((state: UserState) => state.lastName).slice(1);
+
+  useEffect(() => {
+    if (!event) return;
+    const currentEvent = event;
+    let cancelled = false;
+
+    async function loadLinkInviteStatus() {
+      try {
+        const latest = await getEventInfo(currentEvent);
+        if (!cancelled && latest) setEnableLinkInvite(latest.eventLinkEnabled);
+      } catch (error) {
+        logError("Error loading link invite status", error);
+      }
+    }
+
+    loadLinkInviteStatus();
+    return () => {
+      cancelled = true;
+    };
+  }, [event]);
 
   async function createEventLink() {
     await generateEventLink(event as Event, name);
