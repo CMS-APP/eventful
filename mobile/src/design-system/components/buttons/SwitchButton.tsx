@@ -1,10 +1,11 @@
 import { useCallback } from "react";
 
-import { Pressable, StyleSheet, Switch, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Text } from "@/design-system/components/text/Text";
+import { Toggle } from "@/design-system/components/buttons/Toggle";
 import { colors } from "@/design-system/tokens/colors";
 import { haptics } from "@/utils/haptics";
 
@@ -61,11 +62,7 @@ export function SwitchButton({
           )}
         </View>
         <View style={styles.switchContainer}>
-          <Switch
-            value={value}
-            onValueChange={handlePress}
-            trackColor={{ true: colors.primary }}
-          />
+          <Toggle value={value} onValueChange={handlePress} />
         </View>
       </View>
     </Pressable>

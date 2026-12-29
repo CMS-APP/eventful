@@ -2,13 +2,14 @@ import { ActivityIndicator } from "react-native-paper";
 
 import { Fragment } from "react";
 
-import { StyleSheet, Switch, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Divider } from "@/design-system/components/layout/Divider";
 import { Text } from "@/design-system/components/text/Text";
 import { card } from "@/design-system/tokens/card";
+import { Toggle } from "@/design-system/components/buttons/Toggle";
 import { colors } from "@/design-system/tokens/colors";
 import { getHitSlop } from "@/design-system/tokens/hitSlop";
 
@@ -66,12 +67,9 @@ export function SettingsCard({ rows }: SettingsCardProps) {
               {row.loading ? (
                 <ActivityIndicator size="small" color={colors.gray} />
               ) : row.toggle ? (
-                <Switch
+                <Toggle
                   value={row.toggle.value}
                   onValueChange={row.toggle.onToggle}
-                  trackColor={{ true: colors.primary, false: colors.lightGray }}
-                  thumbColor={colors.white}
-                  ios_backgroundColor={colors.lightGray}
                 />
               ) : (
                 (row.showChevron ?? true) && (
