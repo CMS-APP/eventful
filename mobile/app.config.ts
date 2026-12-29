@@ -15,8 +15,8 @@ export default ({ config }: ConfigContext) => {
     slug: "Eventful",
     scheme: "eventful",
     owner: "chrissharp",
-    version: "7.6.2",
-    runtimeVersion: "7.6.2",
+    version: "7.7.0",
+    runtimeVersion: "7.7.0",
     orientation: "portrait",
     icon: "./src/assets/logos/eventful-logo.png",
     userInterfaceStyle: "light",
@@ -32,7 +32,7 @@ export default ({ config }: ConfigContext) => {
     android: {
       package: bundleId,
       icon: "./src/assets/logos/eventful-logo-android.png",
-      versionCode: 410,
+      versionCode: 411,
       softwareKeyboardLayoutMode: "pan",
       intentFilters: [
         {
@@ -56,7 +56,7 @@ export default ({ config }: ConfigContext) => {
     ios: {
       bundleIdentifier: bundleId,
       icon: "./src/assets/logos/eventful-logo.png",
-      buildNumber: "410",
+      buildNumber: "411",
       supportsTablet: true,
       appleTeamId: "4LMZHG2P3T",
       associatedDomains: ["applinks:app.eventfulapp.com"],
