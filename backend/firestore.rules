@@ -74,7 +74,10 @@ service cloud.firestore {
 
     match /feedback/{feedbackId} {
       allow create: if willOwn("userId");
-      allow read, delete: if isAdmin();
+      allow read: if isAdmin();
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["deleted", "deletedAt", "deletedBy"]);
     }
 
     match /subscriptions/{subscriptionId} {

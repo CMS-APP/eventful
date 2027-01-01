@@ -14,6 +14,11 @@ from src.config import (
     RECAPTCHA_SECRET,
 )
 from src.services.admin import handle_is_admin_request
+from src.services.admin_users import (
+    handle_admin_user_detail_request,
+    handle_admin_user_search_request,
+)
+from src.services.app_versions import handle_app_versions_request
 from src.services.auth import (
     handle_forgot_password_request,
     handle_send_verification_email_request,
@@ -106,3 +111,18 @@ def setUsername(req):
 @https_fn.on_request(cors=CORS)
 def isAdmin(req):
     return handle_is_admin_request(req)
+
+
+@https_fn.on_request(cors=CORS)
+def appVersions(req):
+    return handle_app_versions_request(req)
+
+
+@https_fn.on_request(cors=CORS, secrets=[ALG_APP_ID, ALG_API_KEY])
+def adminUserSearch(req):
+    return handle_admin_user_search_request(req, ALG_APP_ID, ALG_API_KEY)
+
+
+@https_fn.on_request(cors=CORS, secrets=[RCS_API, RCP_ID])
+def adminUserDetail(req):
+    return handle_admin_user_detail_request(req, RCS_API.value, RCP_ID.value)

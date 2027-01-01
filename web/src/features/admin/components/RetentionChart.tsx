@@ -10,7 +10,7 @@ import {
   YAxis
 } from "recharts";
 
-import { CHART_COLOR } from "@/features/stats/constants";
+import { CHART_COLOR } from "@/features/admin/constants";
 import { formatPercent } from "@/lib/currency";
 import type { RetentionCohort } from "@/lib/retention";
 

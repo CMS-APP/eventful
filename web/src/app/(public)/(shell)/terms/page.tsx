@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TermsOfServiceContent } from "@/features/terms/components/TermsOfServiceContent";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Eventful",
+  title: "Eventful | Terms of Service",
   description:
     "The terms that apply when you use the Eventful event planning app and website."
 };

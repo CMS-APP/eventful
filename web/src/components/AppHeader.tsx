@@ -2,9 +2,9 @@
 
 import {
   faBars,
-  faChartLine,
   faChevronDown,
   faRightFromBracket,
+  faShieldHalved,
   faUser
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -39,7 +39,7 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   const accountActive =
     authenticated &&
     (pathname === "/account" || pathname.startsWith("/account/"));
-  const statsActive = pathname.startsWith("/stats");
+  const adminActive = pathname.startsWith("/admin");
   const initials = getUserInitials(userData?.name, user?.email ?? undefined);
   const label = userData?.name || userData?.username || t("header.account");
 
@@ -77,10 +77,8 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
   }, [pathname]);
 
   async function logout() {
-    if (confirm(t("header.logOutConfirm"))) {
-      await signOutUser();
-      router.push("/");
-    }
+    await signOutUser();
+    router.push("/");
   }
 
   return (
@@ -114,11 +112,11 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
 
             {isAdmin && (
               <Link
-                href="/stats"
-                className={`app-header-nav-link${statsActive ? " is-active" : ""}`}
+                href="/admin"
+                className={`app-header-nav-link${adminActive ? " is-active" : ""}`}
               >
-                <FontAwesomeIcon icon={faChartLine} />
-                <span>{t("header.stats")}</span>
+                <FontAwesomeIcon icon={faShieldHalved} />
+                <span>{t("header.admin")}</span>
               </Link>
             )}
           </nav>
@@ -152,12 +150,12 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
 
                 {isAdmin && (
                   <Link
-                    href="/stats"
-                    className={`app-header-dropdown-item${statsActive ? " is-active" : ""}`}
+                    href="/admin"
+                    className={`app-header-dropdown-item${adminActive ? " is-active" : ""}`}
                     role="menuitem"
                   >
-                    <FontAwesomeIcon icon={faChartLine} />
-                    <span>{t("header.stats")}</span>
+                    <FontAwesomeIcon icon={faShieldHalved} />
+                    <span>{t("header.admin")}</span>
                   </Link>
                 )}
 

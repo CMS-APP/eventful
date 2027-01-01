@@ -14,6 +14,7 @@ type ButtonProps = {
   className?: string;
   variant?: "secondary" | "primary" | "danger" | "muted" | "outline";
   icon?: IconDefinition;
+  size?: "default" | "small";
 };
 
 export function Button({
@@ -24,7 +25,8 @@ export function Button({
   loading = false,
   className = "",
   variant = "secondary",
-  icon
+  icon,
+  size = "default"
 }: ButtonProps) {
   const handleClick: MouseEventHandler<HTMLButtonElement> = (event) => {
     if (loading) return;
@@ -34,7 +36,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`button button--${variant} ${className}`.trim()}
+      className={`button button--${variant}${size === "small" ? " button--small" : ""} ${className}`.trim()}
       onClick={handleClick}
       disabled={disabled}
       aria-busy={loading}

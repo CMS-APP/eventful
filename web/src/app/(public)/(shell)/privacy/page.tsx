@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PrivacyPolicyContent } from "@/features/privacy/components/PrivacyPolicyContent";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Eventful",
+  title: "Eventful | Privacy Policy",
   description:
     "How Eventful collects, uses and protects your personal data across the Eventful app and website."
 };

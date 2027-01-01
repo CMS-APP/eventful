@@ -164,6 +164,68 @@ def fetch_active_subscriptions(project_id: str, api_key: str):
     return None
 
 
+PERIODS = {
+    "P1W": "weekly",
+    "P1M": "monthly",
+    "P3M": "quarterly",
+    "P6M": "six-monthly",
+    "P1Y": "annual",
+}
+
+
+def _rc_get(path: str, api_key: str):
+    return get(
+        f"{REVENUECAT_API_BASE}{path}",
+        headers={"Authorization": f"Bearer {api_key}"},
+    )
+
+
+def _ms_to_iso(value) -> str | None:
+    if not isinstance(value, (int, float)):
+        return None
+    return datetime.fromtimestamp(value / 1000, tz=timezone.utc).isoformat()
+
+
+def _pick_subscription(items: list[dict]) -> dict | None:
+    if not items:
+        return None
+    return max(items, key=lambda item: (bool(item.get("gives_access")), item.get("starts_at") or 0))
+
+
+def _fetch_product(project_id: str, api_key: str, product_id: str | None) -> dict:
+    if not product_id:
+        return {}
+    response = _rc_get(f"/projects/{project_id}/products/{product_id}", api_key)
+    return response.json() if response.ok else {}
+
+
+def fetch_customer_subscription(project_id: str, api_key: str, customer_id: str) -> dict | None:
+    response = _rc_get(f"/projects/{project_id}/customers/{customer_id}/subscriptions", api_key)
+    if response.status_code == 404:
+        return None
+    if not response.ok:
+        raise Exception(
+            f"RevenueCat customer subscriptions failed: {response.status_code} {response.text}"
+        )
+
+    if not (subscription := _pick_subscription(response.json().get("items", []))):
+        return None
+
+    product = _fetch_product(project_id, api_key, subscription.get("product_id"))
+    duration = (product.get("subscription") or {}).get("duration")
+    return {
+        "status": subscription.get("status"),
+        "givesAccess": bool(subscription.get("gives_access")),
+        "willRenew": subscription.get("auto_renewal_status") == "will_renew",
+        "store": subscription.get("store"),
+        "environment": subscription.get("environment"),
+        "product": product.get("display_name") or product.get("store_identifier"),
+        "period": PERIODS.get(duration, duration),
+        "startedAt": _ms_to_iso(subscription.get("starts_at")),
+        "periodEndsAt": _ms_to_iso(subscription.get("current_period_ends_at")),
+    }
+
+
 def subscription_stats(project_id: str, api_key: str, days: int) -> dict:
     end = datetime.now(timezone.utc)
     start = end - timedelta(days=days)

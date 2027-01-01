@@ -108,9 +108,9 @@ Next.js App Router with route groups under `web/src/app/`:
 
 - `(public)/(shell)` — public pages with the shared header: `event-response/[eventId]` (RSVP via share link), `gallery/[galleryId]`, `privacy`, `terms`.
 - `(public)/(headerless)` — `privacy-headerless`, `terms-headerless` (embedded in the mobile app's WebView).
-- `(account)/` — account area: sign in at `/` (`page.tsx`), `account/`, `stats/` admin dashboard with a `feedback` sub-page, `forgot-password/`, `reset-password/`, `verify-email/`.
+- `(account)/` — account area: sign in at `/` (`page.tsx`), `account/`, `admin/` admin dashboard (Stats, Feedback and Tools tabs), `forgot-password/`, `reset-password/`, `verify-email/`.
 
-There are no API route handlers; the web app has no server-side Firebase Admin. Firebase client access goes through `src/services/firebase/` (`firebase.ts`, `user.ts`, `oauth.ts`, `firebaseFunctions.ts`), and the admin stats are fetched from the backend gateway via `src/lib/analytics.ts`, `retention.ts` and `subscriptions.ts`. Translations live in `src/lib/i18n/`: `src/middleware.ts` picks the language (`?lang=`, cookie, then `Accept-Language`) and the root layout renders with it. `next.config.ts` only redirects the legacy `/about/privacy*` paths.
+There are no API route handlers; the web app has no server-side Firebase Admin. Firebase client access goes through `src/services/firebase/` (`firebase.ts`, `user.ts`, `oauth.ts`, `firebaseFunctions.ts`), and the admin stats are fetched from the backend gateway via `src/lib/analytics.ts`, `retention.ts` and `subscriptions.ts`, with dashboard components in `src/features/admin/`. Translations live in `src/lib/i18n/`: `src/middleware.ts` picks the language (`?lang=`, cookie, then `Accept-Language`) and the root layout renders with it. `next.config.ts` only redirects the legacy `/about/privacy*` paths.
 
 ## Cross-cutting notes
 

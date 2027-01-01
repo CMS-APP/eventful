@@ -94,6 +94,24 @@
         }
       },
       {
+        "source": "/admin/app-versions",
+        "function": { "functionId": "appVersions", "region": "europe-west2" }
+      },
+      {
+        "source": "/admin/users/detail",
+        "function": {
+          "functionId": "adminUserDetail",
+          "region": "europe-west2"
+        }
+      },
+      {
+        "source": "/admin/users/search",
+        "function": {
+          "functionId": "adminUserSearch",
+          "region": "europe-west2"
+        }
+      },
+      {
         "source": "/subscriptions",
         "function": {
           "functionId": "subscriptionStats",

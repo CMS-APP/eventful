@@ -4,7 +4,7 @@ import { AccountAuthGuard } from "@/components/AccountAuthGuard";
 import { NO_INDEX } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Eventful | Stats",
+  title: "Eventful | Admin",
   robots: NO_INDEX
 };
 

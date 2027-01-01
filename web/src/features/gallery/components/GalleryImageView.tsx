@@ -4,6 +4,7 @@ import { faDownload, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 
+import { useToast } from "@/contexts/ToastContext";
 import { GalleryImage } from "@/features/gallery/types";
 import { formatTimeOfDay } from "@/lib/dates";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -24,6 +25,7 @@ export function GalleryImageView({
   setDownloadingImage: (image: string | null) => void;
 }) {
   const { t } = useT();
+  const toast = useToast();
 
   async function downloadImage(image: GalleryImage) {
     try {
@@ -42,7 +44,7 @@ export function GalleryImageView({
       document.body.removeChild(link);
       URL.revokeObjectURL(blobUrl);
     } catch {
-      alert(t("gallery.downloadFailed"));
+      toast.error(t("gallery.downloadFailed"));
     } finally {
       setDownloadingImage(null);
     }

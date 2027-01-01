@@ -72,10 +72,9 @@ export const fr: Messages = {
   },
   header: {
     account: "Compte",
-    stats: "Statistiques",
+    admin: "Admin",
     menu: "Menu",
-    logOut: "Se déconnecter",
-    logOutConfirm: "Voulez-vous vraiment vous déconnecter ?"
+    logOut: "Se déconnecter"
   },
   notFound: {
     eyebrow: "Erreur 404",

@@ -6,7 +6,7 @@ import { NO_INDEX } from "@/lib/seo";
 import "./page.css";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Eventful",
+  title: "Eventful | Terms of Service",
   robots: NO_INDEX
 };
 

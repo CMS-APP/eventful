@@ -15,6 +15,7 @@ export default function NotFound() {
 
   return (
     <AppShell>
+      <title>Eventful | Page Not Found</title>
       <main className="empty-state">
         <p className="empty-state-eyebrow">{t("notFound.eyebrow")}</p>
         <h1 className="not-found-numeral">404</h1>

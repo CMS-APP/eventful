@@ -48,7 +48,7 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
+  title: "Eventful | Sign In",
   description: SITE_DESCRIPTION,
   openGraph: {
     title: SITE_TITLE,

@@ -5,25 +5,46 @@
   padding: 20px;
 }
 
-.stats-header {
-  margin-bottom: 50px;
-  text-align: center;
-}
-
-.stats-header h1 {
-  margin-bottom: 10px;
+.stats-title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  text-align: left;
   color: var(--color-white);
 }
 
-.stats-subtitle {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-family: var(--font-poppins-regular);
-  margin: 0;
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-tab {
+  margin-bottom: -1px;
+  padding: 8px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-poppins-medium);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.admin-tab:hover {
+  color: var(--color-white);
+}
+
+.admin-tab.is-active {
+  color: var(--color-white);
+  border-bottom-color: var(--color-secondary);
 }
 
 .charts-section {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .charts-section-title {
@@ -33,17 +54,16 @@
   font-family: var(--font-playfair-display);
 }
 
-.charts-section-subtitle {
-  margin: -12px 0 16px 0;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-poppins-regular);
-}
-
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .chart-card {
@@ -92,45 +112,6 @@
 
 .chart-card-title svg {
   opacity: 0.9;
-}
-
-.chart-card-realtime {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: -8px 0 12px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.55);
-  font-family: var(--font-poppins-medium);
-}
-
-.chart-card-realtime-dot {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.chart-card-realtime.is-active {
-  color: var(--color-accent-green-light);
-}
-
-.chart-card-realtime.is-active .chart-card-realtime-dot {
-  background: var(--color-accent-green-light);
-  animation: chart-card-realtime-pulse 2s infinite;
-}
-
-@keyframes chart-card-realtime-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(76, 217, 100, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(76, 217, 100, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(76, 217, 100, 0);
-  }
 }
 
 .chart-card-full {
@@ -251,6 +232,7 @@
 .chart-card-summary {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -263,8 +245,22 @@
   line-height: 1;
 }
 
+.chart-card-footnote {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-poppins-regular);
+}
+
+.chart-card-summary-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-poppins-regular);
+}
+
 .chart-card-average {
   display: flex;
+  flex-basis: 100%;
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
@@ -280,10 +276,6 @@
 @media (max-width: 768px) {
   .stats-container {
     padding: 10px;
-  }
-
-  .stats-header {
-    margin-bottom: 24px;
   }
 
   .charts-section {
@@ -489,4 +481,62 @@
   letter-spacing: 0.5px;
   text-align: left;
   border-top: none;
+}
+
+.app-versions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-versions-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-poppins-regular);
+}
+
+.app-versions-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app-versions-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-versions-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-poppins-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.app-versions-input {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+  font-family: var(--font-poppins-medium);
+  font-size: 1rem;
+}
+
+.app-versions-input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.app-versions-input.is-invalid {
+  border-color: var(--color-danger-light);
+}
+
+.app-versions-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }

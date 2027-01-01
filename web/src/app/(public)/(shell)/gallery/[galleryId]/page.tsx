@@ -29,7 +29,7 @@ export async function generateMetadata({
   const images = [{ url: "/og-image.png", width: 1200, height: 630 }];
 
   return {
-    title,
+    title: "Eventful | Gallery",
     description,
     openGraph: { title, description, images },
     twitter: { card: "summary_large_image", title, description, images },

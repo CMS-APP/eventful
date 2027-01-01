@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/Button";
 import { Loading } from "@/components/Loading";
+import { useToast } from "@/contexts/ToastContext";
 import { fetchGalleryInfo, parseGalleryId } from "@/features/gallery/api";
 import { GalleryImageView } from "@/features/gallery/components/GalleryImageView";
 import { GalleryImage, GalleryInfo } from "@/features/gallery/types";
@@ -27,6 +28,7 @@ import "./page.css";
 
 export function GalleryClient({ galleryId }: { galleryId: string }) {
   const { t, language } = useT();
+  const toast = useToast();
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
   const [galleryInfo, setGalleryInfo] = useState<GalleryInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -100,7 +102,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
       }
 
       if (added === 0) {
-        alert(t("gallery.downloadFailed"));
+        toast.error(t("gallery.downloadFailed"));
         return;
       }
 
@@ -112,7 +114,7 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch {
-      alert(t("gallery.downloadFailed"));
+      toast.error(t("gallery.downloadFailed"));
     } finally {
       setIsDownloadingAll(false);
       setDownloadProgress(0);
@@ -122,9 +124,9 @@ export function GalleryClient({ galleryId }: { galleryId: string }) {
   async function shareGallery() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      alert(t("gallery.linkCopied"));
+      toast.success(t("gallery.linkCopied"));
     } catch {
-      alert(t("gallery.copyFailed"));
+      toast.error(t("gallery.copyFailed"));
     }
   }
 

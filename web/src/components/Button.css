@@ -70,6 +70,29 @@
   background-color: var(--color-gray-100, #f5f5f5);
 }
 
+.button--small {
+  width: auto;
+  padding: 8px 18px;
+  font-family: var(--font-poppins-medium);
+  font-size: 13px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.button--small .button-content {
+  gap: 6px;
+}
+
+.button--small .button-spinner {
+  width: 12px;
+  height: 12px;
+}
+
+.button--small:disabled {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+}
+
 .button-spinner {
   width: 15px;
   height: 15px;

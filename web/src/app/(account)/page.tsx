@@ -12,6 +12,7 @@ import { Button } from "@/components/Button";
 import { Loading } from "@/components/Loading";
 import { OAuthButtons } from "@/components/OAuthButtons";
 import { TextInput } from "@/components/TextInput";
+import { useToast } from "@/contexts/ToastContext";
 import { useUser } from "@/contexts/UserContext";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { FIREBASE_AUTH } from "@/services/firebase/firebase";
@@ -25,6 +26,7 @@ import "./page.css";
 
 export default function WebApp() {
   const { t } = useT();
+  const toast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -55,8 +57,7 @@ export default function WebApp() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/account");
     } catch {
-      alert(t("signIn.invalidCredentials"));
-      setEmail("");
+      toast.error(t("signIn.invalidCredentials"));
       setPassword("");
       setSubmitting(false);
     }
@@ -75,9 +76,9 @@ export default function WebApp() {
         router.push("/account");
         return;
       }
-      alert(noAccountMessage);
+      toast.error(noAccountMessage);
     } catch {
-      alert(failedMessage);
+      toast.error(failedMessage);
     }
     setCheckingProvider(false);
     setProviderSubmitting(false);

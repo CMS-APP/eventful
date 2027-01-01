@@ -9,6 +9,9 @@ from src.functions.firestore_handlers import (
     syncFollowing,
 )
 from src.functions.http_handlers import (
+    adminUserDetail,
+    adminUserSearch,
+    appVersions,
     dailyUserStats,
     eventGuestList,
     forgotPassword,

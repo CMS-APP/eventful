@@ -50,7 +50,8 @@ export function TrendChart<T extends { date: string }>({
   secondaryMetric,
   secondaryLabel,
   formatSecondaryValue,
-  startAtZero
+  startAtZero,
+  latestLabel
 }: {
   history: T[];
   metric: keyof T;
@@ -62,6 +63,7 @@ export function TrendChart<T extends { date: string }>({
   secondaryLabel?: string;
   formatSecondaryValue?: (value: number) => string;
   startAtZero?: boolean;
+  latestLabel?: string;
 }) {
   if (loading) {
     return (
@@ -118,6 +120,9 @@ export function TrendChart<T extends { date: string }>({
     <div className="chart-card-body">
       <div className="chart-card-summary">
         <span className="chart-card-summary-value">{formatValue(latest)}</span>
+        {latestLabel && (
+          <span className="chart-card-summary-label">{latestLabel}</span>
+        )}
         {lastPoint.average != null && (
           <span className="chart-card-average">
             <span
