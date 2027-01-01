@@ -71,6 +71,7 @@ export const en = {
     account: "Account",
     admin: "Admin",
     menu: "Menu",
+    language: "Language",
     logOut: "Log out"
   },
   notFound: {

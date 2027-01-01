@@ -14,6 +14,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { useEffect, useRef, useState } from "react";
 
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useUser } from "@/contexts/UserContext";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { getUserInitials } from "@/lib/initials";
@@ -123,101 +124,105 @@ export function AppHeader({ authenticated = false }: AppHeaderProps) {
         )}
       </div>
 
-      {authenticated && (
-        <div className="app-header-right">
-          <div className="app-header-nav-menu" ref={navMenuRef}>
-            <button
-              type="button"
-              className="app-header-hamburger"
-              onClick={() => setNavMenuOpen((open) => !open)}
-              aria-expanded={navMenuOpen}
-              aria-haspopup="menu"
-              aria-label={t("header.menu")}
-            >
-              <FontAwesomeIcon icon={faBars} />
-            </button>
+      <div className="app-header-right">
+        <LanguageSwitcher />
 
-            {navMenuOpen && (
-              <div className="app-header-dropdown" role="menu">
-                <Link
-                  href={accountHref}
-                  className={`app-header-dropdown-item${accountActive ? " is-active" : ""}`}
-                  role="menuitem"
-                >
-                  <FontAwesomeIcon icon={faUser} />
-                  <span>{t("header.account")}</span>
-                </Link>
+        {authenticated && (
+          <>
+            <div className="app-header-nav-menu" ref={navMenuRef}>
+              <button
+                type="button"
+                className="app-header-hamburger"
+                onClick={() => setNavMenuOpen((open) => !open)}
+                aria-expanded={navMenuOpen}
+                aria-haspopup="menu"
+                aria-label={t("header.menu")}
+              >
+                <FontAwesomeIcon icon={faBars} />
+              </button>
 
-                {isAdmin && (
+              {navMenuOpen && (
+                <div className="app-header-dropdown" role="menu">
                   <Link
-                    href="/admin"
-                    className={`app-header-dropdown-item${adminActive ? " is-active" : ""}`}
+                    href={accountHref}
+                    className={`app-header-dropdown-item${accountActive ? " is-active" : ""}`}
                     role="menuitem"
                   >
-                    <FontAwesomeIcon icon={faShieldHalved} />
-                    <span>{t("header.admin")}</span>
+                    <FontAwesomeIcon icon={faUser} />
+                    <span>{t("header.account")}</span>
                   </Link>
-                )}
 
-                <div className="app-header-dropdown-divider" />
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      className={`app-header-dropdown-item${adminActive ? " is-active" : ""}`}
+                      role="menuitem"
+                    >
+                      <FontAwesomeIcon icon={faShieldHalved} />
+                      <span>{t("header.admin")}</span>
+                    </Link>
+                  )}
 
-                <button
-                  type="button"
-                  className="app-header-dropdown-item app-header-logout"
-                  onClick={logout}
-                  role="menuitem"
-                >
-                  <FontAwesomeIcon icon={faRightFromBracket} />
-                  <span>{t("header.logOut")}</span>
-                </button>
-              </div>
-            )}
-          </div>
+                  <div className="app-header-dropdown-divider" />
 
-          <Link
-            href={accountHref}
-            className="app-header-avatar-link"
-            aria-label={t("header.account")}
-          >
-            <span className="app-header-avatar" aria-hidden="true">
-              {initials}
-            </span>
-          </Link>
+                  <button
+                    type="button"
+                    className="app-header-dropdown-item app-header-logout"
+                    onClick={logout}
+                    role="menuitem"
+                  >
+                    <FontAwesomeIcon icon={faRightFromBracket} />
+                    <span>{t("header.logOut")}</span>
+                  </button>
+                </div>
+              )}
+            </div>
 
-          <div className="app-header-menu" ref={menuRef}>
-            <button
-              type="button"
-              className="app-header-avatar-button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-haspopup="menu"
+            <Link
+              href={accountHref}
+              className="app-header-avatar-link"
+              aria-label={t("header.account")}
             >
               <span className="app-header-avatar" aria-hidden="true">
                 {initials}
               </span>
-              <span className="app-header-avatar-label">{label}</span>
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className={`app-header-chevron${menuOpen ? " is-open" : ""}`}
-              />
-            </button>
+            </Link>
 
-            {menuOpen && (
-              <div className="app-header-dropdown" role="menu">
-                <button
-                  type="button"
-                  className="app-header-dropdown-item app-header-logout"
-                  onClick={logout}
-                  role="menuitem"
-                >
-                  <FontAwesomeIcon icon={faRightFromBracket} />
-                  <span>{t("header.logOut")}</span>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+            <div className="app-header-menu" ref={menuRef}>
+              <button
+                type="button"
+                className="app-header-avatar-button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+              >
+                <span className="app-header-avatar" aria-hidden="true">
+                  {initials}
+                </span>
+                <span className="app-header-avatar-label">{label}</span>
+                <FontAwesomeIcon
+                  icon={faChevronDown}
+                  className={`app-header-chevron${menuOpen ? " is-open" : ""}`}
+                />
+              </button>
+
+              {menuOpen && (
+                <div className="app-header-dropdown" role="menu">
+                  <button
+                    type="button"
+                    className="app-header-dropdown-item app-header-logout"
+                    onClick={logout}
+                    role="menuitem"
+                  >
+                    <FontAwesomeIcon icon={faRightFromBracket} />
+                    <span>{t("header.logOut")}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
     </header>
   );
 }

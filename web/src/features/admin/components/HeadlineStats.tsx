@@ -6,6 +6,7 @@ export interface Headline {
   loading: boolean;
   change: number | null;
   hint: string;
+  live?: boolean;
 }
 
 export function percentChange(current: number, previous: number) {
@@ -17,8 +18,17 @@ export function HeadlineStats({ headlines }: { headlines: Headline[] }) {
   return (
     <div className="stats-headlines">
       {headlines.map((headline) => (
-        <div className="stats-headline" key={headline.label}>
-          <span className="stats-headline-label">{headline.label}</span>
+        <div
+          className={`stats-headline${headline.live ? " is-live" : ""}`}
+          key={headline.label}
+        >
+          <span className="stats-headline-label">
+            {headline.live !== undefined && (
+              <span className="stats-headline-live-dot" />
+            )}
+            {headline.label}
+            {headline.live && <span className="stats-headline-live">Live</span>}
+          </span>
           <span className="stats-headline-value">
             {headline.value ?? (headline.loading ? "…" : "-")}
           </span>

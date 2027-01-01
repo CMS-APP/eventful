@@ -74,6 +74,7 @@ export const fr: Messages = {
     account: "Compte",
     admin: "Admin",
     menu: "Menu",
+    language: "Langue",
     logOut: "Se déconnecter"
   },
   notFound: {

@@ -185,6 +185,14 @@ export default function Admin() {
 
   const headlines: Headline[] = [
     {
+      label: "Online now",
+      value: realtimeUsers !== null ? formatNumber(realtimeUsers) : null,
+      loading: loadingRealtime,
+      change: null,
+      hint: "Active in the last 30 mins, updates every minute",
+      live: realtimeUsers !== null && realtimeUsers > 0
+    },
+    {
       label: "MRR",
       value: latestRevenue ? formatCurrency(latestRevenue.mrr) : null,
       loading: loadingRevenue,
@@ -223,13 +231,6 @@ export default function Admin() {
           ? percentChange(recentActive, previousActive)
           : null,
       hint: `Last ${ACTIVE_USER_WINDOW_DAYS} full days (excl. today) vs the ${ACTIVE_USER_WINDOW_DAYS} before`
-    },
-    {
-      label: "Online now",
-      value: realtimeUsers !== null ? formatNumber(realtimeUsers) : null,
-      loading: loadingRealtime,
-      change: null,
-      hint: "Active in the last 30 mins"
     }
   ];
 

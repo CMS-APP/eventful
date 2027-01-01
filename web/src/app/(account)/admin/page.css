@@ -324,6 +324,58 @@
   letter-spacing: 0.5px;
 }
 
+.stats-headline-label:has(.stats-headline-live-dot) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-headline-live-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.stats-headline.is-live {
+  border-color: rgba(76, 217, 100, 0.35);
+  background: rgba(76, 217, 100, 0.06);
+}
+
+.stats-headline.is-live .stats-headline-live-dot {
+  background: var(--color-accent-green-light);
+  animation: stats-headline-pulse 2s infinite;
+}
+
+.stats-headline-live {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(76, 217, 100, 0.15);
+  color: var(--color-accent-green-light);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes stats-headline-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 217, 100, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(76, 217, 100, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 217, 100, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-headline.is-live .stats-headline-live-dot {
+    animation: none;
+  }
+}
+
 .stats-headline-value {
   color: var(--color-white);
   font-family: var(--font-poppins-medium);
