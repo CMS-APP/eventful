@@ -42,7 +42,8 @@ service cloud.firestore {
 
     match /eventLinks/{eventLinkId} {
       allow read: if owns("userId") || (resource.data.enabled == true && resource.data.dateTime > request.time);
-      allow create: if willOwn("userId");
+      allow create: if willOwn("userId") &&
+        get(/databases/$(database)/documents/event/$(eventLinkId)).data.userId == request.auth.uid;
       allow update, delete: if owns("userId");
     }
 
